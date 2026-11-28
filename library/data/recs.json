@@ -2,6 +2,60 @@
  "updated": "2026-11-28",
  "people": [
   {
+   "slug": "jen-padalecki",
+   "name": "Jen Padalecki",
+   "channels": [
+    "Books That Changed My Life"
+   ],
+   "books": [
+    {
+     "title": "The Bodyguard",
+     "author": "Catherine Center",
+     "note": "She optioned it about three years ago; the adaptation is titled Guarding Stars",
+     "video": "qkMRWz3PqOA",
+     "url": null,
+     "ts": 2425,
+     "date": "2026-11-29"
+    },
+    {
+     "title": "A People's History of the United States",
+     "author": "",
+     "note": "Howard Zinn book she was reading on set",
+     "video": "qkMRWz3PqOA",
+     "url": null,
+     "ts": 1186,
+     "date": "2026-11-29"
+    },
+    {
+     "title": "Lot",
+     "author": "Bryan Washington",
+     "note": "Second book pick for her book club after the Grady Hendrix chat",
+     "video": "qkMRWz3PqOA",
+     "url": null,
+     "ts": 171,
+     "date": "2026-11-29"
+    },
+    {
+     "title": "The Southern Book Club's Guide to Slaying Vampires",
+     "author": "",
+     "note": "Grady Hendrix book; his team asked her to do an author chat for her book club",
+     "video": "qkMRWz3PqOA",
+     "url": null,
+     "ts": 153,
+     "date": "2026-11-29"
+    },
+    {
+     "title": "Pony",
+     "author": "",
+     "note": "R.J. Palacio's book that changed her life; she has read it three times and gives copies away",
+     "video": "qkMRWz3PqOA",
+     "url": null,
+     "ts": 88,
+     "date": "2026-11-29"
+    }
+   ]
+  },
+  {
    "slug": "tim-ferriss",
    "name": "Tim Ferriss",
    "channels": [
@@ -6626,6 +6680,41 @@
   }
  ],
  "ranking": [
+  {
+   "title": "The Bodyguard",
+   "author": "Catherine Center",
+   "people": [
+    "jen-padalecki"
+   ]
+  },
+  {
+   "title": "A People's History of the United States",
+   "author": "",
+   "people": [
+    "jen-padalecki"
+   ]
+  },
+  {
+   "title": "Lot",
+   "author": "Bryan Washington",
+   "people": [
+    "jen-padalecki"
+   ]
+  },
+  {
+   "title": "The Southern Book Club's Guide to Slaying Vampires",
+   "author": "",
+   "people": [
+    "jen-padalecki"
+   ]
+  },
+  {
+   "title": "Pony",
+   "author": "",
+   "people": [
+    "jen-padalecki"
+   ]
+  },
   {
    "title": "Atomic Habits",
    "author": "",

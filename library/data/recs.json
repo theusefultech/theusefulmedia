@@ -1,6 +1,141 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "people": [
+  {
+   "slug": "chris-krajewski",
+   "name": "Chris Krajewski",
+   "channels": [
+    "Chris Krajewski"
+   ],
+   "books": [
+    {
+     "title": "The Beast in the Jungle",
+     "author": "",
+     "note": "Henry James novella about a man waiting for something to happen, compared with Tartar Steppe",
+     "video": "x-TdCdhqrv4",
+     "url": null,
+     "ts": 137,
+     "date": "2026-11-29"
+    },
+    {
+     "title": "The Loser",
+     "author": "",
+     "note": "Thomas Bernhard novel about three piano virtuosos meeting Glenn Gould; ambition and tragedy",
+     "video": "x-TdCdhqrv4",
+     "url": null,
+     "ts": 418,
+     "date": "2026-11-29"
+    },
+    {
+     "title": "The Angel's Game",
+     "author": "",
+     "note": "His favorite book ever, same series as The Shadow of the Wind",
+     "video": "x-TdCdhqrv4",
+     "url": null,
+     "ts": 310,
+     "date": "2026-11-29"
+    },
+    {
+     "title": "The Shadow of the Wind",
+     "author": "",
+     "note": "Carlos Ruiz Zaf\u00f3n; transformative for writers, made him a better writer, memorable character Fermin",
+     "video": "x-TdCdhqrv4",
+     "url": null,
+     "ts": 253,
+     "date": "2026-11-29"
+    },
+    {
+     "title": "The Tartar Steppe",
+     "author": "",
+     "note": "Dino Buzzati novel about a soldier spending his life waiting for war",
+     "video": "x-TdCdhqrv4",
+     "url": null,
+     "ts": 11,
+     "date": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "slug": "spencer-baum",
+   "name": "Spencer Baum",
+   "channels": [
+    "Spencer Baum"
+   ],
+   "books": [
+    {
+     "title": "Disclosure",
+     "author": "",
+     "note": "Michael Crichton novel he studied repeatedly in his early 20s",
+     "video": "tP-W-REFDfo",
+     "url": null,
+     "ts": 852,
+     "date": "2026-11-29"
+    },
+    {
+     "title": "Mindstorms",
+     "author": "",
+     "note": "Papert's 1980 book on educational philosophy behind Logo; inspired Lego Mindstorms name",
+     "video": "tP-W-REFDfo",
+     "url": null,
+     "ts": 598,
+     "date": "2026-11-29"
+    },
+    {
+     "title": "Les Miserables",
+     "author": "",
+     "note": "Victor Hugo novel he read after his uncle died, inherited copy",
+     "video": "tP-W-REFDfo",
+     "url": null,
+     "ts": 1927,
+     "date": "2026-11-29"
+    },
+    {
+     "title": "Arduino Workshop",
+     "author": "",
+     "note": "No Starch book with 65 projects, simple to ambitious",
+     "video": "tP-W-REFDfo",
+     "url": null,
+     "ts": 2575,
+     "date": "2026-11-29"
+    },
+    {
+     "title": "Beginning Robotics with Raspberry Pi",
+     "author": "",
+     "note": "No Starch robotics book he bought for his son's robot interest",
+     "video": "tP-W-REFDfo",
+     "url": null,
+     "ts": 2568,
+     "date": "2026-11-29"
+    },
+    {
+     "title": "Doing Math with Python",
+     "author": "",
+     "note": "Amit Saha's book on high school math via programming; made him want to teach",
+     "video": "tP-W-REFDfo",
+     "url": null,
+     "ts": 2496,
+     "date": "2026-11-29"
+    },
+    {
+     "title": "Python Crash Course",
+     "author": "",
+     "note": "No Starch flagship; builds Alien Invasion game with Pygame, then a web app",
+     "video": "tP-W-REFDfo",
+     "url": null,
+     "ts": 2048,
+     "date": "2026-11-29"
+    },
+    {
+     "title": "Teach Your Kids to Code",
+     "author": "",
+     "note": "Bryson Payne's Python book with turtle module; led him to teach coding and robotics",
+     "video": "tP-W-REFDfo",
+     "url": null,
+     "ts": 10,
+     "date": "2026-11-29"
+    }
+   ]
+  },
   {
    "slug": "jen-padalecki",
    "name": "Jen Padalecki",
@@ -6681,6 +6816,98 @@
  ],
  "ranking": [
   {
+   "title": "The Beast in the Jungle",
+   "author": "",
+   "people": [
+    "chris-krajewski"
+   ]
+  },
+  {
+   "title": "The Loser",
+   "author": "",
+   "people": [
+    "chris-krajewski"
+   ]
+  },
+  {
+   "title": "The Angel's Game",
+   "author": "",
+   "people": [
+    "chris-krajewski"
+   ]
+  },
+  {
+   "title": "The Shadow of the Wind",
+   "author": "",
+   "people": [
+    "chris-krajewski",
+    "kate-lee"
+   ]
+  },
+  {
+   "title": "The Tartar Steppe",
+   "author": "",
+   "people": [
+    "chris-krajewski"
+   ]
+  },
+  {
+   "title": "Disclosure",
+   "author": "",
+   "people": [
+    "spencer-baum"
+   ]
+  },
+  {
+   "title": "Mindstorms",
+   "author": "",
+   "people": [
+    "spencer-baum"
+   ]
+  },
+  {
+   "title": "Les Miserables",
+   "author": "",
+   "people": [
+    "spencer-baum"
+   ]
+  },
+  {
+   "title": "Arduino Workshop",
+   "author": "",
+   "people": [
+    "spencer-baum"
+   ]
+  },
+  {
+   "title": "Beginning Robotics with Raspberry Pi",
+   "author": "",
+   "people": [
+    "spencer-baum"
+   ]
+  },
+  {
+   "title": "Doing Math with Python",
+   "author": "",
+   "people": [
+    "spencer-baum"
+   ]
+  },
+  {
+   "title": "Python Crash Course",
+   "author": "",
+   "people": [
+    "spencer-baum"
+   ]
+  },
+  {
+   "title": "Teach Your Kids to Code",
+   "author": "",
+   "people": [
+    "spencer-baum"
+   ]
+  },
+  {
    "title": "The Bodyguard",
    "author": "Catherine Center",
    "people": [
@@ -9924,13 +10151,6 @@
   },
   {
    "title": "The Girls",
-   "author": "",
-   "people": [
-    "kate-lee"
-   ]
-  },
-  {
-   "title": "The Shadow of the Wind",
    "author": "",
    "people": [
     "kate-lee"

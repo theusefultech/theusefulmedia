@@ -25,6 +25,9 @@
 .tmn-panels { position: absolute; left: 0; right: 0; top: 100%; pointer-events: none; }
 .tmn-panel { position: absolute; left: 50%; top: 6px; width: min(1180px, calc(100vw - 32px)); transform: translate(-50%, -6px); background: var(--tmn-card); border: 1px solid var(--rule, rgba(23,23,43,.14)); border-radius: 20px; box-shadow: 0 30px 70px -30px rgba(0,0,0,.35); padding: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; opacity: 0; visibility: hidden; transition: opacity .16s, transform .16s, visibility 0s .16s; }
 .tmn-panel.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); pointer-events: auto; transition: opacity .16s, transform .16s; }
+/* 30 Nov 2026 (Nightbar report): an invisible bridge over the gap under the bar, and no cross-fade when switching menus */
+.tmn-panel.on::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+.tmn-swap .tmn-panel:not(.on) { transition: none; }
 .tmn-ph { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 8px 8px; border-bottom: 1px solid var(--rule, rgba(23,23,43,.14)); margin-bottom: 4px; }
 .tmn-ph b { font-size: 0.98rem; } .tmn-ph span { font-size: 0.82rem; color: var(--graphite, #5A5A73); }
 .tmn-sub { grid-column: 1 / -1; margin: 8px 10px 0; font-size: 0.75rem; font-weight: 600; color: var(--graphite, #5A5A73); }

@@ -70,15 +70,21 @@
   function wire(header, wrap, sheet, pal, tools) {
     var tbs = [].slice.call(nav.querySelectorAll(".tmn-tb")), panels = [].slice.call(wrap.querySelectorAll(".tmn-panel"));
     var openI = -1, hoverT = null, openedAt = 0, fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+    var closeT = null;
     var setPanel = function (i) {
+      clearTimeout(closeT);
+      // 30 Nov 2026 (Nightbar report): switching menus hides the old panel at once, so 2 panels never cross-fade over the hero
+      wrap.classList.toggle("tmn-swap", i >= 0 && openI >= 0 && i !== openI);
       tbs.forEach(function (b, j) { b.setAttribute("aria-expanded", String(j === i)); });
       panels.forEach(function (p, j) { p.classList.toggle("on", j === i); });
       if (i >= 0 && i !== openI) openedAt = Date.now();
       openI = i;
     };
+    // 30 Nov 2026: a short grace period, so crossing the gap between the bar and a panel never closes it
+    var closeSoon = function () { clearTimeout(closeT); closeT = setTimeout(function () { setPanel(-1); }, 220); };
     tbs.forEach(function (b, i) {
       b.addEventListener("click", function () { if (openI === i && Date.now() - openedAt < 500) return; setPanel(openI === i ? -1 : i); });
-      if (fine) { b.addEventListener("mouseenter", function () { clearTimeout(hoverT); hoverT = setTimeout(function () { setPanel(i); }, openI >= 0 ? 0 : 140); }); b.addEventListener("mouseleave", function () { clearTimeout(hoverT); }); }
+      if (fine) { b.addEventListener("mouseenter", function () { clearTimeout(hoverT); clearTimeout(closeT); hoverT = setTimeout(function () { setPanel(i); }, openI >= 0 ? 0 : 140); }); b.addEventListener("mouseleave", function () { clearTimeout(hoverT); }); }
       b.addEventListener("keydown", function (e) {
         if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); var n = tbs[(i + (e.key === "ArrowRight" ? 1 : tbs.length - 1)) % tbs.length]; n.focus(); if (openI >= 0) setPanel(+n.dataset.g); }
         if (e.key === "ArrowDown") { e.preventDefault(); setPanel(i); var f = panels[i].querySelector(".tmn-it"); if (f) f.focus(); }
@@ -86,9 +92,9 @@
     });
     panels.forEach(function (p, i) {
       p.addEventListener("keydown", function (e) { if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return; e.preventDefault(); var its = [].slice.call(p.querySelectorAll(".tmn-it")), k = its.indexOf(doc.activeElement); its[(k + (e.key === "ArrowDown" ? 1 : its.length - 1)) % its.length].focus(); });
-      if (fine) p.addEventListener("mouseleave", function (e) { if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest(".tmn-tb,.tmn-panel")) setPanel(-1); });
+      if (fine) { p.addEventListener("mouseleave", function (e) { if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest(".tmn-tb,.tmn-panel")) closeSoon(); }); p.addEventListener("mouseenter", function () { clearTimeout(closeT); }); }
     });
-    if (fine) nav.addEventListener("mouseleave", function (e) { clearTimeout(hoverT); if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest(".tmn-panel,.tmn-tb")) setPanel(-1); });
+    if (fine) nav.addEventListener("mouseleave", function (e) { clearTimeout(hoverT); if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest(".tmn-panel,.tmn-tb")) closeSoon(); });
     doc.addEventListener("click", function (e) { if (openI >= 0 && !e.target.closest(".tmn-tb,.tmn-panel")) setPanel(-1); });
     // phone sheet
     var mb = tools.querySelector(".tmn-mb");

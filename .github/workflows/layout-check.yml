@@ -7,7 +7,7 @@ name: Layout check
 on:
   push:
     branches: [main]
-    paths: ["**.html", "**.css", "**.js", "scripts/layout_check.py"]
+    paths: ["**.html", "**.css", "**.js", "scripts/layout_check.py", "scripts/menu_check.py"]
   workflow_dispatch:
 concurrency: { group: layout-check, cancel-in-progress: true }
 jobs:
@@ -25,3 +25,5 @@ jobs:
         env:
           UPLOAD_KEY: ${{ secrets.UPLOAD_KEY }}
         run: python3 scripts/layout_check.py --dir . --all --alert
+      - name: Top menus stay open on the way to a panel (Nightbar report, 30 Nov 2026)
+        run: python3 scripts/menu_check.py .

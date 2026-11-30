@@ -4,52 +4,13 @@
  "note": "Weekly pool for the For your setup card. devices: reader must own 1 of these (empty = everyone). types: user_type bonus. wants: wants bonus. Written each Monday.",
  "items": [
   {
-   "id": "t01",
-   "devices": [
-    "mac"
-   ],
-   "types": [
-    "power",
-    "pro"
-   ],
-   "wants": [
-    "shortcuts"
-   ],
-   "tags": [
-    "Mac",
-    "Shortcuts"
-   ],
-   "title": "Give any Shortcut its own keyboard shortcut on Mac",
-   "text": "Open the Shortcuts app, double-click a shortcut, click the info (i) button, then Add Keyboard Shortcut. Your most-used automation is now 2 keys away from any app."
-  },
-  {
-   "id": "t02",
+   "id": "t2026-11-30-01",
    "devices": [
     "iphone"
    ],
    "types": [
-    "power",
-    "casual"
-   ],
-   "wants": [
-    "hidden",
-    "shortcuts"
-   ],
-   "tags": [
-    "iPhone",
-    "Hidden feature"
-   ],
-   "title": "Tap the back of your iPhone to run anything",
-   "text": "Settings > Accessibility > Touch > Back Tap. Set Double Tap to a screenshot, the flashlight or any Shortcut. It works through most cases."
-  },
-  {
-   "id": "t03",
-   "devices": [
-    "iphone"
-   ],
-   "types": [
-    "student",
-    "pro"
+    "casual",
+    "student"
    ],
    "wants": [
     "hidden",
@@ -57,18 +18,37 @@
    ],
    "tags": [
     "iPhone",
-    "Free"
+    "Live Text"
    ],
-   "title": "Turn paper into a clean PDF without a scanner app",
-   "text": "Open a note in Notes, tap the paperclip, then Scan Documents. The iPhone finds the page edges, flattens the shot and saves a PDF inside the note."
+   "title": "Copy the text out of any photo or sign with your iPhone camera",
+   "text": "Point the Camera at text and tap the Live Text button in the corner, or open a photo and touch and hold a word. Drag to select it, then tap Copy, Translate or a phone number to call it."
   },
   {
-   "id": "t04",
+   "id": "t2026-11-30-02",
    "devices": [
     "iphone"
    ],
    "types": [
-    "casual",
+    "creator",
+    "casual"
+   ],
+   "wants": [
+    "hidden"
+   ],
+   "tags": [
+    "iPhone",
+    "Photos"
+   ],
+   "title": "Lift a person or pet out of a photo with 1 long press",
+   "text": "Open a photo in Photos and touch and hold the subject until a glow runs around it. Tap Copy or Share, or keep holding and drag it straight into Messages or Notes."
+  },
+  {
+   "id": "t2026-11-30-03",
+   "devices": [
+    "iphone"
+   ],
+   "types": [
+    "power",
     "student"
    ],
    "wants": [
@@ -78,166 +58,16 @@
     "iPhone",
     "Typing"
    ],
-   "title": "Hold the space bar to move your cursor",
-   "text": "Press and hold the space bar on the iPhone keyboard. The keys go blank and the whole keyboard becomes a trackpad, so you can drop the cursor exactly where you want."
+   "title": "Swipe 3 fingers left to undo a typing mistake on iPhone",
+   "text": "While typing, swipe left with 3 fingers to undo and right with 3 fingers to redo. It works in Notes, Mail, Messages and most other apps."
   },
   {
-   "id": "t05",
+   "id": "t2026-11-30-04",
    "devices": [
     "mac"
    ],
    "types": [
-    "casual",
-    "pro"
-   ],
-   "wants": [
-    "hidden",
-    "howitworks"
-   ],
-   "tags": [
-    "Mac",
-    "Hidden feature"
-   ],
-   "title": "Option-click the Wi-Fi icon for the details Apple hides",
-   "text": "Hold Option and click Wi-Fi in the menu bar. You get your IP address, signal strength and the channel you're on, which tells you fast whether slow internet is your router or your Mac."
-  },
-  {
-   "id": "t06",
-   "devices": [
-    "watch"
-   ],
-   "types": [],
-   "wants": [
-    "hidden"
-   ],
-   "tags": [
-    "Apple Watch"
-   ],
-   "title": "Find your iPhone from your wrist, even in the dark",
-   "text": "Open Control Center on your Watch and tap the Ping iPhone button. Touch and hold it instead and your iPhone flashes its light too."
-  },
-  {
-   "id": "t07",
-   "devices": [
-    "airpods"
-   ],
-   "types": [
-    "casual",
-    "student"
-   ],
-   "wants": [
-    "hidden"
-   ],
-   "tags": [
-    "AirPods"
-   ],
-   "title": "Share 1 movie with 2 pairs of AirPods",
-   "text": "Connect your AirPods, open Control Center, tap the AirPlay icon on the music player, then Share Audio. Bring the second pair close and both of you hear the same thing."
-  },
-  {
-   "id": "t08",
-   "devices": [
-    "ipad"
-   ],
-   "types": [
-    "student",
-    "creator"
-   ],
-   "wants": [
-    "hidden"
-   ],
-   "tags": [
-    "iPad",
-    "Notes"
-   ],
-   "title": "Swipe from the corner for an instant Quick Note",
-   "text": "On iPad, swipe up from the bottom-right corner with your finger or Apple Pencil. A Quick Note opens over any app, and it links back to the page or app you were in."
-  },
-  {
-   "id": "t09",
-   "devices": [
-    "appletv",
-    "homepod"
-   ],
-   "types": [
-    "casual"
-   ],
-   "wants": [
-    "hidden"
-   ],
-   "tags": [
-    "Apple TV",
-    "Home"
-   ],
-   "title": "Lost the Apple TV remote? Your iPhone is one",
-   "text": "Open Control Center and tap the remote icon. If it isn't there, add Apple TV Remote in Control Center settings. It also gives you a real keyboard for search."
-  },
-  {
-   "id": "t10",
-   "devices": [],
-   "types": [
-    "student",
-    "casual"
-   ],
-   "wants": [
-    "deals",
-    "apps"
-   ],
-   "weight": 1,
-   "tags": [
-    "Deals",
-    "Cyber Monday"
-   ],
-   "title": "The Mac and iPhone app deals still running",
-   "text": "Every app deal on our list is checked by hand and sorted by device, so you only see deals for gear you own.",
-   "url": "https://theusefulmedia.com/apps/deals/",
-   "cta": "See the deals"
-  },
-  {
-   "id": "t11",
-   "devices": [
-    "mac"
-   ],
-   "types": [
-    "creator",
-    "pro"
-   ],
-   "wants": [
-    "hidden"
-   ],
-   "tags": [
-    "Mac",
-    "Screen recording"
-   ],
-   "title": "Record your Mac screen without any app",
-   "text": "Press Shift, Command and 5. You get buttons to record the whole screen or just a box, plus Options to add your mic and a 5-second timer."
-  },
-  {
-   "id": "t12",
-   "devices": [
-    "iphone"
-   ],
-   "types": [
-    "power"
-   ],
-   "wants": [
-    "shortcuts"
-   ],
-   "tags": [
-    "iPhone",
-    "Automation"
-   ],
-   "title": "Make your iPhone do something every time you plug it in",
-   "text": "Shortcuts > Automation > New Automation > Charger. Pick Is Connected, set it to Run Immediately, and add any action: Low Power Mode off, a playlist, a Focus."
-  },
-  {
-   "id": "t13",
-   "devices": [
-    "mac"
-   ],
-   "types": [
-    "creator",
-    "casual",
+    "pro",
     "student"
    ],
    "wants": [
@@ -248,30 +78,50 @@
     "Mac",
     "Free"
    ],
-   "title": "Remove a photo's background in 2 clicks on Mac",
-   "text": "In Finder, right-click an image, then Quick Actions > Remove Background. You get a new copy with a clear background. No app, no upload."
+   "title": "Sign a PDF on your Mac with your finger on the trackpad",
+   "text": "Open the PDF in Preview, click the Markup button, then Sign > Create Signature and sign on the trackpad. Preview saves it, so every PDF after takes 1 click."
   },
   {
-   "id": "t14",
+   "id": "t2026-11-30-05",
    "devices": [
     "mac"
    ],
    "types": [
-    "pro",
-    "power"
+    "creator",
+    "pro"
    ],
    "wants": [
     "hidden"
    ],
    "tags": [
     "Mac",
-    "Windows"
+    "Screenshots"
    ],
-   "title": "Command and the key above Tab flips between windows",
-   "text": "Command-Tab jumps between apps. Command and ` (the key above Tab on most keyboards) jumps between windows of the same app, like 2 Safari windows."
+   "title": "Screenshot 1 window on your Mac with a clean shadow",
+   "text": "Press Shift, Command and 4, then press Space and click the window you want. Hold Option while you click to save it without the shadow."
   },
   {
-   "id": "t15",
+   "id": "t2026-11-30-06",
+   "devices": [
+    "mac"
+   ],
+   "types": [
+    "dev",
+    "power"
+   ],
+   "wants": [
+    "hidden",
+    "shortcuts"
+   ],
+   "tags": [
+    "Mac",
+    "Finder"
+   ],
+   "title": "Copy any file's full path in Finder with 3 keys",
+   "text": "Select a file in Finder and press Option, Command and C. The full path is on your clipboard, ready to paste into Terminal or a chat."
+  },
+  {
+   "id": "t2026-11-30-07",
    "devices": [
     "mac"
    ],
@@ -279,15 +129,169 @@
     "dev"
    ],
    "wants": [
-    "howitworks",
-    "hidden"
+    "howitworks"
    ],
    "tags": [
     "Mac",
     "Terminal"
    ],
-   "title": "Keep your Mac awake for 1 long task",
-   "text": "Type caffeinate in Terminal and your Mac won't sleep until you press Control-C. Use caffeinate -i followed by your command and it stays awake only while that command runs."
+   "title": "Pipe Terminal output straight to your clipboard on Mac",
+   "text": "Add | pbcopy to the end of any command, like pwd | pbcopy, and the output lands on your clipboard. Type pbpaste to print whatever you copied last."
+  },
+  {
+   "id": "t2026-11-30-08",
+   "devices": [
+    "watch"
+   ],
+   "types": [
+    "casual",
+    "student"
+   ],
+   "wants": [
+    "hidden"
+   ],
+   "tags": [
+    "Apple Watch",
+    "Hidden feature"
+   ],
+   "title": "Silence a ringing Apple Watch by covering it with your palm",
+   "text": "On your Watch, open Settings > Sounds & Haptics and turn on Cover to Mute. Rest your palm over the screen for 3 seconds and alerts and calls go quiet."
+  },
+  {
+   "id": "t2026-11-30-09",
+   "devices": [
+    "airpods"
+   ],
+   "types": [
+    "casual",
+    "pro"
+   ],
+   "wants": [
+    "hidden",
+    "howitworks"
+   ],
+   "tags": [
+    "AirPods",
+    "Settings"
+   ],
+   "title": "Choose what a long squeeze on your AirPods Pro stem does",
+   "text": "Press and hold the stem to switch between Noise Cancellation and Transparency. On iPhone, open Settings, tap your AirPods name, then Press and Hold AirPods to pick the modes or make it Siri."
+  },
+  {
+   "id": "t2026-11-30-10",
+   "devices": [
+    "appletv"
+   ],
+   "types": [
+    "casual",
+    "power"
+   ],
+   "wants": [
+    "hidden"
+   ],
+   "tags": [
+    "Apple TV",
+    "Remote"
+   ],
+   "title": "Hold the TV button on the Siri Remote for Apple TV Control Center",
+   "text": "Press and hold the TV button and Control Center slides in. From there you can switch users, set a sleep timer, change audio output or start a screen saver."
+  },
+  {
+   "id": "t2026-11-30-11",
+   "devices": [
+    "homepod"
+   ],
+   "types": [
+    "casual"
+   ],
+   "wants": [
+    "hidden"
+   ],
+   "tags": [
+    "HomePod",
+    "Siri"
+   ],
+   "title": "Use your HomePod as a house intercom",
+   "text": "Say \"Hey Siri, intercom\" and then your message, like \"dinner is ready\". It plays on every other HomePod in your home, and on family iPhones that have Intercom turned on in the Home app."
+  },
+  {
+   "id": "t2026-11-30-12",
+   "devices": [
+    "vision"
+   ],
+   "types": [
+    "power",
+    "creator"
+   ],
+   "wants": [
+    "hidden"
+   ],
+   "tags": [
+    "Vision Pro",
+    "Hidden feature"
+   ],
+   "title": "Press and hold the Digital Crown to pull every window back in front of you",
+   "text": "On Apple Vision Pro, press and hold the Digital Crown after you move or turn around. Your open apps recenter around where you are looking."
+  },
+  {
+   "id": "t2026-11-30-13",
+   "devices": [
+    "vision",
+    "mac"
+   ],
+   "types": [
+    "pro",
+    "dev"
+   ],
+   "wants": [
+    "howitworks"
+   ],
+   "tags": [
+    "Vision Pro",
+    "Mac"
+   ],
+   "title": "Turn your Mac into a giant screen inside Vision Pro",
+   "text": "Wear Vision Pro, unlock your Mac and look at it until a Connect button appears above it, then tap it. Your Mac screen floats as a large window you can resize, with your keyboard and trackpad still working."
+  },
+  {
+   "id": "t2026-11-30-14",
+   "devices": [
+    "ipad"
+   ],
+   "types": [
+    "creator",
+    "student"
+   ],
+   "wants": [
+    "hidden",
+    "free"
+   ],
+   "tags": [
+    "iPad",
+    "Apple Pencil"
+   ],
+   "title": "Draw a wobbly shape on iPad and get a perfect one",
+   "text": "In Notes, draw a circle, square, star or arrow with Apple Pencil and pause at the end without lifting. The line snaps into a clean shape you can still resize."
+  },
+  {
+   "id": "t2026-11-30-15",
+   "devices": [],
+   "types": [
+    "casual",
+    "power"
+   ],
+   "wants": [
+    "apps",
+    "free"
+   ],
+   "tags": [
+    "Apps",
+    "Free picks"
+   ],
+   "title": "600+ Mac and iPhone apps ranked by whether people still use them a month later",
+   "text": "Filter by the devices you own and see which apps stuck, free ones included. Start with your device and pick 1 app to try this week.",
+   "url": "https://theusefulmedia.com/apps/",
+   "cta": "Browse the apps"
   }
  ]
 }

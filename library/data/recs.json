@@ -1,6 +1,503 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-12-01",
  "people": [
+  {
+   "slug": "john-fish",
+   "name": "John Fish",
+   "channels": [
+    "John Fish"
+   ],
+   "books": [
+    {
+     "title": "Ender's Game",
+     "author": "",
+     "note": "Childhood favorite series",
+     "video": "r--wz576ke0",
+     "url": null,
+     "ts": 55,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "A Series of Unfortunate Events",
+     "author": "",
+     "note": "Childhood favorite series",
+     "video": "r--wz576ke0",
+     "url": null,
+     "ts": 55,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Harry Potter",
+     "author": "",
+     "note": "Loved it as a child bookworm",
+     "video": "r--wz576ke0",
+     "url": null,
+     "ts": 55,
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "slug": "nate-soares",
+   "name": "Nate Soares",
+   "channels": [
+    "The Diary Of A CEO with Steven Bartlett",
+    "@TheDiaryOfACEO"
+   ],
+   "books": [
+    {
+     "title": "If Anyone Builds It, Everyone Dies",
+     "author": "",
+     "note": "Nate's co-authored book on AI extinction risk; the episode centers on it",
+     "video": "pod-15b30c3bf61d",
+     "url": "https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn",
+     "ts": 809,
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "slug": "steven-bartlett",
+   "name": "Steven Bartlett",
+   "channels": [
+    "@TheDiaryOfACEO",
+    "The Diary Of A CEO with Steven Bartlett"
+   ],
+   "books": [
+    {
+     "title": "If Anyone Builds It, Everyone Dies",
+     "author": "",
+     "note": "Calls it an iconic book in the AI risk debate and links it below",
+     "video": "RYn8d5hmKgw",
+     "url": null,
+     "ts": 7165,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "The Big Short",
+     "author": "",
+     "note": "Michael Lewis book that told Steve Eisman's 2008 subprime collapse story",
+     "video": "pod-e224a68aab01",
+     "url": "https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn",
+     "ts": 286,
+     "date": "2026-11-25"
+    },
+    {
+     "title": "Capitalism and Its Critics",
+     "author": "",
+     "note": "John Cassidy's book; called really good, opening chart blew his mind",
+     "video": "pod-e224a68aab01",
+     "url": "https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn",
+     "ts": 5023,
+     "date": "2026-11-25"
+    },
+    {
+     "title": "Fight Oligarchy",
+     "author": "",
+     "note": "Host references Bernie Sanders' book while asking about his views",
+     "video": "eocM1C3HfQg",
+     "url": null,
+     "ts": 3754,
+     "date": "2026-11-20"
+    },
+    {
+     "title": "Conversations: How to Connect with Anyone and Make Every Interaction Count",
+     "author": "",
+     "note": "Host calls Vanessa Van Edwards' book brilliant, well timed given AI, and urges viewers to buy it",
+     "video": "q2cg1gEYWJQ",
+     "url": null,
+     "ts": 8759,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "The Bible",
+     "author": "",
+     "note": "Has read about half; plans a podcast series covering every book of it",
+     "video": "UQ3O04Wtqa4",
+     "url": null,
+     "ts": 4705,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "Richard Dawkins books",
+     "author": "",
+     "note": "Read them during his new atheist phase around age 18-19",
+     "video": "UQ3O04Wtqa4",
+     "url": null,
+     "ts": 4453,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "Bombing to Win: Air Power and Coercion in War",
+     "author": "",
+     "note": "Robert Pape's book on air power and coercion, raised when discussing Iran bombing models",
+     "video": "a1mI-ozLyYM",
+     "url": null,
+     "ts": 888,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "Our Own Worst Enemies: America in the Age of Violent Populism",
+     "author": "",
+     "note": "Robert Pape's evidence-based book on violent populism; called the definitive book on the subject",
+     "video": "a1mI-ozLyYM",
+     "url": null,
+     "ts": 4931,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "Brain Defenders",
+     "author": "",
+     "note": "Dr. Perlmutter's most recent book, praised by the host",
+     "video": "FRoQOzZRcpw",
+     "url": null,
+     "ts": 6810,
+     "date": "2026-11-17"
+    }
+   ]
+  },
+  {
+   "slug": "kitaabi-cabins",
+   "name": "Kitaabi Cabins",
+   "channels": [
+    "Kitaabi Cabins"
+   ],
+   "books": [
+    {
+     "title": "Diwar Mein Khirki Rehti Thi",
+     "author": "",
+     "note": "Reading Hindi literature lately",
+     "video": "mJEea9DatD0",
+     "url": null,
+     "ts": 762,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Pig Flip",
+     "author": "",
+     "note": "Watercolor graphic novel about gambling addiction, very beautiful",
+     "video": "mJEea9DatD0",
+     "url": null,
+     "ts": 710,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Vadi Vassal",
+     "author": "",
+     "note": "Graphic novel by Murugan, read via the Chalchitra book club",
+     "video": "mJEea9DatD0",
+     "url": null,
+     "ts": 687,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Crime and Punishment",
+     "author": "",
+     "note": "Currently reading, in progress",
+     "video": "mJEea9DatD0",
+     "url": null,
+     "ts": 612,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "The Master and Margarita",
+     "author": "",
+     "note": "Bulgakov; very difficult, captivating, magical realism with Soviet history",
+     "video": "mJEea9DatD0",
+     "url": null,
+     "ts": 527,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Roman Stories",
+     "author": "",
+     "note": "Lahiri's Italian-world book she wants to read next",
+     "video": "mJEea9DatD0",
+     "url": null,
+     "ts": 336,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Trick",
+     "author": "",
+     "note": "Domenico Starnone, translated by Lahiri; sweet story of grandfather babysitting grandson",
+     "video": "mJEea9DatD0",
+     "url": null,
+     "ts": 292,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Translating Myself and Others",
+     "author": "",
+     "note": "Jhumpa Lahiri essays; lent her copy to a friend",
+     "video": "mJEea9DatD0",
+     "url": null,
+     "ts": 246,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "In Other Words",
+     "author": "",
+     "note": "Jhumpa Lahiri's book on her Italian journey; found randomly at a bookstore",
+     "video": "mJEea9DatD0",
+     "url": null,
+     "ts": 166,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "The Brothers Karamazov",
+     "author": "",
+     "note": "Pulled her away from doom scrolling and the internet",
+     "video": "mJEea9DatD0",
+     "url": null,
+     "ts": 142,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "A Lover's Discourse",
+     "author": "",
+     "note": "Barthes; current favorite, about the feeling of being in love, read slowly",
+     "video": "mJEea9DatD0",
+     "url": null,
+     "ts": 46,
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "slug": "olive",
+   "name": "Olive",
+   "channels": [
+    "abookolive"
+   ],
+   "books": [
+    {
+     "title": "84, Charing Cross Road",
+     "author": "",
+     "note": "Collection of letters between a bookseller and a writer, a comfort reread",
+     "video": "YEv3ap5lXkQ",
+     "url": null,
+     "ts": 961,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "How Magicians Think",
+     "author": "",
+     "note": "Joshua Jay's exploration of the psychology of professional magic",
+     "video": "YEv3ap5lXkQ",
+     "url": null,
+     "ts": 893,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Garlic and Sapphires",
+     "author": "",
+     "note": "Ruth Reichl's funny memoir about disguises as a food critic",
+     "video": "YEv3ap5lXkQ",
+     "url": null,
+     "ts": 751,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Our Last Season",
+     "author": "",
+     "note": "Harvey Araton's memoir of friendship with Knicks fan Michelle Musler",
+     "video": "YEv3ap5lXkQ",
+     "url": null,
+     "ts": 668,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "The Triumph of Seeds",
+     "author": "",
+     "note": "Thor Hanson's book on seed biology and evolution, fills you with wonder",
+     "video": "YEv3ap5lXkQ",
+     "url": null,
+     "ts": 571,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "The Penguin Lessons",
+     "author": "",
+     "note": "Tom Michell's memoir of a penguin at an Argentinian boarding school",
+     "video": "YEv3ap5lXkQ",
+     "url": null,
+     "ts": 467,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "The Good Neighbor",
+     "author": "",
+     "note": "Maxwell King's biography of Fred Rogers, reassuring and kind",
+     "video": "YEv3ap5lXkQ",
+     "url": null,
+     "ts": 376,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Once Upon a Tome",
+     "author": "",
+     "note": "Oliver Darkshire's funny memoir of working at an antiquarian London bookshop",
+     "video": "YEv3ap5lXkQ",
+     "url": null,
+     "ts": 298,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "The Soul of an Octopus",
+     "author": "",
+     "note": "Another Sy Montgomery book, one of her all-time favorite nonfiction works",
+     "video": "YEv3ap5lXkQ",
+     "url": null,
+     "ts": 245,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "How to Be a Good Creature",
+     "author": "",
+     "note": "Sy Montgomery's wholesome book on animals and compassion",
+     "video": "YEv3ap5lXkQ",
+     "url": null,
+     "ts": 200,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Along Came a Llama",
+     "author": "",
+     "note": "Memoir by Ruth Jeanette Ruck about a family and their opinionated llama",
+     "video": "YEv3ap5lXkQ",
+     "url": null,
+     "ts": 83,
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "slug": "eric-karl-anderson",
+   "name": "Eric Karl Anderson",
+   "channels": [
+    "Eric Karl Anderson"
+   ],
+   "books": [
+    {
+     "title": "Lost Children Archive",
+     "author": "",
+     "note": "Earlier Luiselli novel, absolutely loved",
+     "video": "8h5PsSiJJ38",
+     "url": null,
+     "ts": 1301,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Mansfield Park",
+     "author": "",
+     "note": "Read as part of a Jane Austen publication-order read; loved Fanny Price",
+     "video": "8h5PsSiJJ38",
+     "url": null,
+     "ts": 2323,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "The Waves",
+     "author": "Virginia Woolf",
+     "note": "Woolf novel he always wants to reread",
+     "video": "8h5PsSiJJ38",
+     "url": null,
+     "ts": 2049,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Mrs Dalloway",
+     "author": "",
+     "note": "Reread this year, then walked the Mrs Dalloway route through London",
+     "video": "8h5PsSiJJ38",
+     "url": null,
+     "ts": 2038,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "The Driver's Seat",
+     "author": "Muriel Spark",
+     "note": "Has nearly the same plot as Agnes Lives; worth reading to compare",
+     "video": "8h5PsSiJJ38",
+     "url": null,
+     "ts": 761,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Floodlines",
+     "author": "Saleem Haddad",
+     "note": "Epic family story about the messiness of family life, told through multiple perspectives",
+     "video": "8h5PsSiJJ38",
+     "url": null,
+     "ts": 1601,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Beginning, Middle, End",
+     "author": "Valeria Luiselli",
+     "note": "Best book by a known author; emotional mother-daughter story; read and listen to the audiobook together",
+     "video": "8h5PsSiJJ38",
+     "url": null,
+     "ts": 1281,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Alexander: God, King, Man, Just a Man",
+     "author": "Edmund Richardson",
+     "note": "Nonfiction on Alexander the Great, Baillie Gifford nominee, reads like a novel",
+     "video": "8h5PsSiJJ38",
+     "url": null,
+     "ts": 997,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Almost Life",
+     "author": "Kiran Millwood Hargrave",
+     "note": "Marketed as commercial but loved; makes you want to go to Paris",
+     "video": "8h5PsSiJJ38",
+     "url": null,
+     "ts": 836,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Agnes Lives",
+     "author": "",
+     "note": "Short, bingeable novel about Agnes in 2014 New York; a surprise favorite",
+     "video": "8h5PsSiJJ38",
+     "url": null,
+     "ts": 640,
+     "date": "2026-12-01"
+    },
+    {
+     "title": "Kingfisher",
+     "author": "",
+     "note": "Rozzy Kelly's debut, Women's Prize shortlisted; picked as best debut of the year",
+     "video": "8h5PsSiJJ38",
+     "url": null,
+     "ts": 375,
+     "date": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "slug": "aevy-tv",
+   "name": "Aevy TV",
+   "channels": [
+    "Aevy TV"
+   ],
+   "books": [
+    {
+     "title": "Cory Doctorow's book on enshittification",
+     "author": "",
+     "note": "Highlights four checks: competition, regulation, interoperability, worker power",
+     "video": "GfwibBZX4So",
+     "url": null,
+     "ts": 678,
+     "date": "2026-11-30"
+    }
+   ]
+  },
   {
    "slug": "chris-krajewski",
    "name": "Chris Krajewski",
@@ -904,97 +1401,6 @@
      "url": null,
      "ts": 55,
      "date": "2026-11-25"
-    }
-   ]
-  },
-  {
-   "slug": "steven-bartlett",
-   "name": "Steven Bartlett",
-   "channels": [
-    "The Diary Of A CEO with Steven Bartlett",
-    "@TheDiaryOfACEO"
-   ],
-   "books": [
-    {
-     "title": "The Big Short",
-     "author": "",
-     "note": "Michael Lewis book that told Steve Eisman's 2008 subprime collapse story",
-     "video": "pod-e224a68aab01",
-     "url": "https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn",
-     "ts": 286,
-     "date": "2026-11-25"
-    },
-    {
-     "title": "Capitalism and Its Critics",
-     "author": "",
-     "note": "John Cassidy's book; called really good, opening chart blew his mind",
-     "video": "pod-e224a68aab01",
-     "url": "https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn",
-     "ts": 5023,
-     "date": "2026-11-25"
-    },
-    {
-     "title": "Fight Oligarchy",
-     "author": "",
-     "note": "Host references Bernie Sanders' book while asking about his views",
-     "video": "eocM1C3HfQg",
-     "url": null,
-     "ts": 3754,
-     "date": "2026-11-20"
-    },
-    {
-     "title": "Conversations: How to Connect with Anyone and Make Every Interaction Count",
-     "author": "",
-     "note": "Host calls Vanessa Van Edwards' book brilliant, well timed given AI, and urges viewers to buy it",
-     "video": "q2cg1gEYWJQ",
-     "url": null,
-     "ts": 8759,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "The Bible",
-     "author": "",
-     "note": "Has read about half; plans a podcast series covering every book of it",
-     "video": "UQ3O04Wtqa4",
-     "url": null,
-     "ts": 4705,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "Richard Dawkins books",
-     "author": "",
-     "note": "Read them during his new atheist phase around age 18-19",
-     "video": "UQ3O04Wtqa4",
-     "url": null,
-     "ts": 4453,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "Bombing to Win: Air Power and Coercion in War",
-     "author": "",
-     "note": "Robert Pape's book on air power and coercion, raised when discussing Iran bombing models",
-     "video": "a1mI-ozLyYM",
-     "url": null,
-     "ts": 888,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "Our Own Worst Enemies: America in the Age of Violent Populism",
-     "author": "",
-     "note": "Robert Pape's evidence-based book on violent populism; called the definitive book on the subject",
-     "video": "a1mI-ozLyYM",
-     "url": null,
-     "ts": 4931,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "Brain Defenders",
-     "author": "",
-     "note": "Dr. Perlmutter's most recent book, praised by the host",
-     "video": "FRoQOzZRcpw",
-     "url": null,
-     "ts": 6810,
-     "date": "2026-11-17"
     }
    ]
   },
@@ -6535,24 +6941,6 @@
    ]
   },
   {
-   "slug": "nate-soares",
-   "name": "Nate Soares",
-   "channels": [
-    "@TheDiaryOfACEO"
-   ],
-   "books": [
-    {
-     "title": "If Anyone Builds It, Everyone Dies",
-     "author": "",
-     "note": "His book on superintelligence risk; chapter three covers AI becoming agentic and developing preferences",
-     "video": "OhOmLqR5nN4",
-     "url": null,
-     "ts": 2149,
-     "date": "2026-11-17"
-    }
-   ]
-  },
-  {
    "slug": "chase-hughes",
    "name": "Chase Hughes",
    "channels": [
@@ -6815,6 +7203,280 @@
   }
  ],
  "ranking": [
+  {
+   "title": "Ender's Game",
+   "author": "",
+   "people": [
+    "john-fish"
+   ]
+  },
+  {
+   "title": "A Series of Unfortunate Events",
+   "author": "",
+   "people": [
+    "john-fish"
+   ]
+  },
+  {
+   "title": "Harry Potter",
+   "author": "",
+   "people": [
+    "john-fish"
+   ]
+  },
+  {
+   "title": "If Anyone Builds It, Everyone Dies",
+   "author": "",
+   "people": [
+    "nate-soares",
+    "steven-bartlett"
+   ]
+  },
+  {
+   "title": "Diwar Mein Khirki Rehti Thi",
+   "author": "",
+   "people": [
+    "kitaabi-cabins"
+   ]
+  },
+  {
+   "title": "Pig Flip",
+   "author": "",
+   "people": [
+    "kitaabi-cabins"
+   ]
+  },
+  {
+   "title": "Vadi Vassal",
+   "author": "",
+   "people": [
+    "kitaabi-cabins"
+   ]
+  },
+  {
+   "title": "Crime and Punishment",
+   "author": "",
+   "people": [
+    "kitaabi-cabins",
+    "clark-kegley",
+    "chantal"
+   ]
+  },
+  {
+   "title": "The Master and Margarita",
+   "author": "",
+   "people": [
+    "kitaabi-cabins",
+    "chantal"
+   ]
+  },
+  {
+   "title": "Roman Stories",
+   "author": "",
+   "people": [
+    "kitaabi-cabins"
+   ]
+  },
+  {
+   "title": "Trick",
+   "author": "",
+   "people": [
+    "kitaabi-cabins"
+   ]
+  },
+  {
+   "title": "Translating Myself and Others",
+   "author": "",
+   "people": [
+    "kitaabi-cabins"
+   ]
+  },
+  {
+   "title": "In Other Words",
+   "author": "",
+   "people": [
+    "kitaabi-cabins"
+   ]
+  },
+  {
+   "title": "The Brothers Karamazov",
+   "author": "",
+   "people": [
+    "kitaabi-cabins",
+    "caitlyn"
+   ]
+  },
+  {
+   "title": "A Lover's Discourse",
+   "author": "",
+   "people": [
+    "kitaabi-cabins"
+   ]
+  },
+  {
+   "title": "84, Charing Cross Road",
+   "author": "",
+   "people": [
+    "olive"
+   ]
+  },
+  {
+   "title": "How Magicians Think",
+   "author": "",
+   "people": [
+    "olive"
+   ]
+  },
+  {
+   "title": "Garlic and Sapphires",
+   "author": "",
+   "people": [
+    "olive"
+   ]
+  },
+  {
+   "title": "Our Last Season",
+   "author": "",
+   "people": [
+    "olive"
+   ]
+  },
+  {
+   "title": "The Triumph of Seeds",
+   "author": "",
+   "people": [
+    "olive"
+   ]
+  },
+  {
+   "title": "The Penguin Lessons",
+   "author": "",
+   "people": [
+    "olive"
+   ]
+  },
+  {
+   "title": "The Good Neighbor",
+   "author": "",
+   "people": [
+    "olive"
+   ]
+  },
+  {
+   "title": "Once Upon a Tome",
+   "author": "",
+   "people": [
+    "olive"
+   ]
+  },
+  {
+   "title": "The Soul of an Octopus",
+   "author": "",
+   "people": [
+    "olive"
+   ]
+  },
+  {
+   "title": "How to Be a Good Creature",
+   "author": "",
+   "people": [
+    "olive"
+   ]
+  },
+  {
+   "title": "Along Came a Llama",
+   "author": "",
+   "people": [
+    "olive"
+   ]
+  },
+  {
+   "title": "Lost Children Archive",
+   "author": "",
+   "people": [
+    "eric-karl-anderson"
+   ]
+  },
+  {
+   "title": "Mansfield Park",
+   "author": "",
+   "people": [
+    "eric-karl-anderson"
+   ]
+  },
+  {
+   "title": "The Waves",
+   "author": "Virginia Woolf",
+   "people": [
+    "eric-karl-anderson",
+    "isa-s-corner"
+   ]
+  },
+  {
+   "title": "Mrs Dalloway",
+   "author": "",
+   "people": [
+    "eric-karl-anderson",
+    "kate-lee"
+   ]
+  },
+  {
+   "title": "The Driver's Seat",
+   "author": "Muriel Spark",
+   "people": [
+    "eric-karl-anderson"
+   ]
+  },
+  {
+   "title": "Floodlines",
+   "author": "Saleem Haddad",
+   "people": [
+    "eric-karl-anderson"
+   ]
+  },
+  {
+   "title": "Beginning, Middle, End",
+   "author": "Valeria Luiselli",
+   "people": [
+    "eric-karl-anderson"
+   ]
+  },
+  {
+   "title": "Alexander: God, King, Man, Just a Man",
+   "author": "Edmund Richardson",
+   "people": [
+    "eric-karl-anderson"
+   ]
+  },
+  {
+   "title": "Almost Life",
+   "author": "Kiran Millwood Hargrave",
+   "people": [
+    "eric-karl-anderson",
+    "lena"
+   ]
+  },
+  {
+   "title": "Agnes Lives",
+   "author": "",
+   "people": [
+    "eric-karl-anderson"
+   ]
+  },
+  {
+   "title": "Kingfisher",
+   "author": "",
+   "people": [
+    "eric-karl-anderson"
+   ]
+  },
+  {
+   "title": "Cory Doctorow's book on enshittification",
+   "author": "",
+   "people": [
+    "aevy-tv"
+   ]
+  },
   {
    "title": "The Beast in the Jungle",
    "author": "",
@@ -7183,14 +7845,6 @@
    "author": "",
    "people": [
     "clark-kegley"
-   ]
-  },
-  {
-   "title": "Crime and Punishment",
-   "author": "",
-   "people": [
-    "clark-kegley",
-    "chantal"
    ]
   },
   {
@@ -7620,13 +8274,6 @@
   },
   {
    "title": "Migrations",
-   "author": "",
-   "people": [
-    "lena"
-   ]
-  },
-  {
-   "title": "Almost Life",
    "author": "",
    "people": [
     "lena"
@@ -8385,13 +9032,6 @@
    ]
   },
   {
-   "title": "The Master and Margarita",
-   "author": "",
-   "people": [
-    "chantal"
-   ]
-  },
-  {
    "title": "Eric Hobsbawm tetralogy",
    "author": "",
    "people": [
@@ -8494,13 +9134,6 @@
   },
   {
    "title": "The Book of Goose",
-   "author": "",
-   "people": [
-    "isa-s-corner"
-   ]
-  },
-  {
-   "title": "The Waves",
    "author": "",
    "people": [
     "isa-s-corner"
@@ -9909,13 +10542,6 @@
    ]
   },
   {
-   "title": "The Brothers Karamazov",
-   "author": "",
-   "people": [
-    "caitlyn"
-   ]
-  },
-  {
    "title": "The Floating Mountains",
    "author": "",
    "people": [
@@ -10140,13 +10766,6 @@
    "author": "Mark Manson",
    "people": [
     "hannah-elise"
-   ]
-  },
-  {
-   "title": "Mrs Dalloway",
-   "author": "",
-   "people": [
-    "kate-lee"
    ]
   },
   {
@@ -10823,13 +11442,6 @@
    "author": "",
    "people": [
     "steven-bartlett"
-   ]
-  },
-  {
-   "title": "If Anyone Builds It, Everyone Dies",
-   "author": "",
-   "people": [
-    "nate-soares"
    ]
   },
   {

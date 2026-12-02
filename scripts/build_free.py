@@ -115,7 +115,7 @@ def page(p, items):
     url = f'{SITE}/free/{p["slug"]}/'
     img = og_img(p["slug"])
     ld = {"@context": "https://schema.org", "@type": "Product", "name": p["name"], "description": p["sub"],
-          "image": img, "url": url, "brand": {"@type": "Organization", "name": "The Useful Media Co"},
+          "image": img, "url": url, "brand": {"@type": "Brand", "name": "The Useful Media Co"},
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": url}}
     ld_tag = '\n<script type="application/ld+json">' + json.dumps(ld) + '</script>'
     faq = ""

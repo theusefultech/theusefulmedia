@@ -1,0 +1,19 @@
+/* 2 Dec 2026 (Raja, "do everything", idea A): 1-tap Shortcuts hub. Tiles drawn like the Shortcuts app's own, flat colour, SF Pro. */
+.sc-hero { padding-block: 2.4rem 1rem; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+.sc-hero h1 { margin: 0 0 .6rem; font-size: clamp(1.7rem, 4.5vw, 2.6rem); line-height: 1.12; max-width: 22ch; }
+.sc-lede { margin: 0; max-width: 60ch; color: var(--graphite); line-height: 1.55; }
+.sc-list { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; gap: 28px; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+.sc-card { display: grid; grid-template-columns: 132px 1fr; gap: 20px; align-items: start; }
+.sc-tile { width: 132px; height: 132px; border-radius: 28px; background: var(--c); color: #fff; display: flex; flex-direction: column; justify-content: space-between; padding: 14px; box-sizing: border-box; }
+.sc-tile svg { width: 34px; height: 34px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sc-tile b { font-size: 15px; line-height: 1.2; }
+.sc-body h2 { margin: 0 0 .3rem; font-size: 1.25rem; }
+.sc-body p { margin: 0 0 .4rem; line-height: 1.5; }
+.sc-meta { color: var(--graphite); font-size: .92rem; }
+.sc-test { color: var(--graphite); font-size: .88rem; }
+.sc-add { display: inline-flex; align-items: center; min-height: 44px; margin-top: .4rem; padding: 0 20px; border-radius: 12px; background: var(--purple); color: #fff; font-weight: 700; text-decoration: none; }
+.sc-add:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+.sc-how, .sc-join { padding-block: 1.6rem; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+.sc-how h2, .sc-join h2 { margin: 0 0 .5rem; font-size: 1.2rem; }
+.sc-how p { margin: 0; max-width: 62ch; line-height: 1.55; color: var(--graphite); }
+@media (max-width: 520px) { .sc-card { grid-template-columns: 96px 1fr; gap: 14px; } .sc-tile { width: 96px; height: 96px; border-radius: 22px; padding: 10px; } .sc-tile svg { width: 26px; height: 26px; } .sc-tile b { font-size: 12px; } }

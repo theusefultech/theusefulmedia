@@ -9,3 +9,11 @@ id = "96c536e08e4b42648a051d03e4c67f4d"
 
 [vars]
 GUMROAD_PRODUCT_ID = "PRIVCYeIkJwx0e8U40Djcw=="
+
+[[d1_databases]]
+binding = "DB"
+database_name = "useful-apps"
+database_id = "2d537ca2-0fc2-4c23-ad31-e36e24df8e9a"
+
+[triggers]
+crons = ["30 12 1 * *", "30 13 1 * *"]

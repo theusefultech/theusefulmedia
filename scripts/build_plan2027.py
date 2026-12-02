@@ -64,15 +64,15 @@ head += """<style>
 .p27-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;margin:18px 0 26px}
 .p27-art svg{width:100%;max-width:360px;height:auto;display:block;margin:auto}
 .p27-goals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
-.p27-goal{all:unset;box-sizing:border-box;cursor:pointer;border:2px solid var(--ink,#1C2B24);border-radius:18px;padding:14px 16px;background:var(--paper,#FBFBF8);min-height:96px;display:flex;flex-direction:column;gap:4px;transition:transform .15s}
+.p27-goal{all:unset;box-sizing:border-box;cursor:pointer;border:2px solid var(--text,#1C2B24);border-radius:18px;padding:14px 16px;background:var(--bg,#FBFBF8);min-height:96px;display:flex;flex-direction:column;gap:4px;transition:transform .15s}
 .p27-goal b{font-size:17px}.p27-goal span{font-size:14px;color:var(--muted,#5b6b62)}
 .p27-goal:hover{transform:translateY(-2px)}.p27-goal:focus-visible{outline:3px solid #B8913A;outline-offset:3px}
 .p27-goal[aria-pressed=true]{background:#2F6B4F;color:#FBFBF8}.p27-goal[aria-pressed=true] span{color:#DCE8E1}
 .p27-plan{margin-top:22px}
 .p27-books{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
-.p27-b{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:inherit;border:1px solid var(--line,#D9E0DB);border-radius:16px;padding:12px;background:var(--paper,#FBFBF8)}
+.p27-b{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:inherit;border:1px solid var(--line,#D9E0DB);border-radius:16px;padding:12px;background:var(--bg,#FBFBF8)}
 .p27-b img{width:76px;height:auto;border-radius:6px;box-shadow:0 6px 16px rgba(28,43,36,.18);flex:none}
-.p27-m{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#B8913A}
+.p27-m{font-size:12px;font-weight:700;  color:#B8913A}
 .p27-t{font-weight:700;font-size:16px;margin:2px 0 4px}.p27-w{font-size:14px;color:var(--soft,#3f4f46)}
 .p27-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .p27-rh{margin-top:18px}
@@ -93,7 +93,7 @@ art = ('<svg data-visual viewBox="0 0 360 300" role="img" aria-label="3 books on
        '<rect x="210" y="104" width="50" height="148" rx="6" fill="#6B3A3A" transform="rotate(8 235 252)"/>'
        '<rect x="60" y="252" width="240" height="14" rx="4" fill="#8A6B22"/>'
        '<g transform="translate(250 70) rotate(10)"><rect x="-44" y="-20" width="88" height="40" rx="8" fill="#FBFBF8"/>'
-       '<text x="0" y="10" text-anchor="middle" font-family="DM Serif Display, Georgia, serif" font-size="28" fill="#1C2B24" stroke="none">2027</text></g>'
+       '<text x="0" y="10" text-anchor="middle" font-family="-apple-system, system-ui, sans-serif" font-size="28" fill="#1C2B24" stroke="none">2027</text></g>'
        '</g><g fill="#B8913A"><path d="M62 82l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M312 170l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g></svg>')
 
 goals_html, plans = [], {}
@@ -125,7 +125,7 @@ main = f'''<main id="main" class="wrap">
 </div></section>
 
 <section class="dark" style="margin-top:22px;padding:26px;border-radius:24px" aria-label="The Useful Reading Challenge 2027">
-<p class="mono">The other 9 months</p><h2 style="margin-top:6px;color:var(--paper);font-size:30px">The Useful Reading Challenge 2027</h2>
+<p class="mono">The other 9 months</p><h2 style="margin-top:6px;color:var(--bg);font-size:30px">The Useful Reading Challenge 2027</h2>
 <p style="margin-top:8px;color:#CFD8D2;font-size:16px">12 books, 1 a month, each with 1 idea to test for 30 days. A monthly prompt, a tracker and a small group of readers doing it with you.</p>
 <a class="btn btn-green pill" style="margin-top:16px" href="/library/challenge/?utm_source=plan2027" data-p27-price>Join for $29 until 31 Dec</a>
 <p style="margin-top:8px;color:#A9B8AF;font-size:14px" data-p27-after>$39 from 1 January.</p></section>

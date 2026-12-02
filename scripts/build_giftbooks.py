@@ -82,19 +82,19 @@ head += """<style>
 .gb-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;margin:18px 0 26px}
 .gb-art svg{width:100%;max-width:340px;height:auto;display:block;margin:auto}
 .gb-who{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
-.gb-p{all:unset;box-sizing:border-box;cursor:pointer;border:2px solid var(--ink,#1C2B24);border-radius:18px;padding:14px 16px;background:var(--paper,#FBFBF8);min-height:86px;display:flex;flex-direction:column;gap:4px;transition:transform .15s}
+.gb-p{all:unset;box-sizing:border-box;cursor:pointer;border:2px solid var(--text,#1C2B24);border-radius:18px;padding:14px 16px;background:var(--bg,#FBFBF8);min-height:86px;display:flex;flex-direction:column;gap:4px;transition:transform .15s}
 .gb-p b{font-size:17px}.gb-p span{font-size:14px;color:var(--muted,#5b6b62)}
 .gb-p:hover{transform:translateY(-2px)}.gb-p:focus-visible{outline:3px solid #B8913A;outline-offset:3px}
 .gb-p[aria-pressed=true]{background:#2F6B4F;color:#FBFBF8}.gb-p[aria-pressed=true] span{color:#DCE8E1}
 .gb-out{margin-top:22px}
 .gb-books{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
-.gb-b{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line,#D9E0DB);border-radius:16px;padding:14px;background:var(--paper,#FBFBF8)}
+.gb-b{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line,#D9E0DB);border-radius:16px;padding:14px;background:var(--bg,#FBFBF8)}
 .gb-top{display:flex;gap:14px;align-items:flex-start}
 .gb-b img{width:84px;height:auto;border-radius:6px;box-shadow:0 6px 16px rgba(28,43,36,.18);flex:none}
 .gb-t{font-weight:700;font-size:16px;margin:0 0 2px}.gb-a{font-size:13px;color:var(--muted,#5b6b62)}
 .gb-w{font-size:14px;color:var(--soft,#3f4f46);margin-top:6px}
-.gb-note{border:1px dashed #B8913A;border-radius:12px;padding:10px 12px;font-family:"DM Serif Display",Georgia,serif;font-size:16px;color:#1C2B24;background:#FFF9EC;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.gb-note button{all:unset;cursor:pointer;font:700 12px Manrope,system-ui,sans-serif;color:#2F6B4F;white-space:nowrap}
+.gb-note{border:1px dashed #B8913A;border-radius:12px;padding:10px 12px;font-family:-apple-system, BlinkMacSystemFont, system-ui, sans-serif;font-size:16px;color:#1C2B24;background:#FFF9EC;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.gb-note button{all:unset;cursor:pointer;font:700 12px -apple-system, BlinkMacSystemFont, system-ui, sans-serif;color:#2F6B4F;white-space:nowrap}
 .gb-note button:focus-visible{outline:2px solid #B8913A;outline-offset:2px}
 .gb-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .gb-acts{flex-wrap:nowrap}.gb-acts a{font-size:14px;padding:10px 14px;white-space:nowrap}
@@ -117,7 +117,7 @@ art = ('<svg data-visual viewBox="0 0 340 300" role="img" aria-label="A book wra
        '<path d="M163 96c-26-34-62-20-46-2 10 10 34 6 46 2zM163 96c26-34 62-20 46-2-10 10-34 6-46 2z" fill="#C9A24A"/>'
        '<circle cx="163" cy="96" r="9" fill="#8A6B22"/>'
        '<g transform="translate(262 196) rotate(14)"><path d="M-44-18h62l14 18-14 18h-62z" fill="#FBFBF8"/><circle cx="20" cy="0" r="3.5" fill="#1C2B24"/>'
-       '<text x="-14" y="5" text-anchor="middle" font-family="DM Serif Display, Georgia, serif" font-size="15" fill="#1C2B24" stroke="none">for you</text></g>'
+       '<text x="-14" y="5" text-anchor="middle" font-family="-apple-system, system-ui, sans-serif" font-size="15" fill="#1C2B24" stroke="none">for you</text></g>'
        '</g><g fill="#B8913A"><path d="M62 80l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M296 92l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g></svg>')
 
 who_html, outs = [], []

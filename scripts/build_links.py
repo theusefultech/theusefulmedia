@@ -84,7 +84,7 @@ def card(kind, item):
     return (
         f'<a class="post" href="{esc(url)}" data-go>'
         f'<span class="post-thumb">{thumb}</span>'
-        f'<span class="post-copy"><span class="post-kicker mono">{esc(kind)} · {esc(item["date"])}</span>'
+        f'<span class="post-copy">'
         f'<span class="post-title">{esc(item["title"])}</span></span>'
         f'<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></a>'
     )

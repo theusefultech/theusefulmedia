@@ -150,7 +150,7 @@ def page():
 .b26-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .b26-pills{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .b26-pills::-webkit-scrollbar{display:none}
-.b26-pill{all:unset;box-sizing:border-box;cursor:pointer;white-space:nowrap;border:2px solid var(--ink,#1C2B24);border-radius:999px;padding:9px 15px;font:700 14px Manrope,system-ui,sans-serif;background:var(--paper,#FBFBF8)}
+.b26-pill{all:unset;box-sizing:border-box;cursor:pointer;white-space:nowrap;border:2px solid var(--ink,#1C2B24);border-radius: 12px;padding:9px 15px;font:700 14px -apple-system, BlinkMacSystemFont, system-ui, sans-serif;background:var(--paper,#FBFBF8)}
 .b26-pill[aria-pressed=true]{background:#1C2B24;color:#FBFBF8}
 .b26-pill:focus-visible{outline:3px solid #B8913A;outline-offset:2px}
 .b26-pill b{font-weight:500;opacity:.7;margin-left:4px}
@@ -161,21 +161,21 @@ def page():
 .b26-cv{flex:none;display:flex;flex-direction:column;justify-content:space-between;background:var(--bg);color:var(--ink);border-radius:4px 8px 8px 4px;box-shadow:inset 6px 0 0 rgba(0,0,0,.16),0 6px 16px rgba(28,43,36,.18);padding:10px 8px 8px 13px;position:relative;overflow:hidden}
 .b26-cv:after{content:"";position:absolute;right:-18px;top:-18px;width:56px;height:56px;border-radius:50%;border:2px solid currentColor;opacity:.22}
 .b26-card{width:86px;height:128px}
-.b26-cv-t{font-family:"DM Serif Display",Georgia,serif;font-size:15px;line-height:1.08;word-break:normal;overflow-wrap:normal}.b26-cv-t.l{font-size:12.5px}.b26-cv-t.xl{font-size:11px}
-.b26-cv-a{font:700 8px/1.2 Manrope,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em;opacity:.85;overflow-wrap:anywhere}
+.b26-cv-t{font-family:-apple-system, BlinkMacSystemFont, system-ui, sans-serif;font-size:15px;line-height:1.08;word-break:normal;overflow-wrap:normal}.b26-cv-t.l{font-size:12.5px}.b26-cv-t.xl{font-size:11px}
+.b26-cv-a{font:700 8px/1.2 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; opacity:.85;overflow-wrap:anywhere}
 .b26-txt{min-width:0;display:flex;flex-direction:column;gap:4px}
-.b26-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:600 12px "IBM Plex Mono",ui-monospace,monospace;color:var(--muted,#5b6b62)}
-.b26-tag{border-radius:999px;padding:2px 8px;background:var(--mint,#E3EEE7);color:#1C2B24;font-family:Manrope,system-ui,sans-serif;font-weight:700}
+.b26-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:600 12px -apple-system, BlinkMacSystemFont, system-ui, sans-serif;color:var(--muted,#5b6b62)}
+.b26-tag{border-radius: 12px;padding:2px 8px;background:var(--mint,#E3EEE7);color:#1C2B24;font-family:-apple-system, BlinkMacSystemFont, system-ui, sans-serif;font-weight:700}
 .b26-start{background:#B8913A;color:#1C2B24}
 .b26-t{font-weight:800;font-size:17px;line-height:1.2;margin:2px 0 0}
 .b26-s{font-size:13px;color:var(--muted,#5b6b62);margin:0}
-.b26-idea{font-family:"DM Serif Display",Georgia,serif;font-size:17px;line-height:1.35;color:#1C2B24;margin:6px 0 0}
+.b26-idea{font-family:-apple-system, BlinkMacSystemFont, system-ui, sans-serif;font-size:17px;line-height:1.35;color:#1C2B24;margin:6px 0 0}
 .b26-for{font-size:13px;color:var(--soft,#3f4f46);margin:2px 0 0}
 .b26-for b{font-weight:700}
 .b26-acts{display:flex;gap:8px;margin-top:8px}.b26-acts a{font-size:14px;padding:9px 14px;white-space:nowrap}
 .b26-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 0}
 .b26-stats div{border:1px solid var(--line,#D9E0DB);border-radius:14px;padding:10px 12px;background:var(--paper,#FBFBF8)}
-.b26-stats b{display:block;font:400 28px/1 "DM Serif Display",Georgia,serif}.b26-stats span{font-size:12px;color:var(--muted,#5b6b62)}
+.b26-stats b{display:block;font:400 28px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;color:var(--muted,#5b6b62)}
 .b26-next{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .b26-next a.card{display:block;text-decoration:none;color:inherit}
 @media (max-width:760px){.b26-hero{grid-template-columns:1fr;gap:6px;margin-top:6px}.b26-art{order:-1}.b26-shelf{max-width:250px}.b26-key{justify-content:center;font-size:12px;margin-top:6px;gap:4px 10px}.b26-grid,.b26-next{grid-template-columns:1fr}.b26-b{padding:12px;gap:12px}.b26-card{width:68px;height:102px;padding:8px 6px 6px 11px}.b26-cv-t{font-size:13px}.b26-cv-t.l{font-size:11px}.b26-cv-t.xl{font-size:9.5px}.b26-cv-a{font-size:7px}.b26-s .sub{display:none}.b26-idea{font-size:16px}.b26-stats b{font-size:24px}}
@@ -197,7 +197,7 @@ def page():
         x += w + 2
     shelf = ('<svg class="b26-shelf" data-visual viewBox="0 0 420 300" role="img" aria-label="A shelf of the 20 books, coloured by area. Tap a spine to jump to that book.">'
              '<circle cx="210" cy="150" r="140" fill="var(--mint,#E3EEE7)"/>'
-             '<text x="210" y="52" text-anchor="middle" font-family="DM Serif Display, Georgia, serif" font-size="30" fill="#1C2B24">2026</text>'
+             '<text x="210" y="52" text-anchor="middle" font-family="-apple-system, system-ui, sans-serif" font-size="30" fill="#1C2B24">2026</text>'
              + "".join(sp) +
              '<rect x="12" y="236" width="396" height="14" rx="3" fill="#8A6B22" stroke="#1C2B24" stroke-width="2"/>'
              '<rect x="30" y="250" width="12" height="26" fill="#8A6B22" stroke="#1C2B24" stroke-width="2"/><rect x="378" y="250" width="12" height="26" fill="#8A6B22" stroke="#1C2B24" stroke-width="2"/>'

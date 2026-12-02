@@ -136,7 +136,7 @@ def page(p, items):
     if up:
         upsell = (f'<a class="upsell" href="https://theusefultech.gumroad.com/l/{p["upsell"]}?utm_source=free&utm_medium=freebie&utm_campaign={p["slug"]}">'
                   f'<span class="upsell-cover"><img src="/assets/products/{up[2]}.webp" alt="" loading="lazy"></span>'
-                  f'<span class="upsell-copy"><span class="kicker">From the shop</span><span class="upsell-name">{esc(up[0])}</span>'
+                  f'<span class="upsell-copy"><span class="upsell-name">{esc(up[0])}</span>'
                   f'<span class="upsell-line">{esc(up[1])}</span><span class="upsell-cta">Get it for {up[3]}{ARROW}</span></span></a>')
         done_up = (f'<a class="done-up" href="https://theusefultech.gumroad.com/l/{p["upsell"]}?wanted=true&amp;utm_source=free&amp;utm_medium=after-download&amp;utm_campaign={p["slug"]}" target="_blank" rel="noopener">'
                    f'<img src="/assets/products/{up[2]}.webp" alt="" width="56" height="56" loading="lazy">'
@@ -159,7 +159,6 @@ def page(p, items):
 <section class="fr-hero wrap">
   <div class="fr-art" aria-hidden="true"><div class="fr-cover" data-tilt><img src="/free/img/{p["slug"]}.webp" alt="" fetchpriority="high"></div></div>
   <div class="fr-copy">
-    <p class="kicker rise">{meta}</p>
     <h1 class="rise">{esc(p["title"])}</h1>
     <p class="fr-sub rise rise-2">{esc(p["sub"])}</p>
     <div class="fr-get rise rise-3" data-get>
@@ -177,7 +176,6 @@ def page(p, items):
       {proof}
     </div>
     <div class="fr-done" data-done hidden tabindex="-1">
-      <p class="kicker">It's yours</p>
       <p class="done-name">{esc(p["name"])}</p>
       {dl_link}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg></a>
       <p class="fine">Your welcome email from The Useful Tech is on its way too.</p>
@@ -194,7 +192,6 @@ def page(p, items):
 <section class="wrap fr-deals" aria-labelledby="deals-h" data-sec="free-deals">
   <div class="fd-art" data-visual aria-hidden="true"><svg viewBox="0 0 96 96"><rect x="8" y="8" width="80" height="80" rx="22" fill="#D4F75C"/><path d="M30 66 66 30" stroke="#0C0B12" stroke-width="7" stroke-linecap="round"/><circle cx="34" cy="34" r="8" fill="none" stroke="#0C0B12" stroke-width="6"/><circle cx="62" cy="62" r="8" fill="none" stroke="#0C0B12" stroke-width="6"/></svg></div>
   <div class="fd-copy">
-    <p class="kicker">Deals alert</p>
     <h2 id="deals-h">Get the best Mac and iPhone app deals by email</h2>
     <p class="fd-sub">Price drops and free unlocks from The Useful Apps, checked daily.</p>
     <div class="signup">
@@ -239,7 +236,6 @@ def index(items):
 <body class="fr">
 {HEADER}<main id="main">
 <section class="fr-index-head wrap">
-  <p class="kicker rise">Free · {len(items)} guides</p>
   <h1 class="rise">Free guides, checklists and cheat sheets for your iPhone, iPad and Mac.</h1>
   <p class="fr-sub rise rise-2">Readers have downloaded these {total:,} times. Pick one, and it's yours in seconds.</p>
   <div class="chips-f rise rise-3" role="group" aria-label="Filter downloads">{chips}</div>

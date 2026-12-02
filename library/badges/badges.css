@@ -1,15 +1,14 @@
+/* slop-ok-gradients: these gradients draw real objects (book covers, shelves, watch dials, metal). */
 /* Your Shelf and the Library badges (Raja, approved preview 17-18 Nov 2026). Scoped under .ys so the Library's own styles stay untouched. */
-@font-face{font-family:"Kalam";src:url(/library/fonts/kalam-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Kalam";src:url(/library/fonts/kalam-700.woff2) format("woff2");font-weight:700;font-display:swap}
 @property --p{ syntax: '<number>'; inherits: true; initial-value: 0; }
 .ys{
-  --green:#1E4D3B; --green2:#2F6B55; --paper:#F7F4EC; --ink:#1D2420; --muted:#5E6660;
+  --green:#1E4D3B; --green2:#2F6B55; --bg:#F7F4EC; --text:#1D2420; --muted:#5E6660;
   --room:#ECE8DE; --wall:#E4DFD3; --wood:#6B5240; --wood2:#4E3B2E; --woodtop:#8A6C55;
   --pencil:#5F635C; --inkc:#1D2420; --note:#6C716A; --card:#FBF9F3; --cardsh:0 1px 0 rgba(29,36,32,.06),0 8px 18px -10px rgba(29,36,32,.45);
-  --ribbon:#7E1F35; --serif:'DM Serif Display',Georgia,serif; --sans:'Manrope',system-ui,sans-serif; --hand:'Kalam',cursive;
+  --ribbon:#7E1F35; --serif:-apple-system, BlinkMacSystemFont, system-ui, sans-serif; --sans:-apple-system, BlinkMacSystemFont, system-ui, sans-serif; --hand:'Kalam',cursive;
   color-scheme:light;
 }
-html.dk .ys{--paper:#1B221E;--ink:#ECEDE6;--muted:#9AA39B;--room:#111613;--wall:#151B17;--wood:#3A2C22;--wood2:#281E17;--woodtop:#56423A;
+html.dk .ys{--bg:#1B221E;--text:#ECEDE6;--muted:#9AA39B;--room:#111613;--wall:#151B17;--wood:#3A2C22;--wood2:#281E17;--woodtop:#56423A;
   --card:#E3DFD4;--cardsh:0 1px 0 rgba(0,0,0,.4),0 10px 20px -10px #000;color-scheme:dark}
 .ys *{box-sizing:border-box}
 .ys input{font:inherit}
@@ -32,14 +31,14 @@ html.dk .ys .ladder .track{background:rgba(255,255,255,.12)}
 .ys .stop{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:12.5px;color:var(--muted);white-space:nowrap}
 .ys .stop i{display:block;text-align:center;width:21px;height:21px;margin:0 auto 4px;border-radius:50%;background:var(--room);box-shadow:inset 0 0 0 1.5px rgba(29,36,32,.3);font-style:normal;font-size:9.5px;line-height:21px;font-weight:600}
 .ys .stop.got i{background:var(--ribbon);color:#fff;box-shadow:none}
-.ys .stop.got{color:var(--ink)}
+.ys .stop.got{color:var(--text)}
 .ys .stop em{font-style:normal}
 .ys .stop.yfirst{transform:none;text-align:left}
 .ys .stop.yfirst i{margin-left:0}
 .ys .stop:last-child{transform:translateX(-100%);text-align:right}
 .ys .stop:last-child i{margin-right:0}
 .ys .yhold{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
-.ys .ychip{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:7px 13px;background:rgba(29,36,32,.07);color:var(--ink);cursor:pointer;font-size:13px}
+.ys .ychip{display:inline-flex;align-items:center;gap:8px;border:0;border-radius: 12px;padding:7px 13px;background:rgba(29,36,32,.07);color:var(--text);cursor:pointer;font-size:13px}
 html.dk .ys .ychip{background:rgba(255,255,255,.08)}
 .ys .ychip svg{width:12px;height:16px}
 .ys .ychip[aria-pressed=true]{background:#E9E0C4;color:#3A3112}
@@ -70,7 +69,7 @@ html.dk .ys .ybook{filter:drop-shadow(0 26px 30px rgba(0,0,0,.7))}
 .ys .pg.ylift .slot .sk{opacity:0;transform:translateY(-18px) rotateX(35deg) scale(.96)}
 .ys .ypop{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-height:0;overflow:hidden;opacity:0;transition:.4s;font-size:13px}
 .ys .ypop span{flex:1 1 100%}
-.ys .ypop button{border:0;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer;background:var(--green);color:#fff}
+.ys .ypop button{border:0;border-radius: 12px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer;background:var(--green);color:#fff}
 .ys .ypop button+button{background:rgba(29,36,32,.08);color:#1D2420}
 .ys .pg.popped .ypop{max-height:120px;opacity:1;margin-top:10px}
 .ys .ylib{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px;align-items:start}
@@ -102,7 +101,7 @@ html.dk .ys .ycase{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,
 html.dk .ys .ygap{--pencil:#9AA39B}
 .ys .ygap .pp{position:absolute;left:4px;right:4px;bottom:0;height:3px;background:var(--green2);border-radius:2px;width:calc(var(--p)*1%);opacity:.8}
 .ys .secret .ygap .yt{letter-spacing:.06em}
-.ys .ystand{position:sticky;top:64px;border-radius:14px;padding:18px;background:var(--paper);box-shadow:0 20px 40px -26px rgba(0,0,0,.5);text-align:center}
+.ys .ystand{position:sticky;top:64px;border-radius:14px;padding:18px;background:var(--bg);box-shadow:0 20px 40px -26px rgba(0,0,0,.5);text-align:center}
 .ys .ystand .yk{font-family:var(--hand);color:var(--muted);font-size:15px}
 .ys .ystand .holder{position:relative;height:230px;display:flex;align-items:center;justify-content:center;margin:6px 0}
 .ys .ystand .holder .sk{width:240px}
@@ -113,14 +112,14 @@ html.dk .ys .ygap{--pencil:#9AA39B}
 html.dk .ys .lvls li{background:rgba(255,255,255,.06)}
 html.dk .ys .lvls li.got{background:var(--green);color:#fff}
 .ys .lvls li.got{background:var(--green);color:#fff}
-.ys .ystand .rr{font-weight:600;color:var(--ink);margin-top:10px}
-.ys .ystand .hn{font-family:var(--hand);font-size:17px;color:var(--ink)}
-.ys .ybackup{margin-top:30px;display:flex;align-items:center;gap:18px;padding:16px 18px 16px 22px;border-radius:14px;background:var(--paper);box-shadow:0 14px 30px -22px rgba(0,0,0,.6)}
+.ys .ystand .rr{font-weight:600;color:var(--text);margin-top:10px}
+.ys .ystand .hn{font-family:var(--hand);font-size:17px;color:var(--text)}
+.ys .ybackup{margin-top:30px;display:flex;align-items:center;gap:18px;padding:16px 18px 16px 22px;border-radius:14px;background:var(--bg);box-shadow:0 14px 30px -22px rgba(0,0,0,.6)}
 .ys .ybackup .yt{flex:1}
 .ys .ybackup b{display:block}
 .ys .ybackup span{font-size:13px;color:var(--muted)}
 .ys .ybackup form{display:flex;gap:8px}
-.ys .ybackup input{width:240px;padding:10px 12px;border-radius:10px;border:1px solid rgba(29,36,32,.2);background:transparent;color:var(--ink)}
+.ys .ybackup input{width:240px;padding:10px 12px;border-radius:10px;border:1px solid rgba(29,36,32,.2);background:transparent;color:var(--text)}
 html.dk .ys .ybackup input{border-color:rgba(255,255,255,.2)}
 .ys .ys-btn{background:var(--green);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer}
 .ys svg.sk{width:100%;height:auto;display:block;overflow:visible}
@@ -165,7 +164,7 @@ html.dk .ys .solid .shadow{background:radial-gradient(closest-side,rgba(0,0,0,.8
 .ys.ys-pu.yon{display:flex}
 .ys.ys-pu .ytag{position:absolute;top:20px;left:22px;font-family:var(--hand);font-size:18px;color:rgba(255,255,255,.6)}
 .ys.ys-pu .ctrl{position:absolute;top:16px;right:16px;display:flex;gap:8px}
-.ys.ys-pu .ctrl button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px;min-height:44px;min-width:44px}
+.ys.ys-pu .ctrl button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius: 12px;padding:7px 14px;cursor:pointer;font-size:13px;min-height:44px;min-width:44px}
 .ys .yscene{position:relative;width:520px;height:300px;perspective:1300px}
 .ys .ytilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(52deg) translateY(30px)}
 .ys .spread{position:absolute;left:0;top:40px;width:520px;height:250px;transform-style:preserve-3d}
@@ -197,7 +196,7 @@ html.dk .ys .solid .shadow{background:radial-gradient(closest-side,rgba(0,0,0,.8
 .ys.ys-pu .evb{display:flex;gap:10px;justify-content:center}
 .ys .ys-btn.ghost{background:rgba(255,255,255,.12)}
 .ys .yalso{margin-top:16px;font-size:13px;color:rgba(255,255,255,.65)}
-.ys .chip2{display:inline-block;margin-left:6px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff}
+.ys .chip2{display:inline-block;margin-left:6px;padding:4px 10px;border-radius: 12px;background:rgba(255,255,255,.12);color:#fff}
 .ys .sharebox{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;gap:24px;background:rgba(8,14,11,.88);flex-wrap:wrap}
 .ys .sharebox.yon{display:flex}
 .ys .sharebox img{height:min(70vh,560px);border-radius:12px;box-shadow:0 20px 60px #000}
@@ -228,7 +227,7 @@ html.dk .ys .solid .shadow{background:radial-gradient(closest-side,rgba(0,0,0,.8
 .ys .yscene{transform:scale(.58);transform-origin:50% 0;flex:none}
 .ys.ys-pu .ytitle{margin-top:-60px}
 .ys .yfinal .solid{--k:1.6}}
-.ys .ystand .yx{display:var(--xd,none);position:absolute;top:10px;right:12px;border:0;background:rgba(29,36,32,.08);color:var(--ink);border-radius:999px;width:30px;height:30px;cursor:pointer}
+.ys .ystand .yx{display:var(--xd,none);position:absolute;top:10px;right:12px;border:0;background:rgba(29,36,32,.08);color:var(--text);border-radius: 12px;width:30px;height:30px;cursor:pointer}
 .ys{--srbg:#FBF8F0;--srfg:#1D2420}
 html.dk .ys{--srbg:#2A332D;--srfg:#ECEDE6}
 .ys .srwrap{position:relative}
@@ -243,10 +242,10 @@ html.dk .ys{--srbg:#2A332D;--srfg:#ECEDE6}
 .ys .srwrap .yrow.ydrag *{pointer-events:none}
 @media (prefers-reduced-motion:reduce){.ys *,.ys *:before,.ys *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.2s!important}}
 /* small unlock card (everyday unlocks), bottom corner, never blocks the page */
-.ys.ys-mini{position:fixed;right:16px;bottom:16px;z-index:90;width:min(380px,calc(100vw - 32px));transform:translateY(130%);transition:transform .45s cubic-bezier(.2,.9,.2,1);font-family:var(--sans);color:var(--ink)}
+.ys.ys-mini{position:fixed;right:16px;bottom:16px;z-index:90;width:min(380px,calc(100vw - 32px));transform:translateY(130%);transition:transform .45s cubic-bezier(.2,.9,.2,1);font-family:var(--sans);color:var(--text)}
 .ys.ys-mini.in{transform:none}
 @media (max-width:860px){.ys.ys-mini{bottom:84px;right:12px;width:calc(100vw - 24px)}}
-.ys .ysm{position:relative;display:flex;gap:12px;align-items:center;padding:12px 40px 12px 12px;border-radius:16px;background:var(--paper);box-shadow:0 18px 40px -14px rgba(0,0,0,.45),0 0 0 1px rgba(29,36,32,.06)}
+.ys .ysm{position:relative;display:flex;gap:12px;align-items:center;padding:12px 40px 12px 12px;border-radius:16px;background:var(--bg);box-shadow:0 18px 40px -14px rgba(0,0,0,.45),0 0 0 1px rgba(29,36,32,.06)}
 .ys .ysm-a{position:relative;flex:none;width:84px;height:84px}
 .ys .ysm-sk,.ys .ysm-so{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .ys .ysm-sk{background:#FBF8F0;border-radius:6px;--pencil:#5F635C;--inkc:#1D2420;--note:#6C716A;transition:opacity .4s,transform .5s}
@@ -257,17 +256,17 @@ html.dk .ys{--srbg:#2A332D;--srfg:#ECEDE6}
 .ys .ysm-t span{font-size:13px;color:var(--muted)}
 .ys .ysm-b{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
 .ys .ysm-b .ys-btn{padding:7px 12px;font-size:13px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
-.ys .ys-btn.ghost{background:rgba(29,36,32,.08);color:var(--ink)}
+.ys .ys-btn.ghost{background:rgba(29,36,32,.08);color:var(--text)}
 html.dk .ys .ys-btn.ghost{background:rgba(255,255,255,.1)}
 .ys.ys-pu .ys-btn.ghost{background:rgba(255,255,255,.12);color:#fff}
-.ys .ysm-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;border-radius:999px;background:rgba(29,36,32,.07);color:var(--ink);cursor:pointer;font-size:18px;line-height:1}
-.ys .ysm-f{display:flex;gap:6px;margin-top:6px}.ys .ysm-f input{width:52px;text-align:center;font-size:20px;padding:6px;border-radius:10px;border:1px solid rgba(29,36,32,.25);background:transparent;color:var(--ink);text-transform:uppercase}
+.ys .ysm-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;border-radius: 12px;background:rgba(29,36,32,.07);color:var(--text);cursor:pointer;font-size:18px;line-height:1}
+.ys .ysm-f{display:flex;gap:6px;margin-top:6px}.ys .ysm-f input{width:52px;text-align:center;font-size:20px;padding:6px;border-radius:10px;border:1px solid rgba(29,36,32,.25);background:transparent;color:var(--text); }
 /* streak chip under Today's idea, Plot Twist button, pressed flower, the pledge reward */
 .ys-chip{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;font-size:14px;color:inherit;opacity:.85;text-decoration:none}
 .ys-chip:hover{opacity:1;text-decoration:underline}
 .ys-early{display:inline-block;margin-top:8px;margin-left:12px;font-size:14px;color:inherit}
-.ys-twist{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px dashed currentColor;background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer;opacity:.85}
-.ys-twist:before{content:"?";font-family:"Kalam",cursive;font-weight:700;font-size:17px;line-height:1}
+.ys-twist{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:40px;padding:8px 14px;border-radius: 12px;border:1px dashed currentColor;background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer;opacity:.85}
+.ys-twist:before{content:"?";font-family:-apple-system, BlinkMacSystemFont, system-ui, sans-serif;font-weight:700;font-size:17px;line-height:1}
 .ys-twist[aria-pressed=true]{border-style:solid;opacity:1;cursor:default}
 .ys-flower{display:inline-block;vertical-align:middle;margin-left:5px;width:44px;height:44px;padding:10px;border:0;background:none;cursor:pointer;opacity:.6;transition:opacity .2s,transform .4s}
 .ys-flower:hover{opacity:1;transform:rotate(-8deg)}.ys-flower.got{transform:scale(1.6) rotate(-20deg);opacity:0}

@@ -53,7 +53,7 @@ for i, (c, w, r) in enumerate(spines):
     art.append(f'<g transform="rotate({r} 200 {y})" style="animation:rise .6s var(--ease) {i*0.08:.2f}s both"><rect x="{x:.0f}" y="{y-34}" width="{w}" height="34" rx="5" fill="{c}"/><path d="M{x+18:.0f} {y-34}V{y}" stroke-width="1.5" opacity=".4"/><path d="M{x+w-50:.0f} {y-22}h28" stroke="{"#1C2B24" if c=="#E3EEE7" else "#FBFBF8"}" stroke-width="3" stroke-linecap="round" opacity=".8"/></g>')
     y -= 36
 art.append("</g>")
-art.append(f'<g transform="translate(200 128)"><path d="M-112 -4 L-86 -22 L-86 28 L-112 14 Z M112 -4 L86 -22 L86 28 L112 14 Z" fill="#8A6B22" stroke="#1C2B24" stroke-width="3" stroke-linejoin="round"/><rect x="-92" y="-26" width="184" height="52" rx="8" fill="#B8913A" stroke="#1C2B24" stroke-width="3"/><text x="0" y="13" text-anchor="middle" font-family="DM Serif Display, Georgia, serif" font-size="38" fill="#1C2B24">{YEAR}</text></g>')
+art.append(f'<g transform="translate(200 128)"><path d="M-112 -4 L-86 -22 L-86 28 L-112 14 Z M112 -4 L86 -22 L86 28 L112 14 Z" fill="#8A6B22" stroke="#1C2B24" stroke-width="3" stroke-linejoin="round"/><rect x="-92" y="-26" width="184" height="52" rx="8" fill="#B8913A" stroke="#1C2B24" stroke-width="3"/><text x="0" y="13" text-anchor="middle" font-family="-apple-system, system-ui, sans-serif" font-size="38" fill="#1C2B24">{YEAR}</text></g>')
 art.append('<g fill="#B8913A"><path d="M66 96l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path d="M336 74l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path d="M344 200l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g></svg>')
 art = "".join(art)
 
@@ -93,7 +93,7 @@ main = f'''<main id="main" class="wrap" data-wrap>
 
 <section class="wr-after" data-wr-after hidden aria-label="After your story">
 <div class="card"><p class="mono">Next year's shelf</p><h3 style="margin-top:6px">3 books to start {YEAR+1}</h3><p style="font-size:15px;color:var(--soft);margin-top:6px">Picked from what you read most this year, minus what you've already read.</p><div class="wr-n3s" data-wr-next3></div></div>
-<div class="dark"><p class="mono">Read more in {YEAR+1}</p><h3 style="margin-top:6px;color:var(--paper)">The Useful Reading Challenge {YEAR+1}</h3><p style="margin-top:8px;color:#CFD8D2;font-size:16px">12 monthly prompts, a tracker that shows your progress, and a small group of readers doing it with you. Beat this year's number.</p><a class="btn btn-green pill" style="margin-top:16px" href="/library/challenge/?utm_source=wrapped">See the challenge</a></div>
+<div class="dark"><p class="mono">Read more in {YEAR+1}</p><h3 style="margin-top:6px;color:var(--bg)">The Useful Reading Challenge {YEAR+1}</h3><p style="margin-top:8px;color:#CFD8D2;font-size:16px">12 monthly prompts, a tracker that shows your progress, and a small group of readers doing it with you. Beat this year's number.</p><a class="btn btn-green pill" style="margin-top:16px" href="/library/challenge/?utm_source=wrapped">See the challenge</a></div>
 </section>
 
 <section class="card" aria-labelledby="wr-faq"><h2 id="wr-faq" style="font-size:32px">Questions</h2>

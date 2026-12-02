@@ -4,8 +4,8 @@
 .wl-art svg { width: 100%; height: auto; overflow: visible; }
 .wl-tray { fill: var(--lilac); }
 .wl-tray-lip { fill: none; stroke: var(--purple); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
-.wl-env rect { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
-.wl-env path { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.wl-env rect { fill: var(--bg); stroke: var(--text); stroke-width: 4; }
+.wl-env path { fill: none; stroke: var(--text); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
 .wl-badge circle { fill: #7C5CFC; }
 .wl-badge path { fill: none; stroke: #FAFAF8; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 @media (prefers-reduced-motion: no-preference) {
@@ -20,13 +20,13 @@
   font-weight: 500; max-width: 17ch; text-wrap: balance;
 }
 .wl-sub { margin: 1.1rem 0 0; font-size: var(--step-1); color: var(--graphite); max-width: 38ch; text-wrap: pretty; }
-.wl-sub b { color: var(--ink); font-weight: 600; word-break: break-all; }
+.wl-sub b { color: var(--text); font-weight: 600; word-break: break-all; }
 .wl-wrong { margin: 0.5rem 0 0; font-size: 0.92rem; color: var(--graphite); }
 .wl-wrong a { color: var(--purple); }
 .wl-open { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1.8rem; }
 .wl-btn {
   display: inline-flex; align-items: center; min-height: 50px; padding: 0 1.25rem; border-radius: 12px;
-  text-decoration: none; font-weight: 500; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--rule);
+  text-decoration: none; font-weight: 500; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--rule);
   transition: background-color 200ms ease, transform 160ms ease;
 }
 .wl-btn:hover { background: color-mix(in srgb, var(--purple) 8%, transparent); }
@@ -42,11 +42,11 @@
   counter-increment: s; position: relative; padding: 1.1rem 1.25rem 1.1rem 4rem;
   border-radius: var(--radius-lg); background: var(--lilac); line-height: 1.45; color: var(--graphite);
 }
-.wl-steps li b { color: var(--ink); font-weight: 600; }
+.wl-steps li b { color: var(--text); font-weight: 600; }
 .wl-steps li::before {
   content: counter(s); position: absolute; left: 1.15rem; top: 1rem;
   width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
-  background: #17172B; color: #FAFAF8; font-family: var(--mono); font-size: 0.85rem;
+  background: #17172B; color: #FAFAF8; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 0.85rem;
 }
 
 .wl-next { padding-block: clamp(2.5rem, 6vw, 4.5rem) 0; }
@@ -58,7 +58,7 @@
 .wl-days li { display: flex; align-items: center; gap: 0.9rem; font-size: var(--step-1); }
 .wl-days span {
   width: 3.4rem; text-align: center; padding: 0.3rem 0; border-radius: 8px;
-  font-family: var(--mono); font-size: 0.82rem; background: #17172B; color: #FAFAF8;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 0.82rem; background: #17172B; color: #FAFAF8;
 }
 .wl-read {
   display: grid; gap: 0.5rem; padding: clamp(1.4rem, 3vw, 2rem); border-radius: var(--radius-lg);
@@ -68,29 +68,29 @@
 .wl-read:hover { transform: translateY(-3px); }
 .wl-read-k { font-size: 0.85rem; opacity: 0.8; }
 .wl-read-t { font-size: var(--step-2); line-height: 1.12; letter-spacing: -0.03em; font-weight: 500; }
-.wl-read-m { font-family: var(--mono); font-size: 0.78rem; opacity: 0.75; }
+.wl-read-m { font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 0.78rem; opacity: 0.75; }
 @media (max-width: 760px) { .wl-next-grid { grid-template-columns: 1fr; } }
 
 .wl-offer { padding-block: clamp(2.5rem, 6vw, 4rem) 0; }
 .wl-offer-card {
   display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.25rem, 4vw, 2.75rem);
   align-items: center; max-width: 960px; margin: 0 auto; padding: clamp(1rem, 2.5vw, 1.5rem);
-  border-radius: var(--radius-lg); background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--rule);
-  color: var(--ink); text-decoration: none; transition: box-shadow 200ms ease, transform 220ms ease;
+  border-radius: var(--radius-lg); background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--rule);
+  color: var(--text); text-decoration: none; transition: box-shadow 200ms ease, transform 220ms ease;
 }
 .wl-offer-card:hover { box-shadow: inset 0 0 0 2px #7C5CFC; transform: translateY(-3px); }
 .wl-offer-card:focus-visible { outline: 3px solid #7C5CFC; outline-offset: 3px; }
 .wl-offer-cover { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: calc(var(--radius-lg) - 6px); display: block; }
-.wl-offer-body { display: grid; gap: 0.65rem; justify-items: start; }
-.wl-offer-k { font-family: var(--mono); font-size: 0.78rem; color: var(--purple); text-transform: uppercase; letter-spacing: 0.06em; }
+.wl-offer-body { font-variant-numeric: tabular-nums; display: grid; gap: 0.65rem; justify-items: start; }
+.wl-offer-k { font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 0.78rem; color: var(--purple);  }
 .wl-offer-t { margin: 0; font-size: var(--step-2); line-height: 1.1; letter-spacing: -0.03em; font-weight: 500; }
 .wl-offer-d { margin: 0; color: var(--graphite); line-height: 1.5; max-width: 46ch; text-wrap: pretty; }
 .wl-offer-pts { list-style: none; margin: 0.15rem 0 0.35rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.wl-offer-pts li { padding: 0.3rem 0.65rem; border-radius: 999px; background: var(--lilac); font-size: 0.85rem; color: var(--ink); }
+.wl-offer-pts li { padding: 0.3rem 0.65rem; border-radius: 12px; background: var(--lilac); font-size: 0.85rem; color: var(--text); }
 .wl-offer-cta {
   display: inline-flex; align-items: center; gap: 0.75rem; min-height: 50px; padding: 0 1.25rem 0 0.5rem;
   border-radius: 12px; background: #7C5CFC; color: #FAFAF8; font-weight: 500; transition: background-color 200ms ease;
 }
 .wl-offer-card:hover .wl-offer-cta { background: #6A47F5; }
-.wl-offer-price { padding: 0.3rem 0.6rem; border-radius: 8px; background: #17172B; font-family: var(--mono); font-size: 0.85rem; }
+.wl-offer-price { padding: 0.3rem 0.6rem; border-radius: 8px; background: #17172B; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 0.85rem; }
 @media (max-width: 760px) { .wl-offer-card { grid-template-columns: 1fr; } }

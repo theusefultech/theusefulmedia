@@ -22,7 +22,7 @@ meta("name", "description", DESC); meta("property", "og:title", f"Your {YEAR} in
 meta("property", "og:url", "https://theusefulmedia.com" + PATH); meta("property", "og:image", "https://theusefulmedia.com/library/wrapped/og.png")
 head = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="https://theusefulmedia.com{PATH}">', head)
 ld = {"@context": "https://schema.org", "@graph": [
-    {"@type": "WebApplication", "name": f"Your {YEAR} in Books", "alternateName": f"Reading Wrapped {YEAR}", "url": "https://theusefulmedia.com" + PATH, "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": DESC, "publisher": {"@id": "https://theusefulmedia.com/#org"}},
+    {"@type": "WebApplication", "name": f"Your {YEAR} in Books", "alternateName": f"Reading Wrapped {YEAR}", "url": "https://theusefulmedia.com" + PATH, "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}, "description": DESC, "publisher": {"@id": "https://theusefulmedia.com/#org"}},
     {"@type": "FAQPage", "mainEntity": []}]}
 FAQ = [
     ("Is it free?", "Yes. No sign-up, no email needed to make your story."),

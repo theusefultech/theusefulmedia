@@ -12,6 +12,10 @@ Run after the build scripts. It is idempotent: running it twice changes nothing.
   4. Local JPG and PNG images get a smaller WebP copy and the page points to
      it (og:image tags stay JPG/PNG for social cards). Images with no width
      and height get their real size, so the layout never jumps while loading.
+  5. Rich result fields Search Console flags (2 Dec 2026): every Offer gets an
+     availability (InStock unless set), every Product gets an image (the
+     page's og:image), every Dataset gets a license. Missing Product image is a
+     critical Merchant listings error that keeps the page out of results.
 
 Usage: python3 scripts/seo_pass.py
 """
@@ -193,6 +197,38 @@ def fix_images(html, page_dir):
     return re.sub(r"<img\b[^>]*>", one, html)
 
 
+def fix_rich_fields(html):
+    og = meta(html, "property", "og:image")
+
+    def walk(o):
+        n = 0
+        if isinstance(o, dict):
+            t = o.get("@type")
+            types = t if isinstance(t, list) else [t]
+            if ("Offer" in types or "AggregateOffer" in types) and "availability" not in o:
+                o["availability"] = "https://schema.org/InStock"; n += 1
+            if "Product" in types and "image" not in o and og:
+                o["image"] = og; n += 1
+            if "Dataset" in types and "license" not in o:
+                o["license"] = SITE + "/terms/"; n += 1
+            for v in o.values():
+                n += walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                n += walk(v)
+        return n
+
+    def one(m):
+        try:
+            data = json.loads(m.group(1))
+        except ValueError:
+            return m.group(0)
+        if not walk(data):
+            return m.group(0)
+        return '<script type="application/ld+json">%s</script>' % json.dumps(data, ensure_ascii=False)
+    return LD_RE.sub(one, html)
+
+
 def process(fp, path):
     html = open(fp, encoding="utf-8").read()
     if re.search(r'<meta[^>]+name="robots"[^>]+noindex', html) or "http-equiv=\"refresh\"" in html:
@@ -220,6 +256,7 @@ def process(fp, path):
     hint = {"wristkeeper": "Wristkeeper app screen", "rosewood": "Rosewood Music Box app",
             "studio": "made with Useful Studio"}.get(path.strip("/").split("/")[0], "")
     html = fix_alts(html, hint)
+    html = fix_rich_fields(html)
     html = fix_images(html, os.path.dirname(fp))
     if html != orig:
         open(fp, "w", encoding="utf-8").write(html)

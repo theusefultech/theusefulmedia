@@ -97,7 +97,8 @@
     "Can I make my alarm louder than my ringer?",
     "Yes. In Settings, Sounds and Haptics, Alarms and Timers, turn off Match Ringtone Volume and a separate slider appears."
    ]
-  ]
+  ],
+  "tool": "ios27"
  },
  {
   "slug": "everything-new-in-macos-27-the-complete-feature-list",

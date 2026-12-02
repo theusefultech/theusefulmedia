@@ -150,10 +150,15 @@ def page(p, items):
     else:
         label = "Download the PDF" if p["kind"] == "PDF" else "Download the files"
         dl_link = f'<a class="dl-btn" href="{file_url}" download data-file>{label}'
+    # 2 Dec 2026 (Raja, "do everything", idea C): a freebie can carry an interactive tool (free/tools/<tool>-section.html)
+    tool_html = tool_head = ""
+    if p.get("tool"):
+        tool_html = open(os.path.join("free", "tools", p["tool"] + "-section.html")).read() + "\n"
+        tool_head = '<link rel="stylesheet" href="/free/tools/fix.css">\n<script src="/free/tools/fix.js" defer></script>\n'
     title = f'{p["name"]}: free download from The Useful Tech'
     return head(title, p["sub"], url, img, ld_tag) + f'''<script src="/tech/tech.js" defer></script>
 <script src="/free/free.js" defer></script>
-</head>
+{tool_head}</head>
 <body class="fr">
 {HEADER}<main id="main">
 <section class="fr-hero wrap">
@@ -184,7 +189,7 @@ def page(p, items):
   </div>
 </section>
 
-<section class="fr-inside wrap" aria-labelledby="inside-h">
+{tool_html}<section class="fr-inside wrap" aria-labelledby="inside-h">
   <h2 id="inside-h">What's inside</h2>
   <ul class="ticks">{inside}</ul>
 </section>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("tumc-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How many Siri AI requests do you get on iOS 27.3? Calculator</title>
+<meta name="description" content="Pick your iCloud plan and device count to see your daily Siri AI requests on iOS 27.2 and iOS 27.3, plan by plan.">
+<link rel="canonical" href="https://theusefulmedia.com/free/siri-ai-limits-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Useful Tech">
+<meta property="og:title" content="How many Siri AI requests do you get on iOS 27.3? Calculator">
+<meta property="og:description" content="Pick your iCloud plan and device count to see your daily Siri AI requests on iOS 27.2 and iOS 27.3, plan by plan.">
+<meta property="og:url" content="https://theusefulmedia.com/free/siri-ai-limits-calculator/">
+<meta property="og:image" content="https://theusefulmedia.com/free/img/siri-ai-limits-calculator-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/free/free.css">
+<script src="/assets/site.js" defer></script>
+<script src="/tech/tech.js" defer></script>
+<script src="/free/free.js" defer></script>
+<script src="/apps/hit.js" defer></script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://theusefulmedia.com/"}, {"@type": "ListItem", "position": 2, "name": "Free downloads", "item": "https://theusefulmedia.com/free/"}, {"@type": "ListItem", "position": 3, "name": "Siri AI limits calculator", "item": "https://theusefulmedia.com/free/siri-ai-limits-calculator/"}]}</script>
+<style>
+.sl{padding-block:32px 8px;max-width:760px}
+.sl h1{font-size:clamp(28px,6vw,40px);line-height:1.1;font-weight:700;margin:0 0 12px}
+.sl h2{font-size:22px;font-weight:700;margin:40px 0 8px}
+.sl-sub,.sl-note{color:var(--graphite);margin:0 0 20px;line-height:1.5}
+.sl-calc{background:rgba(124,92,252,.07);border-radius:var(--radius-lg);padding:20px}
+.sl-plans{border:0;margin:0;padding:0;min-width:0}
+.sl-plans legend,#dev-l{font-weight:700;font-size:15px;margin-bottom:10px;display:block}
+.sl-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:640px){.sl-seg{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.sl-seg button{min-height:52px;border:0;border-radius:var(--radius-md);background:var(--bg);color:var(--text);font:inherit;font-weight:700;font-size:15px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.sl-seg button span{font-weight:400;font-size:12px;color:var(--graphite)}
+.sl-seg button[aria-checked="true"]{background:var(--purple-strong);color:#fff}
+.sl-seg button[aria-checked="true"] span{color:#fff}
+.sl-dev{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
+.sl-dev #dev-l{margin:0}
+.sl-step{display:flex;align-items:center;gap:4px;background:var(--bg);border-radius:var(--radius-md);padding:4px}
+.sl-step button{width:44px;height:44px;border:0;background:none;color:var(--text);font-size:22px;cursor:pointer;border-radius:var(--radius-sm)}
+.sl-step output{min-width:32px;text-align:center;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.sl-out{margin-top:24px}
+.sl-row{display:grid;grid-template-columns:96px minmax(0,1fr) 64px;align-items:center;gap:10px;margin-bottom:10px}
+.sl-k{font-size:14px;color:var(--graphite)}
+.sl-row.now .sl-k{color:var(--text);font-weight:700}
+.sl-row b,.sl-p b{text-align:right;font-variant-numeric:tabular-nums;font-size:18px}
+.sl-bar{position:relative;height:14px;background:var(--bg);border-radius:7px;overflow:hidden}
+.sl-bar i{position:absolute;inset:0 auto 0 0;background:var(--graphite);opacity:.35;border-radius:7px;transition:width .3s}
+.sl-row.now .sl-bar i,.sl-p .sl-bar i{background:var(--purple-strong);opacity:1}
+.sl-verdict{font-weight:700;margin:14px 0 0;font-size:17px;line-height:1.4}
+.sl-all{display:grid;gap:6px}
+.sl-p{display:grid;grid-template-columns:96px minmax(0,1fr) 64px;align-items:center;gap:10px;border:0;background:none;color:var(--text);font:inherit;padding:8px;border-radius:var(--radius-md);cursor:pointer;text-align:left;min-height:44px}
+.sl-p.on{background:var(--ghost)}
+.sl-pn{font-weight:700;font-size:15px;display:flex;flex-direction:column}
+.sl-pn em{font-style:normal;font-weight:400;font-size:12px;color:var(--graphite)}
+.sl-p .sl-bar{background:var(--ghost);overflow:visible}
+.sl-p.on .sl-bar{background:var(--bg)}
+.sl-p .sl-bar s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text);opacity:.5}
+.sl-tips{padding-left:20px;line-height:1.55}
+.sl-tips li{margin-bottom:10px}
+.sl-src{font-size:13px;color:var(--graphite);margin-top:32px;line-height:1.5}
+.sl-src a{color:inherit}
+</style>
+</head>
+<body class="fr">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="The Useful Media Co home"><img class="mark" src="/logo.svg" alt="" width="28" height="28" style="width:28px;height:28px;border-radius:7px"><span class="brand-name">The Useful Media Co</span></a>
+    <div class="header-end">
+      <nav class="nav" aria-label="Main"><a href="/tech/">Newsletter</a><a href="/library/">Library</a><a href="/free/" aria-current="page">Free</a><a href="/products/">Guides</a><a href="/our-apps/">Our apps</a><a href="/apps/">Discover</a><a href="/work-with-me/">Advertise</a><a href="/about/">About</a><script src="/assets/menu.js?v=3"></script></nav>
+      <button class="theme-toggle" type="button" data-mode="system" aria-label="Colour theme: match your device">
+        <svg class="t-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="half" d="M12 4a8 8 0 0 1 0 16z"/></svg>
+        <svg class="t-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><g class="rays"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+        <svg class="t-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="sl wrap">
+  <h1>How many Siri AI requests do you get on iOS 27.3?</h1>
+  <p class="sl-sub">Pick your iCloud plan and how many Apple devices share it. You see your daily Siri AI requests now and after the update.</p>
+
+  <div class="sl-calc" data-visual data-proof="tool">
+    <fieldset class="sl-plans">
+      <legend>Your iCloud plan</legend>
+      <div class="sl-seg" role="radiogroup" aria-label="iCloud plan">
+        <button type="button" role="radio" data-plan="free" aria-checked="false">Free<span>5GB</span></button>
+        <button type="button" role="radio" data-plan="50" aria-checked="false">50GB<span>$0.99</span></button>
+        <button type="button" role="radio" data-plan="200" aria-checked="true">200GB<span>$2.99</span></button>
+        <button type="button" role="radio" data-plan="2tb" aria-checked="false">2TB<span>$9.99</span></button>
+        <button type="button" role="radio" data-plan="6tb" aria-checked="false">6TB<span>$29.99</span></button>
+        <button type="button" role="radio" data-plan="12tb" aria-checked="false">12TB<span>$59.99</span></button>
+      </div>
+    </fieldset>
+    <div class="sl-dev">
+      <span id="dev-l">Devices on the plan, family included</span>
+      <div class="sl-step" aria-labelledby="dev-l">
+        <button type="button" data-step="-1" aria-label="1 fewer device">&minus;</button>
+        <output id="dev" aria-live="polite">3</output>
+        <button type="button" data-step="1" aria-label="1 more device">+</button>
+      </div>
+    </div>
+
+    <div class="sl-out" aria-live="polite">
+      <div class="sl-row"><span class="sl-k">iOS 27.2 today</span><span class="sl-bar"><i id="b-old"></i></span><b id="n-old">960</b></div>
+      <div class="sl-row now"><span class="sl-k">iOS 27.3</span><span class="sl-bar"><i id="b-new"></i></span><b id="n-new">80</b></div>
+      <p class="sl-verdict" id="verdict"></p>
+    </div>
+  </div>
+
+  <h2>Every plan for your household</h2>
+  <p class="sl-note">Daily Siri AI requests on iOS 27.3 for <span id="dev2">3</span> devices. The line marks what you get on iOS 27.2.</p>
+  <div class="sl-all" id="all"></div>
+
+  <h2>4 things that still work when you hit the cap</h2>
+  <ul class="sl-tips">
+    <li><b>Basic Siri keeps going.</b> Timers, calls, messages and HomeKit commands still work after you hit the cap.</li>
+    <li><b>Writing Tools in Shortcuts keeps 500 a day.</b> Rewrite, proofread and summarise through a Shortcut instead of asking Siri, and those requests come out of a separate 500.</li>
+    <li><b>The pool is shared.</b> On 200GB and up, the extra requests go to whoever uses them first. A teenager on the family plan can empty it by lunch.</li>
+    <li><b>It resets at midnight.</b> A cap you hit at 11 PM comes back in an hour.</li>
+  </ul>
+
+  <p class="sl-src">These are reported numbers from iOS 27.3 beta 2, shared by developer pdfu and covered by <a href="https://appleinsider.com/articles/26/12/01/siri-ai-limits-are-severely-cut-for-iphone-users-without-icloud" rel="noopener">AppleInsider</a> and <a href="https://www.cultofmac.com/news/siri-ai-daily-limits-ios-27-3-leak" rel="noopener">Cult of Mac</a>. Apple can change them before release. US prices. Updated 3 Dec 2026.</p>
+</section>
+
+<section class="wrap fr-deals" aria-labelledby="nl-h" data-sec="free-deals">
+  <div class="fd-copy">
+    <h2 id="nl-h">Get told when iOS 27.3 ships with the final numbers</h2>
+    <p class="fd-sub">The Useful Tech newsletter, 3 emails a week on Mac and iPhone apps and updates.</p>
+    <div class="signup">
+      <form class="signup-form" data-signup data-next="stay" data-campaign="free-siri-ai-limits" novalidate>
+        <label class="visually-hidden" for="email-nl">Email address</label>
+        <input id="email-nl" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@email.com" required>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit"><span class="btn-label">Tell me when it ships</span></button>
+      </form>
+      <div class="signup-msg" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+<section class="wrap fr-up"><a class="upsell" href="https://theusefultech.gumroad.com/l/siri-prompts?utm_source=free&utm_medium=tool&utm_campaign=siri-ai-limits"><span class="upsell-cover"><img width="600" height="600" src="/assets/products/siri-prompts.webp" alt="Siri prompts cover" loading="lazy"></span><span class="upsell-copy"><span class="upsell-name">100 Siri AI Prompts</span><span class="upsell-line">With 20 requests a day, each one has to count. These are the prompts that get it right first time.</span><span class="upsell-cta">Get it for $19<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></span></span></a></section>
+</main>
+<footer class="fr-foot wrap">
+  <span>Made by Raja at <a href="/tech/">The Useful Tech</a>, the #1 Apple blog on Medium.</span>
+  <a href="/">theusefulmedia.com</a>
+</footer>
+<script>
+(function(){
+  var ORDER=["free","50","200","2tb","6tb","12tb"];var POOL={free:0,"50":0,"200":20,"2tb":80,"6tb":180,"12tb":380};
+  var NAME={free:"Free",  "50":"50GB","200":"200GB","2tb":"2TB","6tb":"6TB","12tb":"12TB"};
+  var PRICE={free:0,"50":0.99,"200":2.99,"2tb":9.99,"6tb":29.99,"12tb":59.99};
+  var plan="200", n=3;
+  try{var q=new URLSearchParams(location.search);if(POOL[q.get("plan")]!==undefined)plan=q.get("plan");var d=parseInt(q.get("devices"),10);if(d>=1&&d<=12)n=d;}catch(e){}
+  var btns=document.querySelectorAll("[data-plan]");
+  function fmt(x){return x.toLocaleString("en-US");}
+  function render(){
+    btns.forEach(function(b){b.setAttribute("aria-checked",b.dataset.plan===plan?"true":"false");});
+    var old=320*n, now=20*n+POOL[plan], max=Math.max(old,now);
+    document.getElementById("dev").textContent=n;
+    document.getElementById("dev2").textContent=n;
+    document.getElementById("n-old").textContent=fmt(old);
+    document.getElementById("n-new").textContent=fmt(now);
+    document.getElementById("b-old").style.width=(old/max*100)+"%";
+    document.getElementById("b-new").style.width=Math.max(now/max*100,1.5)+"%";
+    var cut=Math.round((1-now/old)*100);
+    var per=Math.round(now/n);
+    document.getElementById("verdict").textContent = now>=old
+      ? "You keep at least what you have today: "+fmt(now)+" a day across "+n+(n>1?" devices.":" device.")
+      : "That's "+cut+"% fewer, about "+per+" a day per device"+(POOL[plan]?" if everyone shares the pool evenly.":".");
+    var top=0;ORDER.forEach(function(k){top=Math.max(top,20*n+POOL[k],320*n);});
+    var html="";
+    ORDER.forEach(function(k){
+      var v=20*n+POOL[k];
+      html+='<button type="button" class="sl-p'+(k===plan?' on':'')+'" data-pick="'+k+'"><span class="sl-pn">'+NAME[k]+'<em>'+(PRICE[k]?"$"+PRICE[k]+"/mo":"5GB")+'</em></span><span class="sl-bar"><i style="width:'+Math.max(v/top*100,1.5)+'%"></i><s style="left:'+(320*n/top*100)+'%"></s></span><b>'+fmt(v)+'</b></button>';
+    });
+    document.getElementById("all").innerHTML=html;
+    try{history.replaceState(null,"","?plan="+plan+"&devices="+n);}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener("click",function(){plan=b.dataset.plan;render();});});
+  document.getElementById("all").addEventListener("click",function(e){var b=e.target.closest("[data-pick]");if(b){plan=b.dataset.pick;render();}});
+  document.querySelectorAll("[data-step]").forEach(function(b){b.addEventListener("click",function(){n=Math.min(12,Math.max(1,n+parseInt(b.dataset.step,10)));render();});});
+  render();
+})();
+</script>
+
+<div class="burst" aria-hidden="true"></div>
+</body>
+</html>

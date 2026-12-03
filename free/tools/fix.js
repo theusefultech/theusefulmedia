@@ -37,6 +37,8 @@
     });
   }
   function fits(s) {
+    // 3 Dec 2026: a setting our iOS 27.2 check could not find (ok false, no screenshot) is never recommended until a real iPhone confirms it
+    if (s.ok === false && !s.img) return false;
     if (s.need === "ai" && st.phone === "old") return false;
     if (s.need === "h2" && st.pods !== "h2") return false;
     return true;

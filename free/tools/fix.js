@@ -10,6 +10,7 @@
   try { var s0 = JSON.parse(localStorage.getItem(KEY) || "null"); if (s0) st = Object.assign(st, s0); } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function fmt(d) { return new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); }
   var D = null;
   var out = root.querySelector("[data-fx-out]"), bugsEl = root.querySelector("[data-fx-bugs]");
 
@@ -62,10 +63,14 @@
         return '<li class="fx-row' + (st.done[s.n] ? " is-done" : "") + '">' +
           '<label class="fx-tick"><input type="checkbox" data-n="' + s.n + '"' + (st.done[s.n] ? " checked" : "") + '><span class="visually-hidden">Mark ' + esc(s.t) + " as done</span></label>" +
           '<div class="fx-body"><p class="fx-t">' + esc(s.t) + '<span class="fx-def">Now: ' + esc(s.d) + "</span></p>" +
-          '<p class="fx-path">' + s.p.map(esc).join('<span aria-hidden="true"> › </span>') + "</p>" +
+          '<p class="fx-path">' + s.p.map(esc).join('<span aria-hidden="true"> › </span>') +
+          (s.img ? ' <a class="fx-see" href="/free/tools/' + esc(s.img) + '" target="_blank" rel="noopener">See it<span class="visually-hidden">: screenshot of ' + esc(s.t) + "</span></a>" :
+            D.checked && s.ok === false ? ' <span class="fx-unv">Not found in our check</span>' :
+            D.checked && s.ok == null ? ' <span class="fx-unv">Not checked yet</span>' : "") + "</p>" +
           '<p class="fx-v">' + esc(s.v) + "</p></div></li>";
       }).join("") + "</ol>" +
-      '<p class="fx-src">Our verdicts, from the full checklist of ' + D.settings.length + ". Updated " + new Date(D.updated + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) + ".</p>";
+      (D.checked ? '<p class="fx-checked">Paths checked on ' + esc(D.checked.os) + ", " + fmt(D.checked.date) + ".</p>" : "") +
+      '<p class="fx-src">Our verdicts, from the full checklist of ' + D.settings.length + ". Updated " + fmt(D.updated) + ".</p>";
     out.querySelectorAll("input[data-n]").forEach(function (c) {
       c.addEventListener("change", function () { var n = c.getAttribute("data-n"); if (c.checked) st.done[n] = 1; else delete st.done[n]; save(); render(); });
     });

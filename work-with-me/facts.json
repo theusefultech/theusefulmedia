@@ -53,18 +53,11 @@
     "The Useful Gaming": "theusefulgaming"
   },
   "focus": {
-    "what": "Black Friday Mac and iPhone app deals",
-    "until": "2026-12-02",
-    "url": "https://theusefulmedia.com/apps/deals/",
-    "bio": "Every Black Friday Mac and iPhone app deal, checked daily",
-    "from": "2026-11-20",
-    "next": {
-      "what": "Tinystack waitlist",
-      "from": "2026-12-03",
-      "until": "2026-12-27",
-      "url": "https://theusefulmedia.com/stack/",
-      "bio": "Tinystack: trade brain rot for a brain stack. Join the waitlist"
-    }
+    "what": "Tinystack waitlist",
+    "from": "2026-12-03",
+    "until": "2026-12-27",
+    "url": "https://theusefulmedia.com/stack/",
+    "bio": "Tinystack: trade brain rot for a brain stack. Join the waitlist"
   },
   "lifeFollowers": "12,692",
   "mediumFollowersTotal": "91K+",

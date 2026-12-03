@@ -64,10 +64,10 @@
  {
   "slug": "the-ios-27-settings-checklist",
   "name": "The iOS 27 Settings Checklist",
-  "title": "All 39 iPhone settings that changed in iOS 27, on one printable checklist.",
-  "sub": "Every entry has the exact Settings path, the default and one line on why it matters. Tick them off once and you're done for the year.",
+  "title": "32 iOS 27 settings worth changing, each path checked on iOS 27.2, on one printable checklist.",
+  "sub": "Every entry has the exact path, what it is set to now and our call on whether to change it. Version 2, 3 December 2026.",
   "inside": [
-   "All 39 settings that changed in iOS 27",
+   "32 iOS 27 settings, 15 checked on iOS 27.2 with screenshots",
    "The exact path in Settings for each one",
    "The default state, so you know what to flip",
    "One line on why each setting matters",
@@ -75,7 +75,7 @@
   ],
   "file": "ios-27-settings-checklist.pdf",
   "kind": "PDF",
-  "size": 151184,
+  "size": 339051,
   "downloads": 129,
   "cta": "Send me the checklist",
   "upsell": "iPhone-setup-guide",
@@ -87,11 +87,11 @@
   "faq": [
    [
     "Which iOS 27 settings should I change first?",
-    "The checklist stars the 5 worth doing first, such as the Liquid Glass slider, a separate alarm volume and how long Siri keeps your conversations."
+    "The checklist stars the 5 worth doing first, such as the Liquid Glass slider, a separate alarm volume and Describe a Shortcut."
    ],
    [
-    "How long does Siri keep my conversations in iOS 27?",
-    "Forever by default. Go to Settings, Siri, Keep Conversations and pick 1 Year or 30 Days."
+    "Is the checklist checked on the latest iOS?",
+    "Yes. On 3 December 2026 we opened every path we could on iOS 27.2 (24B8117), fixed 7 and removed 7 we could not find. 17 need a real iPhone and are marked."
    ],
    [
     "Can I make my alarm louder than my ringer?",

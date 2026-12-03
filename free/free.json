@@ -64,10 +64,10 @@
  {
   "slug": "the-ios-27-settings-checklist",
   "name": "The iOS 27 Settings Checklist",
-  "title": "32 iOS 27 settings worth changing, each path checked on iOS 27.2, on one printable checklist.",
-  "sub": "Every entry has the exact path, what it is set to now and our call on whether to change it. Version 2, 3 December 2026.",
+  "title": "39 iOS 27 settings worth changing, 36 paths checked on iOS 27.2, on one printable checklist.",
+  "sub": "Every entry has the exact path, what it is set to now and our call on whether to change it. Version 3, 3 December 2026.",
   "inside": [
-   "32 iOS 27 settings, 15 checked on iOS 27.2 with screenshots",
+   "39 iOS 27 settings, 36 checked on iOS 27.2, 15 with our screenshots",
    "The exact path in Settings for each one",
    "The default state, so you know what to flip",
    "One line on why each setting matters",
@@ -75,7 +75,7 @@
   ],
   "file": "ios-27-settings-checklist.pdf",
   "kind": "PDF",
-  "size": 339051,
+  "size": 349967,
   "downloads": 129,
   "cta": "Send me the checklist",
   "upsell": "iPhone-setup-guide",
@@ -91,7 +91,7 @@
    ],
    [
     "Is the checklist checked on the latest iOS?",
-    "Yes. On 3 December 2026 we opened every path we could on iOS 27.2 (24B8117), fixed 7 and removed 7 we could not find. 17 need a real iPhone and are marked."
+    "Yes. On 3 December 2026 we checked every path against iOS 27.2 (24B8117): in the Simulator, in the iOS 27.2 system text and in the Apple iPhone User Guide. 36 are confirmed. 3 still need a real iPhone and are marked."
    ],
    [
     "Can I make my alarm louder than my ringer?",

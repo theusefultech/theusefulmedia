@@ -67,11 +67,14 @@
           '<div class="fx-body"><p class="fx-t">' + esc(s.t) + '<span class="fx-def">Now: ' + esc(s.d) + "</span></p>" +
           '<p class="fx-path">' + s.p.map(esc).join('<span aria-hidden="true"> › </span>') +
           (s.img ? ' <a class="fx-see" href="/free/tools/' + esc(s.img) + '" target="_blank" rel="noopener">See it<span class="visually-hidden">: screenshot of ' + esc(s.t) + "</span></a>" :
+            // 3 Dec 2026 (job 127): rows confirmed by iOS 27.2's own strings or Apple's guide count as checked, with a link when the source is an Apple page
+            s.ok === true && s.src ? ' <span class="fx-ok">Checked</span>' + (/^https:\/\/(support|www)\.apple\.com\//.test(s.src) ?
+              ' <a class="fx-see" href="' + esc(s.src) + '" target="_blank" rel="noopener">' + (/\/guide\//.test(s.src) ? "Apple guide" : "Apple page") + '<span class="visually-hidden">: ' + esc(s.t) + "</span></a>" : "") :
             D.checked && s.ok === false ? ' <span class="fx-unv">Not found in our check</span>' :
             D.checked && s.ok == null ? ' <span class="fx-unv">Not checked yet</span>' : "") + "</p>" +
           '<p class="fx-v">' + esc(s.v) + "</p></div></li>";
       }).join("") + "</ol>" +
-      (D.checked ? '<p class="fx-checked">Paths checked on ' + esc(D.checked.os) + ", " + fmt(D.checked.date) + ".</p>" : "") +
+      (D.checked ? '<p class="fx-checked">Paths checked on ' + esc(D.checked.os) + ", " + fmt(D.checked.date) + (D.checked.how ? ", with " + esc(D.checked.how) : "") + ".</p>" : "") +
       '<p class="fx-src">Our verdicts, from the full checklist of ' + D.settings.length + ". Updated " + fmt(D.updated) + ".</p>";
     out.querySelectorAll("input[data-n]").forEach(function (c) {
       c.addEventListener("change", function () { var n = c.getAttribute("data-n"); if (c.checked) st.done[n] = 1; else delete st.done[n]; save(); render(); });

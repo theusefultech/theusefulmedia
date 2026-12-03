@@ -27,5 +27,6 @@
 .fx-see { position: relative; font-size: .82rem; color: var(--purple-strong, var(--purple)); text-underline-offset: 2px; white-space: nowrap; }
 .fx-see::after { content: ""; position: absolute; inset: -12px -10px; } /* 40 px tap target without a taller row */
 .fx-unv { font-size: .82rem; color: var(--graphite); white-space: nowrap; }
+.fx-ok { font-size: .82rem; color: var(--graphite); white-space: nowrap; }
 .fx-checked { margin: .8rem 0 0; font-size: .88rem; color: var(--text); }
 .fx-src { margin: .7rem 0 0; font-size: .82rem; color: var(--graphite); }

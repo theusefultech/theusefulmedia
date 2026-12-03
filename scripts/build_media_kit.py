@@ -32,7 +32,7 @@ EXAMPLES = [
 ]
 place = [
     ("#1 spot in a roundup", "Your app at the top with its own section, screenshots and your tracked link, plus a newsletter feature."),
-    ("Featured spot in a roundup", "Your app with its own section, screenshots and your tracked link."),
+    ("Featured spot in a roundup", "Your app with its own section, screenshots and your tracked link. Add a newsletter feature for $50."),
     ("Dedicated review", f'A full post about your app alone, plus a newsletter feature to {F["newsletterSubs"]} subscribers ({F["openRate"]} open rate).'),
     ("Full campaign", "2 dedicated posts plus a newsletter issue, an Instagram carousel, and X and LinkedIn posts."),
 ]

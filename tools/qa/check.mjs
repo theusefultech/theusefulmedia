@@ -118,7 +118,7 @@ const PAGE_JS = ({ W, fontsOk, slop }) => {
 
 const results = [];
 async function checkPage(browser, url) {
-  const slug = url.replace('https://theusefulmedia.com/', '').replace(/\/$/, '').replace(/\//g, '__') || 'home';
+  const slug = url.replace('https://theusefulmedia.com/', '').replace(/\/$/, '').replace(/\//g, '__').replace(/[?=&:#*"<>|]/g, '_') || 'home';  // 3 Dec 2026: no ? or = in file names (the artifact upload refused /bids/?state=VT and the nightly list never saved)
   const rec = { url, slug, runs: [] };
   for (const scheme of ['light', 'dark']) for (const W of (scheme == 'dark' ? [393] : WIDTHS)) {
     const ctx = await browser.newContext({ viewport: { width: W, height: W < 800 ? 852 : 900 }, deviceScaleFactor: W < 800 ? 2 : 1, colorScheme: scheme, isMobile: W < 800, hasTouch: W < 800,

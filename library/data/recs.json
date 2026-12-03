@@ -1,6 +1,679 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-03",
  "people": [
+  {
+   "slug": "muskaan",
+   "name": "Muskaan",
+   "channels": [
+    "Call Me A Reader"
+   ],
+   "books": [
+    {
+     "title": "An Evil Eye",
+     "author": "",
+     "note": "Another book by the same author as A Woman Is No Man",
+     "video": "gNuFLnM1X0k",
+     "url": null,
+     "ts": 248,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "The Great Alone",
+     "author": "",
+     "note": "Kristin Hannah novel; made her kinder toward her family",
+     "video": "gNuFLnM1X0k",
+     "url": null,
+     "ts": 855,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "The Dust Child",
+     "author": "",
+     "note": "Historical fiction about a man searching for his parents, told in multiple POVs",
+     "video": "gNuFLnM1X0k",
+     "url": null,
+     "ts": 773,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Azadi Mera Brand",
+     "author": "",
+     "note": "Hindi travelogue by a Haryana woman; she got a tattoo because of it",
+     "video": "gNuFLnM1X0k",
+     "url": null,
+     "ts": 660,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "The Midnight Library",
+     "author": "",
+     "note": "Woman between life and death relives choices; reminds her regrets are okay",
+     "video": "gNuFLnM1X0k",
+     "url": null,
+     "ts": 567,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Mahashweta",
+     "author": "",
+     "note": "Sudha Murty book about a woman and body image; shaped her feminism",
+     "video": "gNuFLnM1X0k",
+     "url": null,
+     "ts": 470,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Gently Falls the Bakula",
+     "author": "",
+     "note": "Sudha Murty family novel; shaped her early understanding of feminism",
+     "video": "gNuFLnM1X0k",
+     "url": null,
+     "ts": 465,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Homefront",
+     "author": "",
+     "note": "Historical fiction by Kristin Hannah; left her shattered and thinking of her mother",
+     "video": "gNuFLnM1X0k",
+     "url": null,
+     "ts": 380,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "The Days at the Morisaki Bookshop",
+     "author": "",
+     "note": "Woman who lost her job helps at a bookshop; helped her through a bad time",
+     "video": "gNuFLnM1X0k",
+     "url": null,
+     "ts": 289,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "A Woman Is No Man",
+     "author": "",
+     "note": "Emotionally heavy novel; says every woman should read it",
+     "video": "gNuFLnM1X0k",
+     "url": null,
+     "ts": 196,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "The Wedding People",
+     "author": "",
+     "note": "Wholesome story about female friendship; one of her best reads of 2026",
+     "video": "gNuFLnM1X0k",
+     "url": null,
+     "ts": 123,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Pachinko",
+     "author": "",
+     "note": "Three-generation family saga; read during a rough time, couldn't put it down",
+     "video": "gNuFLnM1X0k",
+     "url": null,
+     "ts": 68,
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "slug": "maitreyi-ramakrishnan",
+   "name": "Maitreyi Ramakrishnan",
+   "channels": [
+    "Books That Changed My Life"
+   ],
+   "books": [
+    {
+     "title": "Attack on Titan",
+     "author": "",
+     "note": "Manga series she calls the best of all anime, manga, books and movies; read it from middle school",
+     "video": "TVSfXHnCEAU",
+     "url": null,
+     "ts": 1829,
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "slug": "jenn-im",
+   "name": "Jenn Im",
+   "channels": [
+    "Jenn Im"
+   ],
+   "books": [
+    {
+     "title": "How to Change Your Mind",
+     "author": "",
+     "note": "Michael Pollan; about psychedelics such as psilocybin",
+     "video": "HUcntb7nQCs",
+     "url": null,
+     "ts": 668,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Breaking Free from Emotional Eating",
+     "author": "",
+     "note": "Janine Roth; for food and body image struggles, mindful eating",
+     "video": "HUcntb7nQCs",
+     "url": null,
+     "ts": 422,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "The Mastery of Love",
+     "author": "",
+     "note": "Don Miguel Ruiz; healing old emotional wounds, learning to love yourself",
+     "video": "HUcntb7nQCs",
+     "url": null,
+     "ts": 372,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "What I Know for Sure",
+     "author": "",
+     "note": "Oprah's collected life lessons; feels like a hug for the soul",
+     "video": "HUcntb7nQCs",
+     "url": null,
+     "ts": 343,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Rising Strong",
+     "author": "",
+     "note": "Bren\u00e9 Brown; vulnerability and shame, helped her open up and ignore haters",
+     "video": "HUcntb7nQCs",
+     "url": null,
+     "ts": 258,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "How to Win Friends and Influence People",
+     "author": "",
+     "note": "Dale Carnegie; jumpstarted her social skills and confidence talking to anyone",
+     "video": "HUcntb7nQCs",
+     "url": null,
+     "ts": 202,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Atomic Habits",
+     "author": "",
+     "note": "James Clear; four-step system for building good habits, pairs well with Seven Habits",
+     "video": "HUcntb7nQCs",
+     "url": null,
+     "ts": 93,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "The 7 Habits of Highly Effective People",
+     "author": "",
+     "note": "Stephen Covey; her 'boss bible' on habits, effectiveness and personal growth",
+     "video": "HUcntb7nQCs",
+     "url": null,
+     "ts": 20,
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "slug": "haley-pham",
+   "name": "Haley Pham",
+   "channels": [
+    "Haley Pham"
+   ],
+   "books": [
+    {
+     "title": "The Shippers",
+     "author": "",
+     "note": "Catherine Senter's new release with a gorgeous cover",
+     "video": "HOCg-RbMRqk",
+     "url": null,
+     "ts": 1126,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Our Perfect Storm",
+     "author": "",
+     "note": "Carly Fortune novel set in Tofino; three stars",
+     "video": "HOCg-RbMRqk",
+     "url": null,
+     "ts": 1063,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Book Lovers",
+     "author": "",
+     "note": "Emily Henry; reread before New York trip, enjoyed more, four stars",
+     "video": "HOCg-RbMRqk",
+     "url": null,
+     "ts": 1035,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Dolly All the Time",
+     "author": "",
+     "note": "Annabelle Monaghan summer romance with fake dating; 4.5 stars",
+     "video": "HOCg-RbMRqk",
+     "url": null,
+     "ts": 954,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "The Bodyguard",
+     "author": "",
+     "note": "Catherine Senter romance she recommends most; quick, bingeable; she reread it",
+     "video": "HOCg-RbMRqk",
+     "url": null,
+     "ts": 915,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "The Night We Met",
+     "author": "",
+     "note": "Abby Jimenez romance with insane plot; three stars but entertaining",
+     "video": "HOCg-RbMRqk",
+     "url": null,
+     "ts": 833,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Strangers",
+     "author": "",
+     "note": "Belle Burden memoir about husband leaving; read in one day",
+     "video": "HOCg-RbMRqk",
+     "url": null,
+     "ts": 752,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "The Will of the Many",
+     "author": "",
+     "note": "James Islington fantasy with academy setting; 4.5 stars, Indiana Jones feel",
+     "video": "HOCg-RbMRqk",
+     "url": null,
+     "ts": 710,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "How to Write a Love Story",
+     "author": "",
+     "note": "Katherine Center-style witty romance by Catherine Walsh; wanted more specificity",
+     "video": "HOCg-RbMRqk",
+     "url": null,
+     "ts": 633,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Project Hail Mary",
+     "author": "",
+     "note": "Andy Weir; audiobook five stars, book four stars",
+     "video": "HOCg-RbMRqk",
+     "url": null,
+     "ts": 618,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "This Story Might Save Your Life",
+     "author": "",
+     "note": "Tiffany Crum thriller with podcast transcripts; fast-paced, five stars, not too dark",
+     "video": "HOCg-RbMRqk",
+     "url": null,
+     "ts": 461,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Lost Lambs",
+     "author": "",
+     "note": "Madeline Cash literary fiction about a dysfunctional family; five stars, funny and bingeable",
+     "video": "HOCg-RbMRqk",
+     "url": null,
+     "ts": 397,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Into the Blue",
+     "author": "",
+     "note": "Emma Brody literary romance, five stars; yearning, specificity, spicy",
+     "video": "HOCg-RbMRqk",
+     "url": null,
+     "ts": 312,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Show Don't Tell",
+     "author": "",
+     "note": "Curtis Sittenfeld short story collection; five stars, great writing, one of her best reads",
+     "video": "HOCg-RbMRqk",
+     "url": null,
+     "ts": 257,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Back After This",
+     "author": "",
+     "note": "Linda Holmes novel about a podcast host; she'd read the author again",
+     "video": "HOCg-RbMRqk",
+     "url": null,
+     "ts": 159,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Half His Age",
+     "author": "",
+     "note": "Jeanette McCurdy's first novel; she gave it one star",
+     "video": "HOCg-RbMRqk",
+     "url": null,
+     "ts": 33,
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "slug": "sara-bareilles",
+   "name": "Sara Bareilles",
+   "channels": [],
+   "books": [
+    {
+     "title": "The Interestings",
+     "author": "",
+     "note": "Meg Wolitzer novel; she is adapting it into a creative project, themes of art, envy, melancholy, class",
+     "video": "Bt9ryhNSXLw",
+     "url": null,
+     "ts": 60,
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "slug": "dia-jin",
+   "name": "Dia Jin",
+   "channels": [
+    "Dia Jin"
+   ],
+   "books": [
+    {
+     "title": "The Dark Side of the Light Chasers",
+     "author": "",
+     "note": "Debbie Ford; intro to shadow work, widened her compassion",
+     "video": "7FT3gtBjo90",
+     "url": null,
+     "ts": 205,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "The Untethered Soul",
+     "author": "",
+     "note": "Michael Singer; lets upset feelings pass through instead of sticking",
+     "video": "7FT3gtBjo90",
+     "url": null,
+     "ts": 148,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Love 1A",
+     "author": "",
+     "note": "Book by the man who taught the USC course Love 1A",
+     "video": "7FT3gtBjo90",
+     "url": null,
+     "ts": 72,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "The Seven Habits of Highly Effective People",
+     "author": "",
+     "note": "Stephen Covey; shifts focus to what you control, away from victim mindset",
+     "video": "7FT3gtBjo90",
+     "url": null,
+     "ts": 27,
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "slug": "ridhi-sharma",
+   "name": "Ridhi Sharma",
+   "channels": [
+    "Ridhi Sharma"
+   ],
+   "books": [
+    {
+     "title": "The Psychology of Money",
+     "author": "",
+     "note": "Bought to improve spending and saving habits; not a stock-picking book",
+     "video": "2dBS4EGhy9I",
+     "url": null,
+     "ts": 799,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "The Artist's Way",
+     "author": "",
+     "note": "Bought to beat creative block; includes morning pages journaling; next on her list",
+     "video": "2dBS4EGhy9I",
+     "url": null,
+     "ts": 691,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Atomic Habits",
+     "author": "",
+     "note": "Bought but unread; about building habits without relying on motivation; boyfriend recommended it",
+     "video": "2dBS4EGhy9I",
+     "url": null,
+     "ts": 632,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "The Courage to Be Disliked",
+     "author": "",
+     "note": "For people pleasers; written as a dialogue between a youth and a philosopher",
+     "video": "2dBS4EGhy9I",
+     "url": null,
+     "ts": 502,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Manifest",
+     "author": "",
+     "note": "Roxy Nafousi's book on manifestation, helps with lack mindset and negative thinking",
+     "video": "2dBS4EGhy9I",
+     "url": null,
+     "ts": 340,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Buy Yourself the Damn Flowers",
+     "author": "",
+     "note": "Explains why self-love matters and how it differs from self-care",
+     "video": "2dBS4EGhy9I",
+     "url": null,
+     "ts": 158,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "The Mountain Is You",
+     "author": "",
+     "note": "Helps identify self-sabotaging behavior; recommended as the first non-fiction book to read",
+     "video": "2dBS4EGhy9I",
+     "url": null,
+     "ts": 80,
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "slug": "jillz-guerin",
+   "name": "Jillz Guerin",
+   "channels": [
+    "Jillz Guerin"
+   ],
+   "books": [
+    {
+     "title": "The Game of Life and How to Play It",
+     "author": "",
+     "note": "Florence Scovel Shinn's short manifestation book; about a two-hour read; title inferred from the content, not named aloud",
+     "video": "03gqKvk4PnY",
+     "url": null,
+     "ts": 1044,
+     "date": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "slug": "jack-edwards",
+   "name": "Jack Edwards",
+   "channels": [
+    "Jack Edwards"
+   ],
+   "books": [
+    {
+     "title": "Mammoth",
+     "author": "",
+     "note": "Third book in Eva Baltasar's trilogy",
+     "video": "-yPOYVTkUDk",
+     "url": null,
+     "ts": 820,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Permafrost",
+     "author": "",
+     "note": "First book in Eva Baltasar's trilogy, read all three",
+     "video": "-yPOYVTkUDk",
+     "url": null,
+     "ts": 820,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Last Summer in the City",
+     "author": "",
+     "note": "Gianfranco Calligarich's novel about a disillusioned man in Rome; unforgettable tone",
+     "video": "-yPOYVTkUDk",
+     "url": null,
+     "ts": 1740,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Evenings and Weekends",
+     "author": "",
+     "note": "Ois\u00edn McKenna's novel set in a hot London weekend; no villains, new all-time favourite",
+     "video": "-yPOYVTkUDk",
+     "url": null,
+     "ts": 1526,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Orbital",
+     "author": "",
+     "note": "Booker Prize winner about six astronauts viewing Earth; soothing and cathartic",
+     "video": "-yPOYVTkUDk",
+     "url": null,
+     "ts": 1048,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "The Safekeep",
+     "author": "",
+     "note": "Follows a house-proud woman; literary sex scenes, themes of ownership and heritage",
+     "video": "-yPOYVTkUDk",
+     "url": null,
+     "ts": 865,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Boulder",
+     "author": "",
+     "note": "Eva Baltasar, middle book of a trilogy; caused a book hangover",
+     "video": "-yPOYVTkUDk",
+     "url": null,
+     "ts": 670,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "All Fours",
+     "author": "",
+     "note": "Miranda July's novel about confronting middle age; a fever dream, rip-roaring fun",
+     "video": "-yPOYVTkUDk",
+     "url": null,
+     "ts": 279,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "James",
+     "author": "",
+     "note": "Percival Everett's retelling of Huckleberry Finn from Jim's perspective; calls it instant canon",
+     "video": "-yPOYVTkUDk",
+     "url": null,
+     "ts": 186,
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Rejection",
+     "author": "Tony Tulathimutte",
+     "note": "Example of funny books that satirize current culture",
+     "video": "UJXojc4wku0",
+     "url": null,
+     "ts": 351,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "The God of Small Things",
+     "author": "",
+     "note": "Roy's Booker-winning novel on caste and post-colonial India; he thinks about it constantly",
+     "video": "UJXojc4wku0",
+     "url": null,
+     "ts": 1605,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "Mother Mary Comes to Me",
+     "author": "",
+     "note": "Arundhati Roy's memoir about her mother; called a perfect memoir",
+     "video": "UJXojc4wku0",
+     "url": null,
+     "ts": 1588,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "Wimmy Road Boys",
+     "author": "",
+     "note": "Sufjan Salaam's single-night novel about three young men; won Merky Books prize",
+     "video": "UJXojc4wku0",
+     "url": null,
+     "ts": 960,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "Taiwan Travelogue",
+     "author": "",
+     "note": "International Booker winner; sapphic yearning, colonialism, vivid food descriptions",
+     "video": "UJXojc4wku0",
+     "url": null,
+     "ts": 713,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "She Who Remains",
+     "author": "",
+     "note": "By Rene Karabash; Albanian tribal law family story; Inklings pick; shortlisted for International Booker",
+     "video": "UJXojc4wku0",
+     "url": null,
+     "ts": 448,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "Fruit Fly",
+     "author": "",
+     "note": "Josh Silver's satirical, bingeable novel about a woman writing a bestseller; his book of the summer",
+     "video": "UJXojc4wku0",
+     "url": null,
+     "ts": 217,
+     "date": "2026-11-17"
+    }
+   ]
+  },
   {
    "slug": "john-fish",
    "name": "John Fish",
@@ -3835,78 +4508,6 @@
    ]
   },
   {
-   "slug": "jack-edwards",
-   "name": "Jack Edwards",
-   "channels": [
-    "Jack Edwards"
-   ],
-   "books": [
-    {
-     "title": "Rejection",
-     "author": "Tony Tulathimutte",
-     "note": "Example of funny books that satirize current culture",
-     "video": "UJXojc4wku0",
-     "url": null,
-     "ts": 351,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "The God of Small Things",
-     "author": "",
-     "note": "Roy's Booker-winning novel on caste and post-colonial India; he thinks about it constantly",
-     "video": "UJXojc4wku0",
-     "url": null,
-     "ts": 1605,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "Mother Mary Comes to Me",
-     "author": "",
-     "note": "Arundhati Roy's memoir about her mother; called a perfect memoir",
-     "video": "UJXojc4wku0",
-     "url": null,
-     "ts": 1588,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "Wimmy Road Boys",
-     "author": "",
-     "note": "Sufjan Salaam's single-night novel about three young men; won Merky Books prize",
-     "video": "UJXojc4wku0",
-     "url": null,
-     "ts": 960,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "Taiwan Travelogue",
-     "author": "",
-     "note": "International Booker winner; sapphic yearning, colonialism, vivid food descriptions",
-     "video": "UJXojc4wku0",
-     "url": null,
-     "ts": 713,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "She Who Remains",
-     "author": "",
-     "note": "By Rene Karabash; Albanian tribal law family story; Inklings pick; shortlisted for International Booker",
-     "video": "UJXojc4wku0",
-     "url": null,
-     "ts": 448,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "Fruit Fly",
-     "author": "",
-     "note": "Josh Silver's satirical, bingeable novel about a woman writing a bestseller; his book of the summer",
-     "video": "UJXojc4wku0",
-     "url": null,
-     "ts": 217,
-     "date": "2026-11-17"
-    }
-   ]
-  },
-  {
    "slug": "josh-johnson",
    "name": "Josh Johnson",
    "channels": [
@@ -7204,6 +7805,438 @@
  ],
  "ranking": [
   {
+   "title": "An Evil Eye",
+   "author": "",
+   "people": [
+    "muskaan"
+   ]
+  },
+  {
+   "title": "The Great Alone",
+   "author": "",
+   "people": [
+    "muskaan"
+   ]
+  },
+  {
+   "title": "The Dust Child",
+   "author": "",
+   "people": [
+    "muskaan"
+   ]
+  },
+  {
+   "title": "Azadi Mera Brand",
+   "author": "",
+   "people": [
+    "muskaan"
+   ]
+  },
+  {
+   "title": "The Midnight Library",
+   "author": "",
+   "people": [
+    "muskaan",
+    "hannah-elise"
+   ]
+  },
+  {
+   "title": "Mahashweta",
+   "author": "",
+   "people": [
+    "muskaan"
+   ]
+  },
+  {
+   "title": "Gently Falls the Bakula",
+   "author": "",
+   "people": [
+    "muskaan"
+   ]
+  },
+  {
+   "title": "Homefront",
+   "author": "",
+   "people": [
+    "muskaan"
+   ]
+  },
+  {
+   "title": "The Days at the Morisaki Bookshop",
+   "author": "",
+   "people": [
+    "muskaan"
+   ]
+  },
+  {
+   "title": "A Woman Is No Man",
+   "author": "",
+   "people": [
+    "muskaan"
+   ]
+  },
+  {
+   "title": "The Wedding People",
+   "author": "",
+   "people": [
+    "muskaan"
+   ]
+  },
+  {
+   "title": "Pachinko",
+   "author": "",
+   "people": [
+    "muskaan",
+    "sarah-gelman"
+   ]
+  },
+  {
+   "title": "Attack on Titan",
+   "author": "",
+   "people": [
+    "maitreyi-ramakrishnan"
+   ]
+  },
+  {
+   "title": "How to Change Your Mind",
+   "author": "",
+   "people": [
+    "jenn-im",
+    "tim-ferriss-guest"
+   ]
+  },
+  {
+   "title": "Breaking Free from Emotional Eating",
+   "author": "",
+   "people": [
+    "jenn-im"
+   ]
+  },
+  {
+   "title": "The Mastery of Love",
+   "author": "",
+   "people": [
+    "jenn-im"
+   ]
+  },
+  {
+   "title": "What I Know for Sure",
+   "author": "",
+   "people": [
+    "jenn-im"
+   ]
+  },
+  {
+   "title": "Rising Strong",
+   "author": "",
+   "people": [
+    "jenn-im"
+   ]
+  },
+  {
+   "title": "How to Win Friends and Influence People",
+   "author": "",
+   "people": [
+    "jenn-im",
+    "my-first-million",
+    "tim-olukanni",
+    "ali-abdaal",
+    "mark-manson"
+   ]
+  },
+  {
+   "title": "Atomic Habits",
+   "author": "",
+   "people": [
+    "jenn-im",
+    "ridhi-sharma",
+    "tim-ferriss",
+    "tam-kaur",
+    "iman-gadzhi",
+    "unjaded-jade",
+    "mark-manson",
+    "sandeep-swadia",
+    "ali-abdaal",
+    "mihika"
+   ]
+  },
+  {
+   "title": "The 7 Habits of Highly Effective People",
+   "author": "",
+   "people": [
+    "jenn-im"
+   ]
+  },
+  {
+   "title": "The Shippers",
+   "author": "",
+   "people": [
+    "haley-pham"
+   ]
+  },
+  {
+   "title": "Our Perfect Storm",
+   "author": "",
+   "people": [
+    "haley-pham"
+   ]
+  },
+  {
+   "title": "Book Lovers",
+   "author": "",
+   "people": [
+    "haley-pham"
+   ]
+  },
+  {
+   "title": "Dolly All the Time",
+   "author": "",
+   "people": [
+    "haley-pham"
+   ]
+  },
+  {
+   "title": "The Bodyguard",
+   "author": "",
+   "people": [
+    "haley-pham",
+    "jen-padalecki"
+   ]
+  },
+  {
+   "title": "The Night We Met",
+   "author": "",
+   "people": [
+    "haley-pham"
+   ]
+  },
+  {
+   "title": "Strangers",
+   "author": "",
+   "people": [
+    "haley-pham"
+   ]
+  },
+  {
+   "title": "The Will of the Many",
+   "author": "",
+   "people": [
+    "haley-pham",
+    "phil"
+   ]
+  },
+  {
+   "title": "How to Write a Love Story",
+   "author": "",
+   "people": [
+    "haley-pham"
+   ]
+  },
+  {
+   "title": "Project Hail Mary",
+   "author": "",
+   "people": [
+    "haley-pham"
+   ]
+  },
+  {
+   "title": "This Story Might Save Your Life",
+   "author": "",
+   "people": [
+    "haley-pham"
+   ]
+  },
+  {
+   "title": "Lost Lambs",
+   "author": "",
+   "people": [
+    "haley-pham"
+   ]
+  },
+  {
+   "title": "Into the Blue",
+   "author": "",
+   "people": [
+    "haley-pham"
+   ]
+  },
+  {
+   "title": "Show Don't Tell",
+   "author": "",
+   "people": [
+    "haley-pham"
+   ]
+  },
+  {
+   "title": "Back After This",
+   "author": "",
+   "people": [
+    "haley-pham"
+   ]
+  },
+  {
+   "title": "Half His Age",
+   "author": "",
+   "people": [
+    "haley-pham"
+   ]
+  },
+  {
+   "title": "The Interestings",
+   "author": "",
+   "people": [
+    "sara-bareilles"
+   ]
+  },
+  {
+   "title": "The Dark Side of the Light Chasers",
+   "author": "",
+   "people": [
+    "dia-jin"
+   ]
+  },
+  {
+   "title": "The Untethered Soul",
+   "author": "",
+   "people": [
+    "dia-jin"
+   ]
+  },
+  {
+   "title": "Love 1A",
+   "author": "",
+   "people": [
+    "dia-jin"
+   ]
+  },
+  {
+   "title": "The Seven Habits of Highly Effective People",
+   "author": "",
+   "people": [
+    "dia-jin",
+    "ali-abdaal"
+   ]
+  },
+  {
+   "title": "The Psychology of Money",
+   "author": "",
+   "people": [
+    "ridhi-sharma",
+    "jared-henderson",
+    "mark-manson"
+   ]
+  },
+  {
+   "title": "The Artist's Way",
+   "author": "",
+   "people": [
+    "ridhi-sharma",
+    "unjaded-jade"
+   ]
+  },
+  {
+   "title": "The Courage to Be Disliked",
+   "author": "",
+   "people": [
+    "ridhi-sharma",
+    "luke-dashwood",
+    "jay-shetty",
+    "mihika"
+   ]
+  },
+  {
+   "title": "Manifest",
+   "author": "",
+   "people": [
+    "ridhi-sharma"
+   ]
+  },
+  {
+   "title": "Buy Yourself the Damn Flowers",
+   "author": "",
+   "people": [
+    "ridhi-sharma"
+   ]
+  },
+  {
+   "title": "The Mountain Is You",
+   "author": "",
+   "people": [
+    "ridhi-sharma",
+    "tam-kaur"
+   ]
+  },
+  {
+   "title": "The Game of Life and How to Play It",
+   "author": "",
+   "people": [
+    "jillz-guerin"
+   ]
+  },
+  {
+   "title": "Mammoth",
+   "author": "",
+   "people": [
+    "jack-edwards"
+   ]
+  },
+  {
+   "title": "Permafrost",
+   "author": "",
+   "people": [
+    "jack-edwards"
+   ]
+  },
+  {
+   "title": "Last Summer in the City",
+   "author": "",
+   "people": [
+    "jack-edwards"
+   ]
+  },
+  {
+   "title": "Evenings and Weekends",
+   "author": "",
+   "people": [
+    "jack-edwards"
+   ]
+  },
+  {
+   "title": "Orbital",
+   "author": "",
+   "people": [
+    "jack-edwards"
+   ]
+  },
+  {
+   "title": "The Safekeep",
+   "author": "",
+   "people": [
+    "jack-edwards"
+   ]
+  },
+  {
+   "title": "Boulder",
+   "author": "",
+   "people": [
+    "jack-edwards"
+   ]
+  },
+  {
+   "title": "All Fours",
+   "author": "",
+   "people": [
+    "jack-edwards"
+   ]
+  },
+  {
+   "title": "James",
+   "author": "",
+   "people": [
+    "jack-edwards"
+   ]
+  },
+  {
    "title": "Ender's Game",
    "author": "",
    "people": [
@@ -7570,13 +8603,6 @@
    ]
   },
   {
-   "title": "The Bodyguard",
-   "author": "Catherine Center",
-   "people": [
-    "jen-padalecki"
-   ]
-  },
-  {
    "title": "A People's History of the United States",
    "author": "",
    "people": [
@@ -7602,20 +8628,6 @@
    "author": "",
    "people": [
     "jen-padalecki"
-   ]
-  },
-  {
-   "title": "Atomic Habits",
-   "author": "",
-   "people": [
-    "tim-ferriss",
-    "tam-kaur",
-    "iman-gadzhi",
-    "unjaded-jade",
-    "mark-manson",
-    "sandeep-swadia",
-    "ali-abdaal",
-    "mihika"
    ]
   },
   {
@@ -7928,16 +8940,6 @@
    ]
   },
   {
-   "title": "How to Win Friends and Influence People",
-   "author": "",
-   "people": [
-    "my-first-million",
-    "tim-olukanni",
-    "ali-abdaal",
-    "mark-manson"
-   ]
-  },
-  {
    "title": "Cues",
    "author": "",
    "people": [
@@ -7971,15 +8973,6 @@
    "author": "",
    "people": [
     "ali-abdaal"
-   ]
-  },
-  {
-   "title": "The Courage to be Disliked",
-   "author": "",
-   "people": [
-    "luke-dashwood",
-    "jay-shetty",
-    "mihika"
    ]
   },
   {
@@ -8069,13 +9062,6 @@
    ]
   },
   {
-   "title": "The Mountain Is You",
-   "author": "",
-   "people": [
-    "tam-kaur"
-   ]
-  },
-  {
    "title": "The Daily Stoic",
    "author": "",
    "people": [
@@ -8106,13 +9092,6 @@
   },
   {
    "title": "Jade War",
-   "author": "",
-   "people": [
-    "phil"
-   ]
-  },
-  {
-   "title": "The Will of the Many",
    "author": "",
    "people": [
     "phil"
@@ -9767,13 +10746,6 @@
    ]
   },
   {
-   "title": "Pachinko",
-   "author": "",
-   "people": [
-    "sarah-gelman"
-   ]
-  },
-  {
    "title": "The Vanishing Family",
    "author": "",
    "people": [
@@ -10097,13 +11069,6 @@
    ]
   },
   {
-   "title": "The Seven Habits of Highly Effective People",
-   "author": "",
-   "people": [
-    "ali-abdaal"
-   ]
-  },
-  {
    "title": "Beyond Wealth",
    "author": "",
    "people": [
@@ -10302,13 +11267,6 @@
   },
   {
    "title": "Anam Cara",
-   "author": "",
-   "people": [
-    "unjaded-jade"
-   ]
-  },
-  {
-   "title": "The Artist's Way",
    "author": "",
    "people": [
     "unjaded-jade"
@@ -10677,14 +11635,6 @@
    ]
   },
   {
-   "title": "The Psychology of Money",
-   "author": "",
-   "people": [
-    "jared-henderson",
-    "mark-manson"
-   ]
-  },
-  {
    "title": "How to Be a Stoic",
    "author": "",
    "people": [
@@ -10750,13 +11700,6 @@
   {
    "title": "Fourth Wing",
    "author": "Rebecca Yaros",
-   "people": [
-    "hannah-elise"
-   ]
-  },
-  {
-   "title": "The Midnight Library",
-   "author": "Matt Haig",
    "people": [
     "hannah-elise"
    ]
@@ -11231,13 +12174,6 @@
    "author": "",
    "people": [
     "mihika"
-   ]
-  },
-  {
-   "title": "How to Change Your Mind",
-   "author": "",
-   "people": [
-    "tim-ferriss-guest"
    ]
   },
   {

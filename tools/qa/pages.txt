@@ -157,7 +157,6 @@ https://theusefulmedia.com/library/books/atomic-habits/
 https://theusefulmedia.com/library/books/indistractable/
 https://theusefulmedia.com/library/books/the-courage-to-be-disliked/
 https://theusefulmedia.com/library/books/the-psychology-of-money/
-https://theusefulmedia.com/library/people/1052/
 https://theusefulmedia.com/library/people/chris-williamson/
 https://theusefulmedia.com/library/people/kritika/
 https://theusefulmedia.com/library/people/robert-greene/
@@ -192,11 +191,9 @@ https://theusefulmedia.com/apps/best/display/
 https://theusefulmedia.com/apps/collections/new-mac/
 https://theusefulmedia.com/apps/collections/menu-bar-apps/
 https://theusefulmedia.com/apps/collections/students/
-https://theusefulmedia.com/apps/collections/new-mac-menu-bar-apps/
 https://theusefulmedia.com/apps/app/a-better-finder-rename/
 https://theusefulmedia.com/apps/app/duckduckgo/
 https://theusefulmedia.com/apps/app/macpacker/
-https://theusefulmedia.com/apps/app/refolder/
 https://theusefulmedia.com/apps/alternatives/aldente/
 https://theusefulmedia.com/apps/alternatives/delta/
 https://theusefulmedia.com/apps/alternatives/macwhisper/

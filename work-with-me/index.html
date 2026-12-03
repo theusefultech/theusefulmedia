@@ -356,6 +356,9 @@ p { margin: 0; }
 .bill dt { font-size: 13px; color: var(--text-soft); font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; letter-spacing: .02em; flex: none; }
 .bill dd { margin: 0; font-weight: 700; text-align: right; overflow-wrap: anywhere; min-width: 0; transition: color .2s ease; }
 .bill dd.ph { color: var(--text-soft); font-weight: 400; }
+.bill > div[hidden] { display: none; }
+.nl-add { font: inherit; font-weight: 700; font-size: 14px; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--purple-strong); background: transparent; color: var(--purple-strong); cursor: pointer; }
+.nl-add[aria-pressed="true"] { background: var(--purple-strong); color: var(--bg); }
 .bill .total { border-bottom: 0; padding-top: 16px; }
 .bill .total dt { color: var(--text); }
 .bill .total dd { font: 700 34px/1 var(--display); letter-spacing: -.03em; color: var(--purple-strong); }
@@ -698,7 +701,7 @@ p { margin: 0; }
       </div>
       <ul class="prices" aria-label="Prices">
         <li><a href="#build" data-pick="top spot in a roundup"><span><b>#1 spot in a roundup</b><small>Your app at the top, own section, newsletter feature</small></span><em>From $400</em></a></li>
-        <li><a href="#build" data-pick="spot in a roundup"><span><b>Featured spot in a roundup</b><small>Your app with its own section, screenshots and your link</small></span><em>From $200</em></a></li>
+        <li><a href="#build" data-pick="spot in a roundup"><span><b>Featured spot in a roundup</b><small>Your own section, screenshots and your link. Newsletter feature +$50</small></span><em>From $200</em></a></li>
         <li><a href="#build" data-pick="dedicated review"><span><b>Dedicated review</b><small>A full post about your app, plus newsletter, X and LinkedIn</small></span><em>From $500</em></a></li>
         <li><a href="/apps/developers/book/?spot=spotlight&amp;utm_source=advertise-hero"><span><b>Spotlight on The Useful Apps</b><small>The big Featured card on the home page, monthly, cancel anytime</small></span><em>$79/mo</em></a></li>
       </ul>
@@ -770,7 +773,7 @@ p { margin: 0; }
       <button type="button" class="offer" data-name="spot in a roundup" data-offer="med-spot" aria-pressed="false">
         <span class="check"><svg><use href="#i-check"/></svg></span>
         <div class="mini" aria-hidden="true" data-visual><div class="r"><i></i><s></s></div><div class="r top"><i></i><s></s></div><div class="r"><i></i><s></s></div></div>
-        <div class="txt"><span class="note">Easiest start</span><h3>Featured spot in a roundup</h3><b class="price">From $200</b><p>Your app with its own section, screenshots and your link.</p></div>
+        <div class="txt"><span class="note">Easiest start</span><h3>Featured spot in a roundup</h3><b class="price">From $200</b><p>Your app with its own section, screenshots and your link. Add a newsletter feature for $50.</p></div>
       </button>
       <button type="button" class="offer" data-name="dedicated review" data-offer="med-review" aria-pressed="false">
         <span class="check"><svg><use href="#i-check"/></svg></span>
@@ -813,6 +816,7 @@ p { margin: 0; }
           <div><dt>Placement</dt><dd id="bPlace">#1 spot in a roundup</dd></div>
           <div><dt>App</dt><dd id="bApp" class="ph">Add your app</dd></div>
           <div><dt>Go-live day</dt><dd id="bDay" class="ph">Pick a day</dd></div>
+          <div id="nlRow" hidden><dt>Newsletter feature</dt><dd><button type="button" class="nl-add" id="nlAdd" aria-pressed="false">Add for $50</button></dd></div>
           <div class="total"><dt>Total</dt><dd id="bPrice">$400</dd></div>
         </dl>
         <p class="bill-note" id="bNote">Standard price. You get the draft within 5 days of paying and approve every line before it goes live.</p>
@@ -847,7 +851,7 @@ p { margin: 0; }
       <p class="sub">Answered here, so you can decide without waiting on my reply.</p>
     </div>
     <div class="faq">
-      <details><summary>What does it cost?</summary><p>The #1 spot in a roundup is from $400, a featured spot from $200 and a dedicated review from $500. The #1 spot and the review include a newsletter feature. Full campaigns and bigger brands get a quote. The price you see when you book is the price you pay.</p></details>
+      <details><summary>What does it cost?</summary><p>The #1 spot in a roundup is from $400, a featured spot from $200 and a dedicated review from $500. The #1 spot and the review include a newsletter feature, and you can add one to a featured spot for $50. Full campaigns and bigger brands get a quote. The price you see when you book is the price you pay.</p></details>
       <details><summary>How many views does a sponsored roundup get?</summary><p>Every post is different, so I don't promise a number. The Useful Tech has <span data-fact="followers">78,753</span> followers, <span data-fact="views">3.40M</span> views and a <span data-fact="readRatio">50.2%</span> read ratio, and my biggest app roundup has <span data-fact="topPostViews">156K</span> views. Posts stay up for good, so Google keeps sending readers long after launch. All of it is public on <a href="https://mymedium.info/@theusefultech/">my stats page</a>.</p></details>
       <details><summary>How do I see clicks and sales?</summary><p>Medium doesn't show writers clicks on outbound links, so every sponsor gets their own tracked link. Send me a UTM or App Store campaign link and every click, install and sale shows up in your own analytics.</p></details>
       <details><summary>Is the post free to read?</summary><p>Sponsored posts are member-only, like the rest of the blog, so Medium keeps recommending them to its paying readers. If you want yours free for everyone, say so when you book and it will be.</p></details>
@@ -955,26 +959,32 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
   function parts(mark) {
     var m = mark ? function (x) { return '<mark>' + esc(x) + '</mark>'; } : function (x) { return x; };
     var a = appName.value.trim() || '[your app]', l = appLink.value.trim() || '[your website]';
-    var price = PRICE[chosen];
-    var what = chosen === 'full campaign' && T.extras.length ? 'a full campaign (' + T.extras.join(', ') + ')' : 'the ' + chosen + (price ? ' ($' + price + ')' : '');
+    var price = priceOf();
+    var what = chosen === 'spot in a roundup' && T.nl ? 'the featured spot in a roundup with a newsletter feature ($' + price + ')' : chosen === 'full campaign' && T.extras.length ? 'a full campaign (' + T.extras.join(', ') + ')' : 'the ' + chosen + (price ? ' ($' + price + ')' : '');
     var when = T.day ? ' I\'d like it to go live on ' + m(T.day) + '.' : '';
     var ask = price ? 'Please send the invoice so I can pay and book it.' : 'Please send me a quote.';
     return 'Hi Raja,\n\nI\'d like to book ' + m(what) + ' for ' + m(a) + ' (' + m(l) + ').' + when + '\n\n' + ask + '\n\nThanks,';
   }
   function plain() { return parts(false); }
+  // 3 Dec 2026 (Raja "A"): no standalone newsletter price. Included with the #1 spot and the review, a $50 add-on to a featured spot.
+  function priceOf() { return PRICE[chosen] + (chosen === 'spot in a roundup' && T.nl ? 50 : 0); }
+  function payLink() { return chosen === 'spot in a roundup' && T.nl ? '' : PAY[chosen]; }
+  var nlRow = document.getElementById('nlRow'), nlAdd = document.getElementById('nlAdd');
+  nlAdd.addEventListener('click', function () { T.nl = !T.nl; nlAdd.setAttribute('aria-pressed', T.nl ? 'true' : 'false'); nlAdd.textContent = T.nl ? 'Added, $50' : 'Add for $50'; T.refresh(); });
   var bPlace = document.getElementById('bPlace'), bApp = document.getElementById('bApp'), bDay = document.getElementById('bDay'), bPrice = document.getElementById('bPrice'), bNote = document.getElementById('bNote'), payBtn = document.getElementById('payBtn'), payTxt = document.getElementById('payTxt');
   function setDd(el, val, ph) { el.textContent = val || ph; el.classList.toggle('ph', !val); }
   var lastPrice = null;
   function build() {
     msg.textContent = plain();
-    var price = PRICE[chosen], a = appName.value.trim();
+    var price = priceOf(), a = appName.value.trim();
     bPlace.textContent = NICE[chosen] || chosen;
+    nlRow.hidden = chosen !== 'spot in a roundup';
     setDd(bApp, a, 'Add your app');
     setDd(bDay, T.day, 'Pick a day');
     var shown = price ? '$' + price : 'Quote';
     if (shown !== lastPrice) { bPrice.textContent = shown; bPrice.classList.remove('pop'); void bPrice.offsetWidth; if (lastPrice !== null) bPrice.classList.add('pop'); lastPrice = shown; }
-    bNote.textContent = price ? (PAY[chosen] ? 'Standard price. You get the draft within 5 days of paying' : 'Standard price. I reply with a PayPal invoice within 1 working day. You get the draft within 5 days of paying')+' and approve every line before it goes live.' : 'Campaigns are built around your launch. Tell me what you want and I\'ll send a quote within 1 working day.';
-    payTxt.textContent = price ? (PAY[chosen] ? 'Pay $' + price + ' and book' : 'Book for $' + price) : 'Ask for a quote';
+    bNote.textContent = price ? (payLink() ? 'Standard price. You get the draft within 5 days of paying' : 'Standard price. I reply with a PayPal invoice within 1 working day. You get the draft within 5 days of paying')+' and approve every line before it goes live.' : 'Campaigns are built around your launch. Tell me what you want and I\'ll send a quote within 1 working day.';
+    payTxt.textContent = price ? (payLink() ? 'Pay $' + price + ' and book' : 'Book for $' + price) : 'Ask for a quote';
   }
   T.chosen = function () { return chosen; };
   offers.forEach(function (o) {
@@ -988,7 +998,7 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
   function mailto() { var a = appName.value.trim() || 'my app'; return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Booking The Useful Tech: ' + a + (T.ref ? ' [' + T.ref + ']' : '')) + '&body=' + encodeURIComponent(plain()); }
   function syncMail() {
     var href = mailto(); mailA.href = href;
-    var link = PAY[chosen];
+    var link = payLink();
     // 24 Nov 2026 (Daily growth report phase 2): a tap on Book or Pay counts as a checkout tap for this placement (apps/hit.js)
     payBtn.setAttribute('data-buy', { 'top spot in a roundup': 'med-top', 'spot in a roundup': 'med-spot', 'dedicated review': 'med-review', 'full campaign': 'med-campaign' }[chosen] || 'med-other');
     if (link && PRICE[chosen]) { payBtn.href = link; payBtn.target = '_blank'; payBtn.rel = 'noopener'; }

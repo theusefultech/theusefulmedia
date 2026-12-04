@@ -644,3 +644,5 @@ section { padding: clamp(44px, 6vw, 76px) clamp(16px, 5vw, 48px); max-width: 118
 .launch { margin: 0; font-size: 15px; font-weight: 700; opacity: .75; }
 
 h1 em, h2 em, h1 i, h2 i, .display em { font-style: normal; }
+/* 4 Dec 2026: the bleed now matches the section padding (5vw), so the scroll row never spills past the screen */
+section .ts-row[data-hrow]{margin-inline:calc(-1 * clamp(16px, 5vw, 48px));padding-inline:clamp(16px, 5vw, 48px);scroll-padding-inline:clamp(16px, 5vw, 48px)}

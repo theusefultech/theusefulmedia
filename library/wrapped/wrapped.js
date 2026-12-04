@@ -296,7 +296,8 @@
     if (s.sum) { $$("span", bars)[at].className = "done"; if (!SHARED) $("[data-wr-after]").hidden = false; }
   }
   // No count-up (Raja, 4 Dec 2026): the slide itself is the reveal, the number is real from the first frame
-  function countUp(el) { el.textContent = (+el.dataset.count).toLocaleString("en-US"); }
+  function countUp(el) { el.textContent = (+el.dataset.count).toLocaleString("en-US"); inkNow([el], true); }
+  function inkNow(els, now) { var go = function () { els.forEach(function (el) { window.UMInk(el, now); }); }; if (window.UMInk) return go(); var s = document.createElement("script"); s.src = "/assets/ink.js?v=1"; s.onload = go; document.head.appendChild(s); }
   // tap left or right half, arrow keys, hold to pause
   var downAt = 0;
   stage.addEventListener("pointerdown", function () { downAt = Date.now(); clearTimeout(timer); paused = true; stage.classList.add("paused"); });

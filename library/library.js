@@ -11,7 +11,8 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Reveal on scroll and bar charts
-  // No count-up (Raja, 4 Dec 2026): the real number shows at once
+  // No count-up (Raja, 4 Dec 2026): the real number shows at once, then ink numbers draw it
+  function inkNow(els, now) { var go = function () { els.forEach(function (el) { window.UMInk(el, now); }); }; if (window.UMInk) return go(); var s = document.createElement("script"); s.src = "/assets/ink.js?v=1"; s.onload = go; document.head.appendChild(s); }
   function countUp(el) { el.textContent = (+el.getAttribute("data-count")).toLocaleString(); }
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) {
@@ -526,6 +527,7 @@
     var stats = [["Played", played], ["Win %", played ? Math.round(wins.length / played * 100) : 0], ["Solved", wins.length], ["1 clue", wins.filter(function (g) { return !g.wrong.length; }).length]];
     $("[data-sh-stats]").innerHTML = stats.map(function (s) { return '<div class="stat"><b data-count="' + s[1] + '">0</b><span>' + s[0] + '</span></div>'; }).join("");
     $$("[data-sh-stats] [data-count]").forEach(function (el) { el.textContent = el.getAttribute("data-count"); });
+    inkNow($$("[data-sh-stats] [data-count]"));  // ink numbers (Raja, "A", 4 Dec 2026)
     var dist = [0, 0, 0, 0, 0, 0]; wins.forEach(function (g) { dist[Math.min(5, g.wrong.length)]++; });
     var mx = Math.max.apply(null, dist.concat([1]));
     $("[data-sh-dist]").innerHTML = dist.map(function (n, i) { return '<div><span>' + (i + 1) + '</span><i style="width:' + (8 + n / mx * 82) + '%">' + n + '</i></div>'; }).join("");

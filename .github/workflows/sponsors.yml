@@ -2,9 +2,12 @@ name: Sync sponsors
 
 # 4 Dec 2026 (Raja: "ensure this page will automatically be updated"). When work-with-me/sponsors.json
 # changes, this fetches any new icon from The Useful Apps, updates the sponsor count, the /work-with-me/
-# Dock and categories, and rebuilds the media kit PDF. Runs only on change, so it costs no daily minutes.
+# Dock and categories, and rebuilds the media kit PDF. Every day at 11:37 IST (after the Pitch Sender's
+# 10:52 sponsors sync) it first reads the published SponsorsPublic sheet tab and adds new paying sponsors.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "7 6 * * *"
   push:
     paths:
       - "work-with-me/sponsors.json"
@@ -28,6 +31,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pillow playwright && python -m playwright install --with-deps chromium
+      - run: python3 scripts/pull_sponsors_sheet.py
       - run: python3 scripts/sync_sponsors.py
       - run: python3 scripts/build_media_kit.py
       - name: Commit changes

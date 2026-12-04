@@ -7,7 +7,7 @@ sponsors.json is the single list of every app that paid for a spot. This script:
 3. Rewrites the inline ICONS (with each paid date, for the sponsor calendar) and CATS blocks and the sponsor count text in work-with-me/index.html.
 4. Exits 1 if a row has no icon file, so the workflow run shows red instead of shipping a blank tile.
 
-Run by .github/workflows/sponsors.yml on every change to sponsors.json and once a day. Safe to run any time.
+Run by .github/workflows/sponsors.yml on every change to sponsors.json and daily at 11:37 IST, after scripts/pull_sponsors_sheet.py adds new sponsors from the Pitch Sender sheet. Safe to run any time.
 Media kit: the workflow runs scripts/build_media_kit.py after this.
 """
 import io, json, re, sys, urllib.request

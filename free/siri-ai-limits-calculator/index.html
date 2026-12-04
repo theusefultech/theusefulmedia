@@ -34,6 +34,7 @@
 {"@type": "Question", "name": "Does a bigger iCloud+ plan raise the Siri AI limit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, from 200GB up, in the US and most countries. The extra requests go into 1 pool shared by everyone on the plan, first come, first served. Free and 50GB plans get no pool. 9to5Mac reports that the UK and some other countries do not get the iCloud+ boost."}},
 {"@type": "Question", "name": "Which iCloud+ plan gives the cheapest extra Siri AI requests?", "acceptedAnswer": {"@type": "Answer", "text": "2TB, at about 42 cents per 100 extra requests, against 50 cents on 200GB, 53 cents on 12TB and 56 cents on 6TB, using US prices and a 30-day month. The price also pays for storage, so if you already pay for 200GB or 2TB for your photos, the extra Siri requests come free."}},
 {"@type": "Question", "name": "What counts toward the Siri AI daily limit?", "acceptedAnswer": {"@type": "Answer", "text": "Advanced requests: ones that move information between apps, chain several steps, or write new text from a topic. Some requests that look something up and then act on it use 2. Timers, calls, messages and HomeKit commands do not count. Image Playground and generative Photos edits have their own limit of 10 a day."}},
+{"@type": "Question", "name": "How can I see how many Siri AI requests I have left today?", "acceptedAnswer": {"@type": "Answer", "text": "Siri shows no counter, only a pop-up when you are near the limit. The free Siri AI Budget Shortcut from The Useful Tech keeps the count: tap it after each request and it shows something like 7 of 20 used, 13 left. It resets at midnight on its own. Download: https://theusefulmedia.com/shortcuts/files/Siri%20AI%20Budget.shortcut"}},
 {"@type": "Question", "name": "When does the Siri AI limit reset?", "acceptedAnswer": {"@type": "Answer", "text": "At midnight local time in most regions. On a Family Sharing plan it follows the time zone of the person who pays for iCloud+. If you are not signed in to an Apple Account, it resets about 24 hours after you first used the feature."}}
 ]}
 ]}</script>
@@ -127,6 +128,16 @@
 .sl-nl h2{margin:0 0 6px;font-size:20px}
 .sl-nl p{margin:0 0 14px;color:var(--graphite)}
 .sl-nl .signup{grid-column:1 / -1}
+.sl-sc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start;margin-top:12px;padding:16px;border-radius:var(--radius-md);background:rgba(124,92,252,.06)}
+.sl-sc-tile{width:96px;height:96px;border-radius:22px;background:#9164C7;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:10px;box-sizing:border-box}
+.sl-sc-tile svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sl-sc-tile b{font-size:12px;line-height:1.2}
+.sl-sc h3{margin:0 0 4px;font-size:17px}
+.sl-sc p{margin:0 0 6px;font-size:15px;line-height:1.5}
+.sl-sc .sl-sc-test{font-size:13px;color:var(--graphite)}
+.sl-sc a.sl-sc-add{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--purple-strong);color:#fff;font-weight:700;text-decoration:none}
+.sl-sc a.sl-sc-add:active{transform:scale(.96)}
+@media(max-width:440px){.sl-sc{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:14px}.sl-sc-tile{width:64px;height:64px;border-radius:15px;padding:8px}.sl-sc-tile svg{width:22px;height:22px}.sl-sc-tile b{display:none}}
 .sl-more{display:grid;gap:8px;margin-top:12px}
 .sl-more a{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:14px 16px;border-radius:var(--radius-md);background:rgba(124,92,252,.06);color:var(--text);text-decoration:none;font-weight:700;transition:background .2s}
 .sl-more a:hover{background:rgba(124,92,252,.12)}
@@ -264,7 +275,7 @@
     <h2 id="faq-h">Questions people ask</h2>
     <details open><summary>When does the Siri AI limit reset?</summary><p>At midnight local time in most regions. On a Family Sharing plan the clock follows the time zone of whoever pays for iCloud+. If you are not signed in to an Apple Account, it resets about 24 hours after you first used the feature.</p></details>
     <details><summary>Who gets the shared pool first?</summary><p>Whoever asks first. Each device spends its own 20, then draws from the pool, so a teenager on the family plan can empty it by lunch. Free and 50GB plans have no pool.</p></details>
-    <details><summary>How do I know I am close to the limit?</summary><p>iOS 27.3 beta 2 shows a pop-up when you are near your daily limit. At the limit you get 2 choices: wait for the reset, or move to a bigger iCloud+ plan.</p></details>
+    <details><summary>How do I know I am close to the limit?</summary><p>iOS 27.3 beta 2 shows a pop-up when you are near your daily limit. At the limit you get 2 choices: wait for the reset, or move to a bigger iCloud+ plan. Siri shows no running count before that pop-up, so our free <a href="/shortcuts/files/Siri%20AI%20Budget.shortcut">Siri AI Budget Shortcut</a> keeps one for you: 1 tap after each request shows what is left today.</p></details>
     <details><summary>Is iOS 27.3 out yet?</summary><p>Not on 4 Dec 2026. It is in beta, and the public version is iOS 27.2.1, which still gives 320 a day. Apple can change the numbers before release, and the newsletter below tells you when it ships.</p></details>
     <details><summary>Does this hit my Mac and iPad too?</summary><p>Yes. The limits are in the iPadOS 27.3 and macOS 27.3 betas as well, and each Apple device on the plan gets its own 20 a day.</p></details>
   </section>
@@ -287,6 +298,16 @@
   </section>
 
   <h2>Make every request count</h2>
+  <div class="sl-sc" data-proof="shortcut">
+    <span class="sl-sc-tile" data-visual aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 17a8 8 0 1 1 15 0"/><path d="M12 13l4-4.5"/><circle cx="12" cy="13" r="1.3"/><path d="M8 20h8"/></svg><b>Siri AI Budget</b></span>
+    <div>
+      <h3>Siri AI Budget, a free 1-tap Shortcut</h3>
+      <p>Siri shows no counter. Tap this after each request and it shows what is left today, like <b>7 of 20 used, 13 left</b>. "Log 2" covers requests that look something up and then act. It starts again at midnight on its own.</p>
+      <p>It asks your daily number once: 20 per device, plus your share of the pool from the calculator above. Put it on the Action button or Back Tap.</p>
+      <p class="sl-sc-test">Tested on macOS 27.0.1 (26A434) on 4 Dec: 3 taps logged 3 of 20, no save prompts. The first tap asks once to show notifications.</p>
+      <a class="sl-sc-add" href="/shortcuts/files/Siri%20AI%20Budget.shortcut" download data-sc="siri-budget">Add Shortcut</a>
+    </div>
+  </div>
   <div class="sl-more">
     <a href="/free/siri-ai-daily-ten-prompts/">Siri AI Daily Ten <span>10 free prompts worth a request</span></a>
     <a href="/free/siri-ai-prompt-vault-62-prompts-for-macos-27/">Siri AI Prompt Vault for Mac <span>62 free prompts for macOS 27</span></a>

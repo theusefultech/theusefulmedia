@@ -502,7 +502,7 @@ def first_text(content, n=200):
 
 def page_title(title):
     # 4 Dec 2026 (site audit): never cut a title with "...", and always start with a capital letter
-    title = title[:1].upper() + title[1:] if title else title
+    title = title[:1].upper() + title[1:] if title and not re.match(r"[a-z]+[A-Z]", title) else title  # keeps iOS, iPhone, macOS
     full = f"{title} | The Useful Tech"
     return full if len(full) <= 60 else title
 

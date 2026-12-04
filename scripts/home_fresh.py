@@ -58,7 +58,7 @@ def library():
 
 def deal():
     txt = get(SITE + "/apps/llms.txt")
-    sec = re.search(r"## Black Friday[^\n]*\n(.*?)(?:\n## |\Z)", txt, re.S)
+    sec = re.search(r"## (?:Black Friday|App deals|Deals)[^\n]*\n(.*?)(?:\n## |\Z)", txt, re.S)
     if not sec:
         raise ValueError("no deals section")
     live, soon = [], []
@@ -74,7 +74,7 @@ def deal():
         clean = re.sub(r", (from|until) \d{4}-\d{2}-\d{2}", "", what)
         (soon if starts and starts.group(1) > TODAY else live).append((name, clean, url))
     pick = (live or soon)[0]
-    label = "Black Friday deal" if live else "Black Friday deal, starts soon"
+    label = "App deal" if live else "App deal, starts soon"  # 5 Dec 2026 (Raja A): the season shows only on the deals page headline
     return card("deal", label, f"{pick[0]}: {pick[1]}", f"Plus every other confirmed Mac and iPhone app deal, checked daily.",
                 "/apps/deals/", "See all deals")
 

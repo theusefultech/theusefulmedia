@@ -46,6 +46,15 @@
 .mb ol{padding-left:22px;line-height:1.6}
 .mb ol li{margin-bottom:8px}
 .mb-safe b{display:block}
+.mb-demo{background:var(--bg);border-radius:var(--radius-lg);padding:18px 18px 6px;margin:8px 0 0;box-shadow:0 1px 0 var(--line)}
+.mb-demo .hd{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--graphite);margin-bottom:12px}
+.mb-demo .ok{font-weight:700;color:var(--text)}
+.mb-demo h3{font-size:15px;font-weight:700;margin:14px 0 8px}
+.mb-demo ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mb-demo li{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:10px 12px;border-radius:var(--radius-md);background:rgba(124,92,252,.07);font-size:15px;line-height:1.4}
+.mb-demo li small{color:var(--graphite);font-size:13px}
+.mb-demo .skip{font-size:14px;color:var(--graphite);margin:12px 0}
+
 </style>
 </style>
 
@@ -118,6 +127,23 @@
     <button class="mb-copy" type="button" id="cp">Copy prompt</button>
   </div>
 
+  <h2>What lands in Claude at <span id="mbT">7:30 AM</span></h2>
+  <div class="mb-demo" data-visual aria-label="Example of a morning brief">
+    <div class="hd"><span class="ok">Gmail read: 41 new since yesterday</span><span>Example</span></div>
+    <h3>Needs you today (2)</h3>
+    <ul>
+      <li><b>Landlord: lease renewal, reply by Friday</b><small>Draft reply waiting in Gmail</small></li>
+      <li><b>Client: asks to move Thursday's call to 3 PM</b><small>Draft reply waiting in Gmail</small></li>
+    </ul>
+    <h3>Can wait (3)</h3>
+    <ul>
+      <li><b>Dentist: reminder for next Tuesday</b></li>
+      <li><b>Bank: new statement ready</b></li>
+      <li><b>Friend: photos from Saturday</b></li>
+    </ul>
+    <p class="skip">Skipped 36: newsletters, receipts and promotions.</p>
+  </div>
+
   <h2>Set it up in 4 steps</h2>
   <ol>
     <li>In the Claude app on your Mac, open Connectors in settings and connect Gmail.</li>
@@ -159,5 +185,6 @@
 </script>
 
 <div class="burst" aria-hidden="true"></div>
+<script>document.querySelectorAll('[data-g="t"] button').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById('mbT');if(t)t.textContent=b.getAttribute('data-v')})});</script>
 </body>
 </html>

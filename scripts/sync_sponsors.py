@@ -4,7 +4,7 @@
 sponsors.json is the single list of every app that paid for a spot. This script:
 1. Fetches a missing icon for any row with a The Useful Apps slug (theusefulmedia.com/apps/img/<slug>-icon.webp), 120 px JPEG.
 2. Writes the sponsor count (apps paid since countFrom) to facts.json, so every data-fact="sponsors" number follows.
-3. Rewrites the inline ICONS and CATS blocks and the sponsor count text in work-with-me/index.html.
+3. Rewrites the inline ICONS (with each paid date, for the sponsor calendar) and CATS blocks and the sponsor count text in work-with-me/index.html.
 4. Exits 1 if a row has no icon file, so the workflow run shows red instead of shipping a blank tile.
 
 Run by .github/workflows/sponsors.yml on every change to sponsors.json and once a day. Safe to run any time.
@@ -47,7 +47,7 @@ def main():
     if facts.get("sponsors") != str(count):
         facts["sponsors"] = str(count); FACTS.write_text(json.dumps(facts, indent=2, ensure_ascii=False) + "\n")
     h = PAGE.read_text()
-    icons = {"sponsors": [{"n": r["n"], "d": r["d"], "i": r["i"]} for r in rows], "aff": doc.get("aff", [])}
+    icons = {"sponsors": [{"n": r["n"], "d": r["d"], "i": r["i"], "paid": r.get("paid", "")} for r in rows], "aff": doc.get("aff", [])}
     h = re.sub(r"var ICONS = \{.*?\};\n", lambda m: "var ICONS = " + json.dumps(icons, ensure_ascii=False) + ";\n", h, count=1, flags=re.S)
     cats = {c: [r["n"] for r in rows if c in r.get("cats", [])] for c in doc["cats"]}
     body = ",\n".join(f"    {json.dumps(c)}: {json.dumps(v, ensure_ascii=False)}" for c, v in cats.items() if v)

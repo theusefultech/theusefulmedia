@@ -1,5 +1,5 @@
 /* Shared menu and footer for pages with their own design (Advertise and others). Scoped tum- classes. 14 Nov 2026 */
-.tum-h { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg, #FAFAF8) 92%, transparent);   border-bottom: 1px solid var(--line, #E6E3EF); font-family: var(--display, system-ui); }
+.tum-h { position: sticky; top: 0; z-index: 50; background: var(--bg, #FAFAF8);   border-bottom: 1px solid var(--line, #E6E3EF); font-family: var(--display, system-ui); }
 .tum-h-in { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px); min-height: 64px; display: flex; align-items: center; gap: 16px; }
 .tum-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text, #17172B); font-weight: 600; letter-spacing: -.02em; white-space: nowrap; margin-right: auto; }
 .tum-logo svg { width: 28px; height: 19px; fill: currentColor; }
@@ -25,9 +25,10 @@
 .tum-f-top p { color: var(--text-soft, #5A5A73); font-size: 15px; line-height: 1.5; max-width: 34ch; margin: 12px 0 0; }
 .tum-f-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 .tum-f h3 { font-size: 13px;   color: var(--text-soft, #5A5A73); margin: 0 0 10px; font-weight: 600; }
-.tum-f ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.tum-f li a { color: var(--text, #17172B); text-decoration: none; font-size: 15px; }
+.tum-f ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.tum-f li a { color: var(--text, #17172B); text-decoration: none; font-size: 15px; display: inline-flex; align-items: center; min-height: 40px; }
 .tum-f li a:hover { color: var(--purple-strong, #5638E6); }
 .tum-f-base { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line, #E6E3EF); display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; font-size: 14px; color: var(--text-soft, #5A5A73); }
-.tum-f-base a { color: inherit; }
+.tum-f-base a { color: inherit; display: inline-flex; align-items: center; min-height: 40px; }
+.tum-logo { min-height: 40px; }
 @media (max-width: 860px) { .tum-f-top { grid-template-columns: 1fr; } .tum-f-cols { grid-template-columns: 1fr 1fr; } }

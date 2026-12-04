@@ -45,9 +45,10 @@ cats = []
 for key, label, best in CATS:
     c = D['categories'].get(key)
     if not c: continue
-    b = top_by_id.get(best) if best else None
-    cats.append({'key': key, 'label': label, 'n': c['n'], 'avg': c['avg'], 'max': c['max'], 'total': c['v'],
-                 'best': {'t': b['title'], 'u': b['url'], 'v': b['views']} if b else None})
+    b = c.get('best') if isinstance(c.get('best'), dict) else None
+    if not b and best and best in top_by_id:
+        t = top_by_id[best]; b = {'t': t['title'], 'u': t['url'], 'v': t['views']}
+    cats.append({'key': key, 'label': label, 'n': c['n'], 'avg': c['avg'], 'max': c['max'], 'total': c['v'], 'best': b})
 cmax = max(c['avg'] for c in cats)
 
 # Skyline: every top post as a tower, x by publish date, height by views.

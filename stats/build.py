@@ -84,13 +84,18 @@ def frame(kind, src, alt, w, h, extra='', label='medium.com/@theusefultech'):
     if kind == 'phone':
         return f'<div class="ph-f"><span class="ph-n" aria-hidden="true"></span><div class="ph-s">{img}</div>{extra}</div>'
     return f'<div class="br-f"><div class="br-b" aria-hidden="true"><i></i><i></i><i></i><span>{E(label)}</span></div><div class="br-s">{img}</div>{extra}</div>'
+mails = ''.join(
+    f'<li style="--i:{i}"><img src="{E(cover(g["img"], 96, 96))}" alt="" width="48" height="48" loading="lazy"><span><b>The Useful Tech</b><em>{E(g["title"])}</em><i>New story from The Useful Tech, sent to you by Medium</i></span></li>'
+    for i, g in enumerate(P['gallery']))
+inbox = ('<div class="ph-f"><span class="ph-n" aria-hidden="true"></span><div class="ph-s mail-s" role="img" aria-label="Medium emails of sponsored posts landing in a reader inbox">'
+         '<p class="mail-h">Inbox</p><ul class="mail">' + mails + '</ul></div>'
+         f'<span class="tick">{ic("mail")}<b class="cu" data-to="{subs}" data-dec="0" data-suf="">{n(subs)}</b> inboxes</span></div>')
 stations = [
     ('feed', 'Medium feeds and search', cu(per_r, n(per_r)), f"times Medium shows each post, averaged over all {A.get('posts12m', 170)} posts from the last 12 months.",
      frame('browser', '/stats/img/medium-post.webp', 'A sponsored roundup on The Useful Tech, live on Medium', 720, 660,
            f'<span class="tick" aria-hidden="true">{ic("eye")}<b class="cu" data-to="{per_r}" data-dec="0" data-suf="">{n(per_r)}</b> impressions</span>')),
-    ('mail', 'Inboxes', cu(subs, n(subs)), "readers get every new post by email the day it goes live. That’s Medium’s own dashboard, screenshot this week.",
-     frame('browser', '/stats/img/medium-audience.webp', 'Medium stats dashboard: email subscribers through 2026, now 7,913', 724, 152,
-           '<svg class="ring" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M52 4C24 2 4 12 5 30s25 27 50 26 41-12 40-28S70 3 40 7" pathLength="1"/></svg><span class="tick">' + ic('mail') + f'<b class="cu" data-to="{subs}" data-dec="0" data-suf="">{n(subs)}</b> email subscribers</span>', 'medium.com/me/audience')),
+    ('mail', 'Inboxes', cu(subs, n(subs)), "readers get every new post by email the day it goes live, sponsor and all.",
+     inbox),
     ('news', 'My newsletters', f'<b>{E(nl)}</b>', f"subscribers. Sponsors get a feature in the issue, like this Black Friday one.",
      frame('phone', '/stats/img/newsletter-issue.webp', 'A sponsored app feature in The Useful Tech newsletter', 600, 1191,
            f'<div class="race" aria-label="Open rate {E(F["openRate"])} against a {E(BM["v"])} average"><span><b>Us</b><i style="--w:{pct(F["openRate"])}%"></i><em>{E(F["openRate"])}</em></span><span><b>Avg</b><i class="o" style="--w:{pct(BM["v"])}%"></i><em>{E(BM["v"])}</em></span><small>Open rate vs Beehiiv’s 2025 average</small></div>')),
@@ -405,9 +410,6 @@ CSS = """
 .tick svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
 .tick b { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
 .tick.t2 { right: auto; left: -10px; bottom: 12%; }
-.ring { position: absolute; left: -1.5%; top: 66%; width: 15%; height: 30%; overflow: visible; }
-.ring path { fill: none; stroke: var(--purple-strong); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s var(--ease) .3s; }
-.js .stn:not(.in) .ring path { stroke-dashoffset: 1; }
 .race { position: absolute; left: -14px; bottom: 10%; width: 230px; background: var(--bg); border-radius: 16px; padding: .8rem .9rem; box-shadow: 0 6px 18px rgb(0 0 0 / .16); display: grid; gap: .45rem; }
 .race span { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) 2.6rem; gap: .5rem; align-items: center; font-size: .85rem; }
 .race i { height: 10px; border-radius: 5px; background: var(--purple-strong); width: var(--w); transition: width 1.2s var(--ease) .2s; }
@@ -418,6 +420,17 @@ CSS = """
 .stamp { position: absolute; right: -10px; top: 18%; width: 112px; height: 112px; color: var(--purple-strong); transform: rotate(-14deg); transition: transform .5s cubic-bezier(.3,1.6,.5,1) .4s; }
 .js .stn:not(.in) .stamp { transform: rotate(-14deg) scale(0); }
 @media (max-width: 520px) { .stamp { width: 84px; height: 84px; right: -4px; } .race { width: 200px; left: -6px; } }
+/* drawn inbox */
+.mail-s { background: var(--bg); padding: 52px 12px 12px; }
+.mail-h { font-size: 1.6rem; font-weight: 700; margin: 0 0 .6rem 4px; }
+.mail { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.mail li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: .6rem; padding: .6rem .3rem; border-bottom: 2px solid var(--rule); transition: transform .5s var(--ease) calc(var(--i) * .15s); }
+.js .stn:not(.in) .mail li { transform: translateX(110%); }
+.mail img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; }
+.mail b { display: flex; justify-content: space-between; font-size: .82rem; }
+.mail small { color: var(--graphite); font-weight: 400; }
+.mail em { display: block; font-style: normal; font-size: .78rem; font-weight: 700; line-height: 1.25; margin: .1rem 0; }
+.mail i { display: block; font-style: normal; font-size: .72rem; color: var(--graphite); line-height: 1.3; }
 /* calculator receipts */
 .rcpt { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 1rem; min-height: 30px; }
 .rcpt svg { width: 20px; height: 26px; animation: rin .35s var(--ease) both; }

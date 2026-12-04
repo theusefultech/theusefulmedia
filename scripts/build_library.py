@@ -142,6 +142,37 @@ def listing_for(href):
     return f"{SITE}/apps/app/{slug}/" if slug else None
 
 
+# 4 Dec 2026 (site audit): Beehiiv's own relative links (/subscribe, /login) 404 here, /sponsor/ is an old redirect,
+# and links to app pages that were later removed (410) are dead. Returns the fixed href, or "" to keep only the text.
+_GONE = {}
+
+
+def _app_gone(slug):
+    if slug not in _GONE:
+        try:
+            urllib.request.urlopen(urllib.request.Request(f"{SITE}/apps/app/{slug}/", method="HEAD", headers={"User-Agent": UA}), timeout=20)
+            _GONE[slug] = False
+        except urllib.error.HTTPError as e:
+            _GONE[slug] = e.code in (404, 410)
+        except Exception:
+            _GONE[slug] = False  # network trouble: keep the link
+    return _GONE[slug]
+
+
+def fix_href(href):
+    u = html_lib.unescape(href)
+    path = re.sub(r"^https?://(?:www\.)?theusefulmedia\.com", "", u)
+    if re.match(r"^/(subscribe|login|signup)/?([?#].*)?$", path):
+        return "/tech/#join"
+    if re.match(r"^/(sponsor|advertise)/?([?#].*)?$", path):
+        return SITE + "/work-with-me/"
+    m = re.match(r"^/apps/app/([a-z0-9-]+)/?([?#].*)?$", path)
+    if m:
+        if _app_gone(m.group(1)):
+            return ""
+    return href
+
+
 def inline(node):
     out = []
     for c in node.children:
@@ -156,8 +187,11 @@ def inline(node):
                 if "{{" in href:
                     out.append(inner)
                     continue
-                href = listing_for(href) or href
-                ext = not href.startswith(SITE)
+                href = listing_for(href) or fix_href(href)
+                if not href:
+                    out.append(inner)
+                    continue
+                ext = not href.startswith(SITE) and not href.startswith("/")
                 out.append(f'<a href="{esc(href)}"' + (' target="_blank" rel="noopener"' if ext else "") + f">{inner}</a>")
             elif name in ("strong", "b"):
                 out.append(f"<strong>{inner}</strong>")
@@ -188,7 +222,7 @@ def render_block(tag):
                 continue
             t = clean_text(el.get_text(" ", strip=True))
             if t and not el.find("img"):
-                bh = listing_for(el["href"])
+                bh = listing_for(el["href"]) or (fix_href(el["href"]) if fix_href(el["href"]) != el["href"] else None)
                 parts.append(f'<p class="btn-row"><a class="is-btn" href="{esc(bh or el["href"])}"' + ("" if bh else ' target="_blank" rel="noopener"') + f'>{esc(t)}</a></p>')
             continue
         # only top-most matching elements

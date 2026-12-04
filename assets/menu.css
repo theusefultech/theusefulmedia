@@ -69,7 +69,7 @@
 .tmn-pfoot { display: flex; gap: 14px; flex-wrap: wrap; padding: 10px 16px; border-top: 1px solid var(--rule, rgba(23,23,43,.14)); font-size: 0.75rem; color: var(--graphite, #5A5A73); }
 /* widths */
 @media (max-width: 1240px) { .tmn-tools .tmn-promo { display: none; } }
-@media (max-width: 1080px) { .tmn-tools .tmn-cta { display: none; } }
+@media (max-width: 1160px) { .tmn-tools .tmn-cta { display: none; } }
 @media (max-width: 960px) {
   .tmn-tools .tmn-go { display: none; }
   .tmn-ib { display: inline-flex; }
@@ -82,3 +82,6 @@
 /* pages using chrome.css (Advertise): its own phone button gives way to ours */
 .tmn-h .tum-mb { display: none !important; }
 @media (max-width: 1080px) { .tmn-h .tum-nav[data-tmn] ~ .tmn-tools .tmn-ib { display: inline-flex; } .tmn-h .tum-nav[data-tmn] ~ .tmn-tools .tmn-go { display: none; } }
+/* 4 Dec 2026: "The Useful Apps" is a longer menu label than "Find apps". Between 961 and 1160 px the Go to box shrinks to its icon and the issue pages' extra Library link hides (it is in the Read menu), so nothing spills past the screen. */
+@media (min-width: 961px) and (max-width: 1160px) { .tmn-tb { padding: 0 0.5rem; } .tmn-tools .tmn-go { display: none; } .tmn-tools .tmn-ib:not(.tmn-mb) { display: inline-flex; } .tmn-h .is-head-link, .tmn-h .is-head-cta .cta-x { display: none; } }
+.tmn-h .is-head-cta .cta-x { margin-left: .28em; }

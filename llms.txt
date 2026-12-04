@@ -1,6 +1,6 @@
 # The Useful Media Co
 
-> The Useful Media Co is a one-person media company in Chennai, India, run by Raja. It publishes The Useful Tech (the #1 Apple blog on Medium, 78,000+ followers, 3.40M views), and The Useful Life (books), makes apps (Wristkeeper for iPhone, Textlore for Mac) and sells digital products including Useful Studio.
+> The Useful Media Co is a one-person media company in Chennai, India, run by Raja. It publishes The Useful Tech (the #1 Apple blog on Medium, 78,000+ followers, 3.42M views), and The Useful Life (books), makes apps (Wristkeeper for iPhone, Textlore for Mac) and sells digital products including Useful Studio.
 
 Last updated: 2026-12-01
 
@@ -106,6 +106,7 @@ Last updated: 2026-12-01
 - [Products](https://theusefulmedia.com/products/): Digital products from The Useful Media Co.
 - [About](https://theusefulmedia.com/about/): About Raja and the company.
 - [Contact](https://theusefulmedia.com/contact/): How to reach Raja.
+- [Stats](https://theusefulmedia.com/stats/): The Useful Tech's live Medium numbers, read from Medium every morning: lifetime views, reads, followers, average views by kind of story, the most-read stories.
 - [Advertise](https://theusefulmedia.com/work-with-me/): Advertising on The Useful Tech: 29 paid sponsor spots since September 2026 including MacPaw and Excire, reach, results and placements. Contact raja@theusefultech.com.
 
 ## Newsletter

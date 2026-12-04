@@ -1,0 +1,292 @@
+{
+ "updated": "2026-12-04T08:20:00Z",
+ "source": "Medium stats for @theusefultech, read with the account owner's sign-in",
+ "account": {
+  "followers": 78805,
+  "posts": 495,
+  "views": 3415355,
+  "reads": 1716725,
+  "claps": 188862,
+  "comments": 3000,
+  "over10k": 103,
+  "over50k": 8,
+  "first": "2019-09-24",
+  "recentPresentations": 9851
+ },
+ "months": [
+  {
+   "month": "2025-12",
+   "presentations": 333136,
+   "views": 65386,
+   "reads": 35231,
+   "followers": 2326,
+   "subscribers": 1565
+  },
+  {
+   "month": "2026-01",
+   "presentations": 681114,
+   "views": 103289,
+   "reads": 55985,
+   "followers": 1039,
+   "subscribers": 689
+  },
+  {
+   "month": "2026-02",
+   "presentations": 1335306,
+   "views": 101131,
+   "reads": 58677,
+   "followers": 2394,
+   "subscribers": 1614
+  },
+  {
+   "month": "2026-03",
+   "presentations": 712208,
+   "views": 91812,
+   "reads": 47747,
+   "followers": 2378,
+   "subscribers": 1630
+  },
+  {
+   "month": "2026-04",
+   "presentations": 227956,
+   "views": 39462,
+   "reads": 14704,
+   "followers": 32,
+   "subscribers": 33
+  },
+  {
+   "month": "2026-05",
+   "presentations": 310654,
+   "views": 39215,
+   "reads": 12814,
+   "followers": 84,
+   "subscribers": 57
+  },
+  {
+   "month": "2026-06",
+   "presentations": 212769,
+   "views": 35493,
+   "reads": 9670,
+   "followers": 22,
+   "subscribers": 16
+  },
+  {
+   "month": "2026-07",
+   "presentations": 182931,
+   "views": 20740,
+   "reads": 7775,
+   "followers": 4,
+   "subscribers": 23
+  },
+  {
+   "month": "2026-08",
+   "presentations": 103762,
+   "views": 18071,
+   "reads": 6374,
+   "followers": 6,
+   "subscribers": 17
+  },
+  {
+   "month": "2026-09",
+   "presentations": 147443,
+   "views": 16928,
+   "reads": 6195,
+   "followers": 12,
+   "subscribers": 23
+  },
+  {
+   "month": "2026-10",
+   "presentations": 183693,
+   "views": 12222,
+   "reads": 3924,
+   "followers": -20,
+   "subscribers": -27
+  },
+  {
+   "month": "2026-11",
+   "presentations": 323403,
+   "views": 29551,
+   "reads": 14955,
+   "followers": 58,
+   "subscribers": 39
+  }
+ ],
+ "categories": {
+  "mac-apps": {
+   "n": 102,
+   "v": 1113951,
+   "max": 69891,
+   "avg": 10921
+  },
+  "iphone-apps": {
+   "n": 43,
+   "v": 346689,
+   "max": 156256,
+   "avg": 8063
+  },
+  "mac-tips": {
+   "n": 56,
+   "v": 419190,
+   "max": 46152,
+   "avg": 7486
+  },
+  "iphone-tips": {
+   "n": 109,
+   "v": 737373,
+   "max": 69852,
+   "avg": 6765
+  },
+  "other-apple": {
+   "n": 41,
+   "v": 226795,
+   "max": 43138,
+   "avg": 5532
+  },
+  "ai": {
+   "n": 48,
+   "v": 156166,
+   "max": 28402,
+   "avg": 3253
+  },
+  "other": {
+   "n": 96,
+   "v": 415191,
+   "max": 42234,
+   "avg": 4325
+  }
+ },
+ "top": [
+  {
+   "id": "e62d8ed32616",
+   "title": "8 Apps to Use Instead of Doomscrolling on Your iPhone",
+   "views": 156256,
+   "reads": 62887,
+   "claps": 5698,
+   "comments": 204,
+   "date": "2025-04-25",
+   "img": "1*r2qtLnKqngoDNvCrqvEddw.png",
+   "url": "https://medium.com/p/e62d8ed32616"
+  },
+  {
+   "id": "816bf6dde603",
+   "title": "10 less known macOS apps you will legitimately want to use every day",
+   "views": 69891,
+   "reads": 32328,
+   "claps": 2735,
+   "comments": 21,
+   "date": "2021-09-27",
+   "img": "1*HXzEa52T4diCMHVWKpfdWg.jpeg",
+   "url": "https://medium.com/p/816bf6dde603"
+  },
+  {
+   "id": "19cdf5ecf3a9",
+   "title": "12 mind blowing things you didn’t know you could do with your iPhone",
+   "views": 69852,
+   "reads": 28924,
+   "claps": 2042,
+   "comments": 6,
+   "date": "2021-09-07",
+   "img": "1*OZi5v2D16r3OTunhhxPmIg.png",
+   "url": "https://medium.com/p/19cdf5ecf3a9"
+  },
+  {
+   "id": "515dd5a43948",
+   "title": "12 macOS Apps So Good, You Will Wonder How They Are Free",
+   "views": 64146,
+   "reads": 36934,
+   "claps": 2044,
+   "comments": 22,
+   "date": "2023-07-23",
+   "img": "1*3NWKCnWtRwuLGnHf40kuOQ.png",
+   "url": "https://medium.com/p/515dd5a43948"
+  },
+  {
+   "id": "fec955b1510c",
+   "title": "9 New Must-Have macOS Productivity Apps For Daily Usage",
+   "views": 63855,
+   "reads": 34757,
+   "claps": 3310,
+   "comments": 33,
+   "date": "2023-06-29",
+   "img": "1*PPGGOO3NBu8SwWKl5_zGjw.png",
+   "url": "https://medium.com/p/fec955b1510c"
+  },
+  {
+   "id": "aa03d0ef0dc6",
+   "title": "How to install themes on your iPhone in iOS 14",
+   "views": 57722,
+   "reads": 13372,
+   "claps": 15,
+   "comments": 0,
+   "date": "2020-09-25",
+   "img": "1*aQook1mhlRV0b9KxuuQSkw.png",
+   "url": "https://medium.com/p/aa03d0ef0dc6"
+  },
+  {
+   "id": "8cb98caefbf4",
+   "title": "14 Premium macOS apps you won't regret paying for",
+   "views": 54483,
+   "reads": 22491,
+   "claps": 1693,
+   "comments": 15,
+   "date": "2021-10-29",
+   "img": "1*i5iShn8UKTJnQrbsMybVFw.jpeg",
+   "url": "https://medium.com/p/8cb98caefbf4"
+  },
+  {
+   "id": "b6902a0c955b",
+   "title": "11 Absolutely Useful macOS Utility Apps You Never Knew Existed",
+   "views": 54217,
+   "reads": 24209,
+   "claps": 1711,
+   "comments": 10,
+   "date": "2022-04-07",
+   "img": "0*Ra_RmY1IjKtHc4xM.jpg",
+   "url": "https://medium.com/p/b6902a0c955b"
+  },
+  {
+   "id": "93fc920005cb",
+   "title": "7 Things 99% of Users Don’t Know Their iPhone Could Do",
+   "views": 48429,
+   "reads": 27938,
+   "claps": 4757,
+   "comments": 96,
+   "date": "2026-01-09",
+   "img": "1*ccKpt0fPZQU328ixtWGTBA.png",
+   "url": "https://medium.com/p/93fc920005cb"
+  },
+  {
+   "id": "bd1c42439351",
+   "title": "Change These 12 macOS Settings Right Now For a Superior Experience",
+   "views": 46152,
+   "reads": 28821,
+   "claps": 2039,
+   "comments": 23,
+   "date": "2023-02-06",
+   "img": "1*gQ2cRPI93E9a6bftKPd6iQ.png",
+   "url": "https://medium.com/p/bd1c42439351"
+  },
+  {
+   "id": "261c2cf2a1e5",
+   "title": "The Best iPad Apps Nobody Talks About (But I Use Every Day)",
+   "views": 43138,
+   "reads": 17085,
+   "claps": 714,
+   "comments": 17,
+   "date": "2025-04-22",
+   "img": "1*jzu22apsfSCSyRZWnqhLAQ.png",
+   "url": "https://medium.com/p/261c2cf2a1e5"
+  },
+  {
+   "id": "d4c99ffa772e",
+   "title": "You Are Using Apple Notes Completely Wrong",
+   "views": 42234,
+   "reads": 22756,
+   "claps": 2012,
+   "comments": 35,
+   "date": "2023-08-29",
+   "img": "1*3_D0vtaUzTcH_IWUM6-eNg.png",
+   "url": "https://medium.com/p/d4c99ffa772e"
+  }
+ ]
+}

@@ -42,7 +42,29 @@ def num(s):
     return int(re.sub(r"[^\d]", "", s))
 
 
+OWN_STATS = ROOT / "stats" / "data.json"
+
+
+def read_own_stats():
+    """4 Dec 2026: mymedium.info stopped updating around 20 Nov. stats/data.json is read from
+    Medium's own stats every morning, so it wins whenever it is 3 days old or less."""
+    d = json.loads(OWN_STATS.read_text())
+    upd = dt.datetime.fromisoformat(d["updated"].replace("Z", "+00:00"))
+    if (dt.datetime.now(dt.timezone.utc) - upd).days > 3:
+        raise ValueError(f"stats/data.json is from {d['updated']}")
+    a = d["account"]
+    out = {"followers": a["followers"], "posts": a["posts"], "views": a["views"],
+           "readRatio": round(a["reads"] / a["views"] * 100, 1)}
+    if out["followers"] < 50000 or out["posts"] < 400 or out["views"] < 3_000_000:
+        raise ValueError(f"stats look wrong: {out}")
+    return out
+
+
 def read_medium():
+    try:
+        return read_own_stats()
+    except Exception as e:
+        print("own stats not used, falling back to mymedium.info:", e, file=sys.stderr)
     h = fetch(STATS_URL)
     t = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", h)
     t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t))
@@ -168,6 +190,11 @@ def main():
         # count-up numbers tied to a fact: data-count="510" data-fact-n="appsListed">510<
         s = re.sub(r'data-count="\d+" data-fact-n="(\w+)">[^<]*<',
                    lambda mm: (f'data-count="{num(facts[mm.group(1)])}" data-fact-n="{mm.group(1)}">{facts[mm.group(1)]}<' if facts.get(mm.group(1)) else mm.group(0)), s)
+        # 4 Dec 2026: the views count-up ("3.39" animating to a "3.42M" label) ends on the real number
+        vm = re.match(r"([\d.]+)M$", facts.get("views", ""))
+        if vm:
+            s = re.sub(r'data-count="[\d.]+" data-dec="2" data-suffix="M">[^<]*<',
+                       f'data-count="{vm.group(1)}" data-dec="2" data-suffix="M">{facts["views"]}<', s)
         # tiles that wait for a number (data-need="key") are hidden until facts.json has it
         s = re.sub(r'(<[a-z]+ [^>]*data-need="(\w+)")( hidden)?', lambda mm: mm.group(1) + ("" if facts.get(mm.group(2)) else " hidden"), s)
         if s != s0:  # numbers moved, so the "as of" date moves too

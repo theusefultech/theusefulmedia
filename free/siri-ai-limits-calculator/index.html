@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("tumc-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>How many Siri AI requests do you get on iOS 27.3? Calculator</title>
-<meta name="description" content="Pick your iCloud plan and device count to see your daily Siri AI requests on iOS 27.2 and iOS 27.3, plan by plan.">
+<title>Siri AI limit calculator for iOS 27.3: daily requests by iCloud plan</title>
+<meta name="description" content="iOS 27.3 cuts Siri AI from 320 to 20 requests a day per device. See your household's daily limit on every iCloud+ plan, and which plan gives the cheapest extra requests.">
 <link rel="canonical" href="https://theusefulmedia.com/free/siri-ai-limits-calculator/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Useful Tech">
-<meta property="og:title" content="How many Siri AI requests do you get on iOS 27.3? Calculator">
-<meta property="og:description" content="Pick your iCloud plan and device count to see your daily Siri AI requests on iOS 27.2 and iOS 27.3, plan by plan.">
+<meta property="og:title" content="Siri AI limit calculator for iOS 27.3">
+<meta property="og:description" content="20 requests a day per device, down from 320. See your household's limit on every iCloud+ plan.">
 <meta property="og:url" content="https://theusefulmedia.com/free/siri-ai-limits-calculator/">
 <meta property="og:image" content="https://theusefulmedia.com/free/img/siri-ai-limits-calculator-og.jpg">
 <meta property="og:image:width" content="1200">
@@ -25,14 +25,26 @@
 <script src="/tech/tech.js" defer></script>
 <script src="/free/free.js" defer></script>
 <script src="/apps/hit.js" defer></script>
-
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://theusefulmedia.com/"}, {"@type": "ListItem", "position": 2, "name": "Free downloads", "item": "https://theusefulmedia.com/free/"}, {"@type": "ListItem", "position": 3, "name": "Siri AI limits calculator", "item": "https://theusefulmedia.com/free/siri-ai-limits-calculator/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [
+{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://theusefulmedia.com/"}, {"@type": "ListItem", "position": 2, "name": "Free downloads", "item": "https://theusefulmedia.com/free/"}, {"@type": "ListItem", "position": 3, "name": "Siri AI limit calculator", "item": "https://theusefulmedia.com/free/siri-ai-limits-calculator/"}]},
+{"@type": "WebApplication", "name": "Siri AI limit calculator for iOS 27.3", "url": "https://theusefulmedia.com/free/siri-ai-limits-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript for the interactive calculator; the full table works without it.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "dateModified": "2026-12-04", "author": {"@type": "Person", "name": "Raja", "url": "https://theusefulmedia.com/about/"}, "publisher": {"@type": "Organization", "name": "The Useful Media Co", "url": "https://theusefulmedia.com/"}},
+{"@type": "FAQPage", "mainEntity": [
+{"@type": "Question", "name": "How many Siri AI requests do you get a day on iOS 27.3?", "acceptedAnswer": {"@type": "Answer", "text": "20 advanced requests a day per device in iOS 27.3 beta 2, down from 320 on iOS 27.2. iCloud+ plans of 200GB and up add a shared pool on top: 20 more a day on 200GB, 80 on 2TB, 180 on 6TB and 380 on 12TB. These are reported beta numbers and Apple can change them before release."}},
+{"@type": "Question", "name": "Does a bigger iCloud+ plan raise the Siri AI limit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, from 200GB up, in the US and most countries. The extra requests go into 1 pool shared by everyone on the plan, first come first served. Free and 50GB plans get no pool. 9to5Mac reports that the UK and some other countries do not get the iCloud+ boost."}},
+{"@type": "Question", "name": "Which iCloud+ plan gives the cheapest extra Siri AI requests?", "acceptedAnswer": {"@type": "Answer", "text": "2TB. At $9.99 a month for 80 extra requests a day it works out to about $0.0042 per extra request, against $0.0050 on 200GB, $0.0056 on 6TB and $0.0053 on 12TB, using US prices and a 30-day month. The price also pays for the storage, so if you already pay for 200GB or 2TB for photos, the Siri requests come free."}},
+{"@type": "Question", "name": "What counts toward the Siri AI daily limit?", "acceptedAnswer": {"@type": "Answer", "text": "Advanced requests: ones that move information between apps, chain several steps, or write new content from a topic. Timers, calls, messages and HomeKit commands do not count and keep working after you hit the cap. Image Playground and generative Photos edits have a separate limit of 10 a day."}},
+{"@type": "Question", "name": "When does the Siri AI limit reset?", "acceptedAnswer": {"@type": "Answer", "text": "At midnight local time in most regions. On a Family Sharing plan it follows the time zone of the person who pays for iCloud+. If you are not signed in to an Apple Account, it resets about 24 hours after you first used the feature."}}
+]}
+]}</script>
 <style>
 .sl{padding-block:32px 8px;max-width:760px}
 .sl h1{font-size:clamp(28px,6vw,40px);line-height:1.1;font-weight:700;margin:0 0 12px}
-.sl h2{font-size:22px;font-weight:700;margin:40px 0 8px}
-.sl-sub,.sl-note{color:var(--graphite);margin:0 0 20px;line-height:1.5}
-.sl-calc{background:rgba(124,92,252,.07);border-radius:var(--radius-lg);padding:20px}
+.sl h2{font-size:22px;font-weight:700;margin:48px 0 8px;line-height:1.25}
+.sl p{line-height:1.55}
+.sl-sub,.sl-note{color:var(--graphite);margin:0 0 20px}
+.sl-meta{font-size:13px;color:var(--graphite);margin:-8px 0 24px}
+.sl-meta a{color:inherit}
+.sl-calc{background:rgba(124,92,252,.08);border-radius:var(--radius-lg);padding:20px}
 .sl-plans{border:0;margin:0;padding:0;min-width:0}
 .sl-plans legend,#dev-l{font-weight:700;font-size:15px;margin-bottom:10px;display:block}
 .sl-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -44,32 +56,56 @@
 .sl-dev{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
 .sl-dev #dev-l{margin:0}
 .sl-step{display:flex;align-items:center;gap:4px;background:var(--bg);border-radius:var(--radius-md);padding:4px}
-.sl-step button{width:44px;height:44px;border:0;background:none;color:var(--text);font-size:22px;cursor:pointer;border-radius:var(--radius-sm)}
+.sl-step button{width:44px;height:44px;border:0;background:none;color:var(--text);font-size:22px;cursor:pointer;border-radius:12px}
 .sl-step output{min-width:32px;text-align:center;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
 .sl-out{margin-top:24px}
-.sl-row{display:grid;grid-template-columns:96px minmax(0,1fr) 64px;align-items:center;gap:10px;margin-bottom:10px}
+.sl-row{display:grid;grid-template-columns:72px minmax(0,1fr) 64px;align-items:center;gap:10px;margin-bottom:10px}
 .sl-k{font-size:14px;color:var(--graphite)}
 .sl-row.now .sl-k{color:var(--text);font-weight:700}
 .sl-row b,.sl-p b{text-align:right;font-variant-numeric:tabular-nums;font-size:18px}
 .sl-bar{position:relative;height:14px;background:var(--bg);border-radius:7px;overflow:hidden}
 .sl-bar i{position:absolute;inset:0 auto 0 0;background:var(--graphite);opacity:.35;border-radius:7px;transition:width .3s}
-.sl-row.now .sl-bar i,.sl-p .sl-bar i{background:var(--purple-strong);opacity:1}
+.sl-row.now .sl-bar i{background:var(--purple-strong);opacity:1}
 .sl-verdict{font-weight:700;margin:14px 0 0;font-size:17px;line-height:1.4}
-.sl-all{display:grid;gap:6px}
-.sl-p{display:grid;grid-template-columns:96px minmax(0,1fr) 64px;align-items:center;gap:10px;border:0;background:none;color:var(--text);font:inherit;padding:8px;border-radius:var(--radius-md);cursor:pointer;text-align:left;min-height:44px}
-.sl-p.on{background:var(--ghost)}
+.sl-key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--graphite);margin:0 0 12px}
+.sl-key span{display:inline-flex;align-items:center;gap:6px}
+.sl-key i{display:inline-block;width:14px;height:10px;border-radius:5px;background:var(--purple-strong)}
+.sl-key i.old{background:rgba(124,92,252,.16)}
+.sl-all{display:grid;gap:4px}
+.sl-p{display:grid;grid-template-columns:84px minmax(0,1fr) 92px;align-items:center;gap:10px;border:0;background:none;color:var(--text);font:inherit;padding:8px;border-radius:var(--radius-md);cursor:pointer;text-align:left;min-height:48px}
+.sl-p.on{background:rgba(124,92,252,.08)}
 .sl-pn{font-weight:700;font-size:15px;display:flex;flex-direction:column}
 .sl-pn em{font-style:normal;font-weight:400;font-size:12px;color:var(--graphite)}
-.sl-p .sl-bar{background:var(--ghost);overflow:visible}
-.sl-p.on .sl-bar{background:var(--bg)}
-.sl-p .sl-bar s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text);opacity:.5}
-.sl-tips{padding-left:20px;line-height:1.55}
-.sl-tips li{margin-bottom:10px}
-.sl-src{font-size:13px;color:var(--graphite);margin-top:32px;line-height:1.5}
+.sl-p .sl-bar{background:rgba(124,92,252,.16);height:16px;border-radius:8px}
+.sl-p .sl-bar i{background:var(--purple-strong);opacity:1;border-radius:8px}
+.sl-p b{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}
+.sl-p b small{font-size:12px;font-weight:400;color:var(--graphite)}
+.sl-tbl{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.sl-tbl th,.sl-tbl td{padding:10px 8px;text-align:right}
+.sl-tbl th:first-child,.sl-tbl td:first-child{text-align:left}
+.sl-tbl thead th{font-size:13px;font-weight:400;color:var(--graphite);vertical-align:bottom}
+.sl-tbl tbody tr:nth-child(odd){background:rgba(124,92,252,.06)}
+.sl-tbl tbody td:first-child{font-weight:700}
+.sl-tbl .best{color:var(--purple-strong);font-weight:700}
+.sl-scroll{overflow-x:auto;margin:0 -8px}
+.sl-list{padding-left:20px}
+.sl-list li{margin-bottom:10px;line-height:1.55}
+.sl-faq h3{font-size:17px;font-weight:700;margin:24px 0 4px}
+.sl-faq p{margin:0}
+.sl-more{display:grid;gap:8px;margin-top:12px}
+.sl-more a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--radius-md);background:rgba(124,92,252,.06);color:var(--text);text-decoration:none;font-weight:700}
+.sl-more a span{font-weight:400;font-size:14px;color:var(--graphite);text-align:right}
+.sl-nl{margin-top:48px;background:rgba(124,92,252,.08);border-radius:var(--radius-lg);padding:20px}
+.sl-nl h2{margin:0 0 6px}
+.sl-nl p{margin:0 0 14px;color:var(--graphite)}
+.sl-src{font-size:13px;color:var(--graphite);margin-top:32px;line-height:1.6}
 .sl-src a{color:inherit}
-.sl .sl-nl{margin-top:40px}
-.sl .sl-up{padding:16px 0 0}
-.sl .sl-up .upsell{max-width:none}
+.sl-up{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;margin-top:12px;padding:12px;border-radius:var(--radius-md);background:rgba(124,92,252,.06);color:var(--text);text-decoration:none}
+.sl-up img{width:72px;height:72px;border-radius:12px;object-fit:cover;display:block}
+.sl-up b{display:block;font-size:16px}
+.sl-up span span{display:block;font-size:14px;color:var(--graphite);line-height:1.45;margin-top:2px}
+.sl-up em{font-style:normal;font-weight:700;color:var(--purple-strong);font-size:14px}
+@media(max-width:420px){.sl-p{grid-template-columns:64px minmax(0,1fr) 76px;padding:8px 4px}.sl-tbl{font-size:14px}.sl-tbl th,.sl-tbl td{padding:9px 5px}}
 </style>
 </head>
 <body class="fr">
@@ -88,9 +124,10 @@
   </div>
 </header>
 <main id="main">
-<section class="sl wrap">
-  <h1>How many Siri AI requests do you get on iOS 27.3?</h1>
-  <p class="sl-sub">Pick your iCloud plan and how many Apple devices share it. You see your daily Siri AI requests now and after the update.</p>
+<article class="sl wrap">
+  <h1>Siri AI limit calculator for iOS 27.3</h1>
+  <p class="sl-sub">iOS 27.3 cuts Siri AI to 20 requests a day per device, down from 320. Pick your iCloud plan and how many Apple devices share it to see what your household gets.</p>
+  <p class="sl-meta">By <a href="/about/">Raja</a> at The Useful Tech. Updated 4 Dec 2026. Numbers from iOS 27.3 beta 2. The public version today is iOS 27.2.1.</p>
 
   <div class="sl-calc" data-visual data-proof="tool">
     <fieldset class="sl-plans">
@@ -98,47 +135,94 @@
       <div class="sl-seg" role="radiogroup" aria-label="iCloud plan">
         <button type="button" role="radio" data-plan="free" aria-checked="false">Free<span>5GB</span></button>
         <button type="button" role="radio" data-plan="50" aria-checked="false">50GB<span>$0.99</span></button>
-        <button type="button" role="radio" data-plan="200" aria-checked="true">200GB<span>$2.99</span></button>
-        <button type="button" role="radio" data-plan="2tb" aria-checked="false">2TB<span>$9.99</span></button>
+        <button type="button" role="radio" data-plan="200" aria-checked="false">200GB<span>$2.99</span></button>
+        <button type="button" role="radio" data-plan="2tb" aria-checked="true">2TB<span>$9.99</span></button>
         <button type="button" role="radio" data-plan="6tb" aria-checked="false">6TB<span>$29.99</span></button>
         <button type="button" role="radio" data-plan="12tb" aria-checked="false">12TB<span>$59.99</span></button>
       </div>
     </fieldset>
     <div class="sl-dev">
-      <span id="dev-l">Devices on the plan, family included</span>
+      <span id="dev-l">Apple devices on the plan, family included</span>
       <div class="sl-step" aria-labelledby="dev-l">
         <button type="button" data-step="-1" aria-label="1 fewer device">&minus;</button>
         <output id="dev" aria-live="polite">3</output>
         <button type="button" data-step="1" aria-label="1 more device">+</button>
       </div>
     </div>
-
     <div class="sl-out" aria-live="polite">
-      <div class="sl-row"><span class="sl-k">iOS 27.2 today</span><span class="sl-bar"><i id="b-old"></i></span><b id="n-old">960</b></div>
-      <div class="sl-row now"><span class="sl-k">iOS 27.3</span><span class="sl-bar"><i id="b-new"></i></span><b id="n-new">80</b></div>
-      <p class="sl-verdict" id="verdict"></p>
+      <div class="sl-row"><span class="sl-k">iOS 27.2</span><span class="sl-bar"><i id="b-old" style="width:100%"></i></span><b id="n-old">960</b></div>
+      <div class="sl-row now"><span class="sl-k">iOS 27.3</span><span class="sl-bar"><i id="b-new" style="width:14.6%"></i></span><b id="n-new">140</b></div>
+      <p class="sl-verdict" id="verdict">That's 85% fewer: 20 on each device, plus 80 shared that any device can use first.</p>
     </div>
   </div>
 
-  <h2>Every plan for your household</h2>
-  <p class="sl-note">Daily Siri AI requests on iOS 27.3 for <span id="dev2">3</span> devices. The line marks what you get on iOS 27.2.</p>
-  <div class="sl-all" id="all"></div>
+  <h2>Every plan for <span class="dv">3 devices</span></h2>
+  <p class="sl-note">Each bar is the full iOS 27.2 allowance. The purple part is what iOS 27.3 leaves you. Tap a plan to load it into the calculator.</p>
+  <div class="sl-key" aria-hidden="true"><span><i></i>iOS 27.3</span><span><i class="old"></i>iOS 27.2: <b class="oldn">960</b> a day</span></div>
+  <div class="sl-all" id="all">
+    <button type="button" class="sl-p" data-pick="free"><span class="sl-pn">Free<em>5GB</em></span><span class="sl-bar"><i style="width:6.25%"></i></span><b>60<small>6% kept</small></b></button>
+    <button type="button" class="sl-p" data-pick="50"><span class="sl-pn">50GB<em>$0.99/mo</em></span><span class="sl-bar"><i style="width:6.25%"></i></span><b>60<small>6% kept</small></b></button>
+    <button type="button" class="sl-p" data-pick="200"><span class="sl-pn">200GB<em>$2.99/mo</em></span><span class="sl-bar"><i style="width:8.33%"></i></span><b>80<small>8% kept</small></b></button>
+    <button type="button" class="sl-p on" data-pick="2tb"><span class="sl-pn">2TB<em>$9.99/mo</em></span><span class="sl-bar"><i style="width:14.58%"></i></span><b>140<small>15% kept</small></b></button>
+    <button type="button" class="sl-p" data-pick="6tb"><span class="sl-pn">6TB<em>$29.99/mo</em></span><span class="sl-bar"><i style="width:25%"></i></span><b>240<small>25% kept</small></b></button>
+    <button type="button" class="sl-p" data-pick="12tb"><span class="sl-pn">12TB<em>$59.99/mo</em></span><span class="sl-bar"><i style="width:45.83%"></i></span><b>440<small>46% kept</small></b></button>
+  </div>
 
-  <h2>5 things to know about the cap</h2>
-  <ul class="sl-tips">
-    <li><b>Basic Siri keeps going.</b> Timers, calls, messages and HomeKit commands still work after you hit the cap.</li>
-    <li><b>Image tools have their own count.</b> Image Playground and generative Photos edits draw from a separate 10 a day, so editing photos never eats your Siri requests.</li>
-    <li><b>The pool is shared.</b> On 200GB and up, the extra requests go to whoever uses them first. A teenager on the family plan can empty it by lunch.</li>
-    <li><b>Some asks cost 2.</b> A request that looks things up and then acts, like finding a bookshop that is open right now, uses 2 of your daily count.</li>
-    <li><b>It resets at midnight.</b> A cap you hit at 11 PM comes back in an hour. On a family plan the clock follows the time zone of whoever pays for iCloud+.</li>
+  <h2>Siri AI daily limits by iCloud plan</h2>
+  <p class="sl-note">On iOS 27.3, for 1 device. Every plan got 320 a day on iOS 27.2. The shared pool is the most 1 device can draw if nobody else on the plan uses it.</p>
+  <div class="sl-scroll">
+  <table class="sl-tbl">
+    <thead><tr><th scope="col">Plan</th><th scope="col">Price a month</th><th scope="col">Per device</th><th scope="col">Shared pool</th><th scope="col">Most on 1 device</th></tr></thead>
+    <tbody>
+      <tr><td>Free</td><td>$0</td><td>20</td><td>0</td><td>20</td></tr>
+      <tr><td>50GB</td><td>$0.99</td><td>20</td><td>0</td><td>20</td></tr>
+      <tr><td>200GB</td><td>$2.99</td><td>20</td><td>+20</td><td>40</td></tr>
+      <tr><td>2TB</td><td>$9.99</td><td>20</td><td>+80</td><td>100</td></tr>
+      <tr><td>6TB</td><td>$29.99</td><td>20</td><td>+180</td><td>200</td></tr>
+      <tr><td>12TB</td><td>$59.99</td><td>20</td><td>+380</td><td>400</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Which iCloud+ plan gives the cheapest extra Siri requests?</h2>
+  <p>2TB. We divided each plan's price by the extra requests it adds in a 30-day month. The price also buys storage, so this is the true cost of the Siri bump only if you would not pay for the space anyway.</p>
+  <div class="sl-scroll">
+  <table class="sl-tbl">
+    <thead><tr><th scope="col">Plan</th><th scope="col">Extra a month</th><th scope="col">Cost per extra request</th></tr></thead>
+    <tbody>
+      <tr><td>200GB, $2.99</td><td>600</td><td>$0.0050</td></tr>
+      <tr><td>2TB, $9.99</td><td>2,400</td><td class="best">$0.0042</td></tr>
+      <tr><td>6TB, $29.99</td><td>5,400</td><td>$0.0056</td></tr>
+      <tr><td>12TB, $59.99</td><td>11,400</td><td>$0.0053</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>If you already pay for 200GB or 2TB to keep your photos, do nothing: the extra requests switch on by themselves with iOS 27.3. In the UK and some other countries, 9to5Mac reports that iCloud+ does not raise the limit at all, so upgrading for Siri buys nothing there.</p>
+
+  <h2>What counts toward the cap</h2>
+  <ul class="sl-list">
+    <li><b>Counts:</b> requests that move information between apps, chain several steps, or write something new from a topic you give.</li>
+    <li><b>Costs 2:</b> some requests that look something up and then act on it. Macworld's example from pdfu is finding a bookshop near you that is open right now.</li>
+    <li><b>Never counts:</b> timers, calls, messages and HomeKit commands. They keep working after you hit the cap.</li>
+    <li><b>Counted apart:</b> Image Playground and generative Photos edits share their own 10 a day, so editing photos never eats your Siri requests.</li>
+    <li><b>Shared pool:</b> first come, first served. A teenager on the family plan can empty it by lunch, and each device still keeps its own 20.</li>
   </ul>
 
-  <p class="sl-src">These are reported numbers from iOS 27.3 beta 2, shared by developer pdfu and covered by <a href="https://appleinsider.com/articles/26/12/01/siri-ai-limits-are-severely-cut-for-iphone-users-without-icloud" rel="noopener">AppleInsider</a> and <a href="https://www.cultofmac.com/news/siri-ai-daily-limits-ios-27-3-leak" rel="noopener">Cult of Mac</a>. Apple can change them before release. US prices. Updated 4 Dec 2026.</p>
-<div class="fr-deals sl-nl" aria-labelledby="nl-h" data-sec="free-deals">
-  <div class="fd-art" aria-hidden="true"><svg viewBox="0 0 96 96"><rect x="8" y="8" width="80" height="80" rx="22" fill="#6A47F5"/><rect x="26" y="30" width="44" height="10" rx="5" fill="#fff"/><rect x="26" y="48" width="30" height="10" rx="5" fill="#fff" opacity=".55"/><circle cx="66" cy="66" r="10" fill="#D4F75C"/><path d="M61 66h10M66 61v10" stroke="#17172B" stroke-width="3" stroke-linecap="round"/></svg></div>
-  <div class="fd-copy">
-    <h2 id="nl-h">Get told when iOS 27.3 ships with the final numbers</h2>
-    <p class="fd-sub">The Useful Tech newsletter, 3 emails a week on Mac and iPhone apps and updates.</p>
+  <section class="sl-faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Questions</h2>
+    <h3>When does the Siri AI limit reset?</h3>
+    <p>At midnight local time in most regions. On a Family Sharing plan the clock follows the time zone of whoever pays for iCloud+. If you are not signed in to an Apple Account, it resets about 24 hours after you first used the feature.</p>
+    <h3>How do I know I am close to the limit?</h3>
+    <p>iOS 27.3 beta 2 shows a pop-up when you are near your daily limit. At the limit it gives 2 choices: wait for the reset, or upgrade your iCloud+ plan.</p>
+    <h3>Is iOS 27.3 out yet?</h3>
+    <p>Not on 4 Dec 2026. It is in beta, and the public version is iOS 27.2.1, which still has the old 320 a day. Apple can change the numbers before release. The newsletter below tells you when it ships.</p>
+    <h3>Does this apply to Mac and iPad too?</h3>
+    <p>Yes. The limits are in the iPadOS 27.3 and macOS 27.3 betas as well, and each Apple device on the plan gets its own 20 a day.</p>
+  </section>
+
+  <section class="sl-nl" aria-labelledby="nl-h" data-sec="free-deals">
+    <h2 id="nl-h">Get the final numbers when iOS 27.3 ships</h2>
+    <p>The Useful Tech newsletter: 3 short emails a week on Mac and iPhone apps and updates.</p>
     <div class="signup">
       <form class="signup-form" data-signup data-next="stay" data-source="free-siri-ai-limits-calculator" data-campaign="free-siri-ai-limits" novalidate>
         <label class="visually-hidden" for="email-nl">Email address</label>
@@ -148,10 +232,18 @@
       </form>
       <div class="signup-msg" aria-live="polite"></div>
     </div>
+  </section>
+
+  <h2>Make 20 a day go further</h2>
+  <div class="sl-more">
+    <a href="/free/siri-ai-daily-ten-prompts/">Siri AI Daily Ten <span>10 free prompts worth a request</span></a>
+    <a href="/free/siri-ai-prompt-vault-62-prompts-for-macos-27/">Siri AI Prompt Vault for Mac <span>62 free prompts for macOS 27</span></a>
+    <a href="/free/the-ios-27-settings-checklist/">The iOS 27 Settings Checklist <span>39 settings worth changing</span></a>
   </div>
-</div>
-<div class="fr-up sl-up"><a class="upsell" href="https://theusefultech.gumroad.com/l/siri-prompts?utm_source=free&utm_medium=tool&utm_campaign=siri-ai-limits"><span class="upsell-cover"><img width="600" height="600" src="/assets/products/siri-prompts.webp" alt="Siri prompts cover" loading="lazy"></span><span class="upsell-copy"><span class="upsell-name">100 Siri AI Prompts</span><span class="upsell-line">With 20 requests a day, each one has to count. These are the prompts that get it right first time.</span><span class="upsell-cta">Get it for $19<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></span></span></a></div>
-</section>
+  <a class="sl-up" href="https://theusefultech.gumroad.com/l/siri-prompts?utm_source=free&amp;utm_medium=tool&amp;utm_campaign=siri-ai-limits"><img width="600" height="600" src="/assets/products/siri-prompts.webp" alt="100 Siri AI Prompts cover" decoding="async"><span><b>100 Siri AI Prompts</b><span>Prompts that get it right the first time, so each of your 20 counts.</span><em>Get it for $19</em></span></a>
+
+  <p class="sl-src">Request numbers are from iOS 27.3 beta 2, measured by developer pdfu and reported by <a href="https://appleinsider.com/articles/26/12/01/siri-ai-limits-are-severely-cut-for-iphone-users-without-icloud" rel="noopener">AppleInsider</a> and <a href="https://www.cultofmac.com/news/siri-ai-daily-limits-ios-27-3-leak" rel="noopener">Cult of Mac</a>. Reset times and the warning pop-up: <a href="https://www.macworld.com/article/3287111/heres-how-much-youll-need-to-pay-to-use-siri-ai-after-apples-new-limits-kick-in.html" rel="noopener">Macworld</a> and Apple's support note. Countries without the iCloud+ boost: <a href="https://9to5mac.com/2026/11/18/ios-27-3-adds-siri-ai-usage-limits-heres-what-counts-toward-your-limit/" rel="noopener">9to5Mac</a>. Cost per request is our own maths on US prices. Apple can change all of this before release.</p>
+</article>
 </main>
 <footer class="fr-foot wrap">
   <span>Made by Raja at <a href="/tech/">The Useful Tech</a>, the #1 Apple blog on Medium.</span>
@@ -160,42 +252,42 @@
 <script>
 (function(){
   var ORDER=["free","50","200","2tb","6tb","12tb"];var POOL={free:0,"50":0,"200":20,"2tb":80,"6tb":180,"12tb":380};
-  var NAME={free:"Free",  "50":"50GB","200":"200GB","2tb":"2TB","6tb":"6TB","12tb":"12TB"};
+  var NAME={free:"Free","50":"50GB","200":"200GB","2tb":"2TB","6tb":"6TB","12tb":"12TB"};
   var PRICE={free:0,"50":0.99,"200":2.99,"2tb":9.99,"6tb":29.99,"12tb":59.99};
-  var plan="200", n=3;
+  var plan="2tb", n=3;
   try{var q=new URLSearchParams(location.search);if(POOL[q.get("plan")]!==undefined)plan=q.get("plan");var d=parseInt(q.get("devices"),10);if(d>=1&&d<=12)n=d;}catch(e){}
   var btns=document.querySelectorAll("[data-plan]");
   function fmt(x){return x.toLocaleString("en-US");}
-  function render(){
+  function pct(a,b){return Math.round(a/b*100);}
+  function render(push){
     btns.forEach(function(b){b.setAttribute("aria-checked",b.dataset.plan===plan?"true":"false");});
-    var old=320*n, now=20*n+POOL[plan], max=Math.max(old,now);
+    var old=320*n, now=20*n+POOL[plan];
     document.getElementById("dev").textContent=n;
-    document.getElementById("dev2").textContent=n;
+    document.querySelectorAll(".dv").forEach(function(e){e.textContent=n+(n===1?" device":" devices");});
+    document.querySelectorAll(".oldn").forEach(function(e){e.textContent=fmt(old);});
     document.getElementById("n-old").textContent=fmt(old);
     document.getElementById("n-new").textContent=fmt(now);
-    document.getElementById("b-old").style.width=(old/max*100)+"%";
-    document.getElementById("b-new").style.width=Math.max(now/max*100,1.5)+"%";
-    var cut=Math.round((1-now/old)*100);
-    var per=Math.round(now/n);
-    document.getElementById("verdict").textContent = now>=old
-      ? "You keep at least what you have today: "+fmt(now)+" a day across "+n+(n>1?" devices.":" device.")
-      : "That's "+cut+"% fewer, about "+per+" a day per device"+(POOL[plan]?" if everyone shares the pool evenly.":".");
-    var top=0;ORDER.forEach(function(k){top=Math.max(top,20*n+POOL[k],320*n);});
+    document.getElementById("b-new").style.width=Math.min(100,Math.max(now/old*100,1.5))+"%";
+    var cut=100-pct(now,old), v;
+    if(now>=old) v="You keep at least what you have today: "+fmt(now)+" a day.";
+    else if(!POOL[plan]) v="That's "+cut+"% fewer: 20 a day on each device, with nothing shared.";
+    else if(n===1) v="That's "+cut+"% fewer: up to "+fmt(now)+" a day on this device.";
+    else v="That's "+cut+"% fewer: 20 on each device, plus "+POOL[plan]+" shared that any device can use first.";
+    document.getElementById("verdict").textContent=v;
     var html="";
     ORDER.forEach(function(k){
-      var v=20*n+POOL[k];
-      html+='<button type="button" class="sl-p'+(k===plan?' on':'')+'" data-pick="'+k+'"><span class="sl-pn">'+NAME[k]+'<em>'+(PRICE[k]?"$"+PRICE[k]+"/mo":"5GB")+'</em></span><span class="sl-bar"><i style="width:'+Math.max(v/top*100,1.5)+'%"></i><s style="left:'+(320*n/top*100)+'%"></s></span><b>'+fmt(v)+'</b></button>';
+      var val=20*n+POOL[k];
+      html+='<button type="button" class="sl-p'+(k===plan?' on':'')+'" data-pick="'+k+'"><span class="sl-pn">'+NAME[k]+'<em>'+(PRICE[k]?"$"+PRICE[k]+"/mo":"5GB")+'</em></span><span class="sl-bar"><i style="width:'+Math.min(100,Math.max(val/old*100,1.5))+'%"></i></span><b>'+fmt(val)+'<small>'+(val>old?'more than 27.2':pct(val,old)+'% kept')+'</small></b></button>';
     });
     document.getElementById("all").innerHTML=html;
-    try{history.replaceState(null,"","?plan="+plan+"&devices="+n);}catch(e){}
+    if(push){try{history.replaceState(null,"","?plan="+plan+"&devices="+n);}catch(e){}}
   }
-  btns.forEach(function(b){b.addEventListener("click",function(){plan=b.dataset.plan;render();});});
-  document.getElementById("all").addEventListener("click",function(e){var b=e.target.closest("[data-pick]");if(b){plan=b.dataset.pick;render();}});
-  document.querySelectorAll("[data-step]").forEach(function(b){b.addEventListener("click",function(){n=Math.min(12,Math.max(1,n+parseInt(b.dataset.step,10)));render();});});
-  render();
+  btns.forEach(function(b){b.addEventListener("click",function(){plan=b.dataset.plan;render(1);});});
+  document.getElementById("all").addEventListener("click",function(e){var b=e.target.closest("[data-pick]");if(b){plan=b.dataset.pick;render(1);document.querySelector(".sl-calc").scrollIntoView({behavior:"smooth",block:"center"});}});
+  document.querySelectorAll("[data-step]").forEach(function(b){b.addEventListener("click",function(){n=Math.min(12,Math.max(1,n+parseInt(b.dataset.step,10)));render(1);});});
+  render(0);
 })();
 </script>
-
 <div class="burst" aria-hidden="true"></div>
 </body>
 </html>

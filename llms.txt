@@ -116,3 +116,4 @@ Last updated: 2026-12-01
 ## Optional
 
 - [Free downloads](https://theusefulmedia.com/free/): 19 free cheat sheets, checklists and guides for iPhone, Mac and Apple Intelligence.
+- [Siri AI limit calculator for iOS 27.3](https://theusefulmedia.com/free/siri-ai-limits-calculator/): Daily Siri AI requests by iCloud+ plan and device count (20 per device on iOS 27.3 beta 2, down from 320), plus the cost per extra request on each plan.

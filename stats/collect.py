@@ -84,6 +84,10 @@ def fetch_raw(cookie):
     return {'followers': followers, 'emailSubscribers': subs, 'posts': posts, 'months': months}
 
 
+# Raja, 4 Dec 2026: Medium's audience page shows 7,913 email subscribers; the API field reads lower (7,518).
+# Keep the number he sees until the fetched one passes it.
+SUBS_FLOOR = 7913
+
 def shape(raw):
     posts = [p for p in raw['posts'] if p.get('totalStats')]
     day = lambda ms: dt.datetime.fromtimestamp(ms / 1000, dt.timezone.utc).strftime('%Y-%m-%d')
@@ -97,17 +101,24 @@ def shape(raw):
     for c in cats.values(): c['avg'] = round(c['v'] / c['n'])
     top = sorted(posts, key=lambda p: -p['totalStats']['views'])[:12]
     recent = posts[:30]
+    now = dt.datetime.now(dt.timezone.utc).timestamp() * 1000
+    yr = [p for p in posts if p['firstPublishedAt'] >= now - 365 * 86400000]
+    since21 = [p for p in posts if day(p['firstPublishedAt']) >= '2021-01-01']
     return {
         'updated': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'source': "Medium stats for @theusefultech, read with the account owner's sign-in",
         'account': {
-            'followers': raw['followers'], 'emailSubscribers': raw.get('emailSubscribers'), 'posts': len(posts), 'views': views,
+            'followers': raw['followers'], 'emailSubscribers': max(raw.get('emailSubscribers') or 0, SUBS_FLOOR), 'posts': len(posts), 'views': views,
             'reads': sum(p['totalStats']['reads'] for p in posts),
             'claps': sum(p['clapCount'] for p in posts),
             'comments': sum(p['postResponses']['count'] for p in posts),
             'over10k': sum(p['totalStats']['views'] >= 10000 for p in posts),
             'over50k': sum(p['totalStats']['views'] >= 50000 for p in posts),
             'first': day(min(p['firstPublishedAt'] for p in posts)),
+            'impressions': sum(p['totalStats']['presentations'] for p in posts),
+            'posts12m': len(yr),
+            'avgImpressions12m': round(sum(p['totalStats']['presentations'] for p in yr) / max(1, len(yr))),
+            'postsSince2021': len(since21),
             'recentPresentations': round(sum(p['totalStats']['presentations'] for p in recent) / max(1, len(recent))),
         },
         'months': raw['months'],

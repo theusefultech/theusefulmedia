@@ -3,8 +3,8 @@
  "star": {
   "name": "MacPaw",
   "icon": "/work-with-me/icons/macpaw.jpg",
-  "big": "Booked twice in 4 weeks",
-  "line": "The makers of CleanMyMac and Setapp ran a $2,000 campaign for their AI assistant Eney in October: a full review and a dedicated newsletter issue. 4 weeks later they booked CleanMyMac into the Black Friday deals post.",
+  "big": "Booked 3 times in 4 weeks",
+  "line": "The makers of CleanMyMac and Setapp started with a $2,000 campaign for their AI assistant Eney: a full review and a dedicated newsletter issue. Then they booked CleanMyMac into the Black Friday deals post, and a “presented by” spot on top of that.",
   "quote": "The article looks great.",
   "who": "Maksym, MacPaw",
   "cover": "1*7Su5oPFzbtS5yW4LaW8MLw.png",
@@ -42,5 +42,89 @@
    "icon": "/work-with-me/icons/excire-foto.jpg",
    "line": "AI photo search for Mac."
   }
- ]
+ ],
+ "quotes": [
+  {
+   "q": "Thank you for your Black Friday article. It brought in more sales than I paid you.",
+   "who": "Developer",
+   "app": "Mac AI chat app",
+   "icon": "/work-with-me/icons/vinaa.jpg"
+  },
+  {
+   "q": "Your audience conversion rate is the highest for [my app].",
+   "who": "Developer",
+   "app": "Mac AI chat app",
+   "icon": "/work-with-me/icons/vinaa.jpg"
+  },
+  {
+   "q": "We have already seen two sales come through from the piece.",
+   "who": "Founder",
+   "app": "Mac screen recording app",
+   "icon": "/work-with-me/icons/screen-charm.jpg"
+  },
+  {
+   "q": "The content is perfect, you have written it way better than I would have.",
+   "who": "Developer",
+   "app": "Mac AI chat app",
+   "icon": ""
+  },
+  {
+   "q": "You would be the only creator focusing on Medium.",
+   "who": "Partnerships lead",
+   "app": "Popular notes app",
+   "icon": "/work-with-me/icons/craft.jpg"
+  }
+ ],
+ "gallery": [
+  {
+   "kind": "Dedicated review",
+   "price": "$500",
+   "who": "MacPaw, for Eney",
+   "icon": "/work-with-me/icons/macpaw.jpg",
+   "title": "5 Boring Mac Chores You Can Finally Hand Off to AI",
+   "img": "1*7Su5oPFzbtS5yW4LaW8MLw.png",
+   "url": "https://medium.com/p/140d12ff3ad1",
+   "what": "A whole post built around 1 app."
+  },
+  {
+   "kind": "#1 spot in a roundup",
+   "price": "$400",
+   "who": "Secrets",
+   "icon": "/work-with-me/icons/secrets.jpg",
+   "title": "6 One-Time Apps That Do More Than the Subscriptions You Pay For",
+   "img": "1*ah0CDNN81WAfDk2RmoQYow.png",
+   "url": "https://medium.com/p/472d1c1ec8db",
+   "what": "The first app readers meet, plus a newsletter feature."
+  },
+  {
+   "kind": "Featured spot in a roundup",
+   "price": "$200",
+   "who": "DockFlow",
+   "icon": "/work-with-me/icons/dockflow.jpg",
+   "title": "6 Mac Apps That Fix a Cluttered Desktop Without Deleting a Single File",
+   "img": "1*vgdAS5Chphyhqk0rJNjwKQ.png",
+   "url": "https://medium.com/p/2203aa87db11",
+   "what": "Your own section with screenshots and your link."
+  },
+  {
+   "kind": "Deal in a seasonal roundup",
+   "price": "$200",
+   "who": "MacPaw, for CleanMyMac",
+   "icon": "/work-with-me/icons/macpaw.jpg",
+   "title": "The Black Friday deals roundup",
+   "img": "1*ibBNwxij3znZtqnHiBEcyw.png",
+   "url": "https://medium.com/p/1b9f829052f9",
+   "what": "Your discount in front of readers who came to buy."
+  }
+ ],
+ "apps": {
+  "asOf": "4 December 2026",
+  "views": 4814,
+  "clicks": 297,
+  "note": "The Useful Apps, D1 human_views and app_clicks since launch on 5 Nov 2026"
+ },
+ "benchmarkOpen": {
+  "v": "41%",
+  "src": "Beehiiv's 2025 average open rate"
+ }
 }

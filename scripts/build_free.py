@@ -97,6 +97,12 @@ FOOTER = '''<footer class="fr-foot wrap">
 '''
 
 
+# 4 Dec 2026: hand-built free tools (not in free.json) stay first in the /free/ grid so they are never orphan pages
+TOOL_CARDS = ('<li class="fc" data-tags="iphone siri ios27"><a href="/free/siri-ai-limits-calculator/">'
+              '<span class="fc-cover"><img width="1400" height="760" src="/free/img/siri-ai-limits-calc.webp" alt="Siri AI limit calculator for iOS 27.3" loading="lazy" decoding="async"></span>'
+              '<span class="fc-body"><span class="fc-name">Siri AI Limit Calculator</span><span class="fc-proof mono">Free tool</span></span></a></li>')
+
+
 def card(p):
     tags = " ".join(p["tags"])
     proof = f'<span class="fc-proof mono">{p["downloads"]} downloads</span>' if p["downloads"] >= 20 else '<span class="fc-proof mono">New</span>'
@@ -246,7 +252,7 @@ def index(items):
   <div class="chips-f rise rise-3" role="group" aria-label="Filter downloads">{chips}</div>
 </section>
 <section class="wrap">
-  <ul class="fgrid fgrid--all">{"".join(card(p) for p in items)}</ul>
+  <ul class="fgrid fgrid--all">{TOOL_CARDS}{"".join(card(p) for p in items)}</ul>
 </section>
 <section class="wrap fr-nl" aria-labelledby="nl-h">
   <div class="fr-nl-art" aria-hidden="true" data-visual><span></span><span></span><span></span></div>

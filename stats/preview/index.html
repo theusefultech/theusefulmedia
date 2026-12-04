@@ -61,24 +61,26 @@
 .rm-where { display: block; font-size: .92rem; color: var(--graphite); }
 .rm-n b { display: block; font-size: clamp(1.7rem, 3vw, 2.2rem); letter-spacing: -0.025em; font-variant-numeric: tabular-nums; line-height: 1.1; margin: .1rem 0 .2rem; }
 .rm-what { font-size: .95rem; color: var(--graphite); }
-.pfs { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
-@media (min-width: 900px) { .pfs { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } .pfs .pf:first-child { grid-row: span 2; padding: 2rem; } .pfs .pf:first-child h3 { font-size: 1.8rem; } .pfs .pf:first-child blockquote { font-size: 1.6rem; } }
-.pf { background: var(--bg); border-radius: 22px; padding: 1.5rem; display: flex; flex-direction: column; }
-.pf-cover img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; display: block; margin-bottom: 1.1rem; background: var(--rule); }
-.pf-icons + h3 { margin-top: .8rem; }
-.pf-icons { display: flex; align-items: flex-end; gap: .4rem; }
-.pf-icons img:first-child { width: 64px; height: 64px; border-radius: 15px; }
-.pf-icons img + img { width: 40px; height: 40px; border-radius: 10px; }
-.pf-who { color: var(--graphite); margin: 0 0 .5rem; font-size: .95rem; }
-.pf p { margin: 0 0 .8rem; }
-.pf blockquote { margin: .2rem 0 1rem; font-size: 1.15rem; font-weight: 700; }
-.pf cite { display: block; font-style: normal; font-weight: 400; font-size: .9rem; color: var(--graphite); margin-top: .2rem; }
-.pf-link { margin-top: auto; color: var(--text); font-weight: 700; }
-.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; margin-top: 1.2rem; }
-@media (min-width: 760px) { .two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.mini { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 1rem; align-items: center; background: var(--bg); border-radius: 18px; padding: 1.1rem; }
-.mini img { width: 56px; height: 56px; border-radius: 13px; }
-.mini p { margin: 0; }
+.big3 { list-style: none; margin: 1.6rem 0 2.4rem; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+@media (min-width: 760px) { .big3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.big3 b { display: block; font-size: clamp(3rem, 8vw, 4.6rem); letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--purple-strong); }
+.big3 span { display: block; margin-top: .4rem; font-size: 1.05rem; max-width: 22ch; }
+.star { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; background: var(--bg); border-radius: 24px; padding: 1.2rem; align-items: center; }
+@media (min-width: 900px) { .star { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); padding: 1.6rem; gap: 2.4rem; } }
+.star-cv img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; display: block; background: var(--rule); }
+.star-ic { width: 56px; height: 56px; border-radius: 13px; }
+.star h3 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin: .8rem 0 .5rem; letter-spacing: -0.02em; }
+.star p { margin: 0 0 1rem; }
+.star blockquote { margin: 0 0 1.1rem; font-size: 1.35rem; font-weight: 700; }
+.star cite { display: block; font-style: normal; font-weight: 400; font-size: .92rem; color: var(--graphite); margin-top: .2rem; }
+.also { margin: 2.6rem 0 1rem; font-size: 1.2rem; }
+.names { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem 2rem; }
+@media (min-width: 640px) { .names { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .names { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.names li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: .9rem; align-items: center; }
+.names img { width: 48px; height: 48px; border-radius: 11px; }
+.names b { display: block; }
+.names span { color: var(--graphite); font-size: .95rem; }
 .dock { display: flex; flex-wrap: wrap; gap: .55rem; margin: 2rem 0 .6rem; }
 .dock img { width: 52px; height: 52px; border-radius: 12px; }
 .calc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: center; margin-top: 1.6rem; }
@@ -159,7 +161,7 @@
     <a class="post" href="https://medium.com/p/1b9f829052f9" target="_blank" rel="noopener" data-visual>
       <img class="post-cv" src="https://miro.medium.com/v2/resize:fill:860:484/1*ibBNwxij3znZtqnHiBEcyw.png" alt="Cover of a sponsored roundup on The Useful Tech" width="860" height="484">
       <span class="post-by"><img src="/logo.svg" alt="" width="28" height="28">The Useful Tech</span>
-      <span class="post-t">6 Mac Apps I’d Pay for This Black Friday</span>
+      <span class="post-t">6 Mac Apps I’d Actually Pay for This Black Friday</span>
       <span class="post-you"><span class="ph">#1</span><span><b>Your app goes here</b><span>Your own section, your screenshots and your tracked link</span></span></span>
     </a>
   </div>
@@ -174,15 +176,17 @@
 
 <section class="sec alt" id="results" aria-labelledby="r-h">
   <div class="wrap">
-    <h2 id="r-h">3 sponsors came back for more</h2>
-    <p>Paying once is a test. Paying again means it worked. Each of these 3 comes from the sponsor’s own emails and invoices.</p>
-    <ul class="pfs"><li class="pf"><a class="pf-cover" href="https://medium.com/p/140d12ff3ad1" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://miro.medium.com/v2/resize:fill:640:360/1*7Su5oPFzbtS5yW4LaW8MLw.png" alt="" width="640" height="360"></a><div class="pf-icons"><img src="/work-with-me/icons/macpaw.webp" alt="MacPaw" width="64" height="64"></div><h3>Booked twice in 6 weeks</h3><p class="pf-who">MacPaw</p><p>A full campaign for its AI assistant Eney in October, then CleanMyMac in the Black Friday deals post.</p><blockquote>“The article looks great.”<cite>Maksym, MacPaw</cite></blockquote><a class="pf-link" href="https://medium.com/p/140d12ff3ad1" target="_blank" rel="noopener">Read the Eney post</a></li><li class="pf"><div class="pf-icons"><img src="/work-with-me/icons/craft.webp" alt="Craft" width="64" height="64"></div><h3>4 posts, not 1</h3><p class="pf-who">Craft</p><p>Craft booked 3 more posts after its first one went live.</p></li><li class="pf"><a class="pf-cover" href="https://medium.com/p/2203aa87db11" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://miro.medium.com/v2/resize:fill:640:360/1*vgdAS5Chphyhqk0rJNjwKQ.png" alt="" width="640" height="360"></a><div class="pf-icons"><img src="/work-with-me/icons/dockflow.webp" alt="Appit Studio" width="64" height="64"><img src="/work-with-me/icons/extradock.webp" alt="" width="40" height="40"><img src="/work-with-me/icons/cooldock.webp" alt="" width="40" height="40"></div><h3>1 app, then 2 more</h3><p class="pf-who">Appit Studio</p><p>DockFlow went first. Its maker came back and booked ExtraDock and CoolDock together.</p><a class="pf-link" href="https://medium.com/p/2203aa87db11" target="_blank" rel="noopener">Read the DockFlow post</a></li></ul>
-    <div class="two">
-      <div class="mini"><img src="/work-with-me/icons/screen-charm.webp" alt="Screen Charm" width="56" height="56"><p>Screen Charm saw its first 2 sales within 2 days of its review going live.</p></div>
-      <div class="mini"><img src="/work-with-me/icons/sanebox.webp" alt="SaneBox" width="56" height="56"><p>SaneBox, which also sponsors MacStories and Mac Power Users, booked a full review here in November.</p></div>
-    </div>
-    <div class="dock" aria-label="Recent sponsors"><img src="/work-with-me/icons/raindrop.webp" alt="RainDrop" title="RainDrop" width="52" height="52"><img src="/work-with-me/icons/4k-video-downloader.webp" alt="4K Video Downloader" title="4K Video Downloader" width="52" height="52"><img src="/work-with-me/icons/meeting-ai.webp" alt="Meeting.ai" title="Meeting.ai" width="52" height="52"><img src="/work-with-me/icons/bartender.webp" alt="Bartender" title="Bartender" width="52" height="52"><img src="/work-with-me/icons/transcrybe.webp" alt="Transcrybe" title="Transcrybe" width="52" height="52"><img src="/work-with-me/icons/extradock.webp" alt="ExtraDock" title="ExtraDock" width="52" height="52"><img src="/work-with-me/icons/cooldock.webp" alt="CoolDock" title="CoolDock" width="52" height="52"><img src="/work-with-me/icons/actionclip.webp" alt="ActionClip" title="ActionClip" width="52" height="52"><img src="/work-with-me/icons/menubarx.webp" alt="MenubarX" title="MenubarX" width="52" height="52"><img src="/work-with-me/icons/excire-foto.webp" alt="Excire Foto" title="Excire Foto" width="52" height="52"><img src="/work-with-me/icons/bike.webp" alt="Bike" title="Bike" width="52" height="52"><img src="/work-with-me/icons/sumclip.webp" alt="SumClip" title="SumClip" width="52" height="52"><img src="/work-with-me/icons/vinaa.webp" alt="Vinaa" title="Vinaa" width="52" height="52"><img src="/work-with-me/icons/sanebox.webp" alt="SaneBox" title="SaneBox" width="52" height="52"></div>
-    <p class="src">40 apps have paid for a spot since September 2026. <a class="tlink" href="/work-with-me/#cal">See who booked each month</a></p>
+    <h2 id="r-h">Who pays for a spot</h2>
+    <ul class="big3" data-visual>
+      <li><b>40</b><span>apps paid for a spot since September</span></li>
+      <li><b>$2,000</b><span>MacPaw&#8217;s campaign, the biggest so far</span></li>
+      <li><b>156K</b><span>views on my most-read app roundup</span></li>
+    </ul>
+    <div class="star"><a class="star-cv" href="https://medium.com/p/140d12ff3ad1" target="_blank" rel="noopener"><img src="https://miro.medium.com/v2/resize:fill:860:484/1*7Su5oPFzbtS5yW4LaW8MLw.png" alt="Cover of the sponsored Eney review" width="860" height="484"></a><div><img class="star-ic" src="/work-with-me/icons/macpaw.jpg" alt="MacPaw" width="56" height="56"><h3>Booked twice in 4 weeks</h3><p>The makers of CleanMyMac and Setapp ran a $2,000 campaign for their AI assistant Eney in October: a full review and a dedicated newsletter issue. 4 weeks later they booked CleanMyMac into the Black Friday deals post.</p><blockquote>“The article looks great.”<cite>Maksym, MacPaw</cite></blockquote><a class="tlink" href="https://medium.com/p/140d12ff3ad1" target="_blank" rel="noopener">Read the Eney review</a></div></div>
+    <h3 class="also">Other names that booked</h3>
+    <ul class="names"><li><img src="/work-with-me/icons/sanebox.jpg" alt="" width="48" height="48"><div><b>SaneBox</b><span>Also sponsors MacStories and Mac Power Users. Booked a full review.</span></div></li><li><img src="/work-with-me/icons/bartender.jpg" alt="" width="48" height="48"><div><b>Bartender</b><span>The Mac menu bar organizer.</span></div></li><li><img src="/work-with-me/icons/craft.jpg" alt="" width="48" height="48"><div><b>Craft</b><span>Apple&#x27;s Mac App of the Year in 2021.</span></div></li><li><img src="/work-with-me/icons/4k-video-downloader.jpg" alt="" width="48" height="48"><div><b>4K Video Downloader</b><span>Booked a dedicated how-to article.</span></div></li><li><img src="/work-with-me/icons/bike.jpg" alt="" width="48" height="48"><div><b>Bike</b><span>Hog Bay Software, maker of the outliner Bike.</span></div></li><li><img src="/work-with-me/icons/excire-foto.jpg" alt="" width="48" height="48"><div><b>Excire Foto</b><span>AI photo search for Mac.</span></div></li></ul>
+    <div class="dock" aria-label="Recent sponsors"><img src="/work-with-me/icons/raindrop.jpg" alt="RainDrop" title="RainDrop" width="52" height="52"><img src="/work-with-me/icons/4k-video-downloader.jpg" alt="4K Video Downloader" title="4K Video Downloader" width="52" height="52"><img src="/work-with-me/icons/meeting-ai.jpg" alt="Meeting.ai" title="Meeting.ai" width="52" height="52"><img src="/work-with-me/icons/bartender.jpg" alt="Bartender" title="Bartender" width="52" height="52"><img src="/work-with-me/icons/transcrybe.jpg" alt="Transcrybe" title="Transcrybe" width="52" height="52"><img src="/work-with-me/icons/extradock.jpg" alt="ExtraDock" title="ExtraDock" width="52" height="52"><img src="/work-with-me/icons/cooldock.jpg" alt="CoolDock" title="CoolDock" width="52" height="52"><img src="/work-with-me/icons/actionclip.jpg" alt="ActionClip" title="ActionClip" width="52" height="52"><img src="/work-with-me/icons/menubarx.jpg" alt="MenubarX" title="MenubarX" width="52" height="52"><img src="/work-with-me/icons/excire-foto.jpg" alt="Excire Foto" title="Excire Foto" width="52" height="52"><img src="/work-with-me/icons/bike.jpg" alt="Bike" title="Bike" width="52" height="52"><img src="/work-with-me/icons/sumclip.jpg" alt="SumClip" title="SumClip" width="52" height="52"><img src="/work-with-me/icons/vinaa.jpg" alt="Vinaa" title="Vinaa" width="52" height="52"><img src="/work-with-me/icons/sanebox.jpg" alt="SaneBox" title="SaneBox" width="52" height="52"></div>
+    <p class="src"><a class="tlink" href="/work-with-me/#cal">See who booked each month</a></p>
   </div>
 </section>
 

@@ -55,16 +55,13 @@ reach = ''.join(
     f'<li class="rm-n"><svg viewBox="0 0 24 24" aria-hidden="true">{ICON[k]}</svg><div><span class="rm-where">{E(w)}</span>'
     f'<b>{E(big)}</b><span class="rm-what">{E(what)}.</span></div></li>' for k, w, big, what in nodes)
 
-back = ''
-for b in P['back']:
-    extra = ''.join(f'<img src="{E(i)}" alt="" width="40" height="40">' for i in b.get('icons', []))
-    q = f'<blockquote>“{E(b["quote"])}”<cite>{E(b["who"])}</cite></blockquote>' if b.get('quote') else ''
-    l = f'<a class="pf-link" href="{E(b["link"])}" target="_blank" rel="noopener">{E(b["linkText"])}</a>' if b.get('link') else ''
-    cv = f'<a class="pf-cover" href="{E(b["link"])}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="{E(cover(b["cover"]))}" alt="" width="640" height="360"></a>' if b.get('cover') and b.get('link') else ''
-    back += (f'<li class="pf">{cv}<div class="pf-icons"><img src="{E(b["icon"])}" alt="{E(b["name"])}" width="64" height="64">{extra}</div>'
-             f'<h3>{E(b["head"])}</h3><p class="pf-who">{E(b["name"])}</p><p>{E(b["line"])}</p>{q}{l}</li>')
-fast, chose, EX = P['fast'], P['chose'], P['example']
-
+ST = P['star']
+star = (f'<div class="star"><a class="star-cv" href="{E(ST["link"])}" target="_blank" rel="noopener"><img src="{E(cover(ST["cover"], 860, 484))}" alt="Cover of the sponsored Eney review" width="860" height="484"></a>'
+        f'<div><img class="star-ic" src="{E(ST["icon"])}" alt="{E(ST["name"])}" width="56" height="56"><h3>{E(ST["big"])}</h3><p>{E(ST["line"])}</p>'
+        f'<blockquote>\u201c{E(ST["quote"])}\u201d<cite>{E(ST["who"])}</cite></blockquote>'
+        f'<a class="tlink" href="{E(ST["link"])}" target="_blank" rel="noopener">{E(ST["linkText"])}</a></div></div>')
+names = ''.join(f'<li><img src="{E(x["icon"])}" alt="" width="48" height="48"><div><b>{E(x["name"])}</b><span>{E(x["line"])}</span></div></li>' for x in P['names'])
+EX = P.get('example') or {'id': '1b9f829052f9', 'title': '6 Mac Apps I\u2019d Actually Pay for This Black Friday', 'img': '1*ibBNwxij3znZtqnHiBEcyw.png', 'url': 'https://medium.com/p/1b9f829052f9'}
 sp = [s for s in S['sponsors'] if s.get('i') and str(s.get('paid', '')).startswith('2026-1')]
 dock = ''.join(f'<img src="{E(s["i"])}" alt="{E(s["n"])}" title="{E(s["n"])}" width="52" height="52">'
                for s in sorted(sp, key=lambda s: s['paid'], reverse=True)[:14])
@@ -147,24 +144,26 @@ CSS = """
 .rm-where { display: block; font-size: .92rem; color: var(--graphite); }
 .rm-n b { display: block; font-size: clamp(1.7rem, 3vw, 2.2rem); letter-spacing: -0.025em; font-variant-numeric: tabular-nums; line-height: 1.1; margin: .1rem 0 .2rem; }
 .rm-what { font-size: .95rem; color: var(--graphite); }
-.pfs { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
-@media (min-width: 900px) { .pfs { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } .pfs .pf:first-child { grid-row: span 2; padding: 2rem; } .pfs .pf:first-child h3 { font-size: 1.8rem; } .pfs .pf:first-child blockquote { font-size: 1.6rem; } }
-.pf { background: var(--bg); border-radius: 22px; padding: 1.5rem; display: flex; flex-direction: column; }
-.pf-cover img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; display: block; margin-bottom: 1.1rem; background: var(--rule); }
-.pf-icons + h3 { margin-top: .8rem; }
-.pf-icons { display: flex; align-items: flex-end; gap: .4rem; }
-.pf-icons img:first-child { width: 64px; height: 64px; border-radius: 15px; }
-.pf-icons img + img { width: 40px; height: 40px; border-radius: 10px; }
-.pf-who { color: var(--graphite); margin: 0 0 .5rem; font-size: .95rem; }
-.pf p { margin: 0 0 .8rem; }
-.pf blockquote { margin: .2rem 0 1rem; font-size: 1.15rem; font-weight: 700; }
-.pf cite { display: block; font-style: normal; font-weight: 400; font-size: .9rem; color: var(--graphite); margin-top: .2rem; }
-.pf-link { margin-top: auto; color: var(--text); font-weight: 700; }
-.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; margin-top: 1.2rem; }
-@media (min-width: 760px) { .two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.mini { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 1rem; align-items: center; background: var(--bg); border-radius: 18px; padding: 1.1rem; }
-.mini img { width: 56px; height: 56px; border-radius: 13px; }
-.mini p { margin: 0; }
+.big3 { list-style: none; margin: 1.6rem 0 2.4rem; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+@media (min-width: 760px) { .big3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.big3 b { display: block; font-size: clamp(3rem, 8vw, 4.6rem); letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--purple-strong); }
+.big3 span { display: block; margin-top: .4rem; font-size: 1.05rem; max-width: 22ch; }
+.star { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; background: var(--bg); border-radius: 24px; padding: 1.2rem; align-items: center; }
+@media (min-width: 900px) { .star { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); padding: 1.6rem; gap: 2.4rem; } }
+.star-cv img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; display: block; background: var(--rule); }
+.star-ic { width: 56px; height: 56px; border-radius: 13px; }
+.star h3 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin: .8rem 0 .5rem; letter-spacing: -0.02em; }
+.star p { margin: 0 0 1rem; }
+.star blockquote { margin: 0 0 1.1rem; font-size: 1.35rem; font-weight: 700; }
+.star cite { display: block; font-style: normal; font-weight: 400; font-size: .92rem; color: var(--graphite); margin-top: .2rem; }
+.also { margin: 2.6rem 0 1rem; font-size: 1.2rem; }
+.names { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem 2rem; }
+@media (min-width: 640px) { .names { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .names { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.names li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: .9rem; align-items: center; }
+.names img { width: 48px; height: 48px; border-radius: 11px; }
+.names b { display: block; }
+.names span { color: var(--graphite); font-size: .95rem; }
 .dock { display: flex; flex-wrap: wrap; gap: .55rem; margin: 2rem 0 .6rem; }
 .dock img { width: 52px; height: 52px; border-radius: 12px; }
 .calc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: center; margin-top: 1.6rem; }
@@ -322,15 +321,17 @@ page = f"""<!doctype html>
 
 <section class="sec alt" id="results" aria-labelledby="r-h">
   <div class="wrap">
-    <h2 id="r-h">3 sponsors came back for more</h2>
-    <p>Paying once is a test. Paying again means it worked. Each of these 3 comes from the sponsor’s own emails and invoices.</p>
-    <ul class="pfs">{back}</ul>
-    <div class="two">
-      <div class="mini"><img src="{E(fast['icon'])}" alt="{E(fast['name'])}" width="56" height="56"><p>{E(fast['line'])}</p></div>
-      <div class="mini"><img src="{E(chose['icon'])}" alt="{E(chose['name'])}" width="56" height="56"><p>{E(chose['line'])}</p></div>
-    </div>
+    <h2 id="r-h">Who pays for a spot</h2>
+    <ul class="big3" data-visual>
+      <li><b>{F['sponsors']}</b><span>apps paid for a spot since {F['sponsorsSince'].split()[0]}</span></li>
+      <li><b>$2,000</b><span>MacPaw&#8217;s campaign, the biggest so far</span></li>
+      <li><b>{F['topPostViews']}</b><span>views on my most-read app roundup</span></li>
+    </ul>
+    {star}
+    <h3 class="also">Other names that booked</h3>
+    <ul class="names">{names}</ul>
     <div class="dock" aria-label="Recent sponsors">{dock}</div>
-    <p class="src">{F['sponsors']} apps have paid for a spot since {F['sponsorsSince']}. <a class="tlink" href="/work-with-me/#cal">See who booked each month</a></p>
+    <p class="src"><a class="tlink" href="/work-with-me/#cal">See who booked each month</a></p>
   </div>
 </section>
 

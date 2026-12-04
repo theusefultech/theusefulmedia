@@ -1,52 +1,46 @@
 {
- "note": "Hand-checked sponsor outcomes for theusefulmedia.com/stats/. Every line is backed by the HQ deal record or the sponsor's own email (checked 4 Dec 2026). Add a result only when the sponsor said it or paid again. Never prices, never per-post numbers.",
- "back": [
+ "note": "Hand-checked sponsor proof for theusefulmedia.com/stats/. Only the strongest results (Raja, 4 Dec 2026): no make-good rebookings, no small sales counts. Every line backed by the HQ deal record or the sponsor's own email. Never prices except what the sponsor page already shows, never per-post numbers.",
+ "star": {
+  "name": "MacPaw",
+  "icon": "/work-with-me/icons/macpaw.jpg",
+  "big": "Booked twice in 4 weeks",
+  "line": "The makers of CleanMyMac and Setapp ran a $2,000 campaign for their AI assistant Eney in October: a full review and a dedicated newsletter issue. 4 weeks later they booked CleanMyMac into the Black Friday deals post.",
+  "quote": "The article looks great.",
+  "who": "Maksym, MacPaw",
+  "cover": "1*7Su5oPFzbtS5yW4LaW8MLw.png",
+  "link": "https://medium.com/p/140d12ff3ad1",
+  "linkText": "Read the Eney review"
+ },
+ "names": [
   {
-   "name": "MacPaw",
-   "icon": "/work-with-me/icons/macpaw.jpg",
-   "head": "Booked twice in 6 weeks",
-   "line": "A full campaign for its AI assistant Eney in October, then CleanMyMac in the Black Friday deals post.",
-   "quote": "The article looks great.",
-   "who": "Maksym, MacPaw",
-   "link": "https://medium.com/p/140d12ff3ad1",
-   "linkText": "Read the Eney post",
-   "cover": "1*7Su5oPFzbtS5yW4LaW8MLw.png"
+   "name": "SaneBox",
+   "icon": "/work-with-me/icons/sanebox.jpg",
+   "line": "Also sponsors MacStories and Mac Power Users. Booked a full review."
+  },
+  {
+   "name": "Bartender",
+   "icon": "/work-with-me/icons/bartender.jpg",
+   "line": "The Mac menu bar organizer."
   },
   {
    "name": "Craft",
    "icon": "/work-with-me/icons/craft.jpg",
-   "head": "4 posts, not 1",
-   "line": "Craft booked 3 more posts after its first one went live.",
-   "quote": null
+   "line": "Apple's Mac App of the Year in 2021."
   },
   {
-   "name": "Appit Studio",
-   "icon": "/work-with-me/icons/dockflow.jpg",
-   "icons": [
-    "/work-with-me/icons/extradock.jpg",
-    "/work-with-me/icons/cooldock.jpg"
-   ],
-   "head": "1 app, then 2 more",
-   "line": "DockFlow went first. Its maker came back and booked ExtraDock and CoolDock together.",
-   "link": "https://medium.com/p/2203aa87db11",
-   "linkText": "Read the DockFlow post",
-   "cover": "1*vgdAS5Chphyhqk0rJNjwKQ.png"
+   "name": "4K Video Downloader",
+   "icon": "/work-with-me/icons/4k-video-downloader.jpg",
+   "line": "Booked a dedicated how-to article."
+  },
+  {
+   "name": "Bike",
+   "icon": "/work-with-me/icons/bike.jpg",
+   "line": "Hog Bay Software, maker of the outliner Bike."
+  },
+  {
+   "name": "Excire Foto",
+   "icon": "/work-with-me/icons/excire-foto.jpg",
+   "line": "AI photo search for Mac."
   }
- ],
- "fast": {
-  "name": "Screen Charm",
-  "icon": "/work-with-me/icons/screen-charm.jpg",
-  "line": "Screen Charm saw its first 2 sales within 2 days of its review going live."
- },
- "chose": {
-  "name": "SaneBox",
-  "icon": "/work-with-me/icons/sanebox.jpg",
-  "line": "SaneBox, which also sponsors MacStories and Mac Power Users, booked a full review here in November."
- },
- "example": {
-  "id": "1b9f829052f9",
-  "title": "6 Mac Apps I’d Actually Pay for This Black Friday",
-  "img": "1*ibBNwxij3znZtqnHiBEcyw.png",
-  "url": "https://medium.com/p/1b9f829052f9"
- }
+ ]
 }

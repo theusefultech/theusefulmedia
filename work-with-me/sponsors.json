@@ -1,0 +1,550 @@
+{
+ "note": "Every app that paid for a spot. The /work-with-me/ Dock, its categories, the sponsor count and the media kit are built from this file by scripts/sync_sponsors.py (GitHub workflow sponsors.yml). Add a row when a sponsor pays: n, d (2 to 4 words), slug (The Useful Apps slug, the icon is fetched from it), cats, paid (YYYY-MM-DD), via (PayPal, UPI).",
+ "countFrom": "2026-09-01",
+ "cats": [
+  "AI tools",
+  "Mac utilities",
+  "Notes and writing",
+  "Dictation and audio",
+  "Photo and video",
+  "Focus, email and life",
+  "Games"
+ ],
+ "sponsors": [
+  {
+   "n": "MacPaw",
+   "d": "Mac AI assistant Eney",
+   "i": "/work-with-me/icons/macpaw.jpg",
+   "cats": [
+    "AI tools"
+   ],
+   "paid": "2026-10-13"
+  },
+  {
+   "n": "Craft",
+   "d": "Docs and notes",
+   "i": "/work-with-me/icons/craft.jpg",
+   "cats": [
+    "Notes and writing"
+   ],
+   "paid": "before 2026-09"
+  },
+  {
+   "n": "FaceApp",
+   "d": "AI photo editor",
+   "i": "/work-with-me/icons/faceapp.jpg",
+   "cats": [
+    "AI tools",
+    "Photo and video"
+   ],
+   "paid": "before 2026-09"
+  },
+  {
+   "n": "CleanShot X",
+   "d": "Mac screenshots",
+   "i": "/work-with-me/icons/cleanshot-x.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "before 2026-09"
+  },
+  {
+   "n": "Bartender",
+   "d": "Menu bar organizer",
+   "i": "/work-with-me/icons/bartender.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "2026-11-18",
+   "slug": "bartender"
+  },
+  {
+   "n": "SaneBox",
+   "d": "Email triage",
+   "i": "/work-with-me/icons/sanebox.jpg",
+   "cats": [
+    "Focus, email and life"
+   ],
+   "paid": "2026-11-06",
+   "slug": "sanebox"
+  },
+  {
+   "n": "Happy Scribe",
+   "d": "AI transcription",
+   "i": "/work-with-me/icons/happy-scribe.jpg",
+   "cats": [
+    "Dictation and audio"
+   ],
+   "paid": "2026-09"
+  },
+  {
+   "n": "UPDF",
+   "d": "PDF editor",
+   "i": "/work-with-me/icons/updf.jpg",
+   "cats": [
+    "Notes and writing"
+   ],
+   "paid": "before 2026-09"
+  },
+  {
+   "n": "Gentler Streak",
+   "d": "Apple Watch fitness",
+   "i": "/work-with-me/icons/gentler-streak.jpg",
+   "cats": [
+    "Focus, email and life"
+   ],
+   "paid": "before 2026-09"
+  },
+  {
+   "n": "Agenda",
+   "d": "Date-based notes",
+   "i": "/work-with-me/icons/agenda.jpg",
+   "cats": [
+    "Notes and writing"
+   ],
+   "paid": "before 2026-09"
+  },
+  {
+   "n": "Hookmark",
+   "d": "Mac linking",
+   "i": "/work-with-me/icons/hookmark.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "before 2026-09"
+  },
+  {
+   "n": "Fello AI",
+   "d": "AI chat for Mac",
+   "i": "/work-with-me/icons/fello-ai.jpg",
+   "cats": [
+    "AI tools"
+   ],
+   "paid": "before 2026-09"
+  },
+  {
+   "n": "MyClaw",
+   "d": "AI agent",
+   "i": "/work-with-me/icons/myclaw.jpg",
+   "cats": [
+    "AI tools"
+   ],
+   "paid": "before 2026-09"
+  },
+  {
+   "n": "Brewer X",
+   "d": "Homebrew for Mac",
+   "i": "/work-with-me/icons/brewer-x.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "before 2026-09"
+  },
+  {
+   "n": "Screen Charm",
+   "d": "Screen recorder",
+   "i": "/work-with-me/icons/screen-charm.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "before 2026-09"
+  },
+  {
+   "n": "Antinote",
+   "d": "Notes for Mac",
+   "i": "/work-with-me/icons/antinote.jpg",
+   "cats": [
+    "Notes and writing"
+   ],
+   "paid": "2026-09-21"
+  },
+  {
+   "n": "rubarb.bar",
+   "d": "Smart brightness",
+   "i": "/work-with-me/icons/rubarb-bar.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "2026-09-02"
+  },
+  {
+   "n": "AnswerThis",
+   "d": "AI research",
+   "i": "/work-with-me/icons/answerthis.jpg",
+   "cats": [
+    "AI tools"
+   ],
+   "paid": "2026-09-18"
+  },
+  {
+   "n": "Brite",
+   "d": "Daily planner",
+   "i": "/work-with-me/icons/brite.jpg",
+   "cats": [
+    "Focus, email and life"
+   ],
+   "paid": "before 2026-09"
+  },
+  {
+   "n": "Pencilin",
+   "d": "Handwriting app",
+   "i": "/work-with-me/icons/pencilin.jpg",
+   "cats": [
+    "Notes and writing"
+   ],
+   "paid": "before 2026-09"
+  },
+  {
+   "n": "Aide AI",
+   "d": "AI assistant",
+   "i": "/work-with-me/icons/aide-ai.jpg",
+   "cats": [
+    "AI tools"
+   ],
+   "paid": "before 2026-09"
+  },
+  {
+   "n": "LibreCam",
+   "d": "RAW camera",
+   "i": "/work-with-me/icons/librecam.jpg",
+   "cats": [
+    "Photo and video"
+   ],
+   "paid": "2026-10-09"
+  },
+  {
+   "n": "Lampa",
+   "d": "Film camera",
+   "i": "/work-with-me/icons/lampa.jpg",
+   "cats": [
+    "Photo and video"
+   ],
+   "paid": "2026-10-13"
+  },
+  {
+   "n": "OpenIn",
+   "d": "Link and browser picker",
+   "i": "/work-with-me/icons/openin.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "2026-10-21"
+  },
+  {
+   "n": "Paku",
+   "d": "Air quality",
+   "i": "/work-with-me/icons/paku.jpg",
+   "cats": [
+    "Focus, email and life"
+   ],
+   "paid": "2026-10-22"
+  },
+  {
+   "n": "Whisper Notes",
+   "d": "Offline transcription",
+   "i": "/work-with-me/icons/whisper-notes.jpg",
+   "cats": [
+    "Dictation and audio"
+   ],
+   "paid": "2026-10-21"
+  },
+  {
+   "n": "PastePal",
+   "d": "Clipboard manager",
+   "i": "/work-with-me/icons/pastepal.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "2026-10-27"
+  },
+  {
+   "n": "Pennies",
+   "d": "Budgeting",
+   "i": "/work-with-me/icons/pennies.jpg",
+   "cats": [
+    "Focus, email and life"
+   ],
+   "paid": "2026-10-27"
+  },
+  {
+   "n": "uBar",
+   "d": "Dock replacement",
+   "i": "/work-with-me/icons/ubar.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "2026-10-27"
+  },
+  {
+   "n": "DockFlow",
+   "d": "Dock setups",
+   "i": "/work-with-me/icons/dockflow.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "2026-10-24"
+  },
+  {
+   "n": "Secrets",
+   "d": "Passwords for Mac",
+   "i": "/work-with-me/icons/secrets.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "2026-10-26"
+  },
+  {
+   "n": "Itsyhome",
+   "d": "Apple Home menu bar",
+   "i": "/work-with-me/icons/itsyhome.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "2026-10-28"
+  },
+  {
+   "n": "Vinaa",
+   "d": "AI chat for Mac",
+   "i": "/work-with-me/icons/vinaa.jpg",
+   "cats": [
+    "AI tools"
+   ],
+   "paid": "2026-11-07",
+   "slug": "vinaa"
+  },
+  {
+   "n": "Excire Foto",
+   "d": "AI photo search",
+   "i": "/work-with-me/icons/excire-foto.jpg",
+   "cats": [
+    "Photo and video"
+   ],
+   "paid": "2026-11-10",
+   "slug": "excire-foto"
+  },
+  {
+   "n": "App Cleaner",
+   "d": "Mac uninstaller",
+   "i": "/work-with-me/icons/app-cleaner-uninstaller.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "2026-11-05",
+   "slug": "app-cleaner-uninstaller"
+  },
+  {
+   "n": "Bike",
+   "d": "Outliner for Mac",
+   "i": "/work-with-me/icons/bike.jpg",
+   "cats": [
+    "Notes and writing"
+   ],
+   "paid": "2026-11-10",
+   "slug": "bike"
+  },
+  {
+   "n": "Mic Drop",
+   "d": "One-key mute",
+   "i": "/work-with-me/icons/mic-drop.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "2026-11-05",
+   "slug": "mic-drop"
+  },
+  {
+   "n": "Meeting.ai",
+   "d": "AI meeting notes",
+   "i": "/work-with-me/icons/meeting-ai.jpg",
+   "cats": [
+    "AI tools",
+    "Dictation and audio"
+   ],
+   "paid": "2026-11-26",
+   "slug": "meeting-ai"
+  },
+  {
+   "n": "Sortio",
+   "d": "AI file organizer",
+   "i": "/work-with-me/icons/sortio.jpg",
+   "cats": [
+    "AI tools"
+   ],
+   "paid": "2026-10-30",
+   "slug": "sortio"
+  },
+  {
+   "n": "Flow",
+   "d": "Focus timer",
+   "i": "/work-with-me/icons/flow.jpg",
+   "cats": [
+    "Focus, email and life"
+   ],
+   "paid": "2026-11-04",
+   "slug": "flow"
+  },
+  {
+   "n": "Stellar File Eraser",
+   "d": "Secure file eraser",
+   "i": "/work-with-me/icons/stellar-file-eraser.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "2026-10-23",
+   "slug": "stellar-file-eraser"
+  },
+  {
+   "n": "A Better Finder Rename",
+   "d": "Batch renamer",
+   "i": "/work-with-me/icons/a-better-finder-rename.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "2026-10-30",
+   "slug": "a-better-finder-rename"
+  },
+  {
+   "n": "Transcrybe",
+   "d": "Live subtitles",
+   "i": "/work-with-me/icons/transcrybe.jpg",
+   "cats": [
+    "Dictation and audio"
+   ],
+   "paid": "2026-11-17",
+   "slug": "transcrybe"
+  },
+  {
+   "n": "MenubarX",
+   "d": "Menu bar browser",
+   "i": "/work-with-me/icons/menubarx.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "2026-11-14",
+   "slug": "menubarx"
+  },
+  {
+   "n": "SumClip",
+   "d": "Clipboard that adds up",
+   "i": "/work-with-me/icons/sumclip.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "2026-11-10",
+   "slug": "sumclip"
+  },
+  {
+   "n": "ActionClip",
+   "d": "Text actions",
+   "i": "/work-with-me/icons/actionclip.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "2026-11-16",
+   "slug": "actionclip",
+   "via": "UPI"
+  },
+  {
+   "n": "Helumi",
+   "d": "Cloud drive in Finder",
+   "i": "/work-with-me/icons/helumi.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "2026-11-05",
+   "slug": "helumi",
+   "via": "UPI"
+  },
+  {
+   "n": "ExtraDock",
+   "d": "Dock on any screen",
+   "i": "/work-with-me/icons/extradock.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "2026-11-17",
+   "slug": "extradock"
+  },
+  {
+   "n": "CoolDock",
+   "d": "Widget Dock",
+   "i": "/work-with-me/icons/cooldock.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "2026-11-17",
+   "slug": "cooldock"
+  },
+  {
+   "n": "RainDrop",
+   "d": "Local rain tracker",
+   "i": "/work-with-me/icons/raindrop.jpg",
+   "cats": [
+    "Focus, email and life"
+   ],
+   "paid": "2026-12-01",
+   "slug": "raindrop"
+  },
+  {
+   "n": "SupaSidebar",
+   "d": "Safari sidebar",
+   "i": "/work-with-me/icons/supasidebar.jpg",
+   "cats": [
+    "Mac utilities"
+   ],
+   "paid": "2026-10-29",
+   "slug": "supasidebar",
+   "via": "UPI"
+  },
+  {
+   "n": "Nitro Photo",
+   "d": "Photo editor",
+   "i": "/work-with-me/icons/nitro-photo.jpg",
+   "cats": [
+    "Photo and video"
+   ],
+   "paid": "2026-11-02",
+   "slug": "nitro-photo"
+  },
+  {
+   "n": "4K Video Downloader",
+   "d": "Video downloader",
+   "i": "/work-with-me/icons/4k-video-downloader.jpg",
+   "cats": [
+    "Photo and video"
+   ],
+   "paid": "2026-12-01"
+  },
+  {
+   "n": "Celtreos",
+   "d": "iPhone strategy game",
+   "i": "/work-with-me/icons/celtreos.jpg",
+   "cats": [
+    "Games"
+   ],
+   "paid": "2026-11-05"
+  }
+ ],
+ "aff": [
+  {
+   "n": "Setapp",
+   "i": "/work-with-me/icons/setapp.jpg"
+  },
+  {
+   "n": "Notion",
+   "i": "/work-with-me/icons/notion.jpg"
+  },
+  {
+   "n": "PDF Expert",
+   "i": "/work-with-me/icons/pdf-expert.jpg"
+  },
+  {
+   "n": "Taskade",
+   "i": "/work-with-me/icons/taskade.jpg"
+  },
+  {
+   "n": "Headway",
+   "i": "/work-with-me/icons/headway.jpg"
+  }
+ ]
+}

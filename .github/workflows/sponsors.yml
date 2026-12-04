@@ -1,0 +1,42 @@
+name: Sync sponsors
+
+# 4 Dec 2026 (Raja: "ensure this page will automatically be updated"). When work-with-me/sponsors.json
+# changes, this fetches any new icon from The Useful Apps, updates the sponsor count, the /work-with-me/
+# Dock and categories, and rebuilds the media kit PDF. Runs only on change, so it costs no daily minutes.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "work-with-me/sponsors.json"
+      - "scripts/sync_sponsors.py"
+      - "scripts/build_media_kit.py"
+      - ".github/workflows/sponsors.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-issues
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow playwright && python -m playwright install --with-deps chromium
+      - run: python3 scripts/sync_sponsors.py
+      - run: python3 scripts/build_media_kit.py
+      - name: Commit changes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Sync sponsors: Dock, count and media kit"
+            git pull --rebase
+            git push
+          fi

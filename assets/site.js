@@ -263,7 +263,8 @@
   }
 
   // ---------- Cursor companion ----------
-  if (fine && !reduce) {
+  // Off since 4 Dec 2026: Raja found the dot that follows the cursor annoying. Keep it off.
+  if (false && fine && !reduce) {
     var cur = doc.createElement("div");
     cur.className = "cursor is-hidden";
     cur.setAttribute("aria-hidden", "true");

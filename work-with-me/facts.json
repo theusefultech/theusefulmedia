@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-04",
   "followers": "78,753",
   "views": "3.40M",
   "posts": "483",
   "readRatio": "50.2%",
-  "newsletterSubs": "1,475",
+  "newsletterSubs": "1,481",
   "openRate": "55%",
   "clickRate": "2%",
   "sponsors": "29",
@@ -71,9 +71,9 @@
   "factsCheckedAt": "2026-11-13",
   "sponsorsSince": "September 2026",
   "reads": "1.7M",
-  "siteVisitors": "3,282",
-  "siteVisitorsLabel": "site visitors since 5 Nov",
-  "appClicks": "338",
+  "siteVisitors": "3,533",
+  "siteVisitorsLabel": "site visitors in the last 30 days",
+  "appClicks": "360",
   "appClicksLabel": "clicks sent to apps since 20 Nov",
-  "appsListed": "625"
+  "appsListed": "646"
 }

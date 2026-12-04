@@ -589,10 +589,10 @@ p { margin: 0; }
 .bill-in a { color: var(--purple-strong); }
 .inbox-list .ava svg, .reader .ava svg { color: #fff; }
 @media (prefers-reduced-motion: reduce) { .cal.nudge { animation: none; } }
-.hrow-nav button { width: 40px; height: 40px; }
+body .hrow-nav button { width: 40px; height: 40px; }
 .copy-row .icon-btn { width: 40px; height: 40px; }
 .cats .cat { min-height: 40px; }
-.row.you .get { min-height: 32px; }
+body .row.you .get { min-height: 40px; display: inline-flex; align-items: center; }
 .cat-note:empty { display: none; }
 </style>
 <style>
@@ -763,8 +763,8 @@ p { margin: 0; }
       </article>
       <article class="result card">
         <div class="ill" aria-hidden="true" data-visual><div class="repeat" id="salesStack"></div></div>
-        <b>Sales on day 1</b>
-        <p>Screen Charm and Brewer X both made sales within 24 hours of their posts going live.</p>
+        <b>Sales in 2 days</b>
+        <p>Screen Charm saw its first 2 sales within 2 days of its review going live.</p>
         <small>Fast results</small>
       </article>
     </div>
@@ -873,11 +873,10 @@ p { margin: 0; }
       <details><summary>How many views does a sponsored roundup get?</summary><p>Every post is different. The Useful Tech has <span data-fact="followers">78,753</span> followers, <span data-fact="views">3.40M</span> views and a <span data-fact="readRatio">50.2%</span> read ratio, and my biggest app roundup has <span data-fact="topPostViews">156K</span> views. Posts stay up for good, so Google keeps sending readers long after launch. All of it is public on <a href="https://mymedium.info/@theusefultech/">my stats page</a>.</p></details>
       <details><summary>How do I see clicks and sales?</summary><p>Medium doesn't show writers clicks on outbound links, so every sponsor gets their own tracked link. Send me a UTM or App Store campaign link and every click, install and sale shows up in your own analytics.</p></details>
       <details><summary>Is the post free to read?</summary><p>Sponsored posts are member-only, like the rest of the blog, so Medium keeps recommending them to its paying readers. If you want yours free for everyone, say so when you book and it will be.</p></details>
-      <details class="faq-more"><summary>9 more questions</summary><div class="faq-in">
+      <details class="faq-more"><summary>8 more questions</summary><div class="faq-in">
       <details><summary>Where are your readers, and what do they read on?</summary><p><span data-fact="usShare">53%</span> are in the United States, followed by the UK, Australia, India and Canada. <span data-fact="appleShare">89%</span> read on a Mac or iPhone.</p></details>
       <details><summary>Can I see stats for individual posts?</summary><p>Per-post numbers stay private for every sponsor, the same way yours will. You get my public stats page, live sample posts, and your own tracked link, which shows every click and sale the post sends you.</p></details>
       <details><summary>What's included, and can I add extras?</summary><p>Every spot includes your own section, your link and a listing on The Useful Apps, and you approve the draft. The #1 spot and the review also include a newsletter feature. Every placement is fixed as listed. Guarantees, content plans and multi-post deals come as a campaign package, so ask for one if you want more.</p></details>
-      <details><summary>Is the post marked as sponsored?</summary><p>Yes. Every sponsored post says so at the top, as Medium requires, and the newsletter feature is marked too. Readers trust the picks because the label is honest.</p></details>
       <details><summary>Does the post stay up?</summary><p>For good. Sponsored posts never come down, and your link keeps working in every one.</p></details>
       <details><summary>What do you need from me?</summary><p>A license or a TestFlight invite, your link, and anything I must get right. I install your app and use it before I write a word.</p></details>
       <details><summary>How fast can it go live?</summary><p>You get the draft within 5 days of payment and your license. Once you approve it, it goes live on the next open day or a day you pick.</p></details>
@@ -930,7 +929,7 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
   document.getElementById('r3').src = byName('Hookmark').i;
   var c = byName('Craft');
   document.getElementById('craftStack').innerHTML = img(byName('MacPaw')) + '<img width="240" height="240" src="/work-with-me/icons/cleanmymac.webp" alt="CleanMyMac">';
-  document.getElementById('salesStack').innerHTML = img(byName('Screen Charm')) + img(byName('Brewer X'));
+  document.getElementById('salesStack').innerHTML = img(byName('Screen Charm'));
 
   /* Crowd of followers: 108 dots, ~4 lit */
   var crowd = document.getElementById('crowd'), dots = '';

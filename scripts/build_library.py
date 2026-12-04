@@ -501,8 +501,10 @@ def first_text(content, n=200):
 
 
 def page_title(title):
+    # 4 Dec 2026 (site audit): never cut a title with "...", and always start with a capital letter
+    title = title[:1].upper() + title[1:] if title else title
     full = f"{title} | The Useful Tech"
-    return full if len(full) <= 60 else cap(title, 60)
+    return full if len(full) <= 60 else title
 
 
 def page_desc(issue, content):

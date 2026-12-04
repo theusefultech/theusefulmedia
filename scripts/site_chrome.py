@@ -22,7 +22,7 @@ def apply(html, nav, foot, current="/tech/"):
     if 'aria-label="Main"' in html:
         html = NAV_RE.sub(lambda m: navc, html, count=1)
     else:
-        html = html.replace('<a class="is-head-link" href="/tech/library/">Library</a>\n', "", 1)
+        html = html.replace('<a class="is-head-link" href="/tech/library/">Past issues</a>\n', "", 1)
         html = re.sub(r'(<div class="header-end">\s*)', lambda m: m.group(1) + navc + "\n      ", html, count=1)
     html = re.sub(r'<footer class="nl-footer">.*?</footer>', lambda m: foot, html, count=1, flags=re.S)
     html = FOOT_RE.sub(lambda m: foot, html, count=1)

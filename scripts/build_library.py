@@ -355,7 +355,7 @@ HEAD = """<!doctype html>
   <div class="wrap">
     <a class="brand" href="/tech/" aria-label="The Useful Tech newsletter"><img class="mark" src="/logo.svg" alt="" width="28" height="28" style="width:28px;height:28px;border-radius:7px"><span class="brand-name">The Useful Tech</span></a>
     <div class="header-end">
-      <a class="is-head-link" href="/tech/library/">Library</a>
+      <a class="is-head-link" href="/tech/library/">Past issues</a>
       <a class="is-head-cta" href="/tech/#join" data-subscribe data-source="issue">Subscribe<span class="cta-x"> free</span></a>
       <button class="theme-toggle" type="button" data-mode="system" aria-label="Colour theme: match your device" data-cursor="Theme">
         <svg class="t-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="half" d="M12 4a8 8 0 0 1 0 16z"/></svg>
@@ -372,7 +372,7 @@ FOOT = """</main>
 <footer class="nl-footer">
   <div class="wrap">
     <span>&copy; {year} The Useful Media Co. Chennai, India.</span>
-    <nav aria-label="Footer"><a href="/tech/">Subscribe</a><a href="/tech/library/">Library</a><a href="/">theusefulmedia.com</a></nav>
+    <nav aria-label="Footer"><a href="/tech/">Subscribe</a><a href="/tech/library/">Past issues</a><a href="/">theusefulmedia.com</a></nav>
   </div>
 </footer>
 <div class="progress" aria-hidden="true"></div>
@@ -435,7 +435,7 @@ def card(issue, featured=False):
 
 def build_archive(issues):
     count = len(issues)
-    head = HEAD.format(title=f"{count} Apple and AI fixes you can use today | The Useful Tech library", desc=f"Every issue of The Useful Tech in one library: {count} hidden iPhone, Mac and AI features, with a new one every Monday, Wednesday and Friday.",
+    head = HEAD.format(title=f"{count} Apple and AI fixes you can use today | The Useful Tech past issues", desc=f"Every issue of The Useful Tech in one library: {count} hidden iPhone, Mac and AI features, with a new one every Monday, Wednesday and Friday.",
                        canonical=f"{SITE}/tech/library/", ogtype="website", image=f"{SITE}/tech/og.png", extra_head="", bodyclass="library")
     featured = card(issues[0], True) if issues else ""
     cards = "\n".join(card(i) for i in issues[1:])
@@ -465,13 +465,13 @@ def build_archive(issues):
       <button class="ar-tab" type="button" data-filter="dive" role="tab" aria-selected="false">Deep Dive <span>{counts['dive']}</span></button>
       <button class="ar-tab" type="button" data-filter="five" role="tab" aria-selected="false">Useful Five <span>{counts['five']}</span></button>
     </div>
-    <label class="ar-search"><span class="visually-hidden">Search the library</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" placeholder="Search the library" data-search-input></label>
+    <label class="ar-search"><span class="visually-hidden">Search past issues</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" placeholder="Search past issues" data-search-input></label>
   </div>
   <div class="ar-grid" data-grid>
 {cards}
   </div>
   <p class="ar-more"><button class="ar-more-b" type="button" data-more hidden>Show all {count} issues</button></p>
-  <p class="ar-empty" data-empty hidden>Nothing in the library matches that search.</p>
+  <p class="ar-empty" data-empty hidden>No past issue matches that search.</p>
 </section>
 <script src="/tech/library/library.js" defer></script>
 """
@@ -603,17 +603,17 @@ def build_issue(issue, content, prev_i, next_i):
   </div>
 </section>
 
-<nav class="wrap is-nav" aria-label="More from the library">
+<nav class="wrap is-nav" aria-label="More past issues">
   {''.join(nav)}
-  <a class="is-all" href="/tech/library/">Browse the library</a>
+  <a class="is-all" href="/tech/library/">All past issues</a>
 </nav>
 """
     return head + body + FOOT.format(year=datetime.now().year)
 
 
-FORWARD = """<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved to the library</title>
+FORWARD = """<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved to past issues</title>
 <link rel="canonical" href="{url}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={url}">
-<script>location.replace("{url}")</script></head><body><p><a href="{url}">Continue to the library</a></p></body></html>"""
+<script>location.replace("{url}")</script></head><body><p><a href="{url}">Continue to past issues</a></p></body></html>"""
 
 
 def write_forwards(issues):

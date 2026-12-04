@@ -43,7 +43,7 @@ def crumbs(path, title):
     items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}]
     for i, p in enumerate(parts):
         url = SITE + "/" + "/".join(parts[: i + 1]) + "/"
-        name = title if i == len(parts) - 1 else label(p)
+        name = title if i == len(parts) - 1 else ("Past issues" if parts[:i + 1] == ["tech", "library"] else label(p))  # 4 Dec 2026, Raja A: "Library" is only The Useful Library
         items.append({"@type": "ListItem", "position": i + 2, "name": name, "item": url})
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}
 

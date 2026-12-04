@@ -57,6 +57,15 @@ ICON = {
 }
 def ic(k): return f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICON[k]}</svg>'
 
+WM = J('stats', 'worldmap.json')
+HITS = [h for h in D.get('hits', []) if h.get('img')]
+def wall_row(hs):
+    imgs = ''.join(f'<a href="https://medium.com/p/{E(h["id"])}" target="_blank" rel="noopener" tabindex="-1"><img src="{E(cover(h["img"], 240, 135))}" alt="" width="240" height="135" loading="lazy"></a>' for h in hs)
+    return f'<div class="mq"><div class="mq-t">{imgs}{imgs}</div></div>'  # the row is doubled so the loop has no seam
+wall = wall_row(HITS[0::2]) + wall_row(HITS[1::2])
+odo = f'<span class="odo" data-val="{imp_m}M" aria-label="{imp_m} million">{imp_m}M</span>'
+world = (f'<svg class="world" viewBox="0 0 {WM["w"]} {WM["h"]}" aria-hidden="true"><path class="wg" d="{WM["g"]}"/><path class="wh" d="{WM["h"]}"/></svg>')
+
 # Where 1 sponsored post shows up.
 nodes = [
     ('feed', 'Medium feeds and search', f"{n(per_r)}", f"times Medium shows each post, averaged over all {A.get('posts12m', 30)} posts from the last 12 months"),
@@ -68,6 +77,32 @@ nodes = [
 reach = ''.join(
     f'<li class="rm-n" style="--d:{i}">{ic(k)}<div><span class="rm-where">{E(w)}</span>'
     f'<b>{E(big)}</b><span class="rm-what">{E(what)}.</span></div></li>' for i, (k, w, big, what) in enumerate(nodes))
+
+
+def frame(kind, src, alt, w, h, extra='', label='medium.com/@theusefultech'):
+    img = f'<img src="{src}" alt="{E(alt)}" width="{w}" height="{h}" loading="lazy">'
+    if kind == 'phone':
+        return f'<div class="ph-f"><span class="ph-n" aria-hidden="true"></span><div class="ph-s">{img}</div>{extra}</div>'
+    return f'<div class="br-f"><div class="br-b" aria-hidden="true"><i></i><i></i><i></i><span>{E(label)}</span></div><div class="br-s">{img}</div>{extra}</div>'
+stations = [
+    ('feed', 'Medium feeds and search', cu(per_r, n(per_r)), f"times Medium shows each post, averaged over all {A.get('posts12m', 170)} posts from the last 12 months.",
+     frame('browser', '/stats/img/medium-post.webp', 'A sponsored roundup on The Useful Tech, live on Medium', 720, 660,
+           f'<span class="tick" aria-hidden="true">{ic("eye")}<b class="cu" data-to="{per_r}" data-dec="0" data-suf="">{n(per_r)}</b> impressions</span>')),
+    ('mail', 'Inboxes', cu(subs, n(subs)), "readers get every new post by email the day it goes live. That’s Medium’s own dashboard, screenshot this week.",
+     frame('browser', '/stats/img/medium-audience.webp', 'Medium stats dashboard: email subscribers through 2026, now 7,913', 724, 152,
+           '<svg class="ring" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M52 4C24 2 4 12 5 30s25 27 50 26 41-12 40-28S70 3 40 7" pathLength="1"/></svg><span class="tick">' + ic('mail') + f'<b class="cu" data-to="{subs}" data-dec="0" data-suf="">{n(subs)}</b> email subscribers</span>', 'medium.com/me/audience')),
+    ('news', 'My newsletters', f'<b>{E(nl)}</b>', f"subscribers. Sponsors get a feature in the issue, like this Black Friday one.",
+     frame('phone', '/stats/img/newsletter-issue.webp', 'A sponsored app feature in The Useful Tech newsletter', 600, 1191,
+           f'<div class="race" aria-label="Open rate {E(F["openRate"])} against a {E(BM["v"])} average"><span><b>Us</b><i style="--w:{pct(F["openRate"])}%"></i><em>{E(F["openRate"])}</em></span><span><b>Avg</b><i class="o" style="--w:{pct(BM["v"])}%"></i><em>{E(BM["v"])}</em></span><small>Open rate vs Beehiiv’s 2025 average</small></div>')),
+    ('apps', 'The Useful Apps', cu(AP['clicks'], n(AP['clicks'])), f"clicks out to app stores and developer sites in its first month, from {n(AP['views'])} page views. Your app gets a page like this one.",
+     frame('phone', '/stats/img/useful-apps-listing.webp', 'An app listing on The Useful Apps', 600, 1191,
+           f'<span class="tick t2" aria-hidden="true">{ic("link")}<b class="cu" data-to="{AP["clicks"]}" data-dec="0" data-suf="">{AP["clicks"]}</b> clicks out</span>')),
+    ('google', 'Long after launch', cu(A['over10k'], n(A['over10k'])), "posts past 10,000 views. This one went up in April 2025 and readers still clap, comment and highlight it.",
+     frame('browser', '/stats/img/medium-old-post.webp', 'An older post on The Useful Tech, still live on Medium', 750, 660,
+           '<svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="60" y="56" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif">STILL</text><text x="60" y="77" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif">LIVE</text></svg>')),
+]
+track = ''.join(f'<li class="stn" style="--d:{i}"><div class="stn-t">{ic(k)}<span class="rm-where">{E(w)}</span>{big}<p>{E(t)}</p></div><div class="stn-v">{v}</div></li>'
+                for i, (k, w, big, t, v) in enumerate(stations))
 
 ST = P['star']
 star = (f'<div class="star"><a class="star-cv lift" href="{E(ST["link"])}" target="_blank" rel="noopener"><img src="{E(cover(ST["cover"], 860, 484))}" alt="Cover of the sponsored Eney review" width="860" height="484" loading="lazy"></a>'
@@ -309,6 +344,88 @@ CSS = """
 .js .au-bar i { width: 0; transition: width 1s var(--ease); }
 .js .au.in .au-bar i { width: var(--w); }
 .au li > span:last-child { color: var(--graphite); font-size: .95rem; }
+
+/* cover wall */
+.numsec { overflow: hidden; }
+.wall { display: grid; gap: 12px; margin: 1.8rem 0 2.6rem; }
+.mq { overflow: hidden; }
+.mq-t { display: flex; gap: 12px; width: max-content; animation: mq 140s linear infinite; }
+.mq + .mq .mq-t { animation-direction: reverse; animation-duration: 160s; }
+.wall:hover .mq-t { animation-play-state: paused; }
+.mq img { width: 200px; height: 112px; object-fit: cover; border-radius: 12px; display: block; background: var(--rule); transition: transform .3s var(--ease); }
+@media (min-width: 900px) { .mq img { width: 240px; height: 135px; } }
+.mq a:hover img { transform: scale(1.06) rotate(-1deg); }
+@keyframes mq { to { transform: translateX(-50%); } }
+.duo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+@media (min-width: 900px) { .duo { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); } }
+.duo-c { background: var(--bg); border-radius: 24px; padding: clamp(1.3rem, 3vw, 2rem); position: relative; overflow: hidden; }
+.duo-big { font-size: clamp(4rem, 13vw, 7.5rem); font-weight: 700; letter-spacing: -0.05em; line-height: .95; margin: 0; color: var(--purple-strong); font-variant-numeric: tabular-nums; }
+.duo-big.sm { font-size: clamp(2.6rem, 7vw, 4rem); color: var(--text); margin-top: .4rem; }
+.duo-l { margin: .7rem 0 0; font-size: 1.05rem; color: var(--graphite); }
+.duo-l b { color: var(--text); }
+.odo { display: inline-flex; overflow: hidden; height: 1em; line-height: 1; }
+.odo .dg { display: inline-block; height: 1em; overflow: hidden; }
+.odo .dg span { display: flex; flex-direction: column; transition: transform 1.6s var(--ease); }
+.odo .dg span b { display: block; height: 1em; font-weight: 700; }
+.world { width: 100%; height: auto; display: block; margin: -.4rem 0 .2rem; }
+.wg { stroke: var(--rule); stroke-width: 4.4; stroke-linecap: round; fill: none; }
+.wh { stroke: var(--purple-strong); stroke-width: 4.4; stroke-linecap: round; fill: none; transition: opacity 1.4s var(--ease) .3s; }
+.js .map:not(.in) .wh { opacity: 0; } /* slop-ok: the reader countries light up, a map state, not a fade-in */
+/* track */
+.trk { position: relative; margin-top: 2.4rem; --p: 0; }
+.trk-line { position: absolute; left: 21px; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--rule); }
+.trk-line i { position: absolute; inset: 0 0 auto 0; height: calc(var(--p) * 100%); background: var(--purple-strong); border-radius: 2px; }
+.token { position: absolute; left: -4px; top: calc(var(--p) * (100% - 52px)); z-index: 3; width: 52px; height: 52px; border-radius: 16px; background: var(--purple-strong); color: #fff; font-weight: 700; font-size: .68rem; line-height: 1.05; display: grid; place-items: center; text-align: center; box-shadow: 0 4px 14px rgb(0 0 0 / .18); transform: rotate(-6deg); }
+.stns { list-style: none; margin: 0; padding: 0 0 0 68px; display: grid; gap: clamp(3.5rem, 9vw, 6.5rem); }
+.stn { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; align-items: center; }
+.stn-t > svg { width: 44px; height: 44px; padding: 10px; border-radius: 14px; background: var(--soft); fill: none; stroke: var(--purple-strong); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; margin-bottom: .7rem; }
+.stn-t .rm-where { display: block; color: var(--graphite); }
+.stn-t > b { display: block; font-size: clamp(2.6rem, 6vw, 4rem); letter-spacing: -0.04em; line-height: 1; margin: .2rem 0 .5rem; font-variant-numeric: tabular-nums; }
+.stn-t p { margin: 0; color: var(--graphite); font-size: 1.05rem; max-width: 34ch; }
+.stn-v { position: relative; display: flex; justify-content: center; }
+@media (min-width: 960px) {
+  .trk-line { left: 50%; margin-left: -1.5px; }
+  .token { left: 50%; margin-left: -26px; }
+  .stns { padding: 0; }
+  .stn { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 7rem; }
+  .stn:nth-child(even) .stn-t { order: 2; }
+  .stn:nth-child(odd) .stn-t { text-align: right; justify-self: end; }
+  .stn:nth-child(odd) .stn-t > svg { margin-left: auto; }
+}
+.br-f { position: relative; width: 100%; max-width: 520px; background: var(--bg); border-radius: 16px; box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 8px 24px rgb(0 0 0 / .1); }
+.br-b { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-bottom: 2px solid var(--rule); }
+.br-b i { width: 10px; height: 10px; border-radius: 50%; background: var(--rule); }
+.br-b span { margin-left: 10px; font-size: .75rem; color: var(--graphite); }
+.br-s img { display: block; width: 100%; height: auto; border-radius: 0 0 16px 16px; }
+.ph-f { position: relative; width: min(280px, 82%); background: #111; border-radius: 44px; padding: 10px; box-shadow: 0 8px 28px rgb(0 0 0 / .18); }
+.ph-n { position: absolute; z-index: 2; top: 20px; left: 50%; width: 76px; height: 22px; margin-left: -38px; border-radius: 12px; background: #111; }
+.ph-s { border-radius: 34px; overflow: hidden; aspect-ratio: 9 / 17; }
+.ph-s img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.tick { position: absolute; right: -8px; bottom: -18px; display: flex; gap: .5rem; align-items: center; background: var(--text); color: var(--bg); padding: .6rem .9rem; border-radius: 14px; font-size: .9rem; box-shadow: 0 6px 16px rgb(0 0 0 / .2); }
+.tick svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+.tick b { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.tick.t2 { right: auto; left: -10px; bottom: 12%; }
+.ring { position: absolute; left: -1.5%; top: 66%; width: 15%; height: 30%; overflow: visible; }
+.ring path { fill: none; stroke: var(--purple-strong); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s var(--ease) .3s; }
+.js .stn:not(.in) .ring path { stroke-dashoffset: 1; }
+.race { position: absolute; left: -14px; bottom: 10%; width: 230px; background: var(--bg); border-radius: 16px; padding: .8rem .9rem; box-shadow: 0 6px 18px rgb(0 0 0 / .16); display: grid; gap: .45rem; }
+.race span { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) 2.6rem; gap: .5rem; align-items: center; font-size: .85rem; }
+.race i { height: 10px; border-radius: 5px; background: var(--purple-strong); width: var(--w); transition: width 1.2s var(--ease) .2s; }
+.race i.o { background: color-mix(in srgb, var(--text) 30%, var(--bg)); }
+.race em { font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+.race small { color: var(--graphite); font-size: .75rem; }
+.js .stn:not(.in) .race i { width: 0; }
+.stamp { position: absolute; right: -10px; top: 18%; width: 112px; height: 112px; color: var(--purple-strong); transform: rotate(-14deg); transition: transform .5s cubic-bezier(.3,1.6,.5,1) .4s; }
+.js .stn:not(.in) .stamp { transform: rotate(-14deg) scale(0); }
+@media (max-width: 520px) { .stamp { width: 84px; height: 84px; right: -4px; } .race { width: 200px; left: -6px; } }
+/* calculator receipts */
+.rcpt { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 1rem; min-height: 30px; }
+.rcpt svg { width: 20px; height: 26px; animation: rin .35s var(--ease) both; }
+.rcpt svg path { fill: var(--bg); stroke: var(--purple-strong); stroke-width: 1.6; }
+.rcpt svg line { stroke: var(--purple-strong); stroke-width: 1.4; }
+.rcpt .more { font-weight: 700; align-self: center; margin-left: .3rem; }
+@keyframes rin { from { transform: translateY(-8px) scale(.6); } }
+.odds { font-weight: 700; margin: 0 0 1.2rem; }
 /* booking */
 .bk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 1.8rem; align-items: start; }
 @media (min-width: 960px) { .bk { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); } }
@@ -388,7 +505,25 @@ JS = r"""
     els.forEach(function (e) { ob.observe(e); });
   };
   once('.cu', reduce ? null : run);
-  once('.flow'); once('.au'); once('.tally');
+  once('.au'); once('.tally');
+  /* Odometer: each digit of 7.88M rolls into place */
+  function odo(el) {
+    var v = el.dataset.val; el.textContent = '';
+    v.split('').forEach(function (ch, i) {
+      if (!/[0-9]/.test(ch)) { var t = document.createElement('span'); t.textContent = ch; el.appendChild(t); return; }
+      var d = document.createElement('span'); d.className = 'dg'; var col = document.createElement('span');
+      for (var k = 0; k <= 9; k++) { var b = document.createElement('b'); b.textContent = k; col.appendChild(b); }
+      d.appendChild(col); el.appendChild(d);
+      col.style.transitionDelay = (i * 0.12) + 's';
+      requestAnimationFrame(function () { requestAnimationFrame(function () { col.style.transform = 'translateY(-' + ch + 'em)'; }); });
+    });
+  }
+  once('.odo', reduce ? null : odo); once('.map'); once('.stn');
+  /* The "Your app" token follows the reader down the track */
+  var trk = document.querySelector('.trk'), ticking = false;
+  function prog() { ticking = false; if (!trk) return; var r = trk.getBoundingClientRect(), vh = window.innerHeight; var p = Math.max(0, Math.min(1, (vh * 0.55 - r.top) / r.height)); trk.style.setProperty('--p', p.toFixed(4)); }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(prog); } }, { passive: true }); prog();
+
 
   /* Payback calculator */
   var place = 400, price = 29.99, cut = 0.85;
@@ -400,6 +535,12 @@ JS = r"""
     var k = Math.ceil(place / (price * cut));
     pv.textContent = money(price);
     if (out.textContent !== String(k)) { out.textContent = k.toLocaleString('en-US'); if (p) pop(out); }
+    var rc = document.getElementById('c-rc'), odds = document.getElementById('c-odds'), per = +out.dataset.per, show = Math.min(k, 48), h = '';
+    var R = '<svg viewBox="0 0 20 26"><path d="M2 1h16v24l-2.7-2-2.6 2-2.7-2-2.7 2-2.6-2L2 25z"/><line x1="6" y1="8" x2="14" y2="8"/><line x1="6" y1="12" x2="14" y2="12"/><line x1="6" y1="16" x2="11" y2="16"/></svg>';
+    for (var q = 0; q < show; q++) h += R;
+    if (k > show) h += '<span class="more">+' + (k - show).toLocaleString('en-US') + '</span>';
+    rc.innerHTML = h;
+    odds.textContent = 'That\u2019s 1 buyer for every ' + Math.round(per / k).toLocaleString('en-US') + ' people Medium shows the post to.';
     line.textContent = (k === 1 ? 'sale' : 'sales') + ' at ' + money(price) + ' pays for a ' + money(place) + ' spot, after ' + (cut === 0.85 ? "Apple's 15% Small Business Program cut." : 'about 5% in payment fees.');
   }
   segs.forEach(function (b) { b.addEventListener('click', function () {
@@ -567,22 +708,35 @@ page = f"""<!doctype html>
   </div>
 </section>
 
-<section class="sec alt" aria-labelledby="n-h">
+<section class="sec alt numsec" aria-labelledby="n-h">
   <div class="wrap">
-    <h2 id="n-h">The numbers, read from Medium on {upd_txt}</h2>
-    <ul class="nums" data-visual data-proof="measured">
-      <li>{cu(imp_m, f'{imp_m}M', 2, 'M')}<span>times Medium has shown my posts to readers</span></li>
-      <li>{cu(per_r, n(per_r))}<span>impressions per post, every post from the last 12 months</span></li>
-      <li>{cu(A['followers'], n(A['followers']))}<span>Medium followers</span></li>
-      <li>{cu(A['over10k'], n(A['over10k']))}<span>posts past 10,000 views</span></li>
-    </ul>
-    <p class="nums-src">Impressions are Medium’s own count of every time a post appears in someone’s feed, search or email.</p>
+    <h2 id="n-h">{n(len(HITS))} posts past 10,000 views. Here they all are.</h2>
+  </div>
+  <div class="wall" data-visual>{wall}</div>
+  <div class="wrap">
+    <div class="duo" data-proof="measured">
+      <div class="duo-c">
+        <p class="duo-big">{odo}</p>
+        <p class="duo-l">times Medium has shown my posts to readers. Each post gets about <b>{n(per_r)}</b>, the average over every post from the last 12 months.</p>
+        <p class="src">Read from Medium on {upd_txt}.</p>
+      </div>
+      <div class="duo-c map">
+        {world}
+        <p class="duo-big sm">{cu(A['followers'], n(A['followers']))}</p>
+        <p class="duo-l">Medium followers. {F['usShare']} of my readers are in the US, then the UK, Australia, Germany and India.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="sec wrap" aria-labelledby="fl-h">
+<section class="sec wrap trk-s" aria-labelledby="fl-h">
   <h2 id="fl-h">1 booking, 5 places your app shows up</h2>
-  <ol class="flow" data-visual>{reach}</ol>
+  <p>Scroll down and follow your app.</p>
+  <div class="trk">
+    <span class="trk-line" aria-hidden="true"><i></i></span>
+    <span class="token" aria-hidden="true">Your<br>app</span>
+    <ol class="stns">{track}</ol>
+  </div>
 </section>
 
 <section class="sec alt" id="results" aria-labelledby="r-h">
@@ -623,8 +777,10 @@ page = f"""<!doctype html>
       <label class="ck"><input id="c-web" type="checkbox"> I sell it on my own site, not the App Store</label>
     </div>
     <div class="out" aria-live="polite">
-      <p class="out-n" id="c-n">{int(k0)}</p>
+      <p class="out-n" id="c-n" data-per="{per_r}">{int(k0)}</p>
       <p class="out-l" id="c-line">sales at $29.99 pays for a $400 spot, after Apple's 15% Small Business Program cut.</p>
+      <div class="rcpt" id="c-rc" aria-hidden="true"></div>
+      <p class="odds" id="c-odds">That’s 1 buyer for every {round(per_r / int(k0)):,} people Medium shows the post to.</p>
       <a class="btn" href="{BOOK}">Book this spot {ARROW}</a>
     </div>
   </div>

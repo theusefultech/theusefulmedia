@@ -122,6 +122,9 @@ def shape(raw):
             'recentPresentations': round(sum(p['totalStats']['presentations'] for p in recent) / max(1, len(recent))),
         },
         'months': raw['months'],
+        # every post past 10,000 views, for the cover wall on /stats/
+        'hits': [{'id': p['id'], 'img': (p.get('previewImage') or {}).get('id') or '', 'views': p['totalStats']['views']}
+                 for p in sorted(posts, key=lambda p: -p['totalStats']['views']) if p['totalStats']['views'] >= 10000],
         'categories': cats,
         'top': [{'id': p['id'], 'title': p['title'].replace(' — The Useful Tech', ''), 'views': p['totalStats']['views'],
                  'reads': p['totalStats']['reads'], 'claps': p['clapCount'], 'comments': p['postResponses']['count'],

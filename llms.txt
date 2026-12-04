@@ -2,7 +2,7 @@
 
 > The Useful Media Co is a one-person media company in Chennai, India, run by Raja. It publishes The Useful Tech (the #1 Apple blog on Medium, 78,000+ followers, 3.40M views), and The Useful Life (books), makes apps (Wristkeeper for iPhone, Textlore for Mac) and sells digital products including Useful Studio.
 
-Last updated: 2026-11-24
+Last updated: 2026-12-01
 
 ## Useful Studio
 
@@ -25,6 +25,7 @@ Last updated: 2026-11-24
 - [Tinystack](https://theusefulmedia.com/stack/): AI planner for your free time on iPhone and Mac, launching 28 Dec 2026. It builds a brain stack, 2 to 4 offline activities you enjoy that fit the time you have, and runs it while your phone is out of reach. Free stack builder on the page; app is free with Pro at $29.99 a year.
 - [Watch rotation](https://theusefulmedia.com/wristkeeper/watch-rotation/): How to wear every watch you own: 3 rotation rules, a wear log, and Wristkeeper picking from your box each morning.
 - [Watch cost per wear](https://theusefulmedia.com/wristkeeper/cost-per-wear/): Watch cost per wear is what you paid divided by the days you wore it, worked out by hand, in a spreadsheet, or with Wristkeeper.
+- [Watch insurance list](https://theusefulmedia.com/wristkeeper/watch-insurance-list/): What to record for each watch in an insurance list (reference, serial, price paid, value, 4 photos), where to keep it, and Wristkeeper's PDF and CSV export.
 - [The Useful Apps](https://theusefulmedia.com/apps/): Directory of Mac and iPhone apps worth paying for, and where they cost least.
 - [The Useful Apps, every app](https://theusefulmedia.com/apps/llms-full.txt): Every app in the directory with a one-line description, price and devices, plus every best-of guide and its winner.
 - [Best-of guides](https://theusefulmedia.com/apps/best/): 39 guides naming the best Mac and iPhone app for each job, the best free pick and who should choose something else.

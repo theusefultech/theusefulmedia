@@ -9,6 +9,8 @@ on:
   push:
     paths:
       - "scripts/refresh_facts.py"
+      - "stats/data.json"
+      - "stats/proof.json"
       - ".github/workflows/refresh-facts.yml"
 
 permissions:
@@ -27,6 +29,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 scripts/refresh_facts.py
+      - run: python3 stats/build.py --auto  # 4 Dec 2026: rebuild /stats/ with the fresh facts (live only once stats/APPROVED exists, else the preview)
       - run: python3 scripts/home_fresh.py || true
       - run: python3 scripts/deslop.py  # 27 Nov 2026: slop ban, no semicolons or filler in built pages
       - name: Commit changes

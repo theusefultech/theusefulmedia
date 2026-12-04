@@ -159,7 +159,7 @@ def main():
     if bad:
         print('NOT SAVED:', bad, file=sys.stderr); sys.exit(3)
     json.dump(new, open(OUT, 'w'), ensure_ascii=False, indent=1)
-    subprocess.run([sys.executable, os.path.join(ROOT, 'stats', 'build.py')], check=True)
+    subprocess.run([sys.executable, os.path.join(ROOT, 'stats', 'build.py'), '--auto'], check=True)
     print('ok', new['account'])
 
 

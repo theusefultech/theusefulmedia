@@ -20,6 +20,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 J = lambda *p: json.load(open(os.path.join(ROOT, *p)))
 D, P, F = J('stats', 'data.json'), J('stats', 'proof.json'), J('work-with-me', 'facts.json')
 PREVIEW = '--preview' in sys.argv
+if '--auto' in sys.argv:  # daily job: a new design only goes live after Raja approves it (touch stats/APPROVED)
+    PREVIEW = not os.path.exists(os.path.join(ROOT, 'stats', 'APPROVED'))
 E = html.escape
 A = D['account']
 
@@ -79,17 +81,19 @@ reach = ''.join(
     f'<b>{E(big)}</b><span class="rm-what">{E(what)}.</span></div></li>' for i, (k, w, big, what) in enumerate(nodes))
 
 
+PHONE_SB = '<span class="sb" aria-hidden="true"><b>9:41</b><svg viewBox="0 0 64 12"><path d="M2 9h2v2H2zM6 7h2v4H6zM10 5h2v6h-2zM14 3h2v8h-2z"/><path d="M27 10.5a1.2 1.2 0 1 0 .01 0M23.5 7.2a5 5 0 0 1 7 0M20.8 4.6a9 9 0 0 1 12.4 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="41" y="2" width="19" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="42.6" y="3.6" width="15.8" height="5.8" rx="1.5"/><path d="M61.5 5v3" stroke="currentColor" stroke-width="1.2" opacity=".5"/></svg></span>'
+def phone(inner, cls=''):
+    return f'<div class="ph-f {cls}"><div class="ph-s">{PHONE_SB}<span class="ph-n" aria-hidden="true"></span>{inner}</div></div>'
 def frame(kind, src, alt, w, h, extra='', label='medium.com/@theusefultech'):
     img = f'<img src="{src}" alt="{E(alt)}" width="{w}" height="{h}" loading="lazy">'
     if kind == 'phone':
-        return f'<div class="ph-f"><span class="ph-n" aria-hidden="true"></span><div class="ph-s">{img}</div>{extra}</div>'
+        return f'<div class="ph-wrap">{phone(img)}{extra}</div>'
     return f'<div class="br-f"><div class="br-b" aria-hidden="true"><i></i><i></i><i></i><span>{E(label)}</span></div><div class="br-s">{img}</div>{extra}</div>'
 mails = ''.join(
     f'<li style="--i:{i}"><img src="{E(cover(g["img"], 96, 96))}" alt="" width="48" height="48" loading="lazy"><span><b>The Useful Tech</b><em>{E(g["title"])}</em><i>New story from The Useful Tech, sent to you by Medium</i></span></li>'
     for i, g in enumerate(P['gallery']))
-inbox = ('<div class="ph-f"><span class="ph-n" aria-hidden="true"></span><div class="ph-s mail-s" role="img" aria-label="Medium emails of sponsored posts landing in a reader inbox">'
-         '<p class="mail-h">Inbox</p><ul class="mail">' + mails + '</ul></div>'
-         f'<span class="tick">{ic("mail")}<b>{n(subs)}</b> inboxes</span></div>')
+inbox = ('<div class="ph-wrap">' + phone('<div class="mail-s" role="img" aria-label="Medium emails of sponsored posts landing in a reader inbox"><p class="mail-h">Inbox</p><ul class="mail">' + mails + '</ul></div>')
+         + f'<span class="tick">{ic("mail")}<b>{n(subs)}</b> inboxes</span></div>')
 stations = [
     ('feed', 'Medium feeds and search', cu(per_r, n(per_r)), f"times Medium shows each post, averaged over all {A.get('posts12m', 170)} posts from the last 12 months.",
      frame('browser', '/stats/img/medium-post.webp', 'A sponsored roundup on The Useful Tech, live on Medium', 720, 660,
@@ -199,30 +203,27 @@ GT = [
 gtabs = ''.join(
     f'<button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" data-i="{i}"><span>{E(t)}</span><span class="ptag" aria-hidden="true"><svg viewBox="0 0 64 30"><path d="M8 1h54v28H8L1 15z"/><circle cx="10" cy="15" r="2.4"/></svg><b>{E(pr)}</b></span></button>'
     for i, (k, t, pr, img, who, what, url, q) in enumerate(GT))
-gal_json = json.dumps([{'t': t, 'img': img, 'who': who, 'what': what, 'url': url, 'q': q or ''} for (k, t, pr, img, who, what, url, q) in GT], ensure_ascii=False)
+gal_json = json.dumps([{'t': t, 'img': img, 'who': who, 'what': what, 'url': url, 'q': q or '', 'ph': k in ('nl', 'apps'), 'sp': {'apps': [24, 70]}.get(k, [9, 38]) if k in ('nl', 'apps') else [1.5, 47], 'host': {'nl': 'newsletter.theusefultech.com', 'apps': 'theusefulmedia.com/apps'}.get(k, 'medium.com/the-useful-tech')} for (k, t, pr, img, who, what, url, q) in GT], ensure_ascii=False)
 
 # ---------- proof flip cards ----------
-flips = [
+pfx = [
     ('eye', 'Count my followers yourself', 'Tap to see it', f'<img src="/stats/img/medium-profile.webp" alt="The Useful Tech profile on Medium showing 78K followers" width="606" height="300" loading="lazy"><a href="https://medium.com/@theusefultech" target="_blank" rel="noopener">Open my profile</a>'),
     ('cal', 'Read from Medium every morning', 'Tap to see the last reading', f'<span class="cal-p" aria-hidden="true"><i>{upd.strftime("%b")}</i><b>{upd.day}</b></span><p>A script reads my Medium stats dashboard each day and rebuilds this page.</p>'),
     ('link', 'Your own link counts every click', 'Tap for an example', '<code class="url">yourapp.com/?utm_source=<mark>theusefultech</mark></code><p>Clicks, installs and sales show in your own analytics, not mine.</p>'),
     ('quote', 'Sponsors said it in writing', 'Tap to read 1', f'<p class="fq">“{E(Q[1]["q"])}”</p><p>{E(Q[1]["who"])}, {E(Q[1]["app"])}. Copied word for word, name left off.</p>'),
 ]
-flip_html = ''.join(f'<li><button type="button" class="flip" aria-pressed="false"><span class="fl-f">{ic(k)}<b>{E(t)}</b><small>{E(h)}</small></span><span class="fl-b">{b}</span></button></li>' for k, t, h, b in flips)
+flip_html = ''.join(f'<li><button type="button" class="pfc" aria-pressed="false"><span class="fl-f">{ic(k)}<b>{E(t)}</b><small>{E(h)}</small></span><span class="fl-b">{b}</span></button></li>' for k, t, h, b in pfx)
 
 # ---------- who reads it: drawn devices ----------
-def fill_dev(kind, v, label):
-    shape = ('<rect x="6" y="6" width="108" height="70" rx="6"/><path d="M0 84h120v4a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z"/>' if kind == 'mac'
-             else '<rect x="34" y="2" width="52" height="96" rx="12"/>')
-    clip = f'dv-{kind}'
-    return (f'<figure class="dev" style="--v:{pct(v)}"><svg viewBox="0 0 120 100" aria-hidden="true"><defs><clipPath id="{clip}">{shape}</clipPath></defs>'
-            f'<g class="dv-o">{shape}</g><rect class="dv-f" x="0" y="0" width="120" height="100" clip-path="url(#{clip})"/></svg>'
-            f'<figcaption><b class="ink">{E(v)}</b>{E(label)}</figcaption></figure>')
-devs = (fill_dev('mac', F['macShare'], 'of site visitors are on a Mac') + fill_dev('phone', F['iphoneShare'], 'are on an iPhone') +
-        f'<figure class="dev env" style="--v:{pct(F["openRate"])};--b:{pct(BM["v"])}"><svg viewBox="0 0 120 100" aria-hidden="true">'
-        '<g class="ev"><rect x="4" y="20" width="54" height="60" rx="6"/><rect class="ev-f a" x="4" y="20" width="54" height="60" rx="6"/><path d="m4 26 27 22 27-22"/></g>'
-        '<g class="ev"><rect x="62" y="20" width="54" height="60" rx="6"/><rect class="ev-f b" x="62" y="20" width="54" height="60" rx="6"/><path d="m62 26 27 22 27-22"/></g></svg>'
-        f'<figcaption><b class="ink">{E(F["openRate"])}</b>open my newsletter. {E(BM["src"])} is {E(BM["v"])}.</figcaption></figure>')
+devs = (
+    f'<figure class="dev" style="--v:{pct(F["macShare"])}%"><div class="dv-box"><div class="mbp" aria-hidden="true"><div class="mbp-lid"><div class="mbp-scr"><i class="lvl"></i></div><span class="mbp-cam"></span></div><div class="mbp-base"><span></span></div></div></div>'
+    f'<figcaption><b class="ink">{E(F["macShare"])}</b>of site visitors are on a Mac</figcaption></figure>'
+    f'<figure class="dev" style="--v:{pct(F["iphoneShare"])}%"><div class="dv-box">' + phone('<i class="lvl"></i>', 'phmini') + '</div>'
+    f'<figcaption><b class="ink">{E(F["iphoneShare"])}</b>are on an iPhone</figcaption></figure>'
+    f'<figure class="dev env"><div class="dv-box envs" aria-hidden="true">'
+    f'<span class="envl" style="--v:{pct(F["openRate"])}%"><span class="env-c"><i class="lvl"></i><svg viewBox="0 0 100 70" preserveAspectRatio="none"><path d="M2 3 50 40 98 3"/></svg></span><em>Us {E(F["openRate"])}</em></span>'
+    f'<span class="envl o" style="--v:{pct(BM["v"])}%"><span class="env-c"><i class="lvl"></i><svg viewBox="0 0 100 70" preserveAspectRatio="none"><path d="M2 3 50 40 98 3"/></svg></span><em>Average {E(BM["v"])}</em></span></div>'
+    f'<figcaption><b class="ink">{E(F["openRate"])}</b>open my newsletter. {E(BM["src"])} is {E(BM["v"])}.</figcaption></figure>')
 
 # ---------- FAQ as a message thread ----------
 faq_msgs = ''.join(f'<li><button type="button" class="q-b" aria-expanded="false">{E(q)}</button><p class="a-b" hidden data-a="{E(a)}"></p></li>' for q, a in faq)
@@ -395,8 +396,8 @@ CSS = """
 .ck input { width: 22px; height: 22px; accent-color: var(--purple-strong); }
 .out { background: var(--card); border-radius: 22px; padding: 1.6rem; }
 .out-n { font-size: clamp(3.5rem, 11vw, 6rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; margin: 0; display: inline-block; }
-.out-n.pop { animation: pop .3s var(--ease); }
-@keyframes pop { 40% { transform: scale(1.12); } }
+.out-n.pop { animation: stpop .3s var(--ease); }
+@keyframes stpop { 40% { transform: scale(1.12); } }
 .out-l { color: var(--graphite); margin: .5rem 0 1.2rem; }
 /* audience */
 .au { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; gap: 1.3rem; max-width: 760px; }
@@ -460,15 +461,20 @@ CSS = """
 .br-b i { width: 10px; height: 10px; border-radius: 50%; background: var(--rule); }
 .br-b span { margin-left: 10px; font-size: .75rem; color: var(--graphite); }
 .br-s img { display: block; width: 100%; height: auto; border-radius: 0 0 16px 16px; }
-.ph-f { position: relative; width: min(280px, 82%); background: #111; border-radius: 44px; padding: 10px; box-shadow: 0 8px 28px rgb(0 0 0 / .18); }
-.ph-n { position: absolute; z-index: 2; top: 20px; left: 50%; width: 76px; height: 22px; margin-left: -38px; border-radius: 12px; background: #111; }
-.ph-s { border-radius: 34px; overflow: hidden; aspect-ratio: 9 / 17; }
-.ph-s img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.ph-wrap { position: relative; display: flex; justify-content: center; width: 100%; }
+.ph-f { position: relative; width: min(280px, 100%); padding: 3.2%; background: #1d1d1f; border-radius: 16.8% / 7.9%; box-shadow: inset 0 0 0 1.5px #48484a, inset 0 0 0 3px #1d1d1f, 0 10px 24px rgb(0 0 0 / .18); box-sizing: border-box; }
+.ph-s { position: relative; aspect-ratio: 393 / 852; border-radius: 14.4% / 6.65%; overflow: hidden; background: var(--bg); }
+.ph-n { position: absolute; z-index: 3; top: 1.3%; left: 50%; width: 32%; height: 4.35%; transform: translateX(-50%); border-radius: 20px; background: #000; }
+.sb { position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: 6.4%; display: flex; align-items: center; justify-content: space-between; padding: 0 7% 0 9%; font-size: .62rem; color: var(--text); background: var(--bg); }
+.sb b { font-weight: 700; } .sb svg { width: 24%; height: auto; fill: currentColor; }
+.ph-s > img { position: absolute; top: 6.4%; left: 0; width: 100%; height: auto; display: block; }
+.ph-f.phmini { width: 70px; box-shadow: inset 0 0 0 1.5px #48484a, 0 6px 14px rgb(0 0 0 / .15); }
+.ph-f.phmini .sb { display: none; }
 .tick { position: absolute; right: -8px; bottom: -18px; display: flex; gap: .5rem; align-items: center; background: var(--text); color: var(--bg); padding: .6rem .9rem; border-radius: 14px; font-size: .9rem; box-shadow: 0 6px 16px rgb(0 0 0 / .2); }
 .tick svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
 .tick b { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
 .tick.t2 { right: auto; left: -10px; bottom: 12%; }
-.race { position: absolute; left: -14px; bottom: 10%; width: 230px; background: var(--bg); border-radius: 16px; padding: .8rem .9rem; box-shadow: 0 6px 18px rgb(0 0 0 / .16); display: grid; gap: .45rem; }
+.race { position: absolute; left: 0; bottom: -22px; width: 230px; background: var(--bg); border-radius: 16px; padding: .8rem .9rem; box-shadow: 0 6px 18px rgb(0 0 0 / .16); display: grid; gap: .45rem; }
 .race span { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) 2.6rem; gap: .5rem; align-items: center; font-size: .85rem; }
 .race i { height: 10px; border-radius: 5px; background: var(--purple-strong); width: var(--w); transition: width 1.2s var(--ease) .2s; }
 .race i.o { background: color-mix(in srgb, var(--text) 30%, var(--bg)); }
@@ -479,7 +485,7 @@ CSS = """
 .js .stn:not(.in) .stamp { transform: rotate(-14deg) scale(0); }
 @media (max-width: 520px) { .stamp { width: 84px; height: 84px; right: -4px; } .race { width: 200px; left: -6px; } }
 /* drawn inbox */
-.mail-s { background: var(--bg); padding: 52px 12px 12px; }
+.mail-s { position: absolute; inset: 6.4% 0 0 0; padding: 6% 5% 0; overflow: hidden; }
 .mail-h { font-size: 1.6rem; font-weight: 700; margin: 0 0 .6rem 4px; }
 .mail { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .mail li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: .6rem; padding: .6rem .3rem; border-bottom: 2px solid var(--rule); transition: transform .5s var(--ease) calc(var(--i) * .15s); }
@@ -532,7 +538,7 @@ CSS = """
 .mt-g { display: grid; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 860px) { .mt-g { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); min-height: 340px; } }
 .mt-list { display: flex; flex-direction: column; background: var(--card); }
-@media (max-width: 859px) { .mt-list { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; } .mt-list button { min-width: 78%; scroll-snap-align: start; } }
+
 .mt-list button { font: inherit; text-align: left; border: 0; background: transparent; color: var(--text); padding: .8rem 1rem; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: .7rem; cursor: pointer; border-bottom: 2px solid var(--rule); transition: background .2s; }
 .mt-list button[aria-selected="true"] { background: var(--purple-strong); color: #fff; }
 .mt-list button[aria-selected="true"] span span { color: #fff; }
@@ -557,7 +563,7 @@ CSS = """
 .gx { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 1.6rem; align-items: start; }
 @media (min-width: 900px) { .gx { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); } }
 .gx-tabs { display: grid; gap: .5rem; }
-@media (max-width: 899px) { .gx-tabs { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; padding-bottom: .4rem; } }
+@media (max-width: 899px) { .gx-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gx-tabs button { flex-direction: column; align-items: flex-start; justify-content: center; gap: .35rem; font-size: .9rem; padding: .7rem .8rem; } }
 .gx-tabs button { font: inherit; display: flex; justify-content: space-between; align-items: center; gap: 1rem; text-align: left; border: 0; background: var(--card); color: var(--text); padding: .8rem 1rem; border-radius: 14px; min-height: 52px; cursor: pointer; font-weight: 700; transition: background .2s, transform .15s var(--ease); }
 .gx-tabs button:active { transform: scale(.98); }
 .gx-tabs button[aria-selected="true"] { background: var(--purple-strong); color: #fff; }
@@ -566,34 +572,44 @@ CSS = """
 .ptag path { fill: var(--bg); stroke: var(--purple-strong); stroke-width: 1.5; }
 .ptag circle { fill: var(--purple-strong); }
 .ptag b { position: relative; font-size: .82rem; color: var(--purple-strong); padding-left: 8px; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { .gx-tabs button:hover .ptag { animation: swing .9s ease-in-out; } }
-@keyframes swing { 20% { transform: rotate(14deg); } 45% { transform: rotate(-9deg); } 70% { transform: rotate(5deg); } 100% { transform: rotate(0); } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .gx-tabs button:hover .ptag { animation: tagswing .9s ease-in-out; } }
+@keyframes tagswing { 20% { transform: rotate(14deg); } 45% { transform: rotate(-9deg); } 70% { transform: rotate(5deg); } 100% { transform: rotate(0); } }
 .gx-v { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; align-items: center; }
-@media (min-width: 640px) { .gx-v { grid-template-columns: auto minmax(0, 1fr); } }
-.gx-ph { width: min(300px, 86vw); margin-inline: auto; }
-.gx-ph .ph-s { aspect-ratio: 606 / 785; }
+@media (min-width: 640px) { .gx-v { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); } }
+.gx-frames { width: 100%; display: flex; justify-content: center; }
+.gx-ph { width: min(300px, 100%); }
+.gx-ph[hidden], .gx-br[hidden] { display: none; }
+.gx-br { max-width: 440px; }
+.gx-bs { position: relative; overflow: hidden; border-radius: 0 0 16px 16px; }
+.gx-bs img { display: block; width: 100%; height: auto; }
+.gx-br.swap .gx-bs img, .gx-ph.swap .ph-s img { animation: gsw .5s var(--ease); }
+.gx-bs .yspot { top: 1.5%; }
 .gx-ph.swap .ph-s img { animation: gsw .5s var(--ease); }
 @keyframes gsw { 0% { transform: translateY(0); } 30% { transform: translateY(-14%); filter: blur(3px); } 31% { transform: translateY(14%); } 100% { transform: none; filter: none; } }
-.bracket { position: absolute; left: -16px; top: 9%; height: 42%; width: 10px; border: 3px solid var(--purple-strong); border-right: 0; border-radius: 6px 0 0 6px; }
-.bracket b { position: absolute; left: -10px; top: 50%; transform: translate(-100%, -50%) rotate(-90deg); transform-origin: right center; white-space: nowrap; font-size: .75rem; color: var(--purple-strong); }
-@media (max-width: 520px) { .bracket { left: -12px; } }
+.yspot { position: absolute; z-index: 1; top: 9%; left: 3%; right: 3%; height: 38%; border: 3px solid var(--purple-strong); border-radius: 12px; pointer-events: none; transition: height .5s var(--ease); }
+.yspot b { position: absolute; top: -12px; left: 10px; background: var(--purple-strong); color: #fff; font-size: .7rem; padding: .15rem .5rem; border-radius: 6px; }
 .gx-who { font-weight: 700; font-size: 1.2rem; margin: 0 0 .3rem; }
 .gx-t p { margin: 0 0 .8rem; }
 .gx-t blockquote { margin: 0 0 1rem; font-weight: 700; font-size: 1.1rem; border-left: 4px solid var(--purple-strong); padding-left: .8rem; }
 /* flip cards */
-.flips { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-@media (min-width: 700px) { .flips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1100px) { .flips { grid-template-columns: 1.15fr 1fr 1fr 1.15fr; } }
-.flip { font: inherit; color: var(--text); width: 100%; min-height: clamp(170px, 30vw, 250px); border: 0; background: none; padding: 0; cursor: pointer; perspective: 1200px; display: grid; text-align: left; }
-.fl-f, .fl-b { grid-area: 1 / 1; border-radius: 20px; padding: 1.3rem; background: var(--bg); backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .6s var(--ease); display: grid; align-content: start; gap: .5rem; }
-.fl-b { transform: rotateY(180deg); align-content: center; }
-.flip[aria-pressed="true"] .fl-f { transform: rotateY(-180deg); }
-.flip[aria-pressed="true"] .fl-b { transform: rotateY(0); }
-@media (hover: hover) { .flip:hover .fl-f { transform: rotateY(-180deg); } .flip:hover .fl-b { transform: rotateY(0); } }
+.pfx { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+@media (min-width: 700px) { .pfx { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .pfx { grid-template-columns: 1.15fr 1fr 1fr 1.15fr; } }
+.pfc { font: inherit; color: var(--text); width: 100%; min-height: 150px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; text-align: left; }
+.fl-f, .fl-b { grid-area: 1 / 1; border-radius: 20px; padding: 1.3rem; background: var(--bg); transition: transform .22s ease-in .22s, visibility 0s linear .44s; display: grid; align-content: start; gap: .5rem; }
+.fl-f { transform: scaleX(1); transition: transform .22s ease-out .22s; }
+.fl-b { transform: scaleX(0); visibility: hidden; align-content: center; transition: transform .22s ease-in, visibility 0s linear .22s; }
+.pfc[aria-pressed="true"] .fl-f { transform: scaleX(0); transition: transform .22s ease-in; }
+.pfc[aria-pressed="true"] .fl-b { transform: scaleX(1); visibility: visible; transition: transform .22s ease-out .22s, visibility 0s linear .22s; }
+@media (hover: hover) { .pfc:hover .fl-f { transform: scaleX(0); transition: transform .22s ease-in; } .pfc:hover .fl-b { transform: scaleX(1); visibility: visible; transition: transform .22s ease-out .22s, visibility 0s linear .22s; } }
 .fl-f svg { width: 48px; height: 48px; padding: 11px; border-radius: 14px; background: var(--soft); fill: none; stroke: var(--purple-strong); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .fl-f { align-content: space-between; }
 .fl-f b { font-size: clamp(1.35rem, 2.4vw, 1.6rem); line-height: 1.15; letter-spacing: -0.015em; }
 .fl-f small::after { content: " ↻"; }
+@media (max-width: 699px) { .fl-f { grid-template-columns: 48px minmax(0, 1fr); align-content: center; column-gap: 1rem; } .fl-f svg { grid-row: span 2; } }
+@media (min-width: 700px) { .pfc { min-height: 230px; } }
+.pfx.in li:first-child .fl-f { animation: peek 1.1s var(--ease) .5s; }
+@keyframes peek { 30% { transform: scaleX(.82) rotate(-1deg); } 60% { transform: scaleX(1.03); } }
 .fl-f small { color: var(--purple-strong); font-weight: 700; }
 .fl-b img { width: 100%; height: auto; border-radius: 12px; display: block; }
 .fl-b a { color: var(--text); font-weight: 700; }
@@ -620,29 +636,40 @@ CSS = """
 .tkt dd { margin: 0; font-weight: 700; text-align: right; font-size: 1.05rem; }
 .tkt dd.ph { color: var(--graphite); font-weight: 400; }
 .stampd { position: absolute; right: 14px; bottom: -18px; z-index: 2; border: 3px solid var(--purple-strong); color: var(--purple-strong); font-weight: 700; font-size: .85rem; padding: .3rem .6rem; border-radius: 10px; transform: rotate(-8deg) scale(0); background: var(--bg); }
-.stampd.on { animation: stamp .45s cubic-bezier(.3,1.6,.5,1) forwards; }
-@keyframes stamp { from { transform: rotate(-8deg) scale(2.2); opacity: 0; } to { transform: rotate(-8deg) scale(1); opacity: 1; } }
+.stampd.on { animation: tkstamp .45s cubic-bezier(.3,1.6,.5,1) forwards; }
+@keyframes tkstamp { from { transform: rotate(-8deg) scale(2.2); opacity: 0; } to { transform: rotate(-8deg) scale(1); opacity: 1; } }
 .tkt .tot { font-size: 2.6rem; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin: 0 0 .2rem; display: inline-block; }
-.tkt .tot.pop { animation: pop .3s var(--ease); }
+.tkt .tot.pop { animation: stpop .3s var(--ease); }
 .tkt .btn { width: 100%; margin-top: .6rem; }
 .tkt .note { color: var(--graphite); font-size: .88rem; margin: .7rem 0 0; }
 .tkt .status { color: var(--purple-strong); font-weight: 700; min-height: 1.3em; margin: .5rem 0 0; }
 .tkt .alt-l { display: block; text-align: center; margin-top: .7rem; color: var(--text); font-weight: 700; }
 /* who reads it */
-.devs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.2rem; margin-top: 1.8rem; max-width: 980px; }
-@media (min-width: 860px) { .devs { grid-template-columns: 1fr 1fr 1.25fr; } }
+.devs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.2rem; margin-top: 2rem; max-width: 1000px; align-items: start; }
+@media (min-width: 860px) { .devs { grid-template-columns: 1.2fr .8fr 1.2fr; } }
 .devs .env { grid-column: 1 / -1; }
 @media (min-width: 860px) { .devs .env { grid-column: auto; } }
-.dev { margin: 0; display: grid; gap: .6rem; }
-.dev svg { width: 100%; max-width: 220px; height: auto; }
-.dv-o rect, .dv-o path, .ev rect, .ev path { fill: none; stroke: var(--text); stroke-width: 2.2; stroke-linejoin: round; }
-.dv-f { fill: var(--purple-strong); transform-origin: 0 100px; transform: scaleY(calc(var(--v) / 100)); transition: transform 1.4s var(--ease) .2s; }
-.js .devs:not(.in) .dv-f { transform: scaleY(0); }
-.ev rect.ev-f { fill: var(--purple-strong); stroke: none; transform-box: fill-box; transform-origin: bottom; transition: transform 1.4s var(--ease) .3s; }
-.ev-f.a { transform: scaleY(calc(var(--v) / 100)); } .ev-f.b { transform: scaleY(calc(var(--b) / 100)); fill: color-mix(in srgb, var(--text) 30%, var(--bg)); }
-.js .devs:not(.in) .ev-f { transform: scaleY(0); }
+.dev { margin: 0; display: grid; gap: .9rem; }
+.dv-box { height: 150px; display: flex; align-items: flex-end; justify-content: flex-start; }
+@media (min-width: 860px) { .dv-box { height: 190px; } }
+.lvl { position: absolute; left: 0; right: 0; bottom: 0; height: var(--v); background: var(--purple-strong); transition: height 1.4s var(--ease) .2s; }
+.js .devs:not(.in) .lvl { height: 0; }
+.dev .ph-s .lvl { z-index: 1; }
+.mbp { width: min(100%, 220px); }
+.mbp-lid { position: relative; margin: 0 7%; padding: 2.4% 2.4% 3.2%; background: #1d1d1f; border-radius: 6% 6% 2% 2% / 9% 9% 3% 3%; box-shadow: inset 0 0 0 1.5px #48484a; }
+.mbp-scr { position: relative; aspect-ratio: 3024 / 1964; border-radius: 3.5% / 5.4%; overflow: hidden; background: var(--card); }
+.mbp-cam { position: absolute; top: 2.4%; left: 50%; width: 11%; height: 6%; transform: translateX(-50%); background: #1d1d1f; border-radius: 0 0 5px 5px; }
+.mbp-base { position: relative; height: 9px; background: color-mix(in srgb, var(--text) 22%, var(--bg)); border-radius: 2px 2px 10px 10px / 2px 2px 7px 7px; }
+.mbp-base span { position: absolute; top: 0; left: 50%; width: 15%; height: 4px; transform: translateX(-50%); background: color-mix(in srgb, var(--text) 38%, var(--bg)); border-radius: 0 0 5px 5px; }
+.envs { gap: 14px; align-items: flex-end; }
+.envl { display: grid; gap: .45rem; justify-items: center; width: 46%; max-width: 150px; }
+.env-c { position: relative; width: 100%; aspect-ratio: 1.42; border: 2.5px solid var(--text); border-radius: 12px; overflow: hidden; background: var(--card); box-sizing: border-box; }
+.env-c svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+.env-c path { fill: none; stroke: var(--text); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.envl.o .lvl { background: color-mix(in srgb, var(--text) 28%, var(--bg)); }
+.envl em { font-style: normal; font-weight: 700; font-size: .85rem; }
 .dev figcaption { color: var(--graphite); }
-.dev figcaption b { display: block; color: var(--text); font-size: clamp(2.2rem, 5vw, 3rem); letter-spacing: -0.03em; line-height: 1.05; }
+.dev figcaption b { display: block; color: var(--text); font-size: clamp(2.2rem, 5vw, 3rem); letter-spacing: -0.03em; line-height: 1.05; margin-bottom: .2rem; }
 /* FAQ thread */
 .thread { list-style: none; margin: 1.4rem 0 1.6rem; padding: 0; display: grid; gap: .8rem; max-width: 720px; }
 .q-b { font: inherit; text-align: left; border: 0; cursor: pointer; background: color-mix(in srgb, var(--text) 10%, var(--bg)); color: var(--text); padding: .8rem 1.1rem; border-radius: 20px 20px 20px 6px; max-width: 86%; font-weight: 700; transition: transform .15s var(--ease); }
@@ -658,6 +685,8 @@ CSS = """
 .livestrip .wrap { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; }
 .livestrip span:first-child { font-weight: 700; }
 
+.site-header { background: var(--bg) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } /* slop-ok: solid bar so headings don't show through */
+@media (max-width: 899px) { .to-top { display: none !important; } } /* the booking bar already covers this on phones */
 /* booking */
 .bk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 1.8rem; align-items: start; }
 @media (min-width: 960px) { .bk { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); } }
@@ -697,7 +726,7 @@ CSS = """
 .sum dd { margin: 0; font-weight: 700; text-align: right; }
 .sum dd.ph { color: var(--graphite); font-weight: 400; }
 .sum .tot { font-size: 2.6rem; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin: 0 0 .2rem; display: inline-block; }
-.sum .tot.pop { animation: pop .3s var(--ease); }
+.sum .tot.pop { animation: stpop .3s var(--ease); }
 .sum .btn { width: 100%; margin-top: .8rem; }
 .sum .note { color: var(--graphite); font-size: .9rem; margin: .7rem 0 0; }
 .sum .status { color: var(--purple-strong); font-weight: 700; min-height: 1.4em; margin: .5rem 0 0; }
@@ -743,7 +772,7 @@ JS = r"""
     svg.insertBefore(sw, tx);
   }
   if (!reduce) document.querySelectorAll('.ink').forEach(inkify);
-  once('.ink'); once('.map'); once('.stn'); once('.mp'); once('.devs'); once('.dock');
+  once('.ink'); once('.pfx'); once('.map'); once('.stn'); once('.mp'); once('.devs'); once('.dock');
   /* The "Your app" token follows the reader down the track */
   var trk = document.querySelector('.trk'), ticking = false;
   function prog() { ticking = false; if (!trk) return; var r = trk.getBoundingClientRect(), vh = window.innerHeight; var p = Math.max(0, Math.min(1, (vh * 0.55 - r.top) / r.height)); trk.style.setProperty('--p', p.toFixed(4)); }
@@ -772,20 +801,24 @@ JS = r"""
   }
 
   /* Placement switcher */
-  var gtb = document.querySelectorAll('.gx-tabs button'), gImg = document.getElementById('gx-img'), gPh = document.querySelector('.gx-ph');
+  var gtb = document.querySelectorAll('.gx-tabs button'), gImg = document.getElementById('gx-img'), gPImg = document.getElementById('gx-pimg'), gPh = document.querySelector('.gx-ph'), gBr = document.querySelector('.gx-br'), gHost = document.getElementById('gx-host');
   function showGal(i) {
     var g = GAL[i];
     gtb.forEach(function (b) { b.setAttribute('aria-selected', b.dataset.i == i ? 'true' : 'false'); });
-    gPh.classList.remove('swap'); void gPh.offsetWidth; gPh.classList.add('swap');
-    setTimeout(function () { gImg.src = g.img; gImg.alt = g.t + ': ' + g.who; }, reduce ? 0 : 160);
+    var fr = g.ph ? gPh : gBr, im = g.ph ? gPImg : gImg;
+    gPh.hidden = !g.ph; gBr.hidden = g.ph; gHost.textContent = g.host;
+    fr.classList.remove('swap'); void fr.offsetWidth; fr.classList.add('swap');
+    setTimeout(function () { im.src = g.img; im.alt = g.t + ': ' + g.who; }, reduce ? 0 : 160);
+    var ys = fr.querySelector('.yspot'); if (ys && g.sp) { ys.style.top = g.sp[0] + '%'; ys.style.height = g.sp[1] + '%'; }
     document.getElementById('gx-who').textContent = g.who; document.getElementById('gx-what').textContent = g.what;
     var q = document.getElementById('gx-q'); q.hidden = !g.q; q.textContent = g.q ? '“' + g.q + '” The developer, after the post ran.' : '';
     var u = document.getElementById('gx-url'); u.href = g.url;
   }
   gtb.forEach(function (b) { b.addEventListener('click', function () { showGal(+b.dataset.i); }); });
+  if (gPh) gPh.hidden = true;
 
   /* Proof flip cards */
-  document.querySelectorAll('.flip').forEach(function (f) { f.addEventListener('click', function (e) { if (e.target.closest('a')) return; f.setAttribute('aria-pressed', f.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); }); });
+  document.querySelectorAll('.pfc').forEach(function (f) { f.addEventListener('click', function (e) { if (e.target.closest('a')) return; f.setAttribute('aria-pressed', f.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); }); });
 
   /* FAQ thread: the answer types out after a short "typing" pause */
   document.querySelectorAll('.q-b').forEach(function (q) {
@@ -907,7 +940,10 @@ JS = r"""
   var st = document.querySelector('.sticky'), hero = document.querySelector('.hero'), end = document.getElementById('book');
   if (st && hero && end && io) {
     var seen = { h: true, e: false };
-    var ob2 = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target === hero ? 'h' : 'e'] = e.isIntersecting; }); st.classList.toggle('on', !seen.h && !seen.e); }); // slop-ok: shows the booking bar, not a fade-in
+    var lastY = window.scrollY, up = true;
+    function sticky() { st.classList.toggle('on', !seen.h && !seen.e && up); }
+    window.addEventListener('scroll', function () { var y = window.scrollY; if (Math.abs(y - lastY) > 8) { up = y < lastY; lastY = y; sticky(); } }, { passive: true }); // hides while reading down, back on scroll up, like Safari's own bar
+    var ob2 = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target === hero ? 'h' : 'e'] = e.isIntersecting; }); sticky(); }); // slop-ok: shows the booking bar, not a fade-in
     ob2.observe(hero); ob2.observe(end);
   }
 })();
@@ -1043,7 +1079,10 @@ page = f"""<!doctype html>
   <div class="gx" data-visual>
     <div class="gx-tabs" role="tablist" aria-label="Placements">{gtabs}</div>
     <div class="gx-v" role="tabpanel" aria-live="polite">
-      <div class="ph-f gx-ph"><span class="ph-n" aria-hidden="true"></span><div class="ph-s"><img id="gx-img" src="{GT[0][3]}" alt="" width="606" height="785"></div><span class="bracket" aria-hidden="true"><b>Your spot</b></span></div>
+      <div class="gx-frames">
+        <div class="br-f gx-br"><div class="br-b" aria-hidden="true"><i></i><i></i><i></i><span id="gx-host">medium.com/the-useful-tech</span></div><div class="br-s gx-bs"><img id="gx-img" src="{GT[0][3]}" alt="" width="606" height="785"><span class="yspot" aria-hidden="true"><b>Your spot</b></span></div></div>
+        {phone(f'<img id="gx-pimg" src="{GT[4][3]}" alt="" loading="lazy" width="600" height="1191"><span class="yspot" aria-hidden="true"><b>Your spot</b></span>', 'gx-ph')}
+      </div>
       <div class="gx-t"><p class="gx-who" id="gx-who">{E(GT[0][4])}</p><p id="gx-what">{E(GT[0][5])}</p><blockquote id="gx-q" hidden></blockquote><a class="tlink" id="gx-url" href="{GT[0][6]}" target="_blank" rel="noopener">Read it live</a></div>
     </div>
   </div>
@@ -1052,7 +1091,7 @@ page = f"""<!doctype html>
 <section class="sec alt" aria-labelledby="v-h">
   <div class="wrap">
     <h2 id="v-h">Check every number yourself</h2>
-    <ul class="flips" data-visual>{flip_html}</ul>
+    <ul class="pfx" data-visual>{flip_html}</ul>
   </div>
 </section>
 

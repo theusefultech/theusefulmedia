@@ -20,7 +20,7 @@ USER = 'theusefultech'
 URL = 'https://medium.com/_/graphql'
 
 POSTS_Q = """query P($username: ID!, $first: Int!, $after: String!, $orderBy: UserPostsOrderBy, $filter: UserPostsFilter){
- user(username:$username){ id socialStats{followerCount}
+ user(username:$username){ id socialStats{followerCount} newsletterV3{ subscribersCount }
   postsConnection(first:$first, after:$after, orderBy:$orderBy, filter:$filter){
    edges{ node{ id title firstPublishedAt clapCount postResponses{count} previewImage{id} collection{slug} mediumUrl totalStats{presentations views reads} } }
    pageInfo{endCursor hasNextPage} } } }"""
@@ -59,11 +59,12 @@ def gql(cookie, name, query, variables):
 
 
 def fetch_raw(cookie):
-    posts, after, followers = [], '', None
+    posts, after, followers, subs = [], '', None, None
     for _ in range(40):
         u = gql(cookie, 'P', POSTS_Q, {'username': USER, 'first': 50, 'after': after,
                                        'orderBy': {'publishedAt': 'DESC'}, 'filter': {'published': True}})
         followers = u['socialStats']['followerCount']
+        subs = (u.get('newsletterV3') or {}).get('subscribersCount')
         c = u['postsConnection']
         posts += [e['node'] for e in c['edges']]
         if not c['pageInfo']['hasNextPage']: break
@@ -80,7 +81,7 @@ def fetch_raw(cookie):
         months.append({'month': s.strftime('%Y-%m'), 'presentations': t['presentations'], 'views': t['viewers'],
                        'reads': t['readers'], 'followers': t['netFollowersGained'], 'subscribers': t['netSubscribersGained']})
         time.sleep(0.4)
-    return {'followers': followers, 'posts': posts, 'months': months}
+    return {'followers': followers, 'emailSubscribers': subs, 'posts': posts, 'months': months}
 
 
 def shape(raw):
@@ -100,7 +101,7 @@ def shape(raw):
         'updated': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'source': "Medium stats for @theusefultech, read with the account owner's sign-in",
         'account': {
-            'followers': raw['followers'], 'posts': len(posts), 'views': views,
+            'followers': raw['followers'], 'emailSubscribers': raw.get('emailSubscribers'), 'posts': len(posts), 'views': views,
             'reads': sum(p['totalStats']['reads'] for p in posts),
             'claps': sum(p['clapCount'] for p in posts),
             'comments': sum(p['postResponses']['count'] for p in posts),

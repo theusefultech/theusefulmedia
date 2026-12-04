@@ -1,0 +1,52 @@
+{
+ "note": "Hand-checked sponsor outcomes for theusefulmedia.com/stats/. Every line is backed by the HQ deal record or the sponsor's own email (checked 4 Dec 2026). Add a result only when the sponsor said it or paid again. Never prices, never per-post numbers.",
+ "back": [
+  {
+   "name": "MacPaw",
+   "icon": "/work-with-me/icons/macpaw.jpg",
+   "head": "Booked twice in 6 weeks",
+   "line": "A full campaign for its AI assistant Eney in October, then CleanMyMac in the Black Friday deals post.",
+   "quote": "The article looks great.",
+   "who": "Maksym, MacPaw",
+   "link": "https://medium.com/p/140d12ff3ad1",
+   "linkText": "Read the Eney post",
+   "cover": "1*7Su5oPFzbtS5yW4LaW8MLw.png"
+  },
+  {
+   "name": "Craft",
+   "icon": "/work-with-me/icons/craft.jpg",
+   "head": "4 posts, not 1",
+   "line": "Craft booked 3 more posts after its first one went live.",
+   "quote": null
+  },
+  {
+   "name": "Appit Studio",
+   "icon": "/work-with-me/icons/dockflow.jpg",
+   "icons": [
+    "/work-with-me/icons/extradock.jpg",
+    "/work-with-me/icons/cooldock.jpg"
+   ],
+   "head": "1 app, then 2 more",
+   "line": "DockFlow went first. Its maker came back and booked ExtraDock and CoolDock together.",
+   "link": "https://medium.com/p/2203aa87db11",
+   "linkText": "Read the DockFlow post",
+   "cover": "1*vgdAS5Chphyhqk0rJNjwKQ.png"
+  }
+ ],
+ "fast": {
+  "name": "Screen Charm",
+  "icon": "/work-with-me/icons/screen-charm.jpg",
+  "line": "Screen Charm saw its first 2 sales within 2 days of its review going live."
+ },
+ "chose": {
+  "name": "SaneBox",
+  "icon": "/work-with-me/icons/sanebox.jpg",
+  "line": "SaneBox, which also sponsors MacStories and Mac Power Users, booked a full review here in November."
+ },
+ "example": {
+  "id": "1b9f829052f9",
+  "title": "6 Mac Apps I’d Actually Pay for This Black Friday",
+  "img": "1*ibBNwxij3znZtqnHiBEcyw.png",
+  "url": "https://medium.com/p/1b9f829052f9"
+ }
+}

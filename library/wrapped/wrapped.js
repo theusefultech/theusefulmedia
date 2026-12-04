@@ -295,11 +295,8 @@
     if (!s.sum && !reduce) timer = setTimeout(function () { show(at + 1); }, DUR);
     if (s.sum) { $$("span", bars)[at].className = "done"; if (!SHARED) $("[data-wr-after]").hidden = false; }
   }
-  function countUp(el) {
-    var to = +el.dataset.count; if (reduce) { el.textContent = to.toLocaleString("en-US"); return; }
-    var t0 = performance.now(), d = 1100;
-    (function f(t) { var p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(to * e).toLocaleString("en-US"); if (p < 1) requestAnimationFrame(f); })(t0);
-  }
+  // No count-up (Raja, 4 Dec 2026): the slide itself is the reveal, the number is real from the first frame
+  function countUp(el) { el.textContent = (+el.dataset.count).toLocaleString("en-US"); }
   // tap left or right half, arrow keys, hold to pause
   var downAt = 0;
   stage.addEventListener("pointerdown", function () { downAt = Date.now(); clearTimeout(timer); paused = true; stage.classList.add("paused"); });

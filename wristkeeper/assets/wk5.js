@@ -62,16 +62,10 @@
     wearBtn.classList.toggle("done", !!worn[k]);
     wearBtn.textContent = worn[k] ? "On your wrist today ✓" : "Wear this today";
   }
+  // No rolling numbers (Raja, 4 Dec 2026): the new value slides in as the answer to the tap
   function roll(el, a, b, ms) {
-    var id = el._roll = (el._roll || 0) + 1;
-    if (reduce) { el.textContent = money(b); return; }
-    var t0 = performance.now();
-    (function step(t) {
-      if (el._roll !== id) return;
-      var p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = money(a + (b - a) * e);
-      if (p < 1) requestAnimationFrame(step);
-    })(t0);
+    el.textContent = money(b);
+    if (a !== b && el.animate && !reduce) el.animate([{ opacity: .35, transform: "translateY(.2em)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: "cubic-bezier(.2,.8,.2,1)" });
   }
   var touched = false;
   function firstTouch() {

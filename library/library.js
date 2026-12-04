@@ -10,18 +10,9 @@
   var phone = window.matchMedia("(max-width: 760px)");
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Reveal on scroll, count-ups and bar charts
-  function countUp(el) {
-    var to = +el.getAttribute("data-count"), t0 = 0;
-    if (reduce) { el.textContent = to.toLocaleString(); return; }
-    function step(t) {
-      if (!t0) t0 = t;
-      var p = Math.min(1, (t - t0) / 1200), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(to * e).toLocaleString();
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
+  // Reveal on scroll and bar charts
+  // No count-up (Raja, 4 Dec 2026): the real number shows at once
+  function countUp(el) { el.textContent = (+el.getAttribute("data-count")).toLocaleString(); }
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (!e.isIntersecting) return;

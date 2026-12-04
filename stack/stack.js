@@ -143,10 +143,11 @@
     var r = $("#scroll-hours"); if (!r) return;
     var nums = { books: 5, sketch: 20, songs: 3, walks: 0.5 }, shown = {};
     function fmtH(h) { var m = Math.round(h * 60); return (m >= 60 ? Math.floor(m / 60) + "h" : "") + (m % 60 ? (m >= 60 ? " " : "") + (m % 60) + "m" : ""); }
+    // No rolling numbers (Raja, 4 Dec 2026): the new value slides in, so the change still reads as an answer to the slider
     function count(node, to) {
-      var from = shown[node.getAttribute("data-n") || "year"] || 0, t0 = performance.now(), key = node.getAttribute("data-n") || "year";
-      shown[key] = to; cancelAnimationFrame(node._raf);
-      (function step(t) { var k = Math.min(1, (t - t0) / 450), v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); node.textContent = v.toLocaleString("en-US"); if (k < 1) node._raf = requestAnimationFrame(step); })(t0);
+      var key = node.getAttribute("data-n") || "year", changed = shown[key] !== to; shown[key] = to;
+      node.textContent = to.toLocaleString("en-US");
+      if (changed && node.animate && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) node.animate([{ opacity: .35, transform: "translateY(.2em)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: "cubic-bezier(.2,.8,.2,1)" });
     }
     var last = {};
     function update() {
@@ -975,16 +976,6 @@
     if (!("IntersectionObserver" in window) || RM) { els.forEach(function (n) { n.classList.add("in"); }); return; }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
     els.forEach(function (n) { io.observe(n); });
-  })();
-  (function countUps() {
-    var nums = $$("[data-count-to]"); if (!nums.length) return;
-    function run(n) {
-      var to = +n.getAttribute("data-count-to"), t0 = performance.now();
-      (function step(t) { var k = Math.min(1, (t - t0) / 1100); n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); })(t0);
-    }
-    if (!("IntersectionObserver" in window) || RM) return;
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } }); }, { threshold: 0.6 });
-    nums.forEach(function (n) { n.textContent = "0"; io.observe(n); });
   })();
   (function magnetic() {
     if (RM || !(window.matchMedia && matchMedia("(pointer: fine)").matches)) return;

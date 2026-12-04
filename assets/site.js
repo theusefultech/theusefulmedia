@@ -103,35 +103,21 @@
   }
 
   // ---------- In-view observer: counters, word reveals, sparkline ----------
+  // No count-up (Raja, 4 Dec 2026: "the oldest trick in the book"). Stats show their real value from the first frame.
   function countUp(el) {
-    var end = Number(el.getAttribute("data-count"));
-    var from = Number(el.getAttribute("data-from") || 0);
-    var suffix = el.getAttribute("data-suffix") || "";
-    var dec = Number(el.getAttribute("data-dec") || 0);
-    var fmt = function (v) { return dec ? v.toFixed(dec) : (v >= 10000 || v < 1000 ? Math.round(v) : Math.round(v).toLocaleString("en-US")); };
-    if (reduce) { el.textContent = fmt(end) + suffix; return; }
-    var start = null, dur = 1400;
-    var step = function (ts) {
-      if (!start) start = ts;
-      var t = Math.min(1, (ts - start) / dur);
-      var eased = 1 - Math.pow(1 - t, 4);
-      el.textContent = fmt(from + (end - from) * eased) + suffix;
-      if (t < 1) requestAnimationFrame(step);
-    };
-    el.textContent = fmt(from) + suffix;
-    requestAnimationFrame(step);
+    var end = Number(el.getAttribute("data-count")), suffix = el.getAttribute("data-suffix") || "", dec = Number(el.getAttribute("data-dec") || 0);
+    el.textContent = (dec ? end.toFixed(dec) : (end >= 10000 || end < 1000 ? Math.round(end) : Math.round(end).toLocaleString("en-US"))) + suffix;
   }
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         var el = en.target;
-        if (el.hasAttribute("data-count")) setTimeout(function () { countUp(el); }, 700);
-        else el.classList.add(el.classList.contains("cell") ? "in-view" : "in");
+        if (!el.hasAttribute("data-count")) el.classList.add(el.classList.contains("cell") ? "in-view" : "in");
         io.unobserve(el);
       });
     }, { threshold: 0.35 });
-    $$("[data-count], [data-split='words'], .cell--creator").forEach(function (el) { io.observe(el); });
+    $$("[data-split='words'], .cell--creator").forEach(function (el) { io.observe(el); });
   } else {
     $$("[data-split='words']").forEach(function (el) { el.classList.add("in"); });
   }
@@ -689,14 +675,6 @@
     doc.addEventListener("click", function (e) { if (!sheet.hidden && !sheet.contains(e.target) && !mb.contains(e.target)) setOpen(false); });
     window.matchMedia("(min-width: 961px)").addEventListener("change", function (m) { if (m.matches) setOpen(false); });
   }
-
-  // Facts re-count on hover
-  $$(".facts li").forEach(function (li) {
-    var n = $(".num[data-count]", li), busy = false;
-    li.addEventListener("mouseenter", function () {
-      if (busy || !n) return; busy = true; countUp(n); setTimeout(function () { busy = false; }, 1500);
-    });
-  });
 
   // ---------- Products: filter, search, sort ----------
   var grid = $(".pgrid");

@@ -333,11 +333,9 @@
   var still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   function fmt(x){return x.toLocaleString("en-US");}
   function pct(a,b){return Math.round(a/b*100);}
-  function count(to){
-    cancelAnimationFrame(raf);
-    if(still){shown=to;big.textContent=fmt(to);return;}
-    var from=shown, t0=performance.now();
-    (function step(t){var k=Math.min(1,(t-t0)/400), e=1-Math.pow(1-k,3);shown=Math.round(from+(to-from)*e);big.textContent=fmt(shown);if(k<1)raf=requestAnimationFrame(step);})(t0);
+  function count(to){ /* no rolling numbers (Raja, 4 Dec 2026): the new value slides in */
+    var changed=shown!==to; shown=to; big.textContent=fmt(to);
+    if(changed&&!still&&big.animate)big.animate([{opacity:.35,transform:"translateY(.2em)"},{opacity:1,transform:"none"}],{duration:220,easing:"cubic-bezier(.2,.8,.2,1)"});
   }
   function render(push){
     btns.forEach(function(b){b.setAttribute("aria-checked",b.dataset.plan===plan?"true":"false");});

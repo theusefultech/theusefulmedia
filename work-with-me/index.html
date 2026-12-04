@@ -973,6 +973,7 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
   // 14 Nov 2026: new prices. Payment links are added as Raja creates them; until then the button emails a booking and Raja sends a PayPal invoice.
   // 27 Nov 2026: PayPal links made for the new ladder ($400 #1 spot, $200 featured spot)
   var PAY = { 'top spot in a roundup': 'https://www.paypal.com/ncp/payment/PLB-9VYCYVT3YHVS', 'spot in a roundup': 'https://www.paypal.com/ncp/payment/PLB-N66ZPEUYJJH7', 'dedicated review': 'https://www.paypal.com/ncp/payment/PLB-Q72ESGPN5WMV', 'full campaign': '' };
+  var PAY_NL = 'https://www.paypal.com/ncp/payment/PLB-PLYHJBWS3F3D'; // 4 Dec 2026: $250 featured spot + newsletter feature
   var NICE = { 'top spot in a roundup': '#1 spot in a roundup', 'spot in a roundup': 'Featured spot in a roundup', 'dedicated review': 'Dedicated review', 'newsletter feature': 'Newsletter feature', 'full campaign': 'Full campaign' };
   function parts(mark) {
     var m = mark ? function (x) { return '<mark>' + esc(x) + '</mark>'; } : function (x) { return x; };
@@ -986,7 +987,7 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
   function plain() { return parts(false); }
   // 3 Dec 2026 (Raja "A"): no standalone newsletter price. Included with the #1 spot and the review, a $50 add-on to a featured spot.
   function priceOf() { return PRICE[chosen] + (chosen === 'spot in a roundup' && T.nl ? 50 : 0); }
-  function payLink() { return chosen === 'spot in a roundup' && T.nl ? '' : PAY[chosen]; }
+  function payLink() { return chosen === 'spot in a roundup' && T.nl ? PAY_NL : PAY[chosen]; }
   var nlRow = document.getElementById('nlRow'), nlAdd = document.getElementById('nlAdd');
   nlAdd.addEventListener('click', function () { T.nl = !T.nl; nlAdd.setAttribute('aria-pressed', T.nl ? 'true' : 'false'); nlAdd.textContent = T.nl ? 'Added, $50' : 'Add for $50'; T.refresh(); });
   var bPlace = document.getElementById('bPlace'), bApp = document.getElementById('bApp'), bDay = document.getElementById('bDay'), bPrice = document.getElementById('bPrice'), bNote = document.getElementById('bNote'), payBtn = document.getElementById('payBtn'), payTxt = document.getElementById('payTxt');

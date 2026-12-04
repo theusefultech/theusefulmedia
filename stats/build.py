@@ -42,7 +42,7 @@ BOOK = '#book'
 
 def cu(value, text, dec=0, suf=''):
     """A number that counts up when it scrolls into view. The real value is in the HTML, so it reads right without JS."""
-    return f'<b class="cu" data-to="{value}" data-dec="{dec}" data-suf="{suf}">{E(text)}</b>'
+    return f'<b class="ink">{E(text)}</b>'
 
 ICON = {
     'feed': '<path d="M4 6h16M4 12h16M4 18h10"/>',
@@ -63,7 +63,7 @@ def wall_row(hs):
     imgs = ''.join(f'<a href="https://medium.com/p/{E(h["id"])}" target="_blank" rel="noopener" tabindex="-1"><img src="{E(cover(h["img"], 240, 135))}" alt="" width="240" height="135" loading="lazy"></a>' for h in hs)
     return f'<div class="mq"><div class="mq-t">{imgs}{imgs}</div></div>'  # the row is doubled so the loop has no seam
 wall = wall_row(HITS[0::2]) + wall_row(HITS[1::2])
-odo = f'<span class="odo" data-val="{imp_m}M" aria-label="{imp_m} million">{imp_m}M</span>'
+odo = f'<span class="ink">{imp_m}M</span>'
 world = (f'<svg class="world" viewBox="0 0 {WM["w"]} {WM["h"]}" aria-hidden="true"><path class="wg" d="{WM["g"]}"/><path class="wh" d="{WM["h"]}"/></svg>')
 
 # Where 1 sponsored post shows up.
@@ -89,19 +89,19 @@ mails = ''.join(
     for i, g in enumerate(P['gallery']))
 inbox = ('<div class="ph-f"><span class="ph-n" aria-hidden="true"></span><div class="ph-s mail-s" role="img" aria-label="Medium emails of sponsored posts landing in a reader inbox">'
          '<p class="mail-h">Inbox</p><ul class="mail">' + mails + '</ul></div>'
-         f'<span class="tick">{ic("mail")}<b class="cu" data-to="{subs}" data-dec="0" data-suf="">{n(subs)}</b> inboxes</span></div>')
+         f'<span class="tick">{ic("mail")}<b>{n(subs)}</b> inboxes</span></div>')
 stations = [
     ('feed', 'Medium feeds and search', cu(per_r, n(per_r)), f"times Medium shows each post, averaged over all {A.get('posts12m', 170)} posts from the last 12 months.",
      frame('browser', '/stats/img/medium-post.webp', 'A sponsored roundup on The Useful Tech, live on Medium', 720, 660,
-           f'<span class="tick" aria-hidden="true">{ic("eye")}<b class="cu" data-to="{per_r}" data-dec="0" data-suf="">{n(per_r)}</b> impressions</span>')),
+           f'<span class="tick" aria-hidden="true">{ic("eye")}<b>{n(per_r)}</b> impressions</span>')),
     ('mail', 'Inboxes', cu(subs, n(subs)), "readers get every new post by email the day it goes live, sponsor and all.",
      inbox),
-    ('news', 'My newsletters', f'<b>{E(nl)}</b>', f"subscribers. Sponsors get a feature in the issue, like this Black Friday one.",
+    ('news', 'My newsletters', f'<b class="ink">{E(nl)}</b>', f"subscribers. Sponsors get a feature in the issue, like this Black Friday one.",
      frame('phone', '/stats/img/newsletter-issue.webp', 'A sponsored app feature in The Useful Tech newsletter', 600, 1191,
            f'<div class="race" aria-label="Open rate {E(F["openRate"])} against a {E(BM["v"])} average"><span><b>Us</b><i style="--w:{pct(F["openRate"])}%"></i><em>{E(F["openRate"])}</em></span><span><b>Avg</b><i class="o" style="--w:{pct(BM["v"])}%"></i><em>{E(BM["v"])}</em></span><small>Open rate vs Beehiiv’s 2025 average</small></div>')),
     ('apps', 'The Useful Apps', cu(AP['clicks'], n(AP['clicks'])), f"clicks out to app stores and developer sites in its first month, from {n(AP['views'])} page views. Your app gets a page like this one.",
      frame('phone', '/stats/img/useful-apps-listing.webp', 'An app listing on The Useful Apps', 600, 1191,
-           f'<span class="tick t2" aria-hidden="true">{ic("link")}<b class="cu" data-to="{AP["clicks"]}" data-dec="0" data-suf="">{AP["clicks"]}</b> clicks out</span>')),
+           f'<span class="tick t2" aria-hidden="true">{ic("link")}<b>{AP["clicks"]}</b> clicks out</span>')),
     ('google', 'Long after launch', cu(A['over10k'], n(A['over10k'])), "posts past 10,000 views. This one went up in April 2025 and readers still clap, comment and highlight it.",
      frame('browser', '/stats/img/medium-old-post.webp', 'An older post on The Useful Tech, still live on Medium', 750, 660,
            '<svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="60" y="56" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif">STILL</text><text x="60" y="77" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif">LIVE</text></svg>')),
@@ -169,6 +169,64 @@ faq = [
     ("What happens after I pay?",
      "You get the draft within 5 days, approve every line, and it goes live on the day you picked. The post stays up for good."),
 ]
+
+# ---------- sponsors: MacPaw timeline, Mail thread, Dock ----------
+SP = J('work-with-me', 'sponsors.json')
+mp_steps = [
+    (cover(ST['cover'], 480, 270), 'October', 'Eney campaign', 'A full review and a dedicated newsletter issue.'),
+    (cover(P['gallery'][3]['img'], 480, 270), 'November', 'CleanMyMac deal', 'A spot in the Black Friday deals post.'),
+    (None, 'Then', '“Presented by” spot', 'Their name on top of a post, booked straight after.'),
+]
+mp_cards = ''.join(
+    (f'<li style="--i:{i}"><span class="mp-cv">' + (f'<img src="{E(c)}" alt="" width="480" height="270" loading="lazy">' if c else f'<span class="mp-pb"><img src="{E(ST["icon"])}" alt="" width="64" height="64"><b>Presented by MacPaw</b></span>') +
+     f'</span><span class="mp-when">{E(w)}</span><b>{E(t)}</b><span>{E(d)}</span></li>') for i, (c, w, t, d) in enumerate(mp_steps))
+mail_list = ''.join(
+    f'<button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" data-i="{i}"><span class="mt-av">{ic("mail")}</span><span><b>{E(x["who"])} · {E(x["app"])}</b><span>{E(x["q"])}</span></span></button>'
+    for i, x in enumerate(Q))
+mail_json = json.dumps([{'q': x['q'], 'who': x['who'], 'app': x['app']} for x in Q], ensure_ascii=False)
+dock_apps = [x for x in SP['sponsors'] if x.get('i')][:22]
+dock = ''.join(f'<li><img src="{E(x["i"])}" alt="{E(x["n"])}" width="56" height="56" loading="lazy"><span class="tip">{E(x["n"])}</span></li>' for x in dock_apps)
+
+# ---------- gallery: placement switcher with real screenshots ----------
+GT = [
+    ('review', 'Dedicated review', '$500', '/stats/img/gal-eney.webp', 'MacPaw, for Eney', 'A whole post built around 1 app. Readers saw Eney sort 850 files from 1 sentence.', ST['link'], None),
+    ('top', '#1 spot in a roundup', '$400', '/stats/img/gal-secrets.webp', 'Secrets', 'The first app readers meet, plus a newsletter feature.', 'https://medium.com/p/472d1c1ec8db', None),
+    ('spot', 'Featured spot in a roundup', '$200', '/stats/img/gal-vinaa.webp', 'Vinaa, in the Black Friday roundup', 'Your own section with screenshots and your link. Readers highlight the lines that sell it.', 'https://medium.com/p/1b9f829052f9', Q[0]['q']),
+    ('deal', 'Deal in a seasonal roundup', '$200', '/stats/img/gal-cleanmymac.webp', 'MacPaw, for CleanMyMac', 'Your discount in front of readers who came to buy.', 'https://medium.com/p/1b9f829052f9', None),
+    ('nl', 'Newsletter feature', '+$50', '/stats/img/newsletter-issue.webp', 'Apps by Mo, in the Black Friday issue', f'Your app in the issue, opened by {F["openRate"]} of readers. Included with the #1 spot and the review.', 'https://newsletter.theusefultech.com/', None),
+    ('apps', 'The Useful Apps listing', 'Included', '/stats/img/useful-apps-listing.webp', 'CleanMyMac on The Useful Apps', f'A page for your app next to {F["appsListed"]} others. Comes with every spot from $200.', '/apps/app/cleanmymac/', None),
+]
+gtabs = ''.join(
+    f'<button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" data-i="{i}"><span>{E(t)}</span><span class="ptag" aria-hidden="true"><svg viewBox="0 0 64 30"><path d="M8 1h54v28H8L1 15z"/><circle cx="10" cy="15" r="2.4"/></svg><b>{E(pr)}</b></span></button>'
+    for i, (k, t, pr, img, who, what, url, q) in enumerate(GT))
+gal_json = json.dumps([{'t': t, 'img': img, 'who': who, 'what': what, 'url': url, 'q': q or ''} for (k, t, pr, img, who, what, url, q) in GT], ensure_ascii=False)
+
+# ---------- proof flip cards ----------
+flips = [
+    ('eye', 'Count my followers yourself', 'Tap to see it', f'<img src="/stats/img/medium-profile.webp" alt="The Useful Tech profile on Medium showing 78K followers" width="606" height="300" loading="lazy"><a href="https://medium.com/@theusefultech" target="_blank" rel="noopener">Open my profile</a>'),
+    ('cal', 'Read from Medium every morning', 'Tap to see the last reading', f'<span class="cal-p" aria-hidden="true"><i>{upd.strftime("%b")}</i><b>{upd.day}</b></span><p>A script reads my Medium stats dashboard each day and rebuilds this page.</p>'),
+    ('link', 'Your own link counts every click', 'Tap for an example', '<code class="url">yourapp.com/?utm_source=<mark>theusefultech</mark></code><p>Clicks, installs and sales show in your own analytics, not mine.</p>'),
+    ('quote', 'Sponsors said it in writing', 'Tap to read 1', f'<p class="fq">“{E(Q[1]["q"])}”</p><p>{E(Q[1]["who"])}, {E(Q[1]["app"])}. Copied word for word, name left off.</p>'),
+]
+flip_html = ''.join(f'<li><button type="button" class="flip" aria-pressed="false"><span class="fl-f">{ic(k)}<b>{E(t)}</b><small>{E(h)}</small></span><span class="fl-b">{b}</span></button></li>' for k, t, h, b in flips)
+
+# ---------- who reads it: drawn devices ----------
+def fill_dev(kind, v, label):
+    shape = ('<rect x="6" y="6" width="108" height="70" rx="6"/><path d="M0 84h120v4a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z"/>' if kind == 'mac'
+             else '<rect x="34" y="2" width="52" height="96" rx="12"/>')
+    clip = f'dv-{kind}'
+    return (f'<figure class="dev" style="--v:{pct(v)}"><svg viewBox="0 0 120 100" aria-hidden="true"><defs><clipPath id="{clip}">{shape}</clipPath></defs>'
+            f'<g class="dv-o">{shape}</g><rect class="dv-f" x="0" y="0" width="120" height="100" clip-path="url(#{clip})"/></svg>'
+            f'<figcaption><b class="ink">{E(v)}</b>{E(label)}</figcaption></figure>')
+devs = (fill_dev('mac', F['macShare'], 'of site visitors are on a Mac') + fill_dev('phone', F['iphoneShare'], 'are on an iPhone') +
+        f'<figure class="dev env" style="--v:{pct(F["openRate"])};--b:{pct(BM["v"])}"><svg viewBox="0 0 120 100" aria-hidden="true">'
+        '<g class="ev"><rect x="4" y="20" width="54" height="60" rx="6"/><rect class="ev-f a" x="4" y="20" width="54" height="60" rx="6"/><path d="m4 26 27 22 27-22"/></g>'
+        '<g class="ev"><rect x="62" y="20" width="54" height="60" rx="6"/><rect class="ev-f b" x="62" y="20" width="54" height="60" rx="6"/><path d="m62 26 27 22 27-22"/></g></svg>'
+        f'<figcaption><b class="ink">{E(F["openRate"])}</b>open my newsletter. {E(BM["src"])} is {E(BM["v"])}.</figcaption></figure>')
+
+# ---------- FAQ as a message thread ----------
+faq_msgs = ''.join(f'<li><button type="button" class="q-b" aria-expanded="false">{E(q)}</button><p class="a-b" hidden data-a="{E(a)}"></p></li>' for q, a in faq)
+
 faq_html = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)
 ld = [
     {"@context": "https://schema.org", "@type": "WebPage", "name": title, "description": desc, "url": canon,
@@ -439,6 +497,167 @@ CSS = """
 .rcpt .more { font-weight: 700; align-self: center; margin-left: .3rem; }
 @keyframes rin { from { transform: translateY(-8px) scale(.6); } }
 .odds { font-weight: 700; margin: 0 0 1.2rem; }
+/* ink numbers */
+.ink-s { display: inline-block; vertical-align: -0.12em; overflow: visible; }
+.ink-s text { font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 100px; font-weight: 700; letter-spacing: -4px; fill: currentColor; stroke: currentColor; stroke-width: 2.4; stroke-dasharray: 900; stroke-dashoffset: 0; }
+.ink-s .swipe { fill: none; stroke: var(--purple-strong); stroke-width: 14; stroke-linecap: round; opacity: .28; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.js .ink:not(.in) .ink-s text { fill: transparent; stroke-dashoffset: 900; }
+.js .ink:not(.in) .ink-s .swipe { stroke-dashoffset: 1; }
+.ink .ink-s text { transition: stroke-dashoffset 1.5s cubic-bezier(.6,.1,.3,1), fill .5s ease 1.15s; }
+.ink .ink-s .swipe { transition: stroke-dashoffset .6s var(--ease) 1.5s; }
+/* MacPaw timeline */
+.mp { margin-top: 1.6rem; }
+.mp-head { display: flex; gap: 1rem; align-items: center; }
+.mp-head img { width: 56px; height: 56px; border-radius: 13px; }
+.mp-head p { margin: 0; font-size: 1.15rem; max-width: 46ch; }
+.x3 { font-size: 2.6rem; color: var(--purple-strong); margin-right: .3rem; }
+.mp-tl { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; position: relative; }
+@media (min-width: 860px) { .mp-tl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; } .mp-tl::before { content: ""; position: absolute; left: 6%; right: 6%; top: 34%; height: 3px; background: color-mix(in srgb, var(--purple-strong) 35%, var(--bg)); } } /* slop-ok: 3 steps in time order, not identical cards */
+.mp-tl li { position: relative; display: grid; gap: .25rem; background: var(--bg); border-radius: 20px; padding: .8rem .8rem 1.1rem; transition: transform .6s var(--ease) calc(var(--i) * .15s); }
+.js .mp:not(.in) .mp-tl li { transform: translateY(24px) rotate(calc((var(--i) - 1) * 3deg)); }
+.mp-tl li:nth-child(2) { transform: rotate(-1deg); }
+.mp-cv { display: block; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--soft); margin-bottom: .5rem; }
+.mp-cv img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mp-pb { height: 100%; display: grid; place-items: center; align-content: center; gap: .5rem; }
+.mp-pb img { width: 56px; height: 56px; border-radius: 13px; }
+.mp-pb b { font-size: 1.1rem; }
+.mp-when { color: var(--purple-strong); font-weight: 700; font-size: .9rem; }
+.mp-tl li > span:last-child { color: var(--graphite); font-size: .95rem; }
+/* mail thread */
+.mt { margin-top: 2.4rem; background: var(--bg); border-radius: 18px; box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 8px 18px rgb(0 0 0 / .08); overflow: hidden; }
+.mt-bar { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; background: var(--card); }
+.mt-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--rule); }
+.mt-bar i:nth-child(1) { background: #ff5f57; } .mt-bar i:nth-child(2) { background: #febc2e; } .mt-bar i:nth-child(3) { background: #28c840; }
+.mt-bar span { margin-left: 10px; font-size: .8rem; color: var(--graphite); }
+.mt-g { display: grid; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 860px) { .mt-g { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); min-height: 340px; } }
+.mt-list { display: flex; flex-direction: column; background: var(--card); }
+@media (max-width: 859px) { .mt-list { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; } .mt-list button { min-width: 78%; scroll-snap-align: start; } }
+.mt-list button { font: inherit; text-align: left; border: 0; background: transparent; color: var(--text); padding: .8rem 1rem; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: .7rem; cursor: pointer; border-bottom: 2px solid var(--rule); transition: background .2s; }
+.mt-list button[aria-selected="true"] { background: var(--purple-strong); color: #fff; }
+.mt-list button[aria-selected="true"] span span { color: #fff; }
+.mt-av svg { width: 34px; height: 34px; padding: 8px; border-radius: 10px; background: var(--bg); fill: none; stroke: var(--purple-strong); stroke-width: 2; }
+.mt-list b { display: block; font-size: .85rem; }
+.mt-list span span { display: block; color: var(--graphite); font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mt-read { padding: clamp(1.2rem, 4vw, 2.4rem); display: grid; align-content: center; }
+.mt-from { color: var(--graphite); margin: 0 0 .6rem; }
+.mt-q { margin: 0; font-size: clamp(1.4rem, 3.4vw, 2.1rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+.mt-q.swap { animation: mtin .45s var(--ease); }
+@keyframes mtin { from { transform: translateY(10px); clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+.mt-note { color: var(--graphite); font-size: .85rem; margin: 1rem 0 0; }
+/* dock */
+.dock { list-style: none; margin: 1rem 0 0; padding: 10px 14px; display: flex; gap: 8px; align-items: flex-end; width: fit-content; max-width: 100%; overflow-x: auto; background: color-mix(in srgb, var(--text) 8%, var(--bg)); border-radius: 22px; }
+.dock li { position: relative; flex: none; --s: 1; transition: transform .12s ease-out; transform: scale(var(--s)); transform-origin: bottom center; margin: 0 calc((var(--s) - 1) * 18px); }
+.dock img { width: 48px; height: 48px; border-radius: 11px; display: block; }
+.dock .tip { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); font-size: .72rem; padding: .25rem .5rem; border-radius: 6px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.dock li:hover .tip, .dock li:focus-within .tip { opacity: 1; }
+.js .dock:not(.in) li { transform: translateY(40px); }
+.dock li { transition: transform .12s ease-out, margin .12s ease-out; }
+/* placement switcher */
+.gx { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 1.6rem; align-items: start; }
+@media (min-width: 900px) { .gx { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); } }
+.gx-tabs { display: grid; gap: .5rem; }
+@media (max-width: 899px) { .gx-tabs { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; padding-bottom: .4rem; } }
+.gx-tabs button { font: inherit; display: flex; justify-content: space-between; align-items: center; gap: 1rem; text-align: left; border: 0; background: var(--card); color: var(--text); padding: .8rem 1rem; border-radius: 14px; min-height: 52px; cursor: pointer; font-weight: 700; transition: background .2s, transform .15s var(--ease); }
+.gx-tabs button:active { transform: scale(.98); }
+.gx-tabs button[aria-selected="true"] { background: var(--purple-strong); color: #fff; }
+.ptag { position: relative; display: inline-grid; place-items: center; width: 74px; height: 34px; transform-origin: 6px 50%; flex: none; }
+.ptag svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ptag path { fill: var(--bg); stroke: var(--purple-strong); stroke-width: 1.5; }
+.ptag circle { fill: var(--purple-strong); }
+.ptag b { position: relative; font-size: .82rem; color: var(--purple-strong); padding-left: 8px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .gx-tabs button:hover .ptag { animation: swing .9s ease-in-out; } }
+@keyframes swing { 20% { transform: rotate(14deg); } 45% { transform: rotate(-9deg); } 70% { transform: rotate(5deg); } 100% { transform: rotate(0); } }
+.gx-v { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; align-items: center; }
+@media (min-width: 640px) { .gx-v { grid-template-columns: auto minmax(0, 1fr); } }
+.gx-ph { width: min(300px, 86vw); margin-inline: auto; }
+.gx-ph .ph-s { aspect-ratio: 606 / 785; }
+.gx-ph.swap .ph-s img { animation: gsw .5s var(--ease); }
+@keyframes gsw { 0% { transform: translateY(0); } 30% { transform: translateY(-14%); filter: blur(3px); } 31% { transform: translateY(14%); } 100% { transform: none; filter: none; } }
+.bracket { position: absolute; left: -16px; top: 9%; height: 42%; width: 10px; border: 3px solid var(--purple-strong); border-right: 0; border-radius: 6px 0 0 6px; }
+.bracket b { position: absolute; left: -10px; top: 50%; transform: translate(-100%, -50%) rotate(-90deg); transform-origin: right center; white-space: nowrap; font-size: .75rem; color: var(--purple-strong); }
+@media (max-width: 520px) { .bracket { left: -12px; } }
+.gx-who { font-weight: 700; font-size: 1.2rem; margin: 0 0 .3rem; }
+.gx-t p { margin: 0 0 .8rem; }
+.gx-t blockquote { margin: 0 0 1rem; font-weight: 700; font-size: 1.1rem; border-left: 4px solid var(--purple-strong); padding-left: .8rem; }
+/* flip cards */
+.flips { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+@media (min-width: 700px) { .flips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .flips { grid-template-columns: 1.15fr 1fr 1fr 1.15fr; } }
+.flip { font: inherit; color: var(--text); width: 100%; min-height: clamp(170px, 30vw, 250px); border: 0; background: none; padding: 0; cursor: pointer; perspective: 1200px; display: grid; text-align: left; }
+.fl-f, .fl-b { grid-area: 1 / 1; border-radius: 20px; padding: 1.3rem; background: var(--bg); backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .6s var(--ease); display: grid; align-content: start; gap: .5rem; }
+.fl-b { transform: rotateY(180deg); align-content: center; }
+.flip[aria-pressed="true"] .fl-f { transform: rotateY(-180deg); }
+.flip[aria-pressed="true"] .fl-b { transform: rotateY(0); }
+@media (hover: hover) { .flip:hover .fl-f { transform: rotateY(-180deg); } .flip:hover .fl-b { transform: rotateY(0); } }
+.fl-f svg { width: 48px; height: 48px; padding: 11px; border-radius: 14px; background: var(--soft); fill: none; stroke: var(--purple-strong); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fl-f { align-content: space-between; }
+.fl-f b { font-size: clamp(1.35rem, 2.4vw, 1.6rem); line-height: 1.15; letter-spacing: -0.015em; }
+.fl-f small::after { content: " ↻"; }
+.fl-f small { color: var(--purple-strong); font-weight: 700; }
+.fl-b img { width: 100%; height: auto; border-radius: 12px; display: block; }
+.fl-b a { color: var(--text); font-weight: 700; }
+.fl-b p { margin: 0; color: var(--graphite); }
+.fl-b .fq { color: var(--text); font-weight: 700; font-size: 1.15rem; }
+.cal-p { width: 86px; display: grid; border-radius: 14px; overflow: hidden; text-align: center; box-shadow: 0 2px 8px rgb(0 0 0 / .12); }
+.cal-p i { background: #ff3b30; color: #fff; font-style: normal; font-weight: 700; font-size: .8rem; padding: .2rem; }
+.cal-p b { font-size: 2.4rem; background: var(--bg); line-height: 1.3; }
+.url { display: block; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; background: var(--card); padding: .7rem .8rem; border-radius: 10px; font-size: .92rem; word-break: break-all; }
+.url mark { background: var(--soft); color: var(--purple-strong); font-weight: 700; padding: 0 .2rem; border-radius: 4px; }
+/* boarding pass */
+.tkt { position: sticky; top: 90px; display: grid; filter: drop-shadow(0 6px 18px rgb(0 0 0 / .1)); }
+.tkt-m, .tkt-s { background: var(--bg); padding: 1.3rem 1.4rem; }
+.tkt-m { border-radius: 22px 22px 0 0; position: relative; padding-bottom: 1.6rem; }
+.tkt-s { border-radius: 0 0 22px 22px; position: relative; border-top: 3px dashed var(--rule); transition: transform .7s cubic-bezier(.3,.6,.3,1); transform-origin: 0 0; }
+.tkt-s::before, .tkt-s::after { content: ""; position: absolute; top: -14px; width: 26px; height: 26px; border-radius: 50%; background: var(--card); }
+.tkt-s::before { left: -13px; } .tkt-s::after { right: -13px; }
+.tkt.torn .tkt-s { transform: translate(6px, 18px) rotate(4deg); }
+.tkt-h { display: flex; align-items: center; gap: .5rem; font-weight: 700; margin: 0 0 1rem; }
+.tkt-h img { width: 22px; height: 22px; border-radius: 6px; }
+.tkt-h span { margin-left: auto; color: var(--purple-strong); font-size: .8rem; }
+.tkt dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .55rem 1rem; }
+.tkt dt { color: var(--graphite); font-size: .85rem; align-self: center; }
+.tkt dd { margin: 0; font-weight: 700; text-align: right; font-size: 1.05rem; }
+.tkt dd.ph { color: var(--graphite); font-weight: 400; }
+.stampd { position: absolute; right: 14px; bottom: -18px; z-index: 2; border: 3px solid var(--purple-strong); color: var(--purple-strong); font-weight: 700; font-size: .85rem; padding: .3rem .6rem; border-radius: 10px; transform: rotate(-8deg) scale(0); background: var(--bg); }
+.stampd.on { animation: stamp .45s cubic-bezier(.3,1.6,.5,1) forwards; }
+@keyframes stamp { from { transform: rotate(-8deg) scale(2.2); opacity: 0; } to { transform: rotate(-8deg) scale(1); opacity: 1; } }
+.tkt .tot { font-size: 2.6rem; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin: 0 0 .2rem; display: inline-block; }
+.tkt .tot.pop { animation: pop .3s var(--ease); }
+.tkt .btn { width: 100%; margin-top: .6rem; }
+.tkt .note { color: var(--graphite); font-size: .88rem; margin: .7rem 0 0; }
+.tkt .status { color: var(--purple-strong); font-weight: 700; min-height: 1.3em; margin: .5rem 0 0; }
+.tkt .alt-l { display: block; text-align: center; margin-top: .7rem; color: var(--text); font-weight: 700; }
+/* who reads it */
+.devs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.2rem; margin-top: 1.8rem; max-width: 980px; }
+@media (min-width: 860px) { .devs { grid-template-columns: 1fr 1fr 1.25fr; } }
+.devs .env { grid-column: 1 / -1; }
+@media (min-width: 860px) { .devs .env { grid-column: auto; } }
+.dev { margin: 0; display: grid; gap: .6rem; }
+.dev svg { width: 100%; max-width: 220px; height: auto; }
+.dv-o rect, .dv-o path, .ev rect, .ev path { fill: none; stroke: var(--text); stroke-width: 2.2; stroke-linejoin: round; }
+.dv-f { fill: var(--purple-strong); transform-origin: 0 100px; transform: scaleY(calc(var(--v) / 100)); transition: transform 1.4s var(--ease) .2s; }
+.js .devs:not(.in) .dv-f { transform: scaleY(0); }
+.ev rect.ev-f { fill: var(--purple-strong); stroke: none; transform-box: fill-box; transform-origin: bottom; transition: transform 1.4s var(--ease) .3s; }
+.ev-f.a { transform: scaleY(calc(var(--v) / 100)); } .ev-f.b { transform: scaleY(calc(var(--b) / 100)); fill: color-mix(in srgb, var(--text) 30%, var(--bg)); }
+.js .devs:not(.in) .ev-f { transform: scaleY(0); }
+.dev figcaption { color: var(--graphite); }
+.dev figcaption b { display: block; color: var(--text); font-size: clamp(2.2rem, 5vw, 3rem); letter-spacing: -0.03em; line-height: 1.05; }
+/* FAQ thread */
+.thread { list-style: none; margin: 1.4rem 0 1.6rem; padding: 0; display: grid; gap: .8rem; max-width: 720px; }
+.q-b { font: inherit; text-align: left; border: 0; cursor: pointer; background: color-mix(in srgb, var(--text) 10%, var(--bg)); color: var(--text); padding: .8rem 1.1rem; border-radius: 20px 20px 20px 6px; max-width: 86%; font-weight: 700; transition: transform .15s var(--ease); }
+.q-b:active { transform: scale(.97); }
+.q-b[aria-expanded="true"] { background: color-mix(in srgb, var(--text) 16%, var(--bg)); }
+.thread li { display: grid; }
+.a-b { justify-self: end; margin: .5rem 0 0; background: var(--purple-strong); color: #fff; padding: .8rem 1.1rem; border-radius: 20px 20px 6px 20px; max-width: 86%; width: fit-content; }
+.a-b.typing { width: 64px; height: 38px; position: relative; }
+.a-b.typing::after { content: ""; position: absolute; left: 16px; top: 15px; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 13px 0 #fff, 26px 0 #fff; animation: dots 1s infinite; } /* slop-ok: an iMessage typing indicator, shown for 0.6 s */
+@keyframes dots { 50% { opacity: .35; } }
+.st ~ .site-footer, main + .sticky + script + script + .site-footer { margin-top: 0; }
+.livestrip { background: var(--purple-strong); color: #fff; padding: .9rem 0; font-size: .92rem; }
+.livestrip .wrap { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; }
+.livestrip span:first-child { font-weight: 700; }
+
 /* booking */
 .bk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 1.8rem; align-items: start; }
 @media (min-width: 960px) { .bk { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); } }
@@ -504,39 +723,85 @@ JS = r"""
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var io = 'IntersectionObserver' in window; // slop-ok: used to draw charts and counters once, nothing fades in
-  /* Numbers count up once, the first time they come on screen. Without JS or with reduced motion they just show. */
-  function fmt(v, dec, suf) { return (dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US')) + suf; }
-  function run(el) {
-    var to = +el.dataset.to, dec = +el.dataset.dec || 0, suf = el.dataset.suf || '', t0 = null;
-    function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(to * e, dec, suf); if (k < 1) requestAnimationFrame(step); }
-    requestAnimationFrame(step);
-  }
   var once = function (sel, fn) {
     var els = document.querySelectorAll(sel);
     if (!io || reduce) { els.forEach(function (e) { e.classList.add('in'); }); return; }
     var ob = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { ob.unobserve(e.target); e.target.classList.add('in'); if (fn) fn(e.target); } }); }, { threshold: .35 }); // slop-ok: draws charts and counters once, nothing fades in
     els.forEach(function (e) { ob.observe(e); });
   };
-  once('.cu', reduce ? null : run);
-  once('.au'); once('.tally');
-  /* Odometer: each digit of 7.88M rolls into place */
-  function odo(el) {
-    var v = el.dataset.val; el.textContent = '';
-    v.split('').forEach(function (ch, i) {
-      if (!/[0-9]/.test(ch)) { var t = document.createElement('span'); t.textContent = ch; el.appendChild(t); return; }
-      var d = document.createElement('span'); d.className = 'dg'; var col = document.createElement('span');
-      for (var k = 0; k <= 9; k++) { var b = document.createElement('b'); b.textContent = k; col.appendChild(b); }
-      d.appendChild(col); el.appendChild(d);
-      col.style.transitionDelay = (i * 0.12) + 's';
-      requestAnimationFrame(function () { requestAnimationFrame(function () { col.style.transform = 'translateY(-' + ch + 'em)'; }); });
-    });
+  /* Ink numbers: each big number is drawn as an outline, filled, then underlined with a marker swipe. */
+  var NS = 'http://www.w3.org/2000/svg';
+  function inkify(el) {
+    var t = el.textContent.trim(), svg = document.createElementNS(NS, 'svg'), tx = document.createElementNS(NS, 'text');
+    svg.setAttribute('class', 'ink-s'); svg.setAttribute('aria-hidden', 'true'); tx.textContent = t; svg.appendChild(tx);
+    el.setAttribute('aria-label', t); el.textContent = ''; el.appendChild(svg);
+    var bb = tx.getBBox(); if (!bb.width) { el.textContent = t; return; }
+    svg.setAttribute('viewBox', (bb.x - 3) + ' ' + (bb.y - 3) + ' ' + (bb.width + 6) + ' ' + (bb.height + 6));
+    svg.style.width = ((bb.width + 6) / 100) + 'em'; svg.style.height = ((bb.height + 6) / 100) + 'em';
+    var sw = document.createElementNS(NS, 'path'); sw.setAttribute('class', 'swipe'); sw.setAttribute('pathLength', '1');
+    var y = bb.y + bb.height * .9; sw.setAttribute('d', 'M' + (bb.x + 2) + ' ' + y + ' C' + (bb.x + bb.width * .3) + ' ' + (y - 6) + ' ' + (bb.x + bb.width * .7) + ' ' + (y + 5) + ' ' + (bb.x + bb.width - 2) + ' ' + (y - 3));
+    svg.insertBefore(sw, tx);
   }
-  once('.odo', reduce ? null : odo); once('.map'); once('.stn');
+  if (!reduce) document.querySelectorAll('.ink').forEach(inkify);
+  once('.ink'); once('.map'); once('.stn'); once('.mp'); once('.devs'); once('.dock');
   /* The "Your app" token follows the reader down the track */
   var trk = document.querySelector('.trk'), ticking = false;
   function prog() { ticking = false; if (!trk) return; var r = trk.getBoundingClientRect(), vh = window.innerHeight; var p = Math.max(0, Math.min(1, (vh * 0.55 - r.top) / r.height)); trk.style.setProperty('--p', p.toFixed(4)); }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(prog); } }, { passive: true }); prog();
 
+
+
+  /* Mail thread of sponsor quotes */
+  var mtl = document.querySelectorAll('.mt-list button'), mFrom = document.querySelector('.mt-from'), mQ = document.querySelector('.mt-q');
+  function showMail(i) {
+    mtl.forEach(function (b) { b.setAttribute('aria-selected', b.dataset.i == i ? 'true' : 'false'); });
+    mFrom.textContent = MAIL[i].who + ', ' + MAIL[i].app; mQ.textContent = '“' + MAIL[i].q + '”';
+    mQ.classList.remove('swap'); void mQ.offsetWidth; mQ.classList.add('swap');
+  }
+  mtl.forEach(function (b) { b.addEventListener('click', function () { showMail(+b.dataset.i); }); });
+  if (mtl.length) showMail(0);
+
+  /* macOS Dock magnification on the sponsor icons */
+  var dk = document.querySelector('.dock');
+  if (dk && window.matchMedia('(hover: hover)').matches && !reduce) {
+    var items = dk.querySelectorAll('li');
+    dk.addEventListener('mousemove', function (e) {
+      items.forEach(function (li) { var r = li.getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.width / 2)); li.style.setProperty('--s', Math.max(1, 1.7 - d / 130).toFixed(3)); });
+    });
+    dk.addEventListener('mouseleave', function () { items.forEach(function (li) { li.style.setProperty('--s', 1); }); });
+  }
+
+  /* Placement switcher */
+  var gtb = document.querySelectorAll('.gx-tabs button'), gImg = document.getElementById('gx-img'), gPh = document.querySelector('.gx-ph');
+  function showGal(i) {
+    var g = GAL[i];
+    gtb.forEach(function (b) { b.setAttribute('aria-selected', b.dataset.i == i ? 'true' : 'false'); });
+    gPh.classList.remove('swap'); void gPh.offsetWidth; gPh.classList.add('swap');
+    setTimeout(function () { gImg.src = g.img; gImg.alt = g.t + ': ' + g.who; }, reduce ? 0 : 160);
+    document.getElementById('gx-who').textContent = g.who; document.getElementById('gx-what').textContent = g.what;
+    var q = document.getElementById('gx-q'); q.hidden = !g.q; q.textContent = g.q ? '“' + g.q + '” The developer, after the post ran.' : '';
+    var u = document.getElementById('gx-url'); u.href = g.url;
+  }
+  gtb.forEach(function (b) { b.addEventListener('click', function () { showGal(+b.dataset.i); }); });
+
+  /* Proof flip cards */
+  document.querySelectorAll('.flip').forEach(function (f) { f.addEventListener('click', function (e) { if (e.target.closest('a')) return; f.setAttribute('aria-pressed', f.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); }); });
+
+  /* FAQ thread: the answer types out after a short "typing" pause */
+  document.querySelectorAll('.q-b').forEach(function (q) {
+    q.addEventListener('click', function () {
+      var a = q.nextElementSibling, open = q.getAttribute('aria-expanded') === 'true';
+      q.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if (open) { a.hidden = true; return; }
+      a.hidden = false; var txt = a.dataset.a;
+      if (reduce) { a.textContent = txt; return; }
+      a.classList.add('typing'); a.textContent = '';
+      setTimeout(function () {
+        a.classList.remove('typing'); var i = 0;
+        (function tick() { i = Math.min(txt.length, i + 3); a.textContent = txt.slice(0, i); if (i < txt.length) setTimeout(tick, 12); })();
+      }, 650);
+    });
+  });
 
   /* Payback calculator */
   var place = 400, price = 29.99, cut = 0.85;
@@ -586,6 +851,7 @@ JS = r"""
     dd(sPlace, NICE[chosen] + (chosen === 'spot' && nl ? ' + newsletter' : ''), '');
     dd(sApp, app.value.trim(), 'Add your app');
     dd(sDay, day, 'Pick a day');
+    var stp = document.getElementById('s-stamp'); if (stp && stp.textContent !== day) { stp.textContent = day; stp.classList.remove('on'); if (day) { void stp.offsetWidth; stp.classList.add('on'); } }
     var t = '$' + priceOf(); if (t !== last) { tot.textContent = t; if (last) pop(tot); last = t; }
     addRow.hidden = chosen !== 'spot';
     payT.textContent = 'Pay ' + t + ' and book';
@@ -631,6 +897,7 @@ JS = r"""
       if (need === app) app.focus(); else { days.classList.remove('nudge'); void days.offsetWidth; days.classList.add('nudge'); }
       return;
     }
+    var tk = document.querySelector('.tkt'); if (tk && !reduce) { tk.classList.remove('torn'); void tk.offsetWidth; tk.classList.add('torn'); }
     try { localStorage.setItem('tut-booking', JSON.stringify({ what: NICE[chosen] + (chosen === 'spot' && nl ? ' with a newsletter feature' : ''), app: app.value.trim(), link: site.value.trim(), day: day, price: priceOf(), ref: 'stats', at: Date.now() })); } catch (er) {}
   });
   document.querySelectorAll('[data-pick]').forEach(function (a) { a.addEventListener('click', function () { pick(a.dataset.pick); }); });
@@ -755,23 +1022,37 @@ page = f"""<!doctype html>
 <section class="sec alt" id="results" aria-labelledby="r-h">
   <div class="wrap">
     <h2 id="r-h">Sponsors come back, and they write to say why</h2>
-    {star}
-    {quotes}
-    <h3 class="also">Other names that booked</h3>
-    <ul class="names">{names}</ul>
+    <div class="mp">
+      <div class="mp-head"><img src="{E(ST['icon'])}" alt="MacPaw" width="56" height="56"><p><b class="ink x3">3×</b> MacPaw, the makers of CleanMyMac and Setapp, booked 3 times in 4 weeks.</p></div>
+      <ol class="mp-tl">{mp_cards}</ol>
+    </div>
+    <div class="mt" data-visual>
+      <div class="mt-bar" aria-hidden="true"><i></i><i></i><i></i><span>Inbox · from sponsors</span></div>
+      <div class="mt-g">
+        <div class="mt-list" role="tablist" aria-label="Messages from sponsors">{mail_list}</div>
+        <div class="mt-read" role="tabpanel" aria-live="polite"><p class="mt-from"></p><blockquote class="mt-q"></blockquote><p class="mt-note">Copied word for word. Names left off.</p></div>
+      </div>
+    </div>
+    <h3 class="also">Apps that booked a spot</h3>
+    <ul class="dock" aria-label="Sponsors">{dock}</ul>
   </div>
 </section>
 
 <section class="sec wrap" id="gallery" aria-labelledby="g-h">
-  <h2 id="g-h">What you can book, as it ran for real sponsors</h2>
-  <p>Tap any post to read it live on Medium. Every one is still up.</p>
-  <ul class="gal">{gal}</ul>
+  <h2 id="g-h">Pick a placement and see how it ran</h2>
+  <div class="gx" data-visual>
+    <div class="gx-tabs" role="tablist" aria-label="Placements">{gtabs}</div>
+    <div class="gx-v" role="tabpanel" aria-live="polite">
+      <div class="ph-f gx-ph"><span class="ph-n" aria-hidden="true"></span><div class="ph-s"><img id="gx-img" src="{GT[0][3]}" alt="" width="606" height="785"></div><span class="bracket" aria-hidden="true"><b>Your spot</b></span></div>
+      <div class="gx-t"><p class="gx-who" id="gx-who">{E(GT[0][4])}</p><p id="gx-what">{E(GT[0][5])}</p><blockquote id="gx-q" hidden></blockquote><a class="tlink" id="gx-url" href="{GT[0][6]}" target="_blank" rel="noopener">Read it live</a></div>
+    </div>
+  </div>
 </section>
 
 <section class="sec alt" aria-labelledby="v-h">
   <div class="wrap">
     <h2 id="v-h">Check every number yourself</h2>
-    <ul class="chk" data-visual>{check_rows}</ul>
+    <ul class="flips" data-visual>{flip_html}</ul>
   </div>
 </section>
 
@@ -817,17 +1098,23 @@ page = f"""<!doctype html>
       <p class="days-h" id="days-l">Go-live day</p>
       <div class="days" id="b-days" role="group" aria-labelledby="days-l"></div>
     </div>
-    <aside class="sum" aria-live="polite">
-      <dl>
-        <dt>Placement</dt><dd id="s-place">#1 spot in a roundup</dd>
-        <dt>App</dt><dd id="s-app" class="ph">Add your app</dd>
-        <dt>Go-live</dt><dd id="s-day" class="ph">Pick a day</dd>
-      </dl>
-      <p class="tot" id="s-tot">$400</p>
-      <a class="btn" id="b-pay" href="https://www.paypal.com/ncp/payment/PLB-9VYCYVT3YHVS" target="_blank" rel="noopener" data-buy="med-top"><span id="b-payt">Pay $400 and book</span> {ARROW}</a>
-      <p class="status" id="b-status" role="status"></p>
-      <p class="note">The price you see is the price you pay. Card or PayPal balance.</p>
-      <a class="alt-l" id="b-mail" href="mailto:raja@theusefultech.com">Rather get an invoice by email?</a>
+    <aside class="tkt" aria-live="polite">
+      <div class="tkt-m">
+        <p class="tkt-h"><img src="/logo.svg" alt="" width="22" height="22">The Useful Tech <span>Sponsor pass</span></p>
+        <dl>
+          <dt>Placement</dt><dd id="s-place">#1 spot in a roundup</dd>
+          <dt>App</dt><dd id="s-app" class="ph">Add your app</dd>
+          <dt>Go-live</dt><dd id="s-day" class="ph">Pick a day</dd>
+        </dl>
+        <span class="stampd" id="s-stamp" aria-hidden="true"></span>
+      </div>
+      <div class="tkt-s">
+        <p class="tot" id="s-tot">$400</p>
+        <a class="btn" id="b-pay" href="https://www.paypal.com/ncp/payment/PLB-9VYCYVT3YHVS" target="_blank" rel="noopener" data-buy="med-top"><span id="b-payt">Pay $400 and book</span> {ARROW}</a>
+        <p class="status" id="b-status" role="status"></p>
+        <p class="note">The price you see is the price you pay. Card or PayPal balance.</p>
+        <a class="alt-l" id="b-mail" href="mailto:raja@theusefultech.com">Rather get an invoice by email?</a>
+      </div>
     </aside>
   </div>
 </div></section>
@@ -835,32 +1122,23 @@ page = f"""<!doctype html>
 <section class="sec" aria-labelledby="a-h">
   <div class="wrap">
     <h2 id="a-h">Who reads it</h2>
-    <p>People who buy Apple apps for themselves, mostly in the United States.</p>
-    <ul class="au" data-visual>{aud_rows}</ul>
+    <p>People who buy Apple apps for themselves. {F['usShare']} are in the United States.</p>
+    <div class="devs" data-visual>{devs}</div>
   </div>
 </section>
 
-<section class="sec alt" aria-labelledby="l-h">
-  <div class="wrap">
-    <h2 id="l-h">The account in numbers</h2>
-    <ul class="live" data-visual>
-      <li><b><a href="https://medium.com/@theusefultech" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">{n(A['followers'])}</a></b><span>Medium followers</span></li>
-      <li><b>{n(subs)}</b><span>readers who get every post by email</span></li>
-      <li><b>{round(A['views'] / 1e6, 1)}M</b><span>views on {n(A['posts'])} posts</span></li>
-      <li><b>{round(A['reads'] / 1e6, 1)}M</b><span>full reads</span></li>
-    </ul>
-    <p class="src">Read from Medium’s own stats for <a href="https://medium.com/@theusefultech" target="_blank" rel="noopener">@theusefultech</a> on {upd_txt}. Newsletter numbers come from Beehiiv, The Useful Apps numbers from the site’s own analytics.</p>
-  </div>
-</section>
-
-<section class="sec faq" aria-labelledby="f-h"><div class="wrap">
+<section class="sec alt faq" aria-labelledby="f-h"><div class="wrap">
   <h2 id="f-h">What sponsors ask before booking</h2>
-  {faq_html}
+  <p>Tap a question.</p>
+  <ul class="thread">{faq_msgs}</ul>
   <p><a class="btn" href="{BOOK}">Book a spot {ARROW}</a></p>
 </div></section>
 
+<div class="livestrip"><div class="wrap"><span>Live numbers, read from Medium on {upd_txt}</span><span>{n(A['followers'])} followers</span><span>{n(subs)} email subscribers</span><span>{imp_m}M impressions</span><span>{F['sponsors']} sponsors</span></div></div>
+
 </main>
 <div class="sticky"><span>Spots from $200</span><a href="{BOOK}">Book a spot</a></div>
+<script>var MAIL = {mail_json}, GAL = {gal_json};</script>
 <script>{JS}</script>
 """
 

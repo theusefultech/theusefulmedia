@@ -1,6 +1,602 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-05",
  "people": [
+  {
+   "slug": "trevor-warenfelt",
+   "name": "Trevor Warenfelt",
+   "channels": [
+    "trevor warenfelt"
+   ],
+   "books": [
+    {
+     "title": "Dune Messiah",
+     "author": "",
+     "note": "Started right after Monte Cristo; 100 pages in within two days",
+     "video": "wUHLM8FQgJ0",
+     "url": null,
+     "ts": 351,
+     "date": "2026-12-05"
+    },
+    {
+     "title": "East of Eden",
+     "author": "",
+     "note": "John Steinbeck novel, about 600 pages, the longest book he read last year",
+     "video": "wUHLM8FQgJ0",
+     "url": null,
+     "ts": 93,
+     "date": "2026-12-05"
+    },
+    {
+     "title": "The Count of Monte Cristo",
+     "author": "",
+     "note": "1200-page revenge story that rebuilt his attention span; read over three months",
+     "video": "wUHLM8FQgJ0",
+     "url": null,
+     "ts": 133,
+     "date": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "slug": "iman-gadzhi",
+   "name": "Iman Gadzhi",
+   "channels": [
+    "Iman Gadzhi"
+   ],
+   "books": [
+    {
+     "title": "The House of Morgan",
+     "author": "",
+     "note": "Biography of Morgan family and creation of modern banking",
+     "video": "ST6UteJtjz0",
+     "url": null,
+     "ts": 1093,
+     "date": "2026-12-05"
+    },
+    {
+     "title": "The Creature from Jekyll Island",
+     "author": "",
+     "note": "Secrets of the Federal Reserve and how money works",
+     "video": "ST6UteJtjz0",
+     "url": null,
+     "ts": 1055,
+     "date": "2026-12-05"
+    },
+    {
+     "title": "Misbehaving",
+     "author": "",
+     "note": "Introduction to behavioral economics for investors",
+     "video": "ST6UteJtjz0",
+     "url": null,
+     "ts": 994,
+     "date": "2026-12-05"
+    },
+    {
+     "title": "Reality Transurfing",
+     "author": "",
+     "note": "Read at 14, reread over a dozen times; managing your reality",
+     "video": "ST6UteJtjz0",
+     "url": null,
+     "ts": 927,
+     "date": "2026-12-05"
+    },
+    {
+     "title": "The Intelligent Investor",
+     "author": "",
+     "note": "Value investing to protect and multiply wealth",
+     "video": "ST6UteJtjz0",
+     "url": null,
+     "ts": 888,
+     "date": "2026-12-05"
+    },
+    {
+     "title": "The Personal MBA",
+     "author": "",
+     "note": "Distills business knowledge: operations, finance, leadership, accounting",
+     "video": "ST6UteJtjz0",
+     "url": null,
+     "ts": 808,
+     "date": "2026-12-05"
+    },
+    {
+     "title": "The 48 Laws of Power",
+     "author": "",
+     "note": "Laws of human nature rooted in history",
+     "video": "ST6UteJtjz0",
+     "url": null,
+     "ts": 761,
+     "date": "2026-12-05"
+    },
+    {
+     "title": "How to Win Friends and Influence People",
+     "author": "",
+     "note": "Best book for understanding human nature",
+     "video": "ST6UteJtjz0",
+     "url": null,
+     "ts": 752,
+     "date": "2026-12-05"
+    },
+    {
+     "title": "Never Split the Difference",
+     "author": "",
+     "note": "Negotiation baseline knowledge",
+     "video": "ST6UteJtjz0",
+     "url": null,
+     "ts": 676,
+     "date": "2026-12-05"
+    },
+    {
+     "title": "The Lean Startup",
+     "author": "",
+     "note": "Execution plus proper feedback loop",
+     "video": "ST6UteJtjz0",
+     "url": null,
+     "ts": 633,
+     "date": "2026-12-05"
+    },
+    {
+     "title": "Confessions of an Advertising Man",
+     "author": "",
+     "note": "David Ogilvy; marketing and persuasion fundamentals",
+     "video": "ST6UteJtjz0",
+     "url": null,
+     "ts": 607,
+     "date": "2026-12-05"
+    },
+    {
+     "title": "Influence: The Psychology of Persuasion",
+     "author": "",
+     "note": "Persuading masses of people; read before Confessions of an Advertising Man",
+     "video": "ST6UteJtjz0",
+     "url": null,
+     "ts": 586,
+     "date": "2026-12-05"
+    },
+    {
+     "title": "The 4-Hour Workweek",
+     "author": "",
+     "note": "Illustrates the Pareto principle for going from $10K to $100K/month",
+     "video": "ST6UteJtjz0",
+     "url": null,
+     "ts": 548,
+     "date": "2026-12-05"
+    },
+    {
+     "title": "Atomic Habits",
+     "author": "",
+     "note": "James Clear; build good habits incrementally, changed his approach to work",
+     "video": "ST6UteJtjz0",
+     "url": null,
+     "ts": 258,
+     "date": "2026-12-05"
+    },
+    {
+     "title": "Think and Grow Rich",
+     "author": "",
+     "note": "Napoleon Hill; belief that if you conceive it you can achieve it",
+     "video": "ST6UteJtjz0",
+     "url": null,
+     "ts": 196,
+     "date": "2026-12-05"
+    },
+    {
+     "title": "Made in America",
+     "author": "",
+     "note": "Sam Walton's story; bonus pick, business lessons from Walmart's founder",
+     "video": "XfwUDljlI8w",
+     "url": null,
+     "ts": 877,
+     "date": "2026-11-18"
+    },
+    {
+     "title": "The Everything Store",
+     "author": "",
+     "note": "Biography of Jeff Bezos on Amazon's creation and long-term thinking; bonus pick",
+     "video": "XfwUDljlI8w",
+     "url": null,
+     "ts": 794,
+     "date": "2026-11-18"
+    },
+    {
+     "title": "Meditations",
+     "author": "",
+     "note": "Marcus Aurelius; owned since 2015, kept by his bedside, heavily highlighted",
+     "video": "XfwUDljlI8w",
+     "url": null,
+     "ts": 529,
+     "date": "2026-11-18"
+    },
+    {
+     "title": "The Way of the Superior Man",
+     "author": "",
+     "note": "By David Deida; gave away about 25 copies, first read at 14, on masculine purpose and sexual energy",
+     "video": "XfwUDljlI8w",
+     "url": null,
+     "ts": 185,
+     "date": "2026-11-18"
+    }
+   ]
+  },
+  {
+   "slug": "tim-ferriss",
+   "name": "Tim Ferriss",
+   "channels": [
+    "The Tim Ferriss Show",
+    "@timferriss",
+    "@hubermanlab"
+   ],
+   "books": [
+    {
+     "title": "Total Immersion",
+     "author": "",
+     "note": "Swimming book; Tim learned to swim from a book",
+     "video": "pod-f5ed591d9226",
+     "url": "https://rss.art19.com/tim-ferriss-show",
+     "ts": 6682,
+     "date": "2026-12-04"
+    },
+    {
+     "title": "A Guide to the Good Life",
+     "author": "",
+     "note": "Modern take on Stoic philosophy; chapter on connoisseurism",
+     "video": "pod-f5ed591d9226",
+     "url": "https://rss.art19.com/tim-ferriss-show",
+     "ts": 3312,
+     "date": "2026-12-04"
+    },
+    {
+     "title": "Atomic Habits",
+     "author": "",
+     "note": "Notes its 25-30 million copies sold and praises author James Clear",
+     "video": "fA0LY_YRmas",
+     "url": null,
+     "ts": 99,
+     "date": "2026-11-27"
+    },
+    {
+     "title": "The 4-Hour Body",
+     "author": "",
+     "note": "Ferriss's book of self-experimentation protocols, built on his workout records since age 16",
+     "video": "KVDs3-zuTyo",
+     "url": null,
+     "ts": 453,
+     "date": "2026-11-27"
+    },
+    {
+     "title": "Hard Times",
+     "author": "",
+     "note": "Studs Terkel's Great Depression oral history; shows human resilience, he calls it upside time reading",
+     "video": "GXCEJyXIdeA",
+     "url": null,
+     "ts": 239,
+     "date": "2026-11-27"
+    },
+    {
+     "title": "Awareness",
+     "author": "",
+     "note": "Anthony DeMello; Tim rereads it every year, at least once, probably twice",
+     "video": "pod-0ba0271d95e7",
+     "url": "https://rss.art19.com/tim-ferriss-show",
+     "ts": 1368,
+     "date": "2026-11-25"
+    },
+    {
+     "title": "Losing My Virginity",
+     "author": "",
+     "note": "Richard Branson's adventure-filled memoir; Tim read it long ago",
+     "video": "pod-0ba0271d95e7",
+     "url": "https://rss.art19.com/tim-ferriss-show",
+     "ts": 1207,
+     "date": "2026-11-25"
+    },
+    {
+     "title": "The Effective Executive",
+     "author": "",
+     "note": "Peter Drucker book; effectiveness is doing the right things, efficiency is doing things right",
+     "video": "pod-0ba0271d95e7",
+     "url": "https://rss.art19.com/tim-ferriss-show",
+     "ts": 1159,
+     "date": "2026-11-25"
+    },
+    {
+     "title": "Moonwalking with Einstein",
+     "author": "",
+     "note": "Book about memory; author has a learning app startup, MindMax",
+     "video": "YxbEVUH_4w8",
+     "url": null,
+     "ts": 4880,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "Don Quixote",
+     "author": "",
+     "note": "Cervantes wrote it in prison; cited as a story of a great book from boredom",
+     "video": "YxbEVUH_4w8",
+     "url": null,
+     "ts": 4431,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "Why We Sleep",
+     "author": "",
+     "note": "Matthew Walker's book; he also ran the Berkeley Sleep Lab",
+     "video": "YxbEVUH_4w8",
+     "url": null,
+     "ts": 3271,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "Exploring the World of Lucid Dreaming",
+     "author": "",
+     "note": "Stephen LaBerge book; read at start of high school, sparked his lucid dreaming interest",
+     "video": "YxbEVUH_4w8",
+     "url": null,
+     "ts": 2501,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "The Happy Body",
+     "author": "",
+     "note": "book and program by a couple in their 60s, introduced by Naval",
+     "video": "SH5b_drlotY",
+     "url": null,
+     "ts": 4063,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "Fierce Intimacy",
+     "author": "",
+     "note": "suggested for relationships and communication",
+     "video": "SH5b_drlotY",
+     "url": null,
+     "ts": 4005,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "On Grief and Grieving",
+     "author": "",
+     "note": "K\u00fcbler-Ross and Kessler; helped friends after losing parents or spouses",
+     "video": "SH5b_drlotY",
+     "url": null,
+     "ts": 3870,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "Back Mechanic",
+     "author": "",
+     "note": "Stuart McGill's back book, calls it great",
+     "video": "SH5b_drlotY",
+     "url": null,
+     "ts": 3552,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "Healing Back Pain",
+     "author": "",
+     "note": "John Sarno; friends credit it with fixing back pain, he has caveats",
+     "video": "SH5b_drlotY",
+     "url": null,
+     "ts": 3135,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "The Great Nerve",
+     "author": "",
+     "note": "Dr. Kevin Tracey; on improving vagal tone",
+     "video": "SH5b_drlotY",
+     "url": null,
+     "ts": 2551,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "The Surrender Experiment",
+     "author": "",
+     "note": "Michael Singer; Kevin Rose recommended it, a counter-example to over-engineering life",
+     "video": "SH5b_drlotY",
+     "url": null,
+     "ts": 2035,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "Crucial Conversations",
+     "author": "",
+     "note": "read to sharpen communication skills with people you care about",
+     "video": "SH5b_drlotY",
+     "url": null,
+     "ts": 925,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "I Ching",
+     "author": "",
+     "note": "Teases a future live casting of it, calling it a weird book",
+     "video": "pod-b3fdddcf5e6c",
+     "url": "https://rss.art19.com/tim-ferriss-show",
+     "ts": 1710,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "Book of Revelation",
+     "author": "",
+     "note": "Chapter 13, verse 18 is the source of the number of the beast, 666",
+     "video": "pod-b3fdddcf5e6c",
+     "url": "https://rss.art19.com/tim-ferriss-show",
+     "ts": 1440,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "The 15 Commitments of Conscious Leadership",
+     "author": "",
+     "note": "Used by tech startups; applies to relationships too",
+     "video": "pod-55b9aab11c69",
+     "url": "https://rss.art19.com/tim-ferriss-show",
+     "ts": 4083,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "Conscious Loving",
+     "author": "",
+     "note": "By Gay and Katie Hendricks; relationships and conscious leadership",
+     "video": "pod-55b9aab11c69",
+     "url": "https://rss.art19.com/tim-ferriss-show",
+     "ts": 4078,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "Outlive",
+     "author": "",
+     "note": "Peter Attia's book; describes heart disease risk factors",
+     "video": "pod-55b9aab11c69",
+     "url": "https://rss.art19.com/tim-ferriss-show",
+     "ts": 3217,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "The 4-Hour Chef",
+     "author": "",
+     "note": "Meta-learning section (about 80 pages) is the most important part",
+     "video": "pod-55b9aab11c69",
+     "url": "https://rss.art19.com/tim-ferriss-show",
+     "ts": 1484,
+     "date": "2026-11-17"
+    },
+    {
+     "title": "The 80/20 Principle",
+     "author": "",
+     "note": "By Richard Koch; evergreen topic for the AI era",
+     "video": "pod-55b9aab11c69",
+     "url": "https://rss.art19.com/tim-ferriss-show",
+     "ts": 1127,
+     "date": "2026-11-17"
+    }
+   ]
+  },
+  {
+   "slug": "jason-fried",
+   "name": "Jason Fried",
+   "channels": [
+    "The Tim Ferriss Show"
+   ],
+   "books": [
+    {
+     "title": "A Guide to the Good Life",
+     "author": "",
+     "note": "Called it a wonderful book, owns a copy",
+     "video": "pod-f5ed591d9226",
+     "url": "https://rss.art19.com/tim-ferriss-show",
+     "ts": 3382,
+     "date": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "slug": "jillz-guerin",
+   "name": "Jillz Guerin",
+   "channels": [
+    "Jillz Guerin"
+   ],
+   "books": [
+    {
+     "title": "Women's Bodies, Women's Wisdom",
+     "author": "",
+     "note": "Covers physical and emotional health across a woman's life; large reference-style book",
+     "video": "RzQfafvPuL0",
+     "url": null,
+     "ts": 1017,
+     "date": "2026-12-04"
+    },
+    {
+     "title": "Breaking the Habit of Being Yourself",
+     "author": "",
+     "note": "Dr. Joe Dispenza; scientific take on manifestation and the power of thoughts",
+     "video": "RzQfafvPuL0",
+     "url": null,
+     "ts": 914,
+     "date": "2026-12-04"
+    },
+    {
+     "title": "The Power of Now",
+     "author": "",
+     "note": "Eckhart Tolle; present-moment mindfulness, read slowly, helped her mindfulness breakthroughs",
+     "video": "RzQfafvPuL0",
+     "url": null,
+     "ts": 826,
+     "date": "2026-12-04"
+    },
+    {
+     "title": "Taking Charge of Your Fertility",
+     "author": "",
+     "note": "Textbook-style guide to understanding fertility, natural birth control and conception",
+     "video": "RzQfafvPuL0",
+     "url": null,
+     "ts": 748,
+     "date": "2026-12-04"
+    },
+    {
+     "title": "In the Flow",
+     "author": "",
+     "note": "Alyssa Vitti; cycle syncing guide, she calls the author the expert",
+     "video": "RzQfafvPuL0",
+     "url": null,
+     "ts": 666,
+     "date": "2026-12-04"
+    },
+    {
+     "title": "The Mountain Is You",
+     "author": "",
+     "note": "Quick, easy read on self-sabotage and how to move past it",
+     "video": "RzQfafvPuL0",
+     "url": null,
+     "ts": 455,
+     "date": "2026-12-04"
+    },
+    {
+     "title": "Way of the Superior Man",
+     "author": "",
+     "note": "Premier book on masculine energy, a popular side recommendation",
+     "video": "RzQfafvPuL0",
+     "url": null,
+     "ts": 445,
+     "date": "2026-12-04"
+    },
+    {
+     "title": "The Masculine in Relationships",
+     "author": "",
+     "note": "Written for men; helps women articulate what they need in a relationship",
+     "video": "RzQfafvPuL0",
+     "url": null,
+     "ts": 314,
+     "date": "2026-12-04"
+    },
+    {
+     "title": "Women Who Run With The Wolves",
+     "author": "",
+     "note": "Myths and stories of the wild woman archetype; ancient womanly wisdom, a bit wordy",
+     "video": "RzQfafvPuL0",
+     "url": null,
+     "ts": 207,
+     "date": "2026-12-04"
+    },
+    {
+     "title": "You Can Heal Your Life",
+     "author": "",
+     "note": "Louise Hay; beginner-friendly book on thoughts shaping reality; she rereads it twice a year",
+     "video": "RzQfafvPuL0",
+     "url": null,
+     "ts": 57,
+     "date": "2026-12-04"
+    },
+    {
+     "title": "The Game of Life and How to Play It",
+     "author": "",
+     "note": "Florence Scovel Shinn's short manifestation book; about a two-hour read; title inferred from the content, not named aloud",
+     "video": "03gqKvk4PnY",
+     "url": null,
+     "ts": 1044,
+     "date": "2026-12-03"
+    }
+   ]
+  },
   {
    "slug": "muskaan",
    "name": "Muskaan",
@@ -499,24 +1095,6 @@
      "video": "2dBS4EGhy9I",
      "url": null,
      "ts": 80,
-     "date": "2026-12-03"
-    }
-   ]
-  },
-  {
-   "slug": "jillz-guerin",
-   "name": "Jillz Guerin",
-   "channels": [
-    "Jillz Guerin"
-   ],
-   "books": [
-    {
-     "title": "The Game of Life and How to Play It",
-     "author": "",
-     "note": "Florence Scovel Shinn's short manifestation book; about a two-hour read; title inferred from the content, not named aloud",
-     "video": "03gqKvk4PnY",
-     "url": null,
-     "ts": 1044,
      "date": "2026-12-03"
     }
    ]
@@ -1357,242 +1935,6 @@
      "url": null,
      "ts": 88,
      "date": "2026-11-29"
-    }
-   ]
-  },
-  {
-   "slug": "tim-ferriss",
-   "name": "Tim Ferriss",
-   "channels": [
-    "@timferriss",
-    "@hubermanlab",
-    "The Tim Ferriss Show"
-   ],
-   "books": [
-    {
-     "title": "Atomic Habits",
-     "author": "",
-     "note": "Notes its 25-30 million copies sold and praises author James Clear",
-     "video": "fA0LY_YRmas",
-     "url": null,
-     "ts": 99,
-     "date": "2026-11-27"
-    },
-    {
-     "title": "The 4-Hour Body",
-     "author": "",
-     "note": "Ferriss's book of self-experimentation protocols, built on his workout records since age 16",
-     "video": "KVDs3-zuTyo",
-     "url": null,
-     "ts": 453,
-     "date": "2026-11-27"
-    },
-    {
-     "title": "Hard Times",
-     "author": "",
-     "note": "Studs Terkel's Great Depression oral history; shows human resilience, he calls it upside time reading",
-     "video": "GXCEJyXIdeA",
-     "url": null,
-     "ts": 239,
-     "date": "2026-11-27"
-    },
-    {
-     "title": "Awareness",
-     "author": "",
-     "note": "Anthony DeMello; Tim rereads it every year, at least once, probably twice",
-     "video": "pod-0ba0271d95e7",
-     "url": "https://rss.art19.com/tim-ferriss-show",
-     "ts": 1368,
-     "date": "2026-11-25"
-    },
-    {
-     "title": "Losing My Virginity",
-     "author": "",
-     "note": "Richard Branson's adventure-filled memoir; Tim read it long ago",
-     "video": "pod-0ba0271d95e7",
-     "url": "https://rss.art19.com/tim-ferriss-show",
-     "ts": 1207,
-     "date": "2026-11-25"
-    },
-    {
-     "title": "The Effective Executive",
-     "author": "",
-     "note": "Peter Drucker book; effectiveness is doing the right things, efficiency is doing things right",
-     "video": "pod-0ba0271d95e7",
-     "url": "https://rss.art19.com/tim-ferriss-show",
-     "ts": 1159,
-     "date": "2026-11-25"
-    },
-    {
-     "title": "Moonwalking with Einstein",
-     "author": "",
-     "note": "Book about memory; author has a learning app startup, MindMax",
-     "video": "YxbEVUH_4w8",
-     "url": null,
-     "ts": 4880,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "Don Quixote",
-     "author": "",
-     "note": "Cervantes wrote it in prison; cited as a story of a great book from boredom",
-     "video": "YxbEVUH_4w8",
-     "url": null,
-     "ts": 4431,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "Why We Sleep",
-     "author": "",
-     "note": "Matthew Walker's book; he also ran the Berkeley Sleep Lab",
-     "video": "YxbEVUH_4w8",
-     "url": null,
-     "ts": 3271,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "Exploring the World of Lucid Dreaming",
-     "author": "",
-     "note": "Stephen LaBerge book; read at start of high school, sparked his lucid dreaming interest",
-     "video": "YxbEVUH_4w8",
-     "url": null,
-     "ts": 2501,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "The Happy Body",
-     "author": "",
-     "note": "book and program by a couple in their 60s, introduced by Naval",
-     "video": "SH5b_drlotY",
-     "url": null,
-     "ts": 4063,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "Fierce Intimacy",
-     "author": "",
-     "note": "suggested for relationships and communication",
-     "video": "SH5b_drlotY",
-     "url": null,
-     "ts": 4005,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "On Grief and Grieving",
-     "author": "",
-     "note": "K\u00fcbler-Ross and Kessler; helped friends after losing parents or spouses",
-     "video": "SH5b_drlotY",
-     "url": null,
-     "ts": 3870,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "Back Mechanic",
-     "author": "",
-     "note": "Stuart McGill's back book, calls it great",
-     "video": "SH5b_drlotY",
-     "url": null,
-     "ts": 3552,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "Healing Back Pain",
-     "author": "",
-     "note": "John Sarno; friends credit it with fixing back pain, he has caveats",
-     "video": "SH5b_drlotY",
-     "url": null,
-     "ts": 3135,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "The Great Nerve",
-     "author": "",
-     "note": "Dr. Kevin Tracey; on improving vagal tone",
-     "video": "SH5b_drlotY",
-     "url": null,
-     "ts": 2551,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "The Surrender Experiment",
-     "author": "",
-     "note": "Michael Singer; Kevin Rose recommended it, a counter-example to over-engineering life",
-     "video": "SH5b_drlotY",
-     "url": null,
-     "ts": 2035,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "Crucial Conversations",
-     "author": "",
-     "note": "read to sharpen communication skills with people you care about",
-     "video": "SH5b_drlotY",
-     "url": null,
-     "ts": 925,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "I Ching",
-     "author": "",
-     "note": "Teases a future live casting of it, calling it a weird book",
-     "video": "pod-b3fdddcf5e6c",
-     "url": "https://rss.art19.com/tim-ferriss-show",
-     "ts": 1710,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "Book of Revelation",
-     "author": "",
-     "note": "Chapter 13, verse 18 is the source of the number of the beast, 666",
-     "video": "pod-b3fdddcf5e6c",
-     "url": "https://rss.art19.com/tim-ferriss-show",
-     "ts": 1440,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "The 15 Commitments of Conscious Leadership",
-     "author": "",
-     "note": "Used by tech startups; applies to relationships too",
-     "video": "pod-55b9aab11c69",
-     "url": "https://rss.art19.com/tim-ferriss-show",
-     "ts": 4083,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "Conscious Loving",
-     "author": "",
-     "note": "By Gay and Katie Hendricks; relationships and conscious leadership",
-     "video": "pod-55b9aab11c69",
-     "url": "https://rss.art19.com/tim-ferriss-show",
-     "ts": 4078,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "Outlive",
-     "author": "",
-     "note": "Peter Attia's book; describes heart disease risk factors",
-     "video": "pod-55b9aab11c69",
-     "url": "https://rss.art19.com/tim-ferriss-show",
-     "ts": 3217,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "The 4-Hour Chef",
-     "author": "",
-     "note": "Meta-learning section (about 80 pages) is the most important part",
-     "video": "pod-55b9aab11c69",
-     "url": "https://rss.art19.com/tim-ferriss-show",
-     "ts": 1484,
-     "date": "2026-11-17"
-    },
-    {
-     "title": "The 80/20 Principle",
-     "author": "",
-     "note": "By Richard Koch; evergreen topic for the AI era",
-     "video": "pod-55b9aab11c69",
-     "url": "https://rss.art19.com/tim-ferriss-show",
-     "ts": 1127,
-     "date": "2026-11-17"
     }
    ]
   },
@@ -3119,69 +3461,6 @@
      "video": "2As5pBFUfhs",
      "url": null,
      "ts": 126,
-     "date": "2026-11-18"
-    }
-   ]
-  },
-  {
-   "slug": "iman-gadzhi",
-   "name": "Iman Gadzhi",
-   "channels": [
-    "Iman Gadzhi"
-   ],
-   "books": [
-    {
-     "title": "The 48 Laws of Power",
-     "author": "",
-     "note": "Concise edition; teaches Machiavellian thinking, take with a pinch of salt",
-     "video": "XfwUDljlI8w",
-     "url": null,
-     "ts": 942,
-     "date": "2026-11-18"
-    },
-    {
-     "title": "Made in America",
-     "author": "",
-     "note": "Sam Walton's story; bonus pick, business lessons from Walmart's founder",
-     "video": "XfwUDljlI8w",
-     "url": null,
-     "ts": 877,
-     "date": "2026-11-18"
-    },
-    {
-     "title": "The Everything Store",
-     "author": "",
-     "note": "Biography of Jeff Bezos on Amazon's creation and long-term thinking; bonus pick",
-     "video": "XfwUDljlI8w",
-     "url": null,
-     "ts": 794,
-     "date": "2026-11-18"
-    },
-    {
-     "title": "Meditations",
-     "author": "",
-     "note": "Marcus Aurelius; owned since 2015, kept by his bedside, heavily highlighted",
-     "video": "XfwUDljlI8w",
-     "url": null,
-     "ts": 529,
-     "date": "2026-11-18"
-    },
-    {
-     "title": "The Way of the Superior Man",
-     "author": "",
-     "note": "By David Deida; gave away about 25 copies, first read at 14, on masculine purpose and sexual energy",
-     "video": "XfwUDljlI8w",
-     "url": null,
-     "ts": 185,
-     "date": "2026-11-18"
-    },
-    {
-     "title": "Atomic Habits",
-     "author": "",
-     "note": "Most punchy habit book; gives a roadmap to pick and make habits stick",
-     "video": "XfwUDljlI8w",
-     "url": null,
-     "ts": 82,
      "date": "2026-11-18"
     }
    ]
@@ -7805,6 +8084,242 @@
  ],
  "ranking": [
   {
+   "title": "Dune Messiah",
+   "author": "",
+   "people": [
+    "trevor-warenfelt"
+   ]
+  },
+  {
+   "title": "East of Eden",
+   "author": "",
+   "people": [
+    "trevor-warenfelt"
+   ]
+  },
+  {
+   "title": "The Count of Monte Cristo",
+   "author": "",
+   "people": [
+    "trevor-warenfelt"
+   ]
+  },
+  {
+   "title": "The House of Morgan",
+   "author": "",
+   "people": [
+    "iman-gadzhi"
+   ]
+  },
+  {
+   "title": "The Creature from Jekyll Island",
+   "author": "",
+   "people": [
+    "iman-gadzhi"
+   ]
+  },
+  {
+   "title": "Misbehaving",
+   "author": "",
+   "people": [
+    "iman-gadzhi"
+   ]
+  },
+  {
+   "title": "Reality Transurfing",
+   "author": "",
+   "people": [
+    "iman-gadzhi"
+   ]
+  },
+  {
+   "title": "The Intelligent Investor",
+   "author": "",
+   "people": [
+    "iman-gadzhi"
+   ]
+  },
+  {
+   "title": "The Personal MBA",
+   "author": "",
+   "people": [
+    "iman-gadzhi"
+   ]
+  },
+  {
+   "title": "The 48 Laws of Power",
+   "author": "",
+   "people": [
+    "iman-gadzhi",
+    "ryan-holiday",
+    "andrew-huberman"
+   ]
+  },
+  {
+   "title": "How to Win Friends and Influence People",
+   "author": "",
+   "people": [
+    "iman-gadzhi",
+    "jenn-im",
+    "my-first-million",
+    "tim-olukanni",
+    "ali-abdaal",
+    "mark-manson"
+   ]
+  },
+  {
+   "title": "Never Split the Difference",
+   "author": "",
+   "people": [
+    "iman-gadzhi",
+    "ali-abdaal"
+   ]
+  },
+  {
+   "title": "The Lean Startup",
+   "author": "",
+   "people": [
+    "iman-gadzhi",
+    "jay-shetty",
+    "dante-kim"
+   ]
+  },
+  {
+   "title": "Confessions of an Advertising Man",
+   "author": "",
+   "people": [
+    "iman-gadzhi"
+   ]
+  },
+  {
+   "title": "Influence: The Psychology of Persuasion",
+   "author": "",
+   "people": [
+    "iman-gadzhi"
+   ]
+  },
+  {
+   "title": "The 4-Hour Workweek",
+   "author": "",
+   "people": [
+    "iman-gadzhi",
+    "sam-parr"
+   ]
+  },
+  {
+   "title": "Atomic Habits",
+   "author": "",
+   "people": [
+    "iman-gadzhi",
+    "jenn-im",
+    "ridhi-sharma",
+    "tim-ferriss",
+    "tam-kaur",
+    "unjaded-jade",
+    "mark-manson",
+    "sandeep-swadia",
+    "ali-abdaal",
+    "mihika"
+   ]
+  },
+  {
+   "title": "Think and Grow Rich",
+   "author": "",
+   "people": [
+    "iman-gadzhi",
+    "tim-olukanni",
+    "ali-abdaal"
+   ]
+  },
+  {
+   "title": "Total Immersion",
+   "author": "",
+   "people": [
+    "tim-ferriss"
+   ]
+  },
+  {
+   "title": "A Guide to the Good Life",
+   "author": "",
+   "people": [
+    "jason-fried",
+    "tim-ferriss"
+   ]
+  },
+  {
+   "title": "Women's Bodies, Women's Wisdom",
+   "author": "",
+   "people": [
+    "jillz-guerin"
+   ]
+  },
+  {
+   "title": "Breaking the Habit of Being Yourself",
+   "author": "",
+   "people": [
+    "jillz-guerin",
+    "unjaded-jade"
+   ]
+  },
+  {
+   "title": "The Power of Now",
+   "author": "",
+   "people": [
+    "jillz-guerin"
+   ]
+  },
+  {
+   "title": "Taking Charge of Your Fertility",
+   "author": "",
+   "people": [
+    "jillz-guerin"
+   ]
+  },
+  {
+   "title": "In the Flow",
+   "author": "",
+   "people": [
+    "jillz-guerin"
+   ]
+  },
+  {
+   "title": "The Mountain Is You",
+   "author": "",
+   "people": [
+    "jillz-guerin",
+    "ridhi-sharma",
+    "tam-kaur"
+   ]
+  },
+  {
+   "title": "Way of the Superior Man",
+   "author": "",
+   "people": [
+    "jillz-guerin"
+   ]
+  },
+  {
+   "title": "The Masculine in Relationships",
+   "author": "",
+   "people": [
+    "jillz-guerin"
+   ]
+  },
+  {
+   "title": "Women Who Run With The Wolves",
+   "author": "",
+   "people": [
+    "jillz-guerin"
+   ]
+  },
+  {
+   "title": "You Can Heal Your Life",
+   "author": "",
+   "people": [
+    "jillz-guerin"
+   ]
+  },
+  {
    "title": "An Evil Eye",
    "author": "",
    "people": [
@@ -7931,33 +8446,6 @@
    "author": "",
    "people": [
     "jenn-im"
-   ]
-  },
-  {
-   "title": "How to Win Friends and Influence People",
-   "author": "",
-   "people": [
-    "jenn-im",
-    "my-first-million",
-    "tim-olukanni",
-    "ali-abdaal",
-    "mark-manson"
-   ]
-  },
-  {
-   "title": "Atomic Habits",
-   "author": "",
-   "people": [
-    "jenn-im",
-    "ridhi-sharma",
-    "tim-ferriss",
-    "tam-kaur",
-    "iman-gadzhi",
-    "unjaded-jade",
-    "mark-manson",
-    "sandeep-swadia",
-    "ali-abdaal",
-    "mihika"
    ]
   },
   {
@@ -8156,14 +8644,6 @@
    "author": "",
    "people": [
     "ridhi-sharma"
-   ]
-  },
-  {
-   "title": "The Mountain Is You",
-   "author": "",
-   "people": [
-    "ridhi-sharma",
-    "tam-kaur"
    ]
   },
   {
@@ -8689,13 +9169,6 @@
   },
   {
    "title": "Profit First",
-   "author": "",
-   "people": [
-    "sam-parr"
-   ]
-  },
-  {
-   "title": "The 4-Hour Workweek",
    "author": "",
    "people": [
     "sam-parr"
@@ -9273,15 +9746,6 @@
    ]
   },
   {
-   "title": "The 48 Laws of Power",
-   "author": "",
-   "people": [
-    "iman-gadzhi",
-    "ryan-holiday",
-    "andrew-huberman"
-   ]
-  },
-  {
    "title": "Made in America",
    "author": "",
    "people": [
@@ -9751,14 +10215,6 @@
    "author": "",
    "people": [
     "tim-olukanni"
-   ]
-  },
-  {
-   "title": "Think and Grow Rich",
-   "author": "",
-   "people": [
-    "tim-olukanni",
-    "ali-abdaal"
    ]
   },
   {
@@ -11280,13 +11736,6 @@
    ]
   },
   {
-   "title": "Breaking the Habit of Being Yourself",
-   "author": "",
-   "people": [
-    "unjaded-jade"
-   ]
-  },
-  {
    "title": "Humankind: A Hopeful History",
    "author": "",
    "people": [
@@ -11445,13 +11894,6 @@
   },
   {
    "title": "Happy Sexy Millionaire",
-   "author": "",
-   "people": [
-    "ali-abdaal"
-   ]
-  },
-  {
-   "title": "Never Split the Difference",
    "author": "",
    "people": [
     "ali-abdaal"
@@ -12040,14 +12482,6 @@
    "author": "",
    "people": [
     "jay-shetty"
-   ]
-  },
-  {
-   "title": "The Lean Startup",
-   "author": "",
-   "people": [
-    "jay-shetty",
-    "dante-kim"
    ]
   },
   {

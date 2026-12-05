@@ -1,0 +1,16 @@
+{
+ "at": "2026-12-05T02:48:06.947556Z",
+ "sha": "f495951c8f81f28a9e9b974ea88033d304dc755f",
+ "ok": false,
+ "failed": [
+  "game_14_days_ahead"
+ ],
+ "steps": {
+  "static": "success",
+  "builder": "success",
+  "game_14_days_ahead": "failure",
+  "browser_tests": "success",
+  "live_200": "success"
+ },
+ "run": "https://github.com/theusefultech/theusefulmedia/actions/runs/47468720925"
+}

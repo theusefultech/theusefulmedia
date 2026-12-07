@@ -868,7 +868,7 @@ body .row.you .get { min-height: 40px; display: inline-flex; align-items: center
       <button type="button" class="offer" data-name="full campaign" data-offer="med-campaign" aria-pressed="false">
         <span class="check"><svg><use href="#i-check"/></svg></span>
         <div class="mini" aria-hidden="true" data-visual><div class="layers"><i></i><i></i><i></i></div></div>
-        <div class="txt"><span class="note">Most reach</span><h3>Full campaign</h3><b class="price">Custom quote</b><p>2 dedicated posts, a dedicated newsletter issue, plus X and LinkedIn posts.</p></div>
+        <div class="txt"><span class="note">Best for funded brands</span><h3>Brand Partner Retainer</h3><b class="price">$1,500/mo</b><p>Sitewide Sponsor Bar, Home Spotlight &amp; Competitor Alternatives Takeover on Useful Apps, 4 newsletter features/mo, and 1 Medium roundup. Or $3,600/quarter (Save $900).</p></div>
       </button>
     </div>
 
@@ -912,7 +912,7 @@ body .row.you .get { min-height: 40px; display: inline-flex; align-items: center
         </div>
         <p class="bill-in">Paying from India? Use Email me instead and I'll send UPI details in rupees.</p>
         <p class="bill-in">For Mac and iPhone apps people install for themselves: utilities, notes, AI, photo, health, money, password managers and VPNs from known companies. Not for crypto, developer or business tools.</p>
-        <p class="bill-in">Smaller budget? <a href="/apps/developers/book/?spot=spotlight&amp;utm_source=work-with-me">Spotlight on The Useful Apps</a> is $79 a month.</p>
+        <p class="bill-in">Launching an indie Mac or iPhone app? See self-serve <a href="/apps/developers/#featured">Indie Launch Packs on The Useful Apps ($249 or $449)</a>.</p>
         <pre id="msgText" hidden></pre>
       </div>
     </div>
@@ -937,7 +937,7 @@ body .row.you .get { min-height: 40px; display: inline-flex; align-items: center
       <p class="sub">Answered here, so you can decide without waiting on my reply.</p>
     </div>
     <div class="faq">
-      <details><summary>What does it cost?</summary><p>The #1 spot in a roundup is $400, a featured spot $200 and a dedicated review $500. The #1 spot and the review include a newsletter feature, and you can add one to a featured spot for $50. Full campaigns and bigger brands get a quote. The price you see when you book is the price you pay.</p></details>
+      <details><summary>What does it cost?</summary><p>For funded Apple brands, our All-In Brand Partner Retainer is $1,500/month or $3,600/quarter (saving $900), covering the Sitewide Sponsor Bar, Home Spotlight &amp; Competitor Alternatives Takeover on The Useful Apps, 4 Friday newsletter features/month, and 1 Medium roundup feature. Single Medium placements are $200 (featured spot), $400 (#1 spot), and $500 (dedicated review). Self-serve Indie Launch Packs on The Useful Apps are $249 and $449.</p></details>
       <details><summary>How many views does a sponsored roundup get?</summary><p>Every post is different. The Useful Tech has <span data-fact="followers">78,821</span> followers, <span data-fact="views">3.42M</span> views and a <span data-fact="readRatio">50.3%</span> read ratio, and my biggest app roundup has <span data-fact="topPostViews">156K</span> views. Posts stay up for good, so Google keeps sending readers long after launch. All of it is public on <a href="/stats/">my stats page</a>.</p></details>
       <details><summary>How do I see clicks and sales?</summary><p>Medium doesn't show writers clicks on outbound links, so every sponsor gets their own tracked link. Send me a UTM or App Store campaign link and every click, install and sale shows up in your own analytics.</p></details>
       <details><summary>Is the post free to read?</summary><p>Sponsored posts are member-only, like the rest of the blog, so Medium keeps recommending them to its paying readers. If you want yours free for everyone, say so when you book and it will be.</p></details>
@@ -1042,14 +1042,14 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
   // 27 Nov 2026: PayPal links made for the new ladder ($400 #1 spot, $200 featured spot)
   var PAY = { 'top spot in a roundup': 'https://www.paypal.com/ncp/payment/PLB-9VYCYVT3YHVS', 'spot in a roundup': 'https://www.paypal.com/ncp/payment/PLB-N66ZPEUYJJH7', 'dedicated review': 'https://www.paypal.com/ncp/payment/PLB-Q72ESGPN5WMV', 'full campaign': '' };
   var PAY_NL = 'https://www.paypal.com/ncp/payment/PLB-PLYHJBWS3F3D'; // 4 Dec 2026: $250 featured spot + newsletter feature
-  var NICE = { 'top spot in a roundup': '#1 spot in a roundup', 'spot in a roundup': 'Featured spot in a roundup', 'dedicated review': 'Dedicated review', 'newsletter feature': 'Newsletter feature', 'full campaign': 'Full campaign' };
+  var NICE = { 'top spot in a roundup': '#1 spot in a roundup', 'spot in a roundup': 'Featured spot in a roundup', 'dedicated review': 'Dedicated review', 'newsletter feature': 'Newsletter feature', 'full campaign': 'Brand Partner Retainer ($1,500/mo or $3,600/qtr)' };
   function parts(mark) {
     var m = mark ? function (x) { return '<mark>' + esc(x) + '</mark>'; } : function (x) { return x; };
     var a = appName.value.trim() || '[your app]', l = appLink.value.trim() || '[your website]';
     var price = priceOf();
-    var what = chosen === 'spot in a roundup' && T.nl ? 'the featured spot in a roundup with a newsletter feature ($' + price + ')' : chosen === 'full campaign' && T.extras.length ? 'a full campaign (' + T.extras.join(', ') + ')' : 'the ' + chosen + (price ? ' ($' + price + ')' : '');
+    var what = chosen === 'spot in a roundup' && T.nl ? 'the featured spot in a roundup with a newsletter feature ($' + price + ')' : chosen === 'full campaign' ? 'the All-In Brand Partner Retainer ($1,500/month or $3,600/quarter' + (T.extras.length ? ': ' + T.extras.join(', ') : '') + ')' : 'the ' + chosen + (price ? ' ($' + price + ')' : '');
     var when = T.day ? ' I\'d like it to go live on ' + m(T.day) + '.' : '';
-    var ask = price ? 'Please send the invoice so I can pay and book it.' : 'Please send me a quote.';
+    var ask = price ? 'Please send the invoice so I can pay and book it.' : 'Please send open dates and retainer details so we can lock in a slot.';
     return 'Hi Raja,\n\nI\'d like to book ' + m(what) + ' for ' + m(a) + ' (' + m(l) + ').' + when + '\n\n' + ask + '\n\nThanks,';
   }
   function plain() { return parts(false); }
@@ -1068,10 +1068,10 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
     nlRow.hidden = chosen !== 'spot in a roundup';
     setDd(bApp, a, 'Add your app');
     setDd(bDay, T.day, 'Pick a day');
-    var shown = price ? '$' + price : 'Quote';
+    var shown = price ? '$' + price : '$1,500/mo · $3,600/qtr';
     if (shown !== lastPrice) { bPrice.textContent = shown; bPrice.classList.remove('pop'); void bPrice.offsetWidth; if (lastPrice !== null) bPrice.classList.add('pop'); lastPrice = shown; }
-    bNote.textContent = price ? (payLink() ? 'Standard price. You get the draft within 5 days of paying' : 'Standard price. I reply with a PayPal invoice within 1 working day. You get the draft within 5 days of paying')+' and approve every line before it goes live.' : 'Campaigns are built around your launch. Tell me what you want and I\'ll send a quote within 1 working day.';
-    payTxt.textContent = price ? (payLink() ? 'Pay $' + price + ' and book' : 'Book for $' + price) : 'Ask for a quote';
+    bNote.textContent = price ? (payLink() ? 'Standard price. You get the draft within 5 days of paying' : 'Standard price. I reply with a PayPal invoice within 1 working day. You get the draft within 5 days of paying')+' and approve every line before it goes live.' : 'All-In Brand Partner Retainer ($1,500/mo rolling or $3,600/quarter, saving $900). I reply within 1 working day with open dates and competitor takeover slots.';
+    payTxt.textContent = price ? (payLink() ? 'Pay $' + price + ' and book' : 'Book for $' + price) : 'Book Brand Partner Retainer';
   }
   T.chosen = function () { return chosen; };
   offers.forEach(function (o) {

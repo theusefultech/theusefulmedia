@@ -22,18 +22,23 @@ stats = [
     (F["newsletterSubs"], f'Newsletter subscribers, {F["openRate"]} open rate'),
     (F["sponsors"], f'Apps that paid for a spot since {F.get("sponsorsSince", "September 2026")}'),
 ]
-# 16 Nov 2026: fixed price list, same as /advertise/. $200 is the floor for any paid spot.
-PRICES = {"#1 spot in a roundup": "$400", "Featured spot in a roundup": "$200", "Dedicated review": "$500", "Full campaign": "Quote"}  # 4 Dec 2026: fixed prices, no "From"
+# 7 Dec 2026 (Raja, Option A): unified Two-Tier pricing across Useful Media & Useful Apps
+PRICES = {
+    "Brand Partner Retainer": "$1,500/mo · $3,600/qtr",
+    "Dedicated review": "$500",
+    "#1 spot in a roundup": "$400",
+    "Indie Launch Packs (Useful Apps)": "$249 / $449",
+}
 EXAMPLES = [
     ("Mic Drop", "#1 in 4 Mac Apps That Make Every Video Call a Little Less Awkward", "https://medium.com/the-useful-tech/4-mac-apps-that-make-every-video-call-a-little-less-awkward-8289e20cf309"),
     ("App Cleaner & Uninstaller", "#1 in 4 Mac Apps That Free Up Gigabytes Even After You Empty the Trash", "https://medium.com/the-useful-tech/4-mac-apps-that-free-up-gigabytes-even-after-you-empty-the-trash-2c47e8735f4d"),
     ("Sortio", "#1 in 5 Mac Apps That Clean Up Your Downloads Folder So You Never Have To", "https://theusefultech.com/5-mac-apps-that-clean-up-your-downloads-folder-so-you-never-have-to-1c15322c869c"),
 ]
 place = [
-    ("#1 spot in a roundup", "Your app at the top with its own section, screenshots and your tracked link, plus a newsletter feature and a listing on The Useful Apps."),
-    ("Featured spot in a roundup", "Your app with its own section, screenshots, your tracked link and a listing on The Useful Apps. Add a newsletter feature for $50."),
-    ("Dedicated review", f'A full post about your app alone, a listing on The Useful Apps, plus a newsletter feature to {F["newsletterSubs"]} subscribers ({F["openRate"]} open rate).'),
-    ("Full campaign", "2 dedicated posts, a dedicated newsletter issue, plus X and LinkedIn posts."),
+    ("Brand Partner Retainer", "For funded Apple brands: Sitewide Sponsor Bar, Home Spotlight & Competitor Alternatives Takeover on The Useful Apps, 4 Friday newsletter features/mo, and 1 Medium roundup feature. Save $900 quarterly."),
+    ("Dedicated review", f'A full Medium post about your app alone, a permanent listing on The Useful Apps, plus a newsletter feature to {F["newsletterSubs"]} subscribers ({F["openRate"]} open rate).'),
+    ("#1 spot in a roundup", "Your app at the top of a Medium roundup with its own section, screenshots and tracked link, plus a newsletter feature and permanent Useful Apps listing. (Standard featured spot: $200.)"),
+    ("Indie Launch Packs (Useful Apps)", "Self-serve indie launches on theusefulmedia.com/apps: Featured Launch ($249, 14 days featured + newsletter) or Full Launch & Review ($449, 30 days featured + permanent editorial review + newsletter)."),
 ]
 bars = [("Newsletter visitors in the US", F["usShare"]), ("Visit on a Mac", F["macShare"]), ("Visit on an iPhone or iPad", F["iphoneShare"])]
 

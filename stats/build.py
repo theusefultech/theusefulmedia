@@ -240,9 +240,9 @@ ld = [
         {"@type": "ListItem", "position": 3, "name": "Stats", "item": canon}]},
     {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
-    {"@context": "https://schema.org", "@type": "OfferCatalog", "name": "Sponsored spots on The Useful Tech", "itemListElement": [
+    {"@context": "https://schema.org", "@type": "OfferCatalog", "name": "Sponsored spots & Brand Partner Retainers on The Useful Tech", "itemListElement": [
         {"@type": "Offer", "name": nm, "price": pr, "priceCurrency": "USD"} for nm, pr in
-        [("Featured spot in a roundup", "200"), ("#1 spot in a roundup", "400"), ("Dedicated review", "500")]]},
+        [("Featured spot in a roundup", "200"), ("Indie Featured Launch (The Useful Apps)", "249"), ("#1 spot in a roundup", "400"), ("Indie Full Launch & Review (The Useful Apps)", "449"), ("Dedicated review", "500"), ("All-In Apple Brand Partner Retainer (Monthly)", "1500"), ("All-In Apple Brand Partner Retainer (Quarterly — Save $900)", "3600")]]},
 ]
 
 CSS = """
@@ -733,6 +733,15 @@ CSS = """
 .sum .note { color: var(--graphite); font-size: .9rem; margin: .7rem 0 0; }
 .sum .status { color: var(--purple-strong); font-weight: 700; min-height: 1.4em; margin: .5rem 0 0; }
 .sum .alt-l { display: block; text-align: center; margin-top: .8rem; color: var(--text); font-weight: 700; }
+/* brand partner retainer callout */
+.ret-band { margin-top: 2rem; padding: 1.5rem 1.7rem; border-radius: 22px; background: var(--bg); border: 2px solid color-mix(in srgb, var(--purple-strong) 35%, var(--rule)); display: grid; gap: 1rem 1.8rem; align-items: center; }
+@media (min-width: 860px) { .ret-band { grid-template-columns: minmax(0, 1fr) auto; } }
+.ret-k { display: inline-block; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--purple-strong); margin-bottom: .35rem; }
+.ret-band h3 { margin: 0 0 .4rem; font-size: clamp(1.3rem, 2.5vw, 1.65rem); letter-spacing: -0.02em; }
+.ret-band p { margin: 0; color: var(--graphite); font-size: .96rem; line-height: 1.5; }
+.ret-acts { display: grid; gap: .55rem; justify-items: stretch; }
+.ret-sub { font-size: .88rem; color: var(--graphite); text-align: center; }
+.ret-sub a { color: var(--text); font-weight: 700; }
 .faq details { background: var(--card); border-radius: 16px; padding: .4rem 1.2rem; margin-bottom: .7rem; max-width: 760px; }
 .faq summary { font-weight: 700; cursor: pointer; font-size: 1.08rem; min-height: 44px; display: flex; align-items: center; }
 .faq details p { margin: 0 0 1rem; color: var(--graphite); }
@@ -1127,9 +1136,9 @@ page = f"""<!doctype html>
   <div class="bk">
     <div>
       <div class="opts" role="group" aria-label="Placement">
-        <button type="button" class="opt" data-k="spot" aria-pressed="false"><span class="mini" aria-hidden="true"><i></i><i class="y"></i><i></i></span><b>$200</b><span class="on">Featured spot in a roundup</span><small>Your own section with screenshots and your link, plus a Featured launch on The Useful Apps.</small></button>
-        <button type="button" class="opt" data-k="top" aria-pressed="true"><span class="mini" aria-hidden="true"><i class="y"></i><i></i><i></i></span><b>$400</b><span class="on">#1 spot in a roundup</span><small>The first app readers meet, a newsletter feature and a Featured launch on The Useful Apps.</small></button>
-        <button type="button" class="opt" data-k="review" aria-pressed="false"><span class="mini" aria-hidden="true"><i class="y w"></i><i class="y"></i></span><b>$500</b><span class="on">Dedicated review</span><small>A whole post about your app, a newsletter feature, X and LinkedIn posts, and a Featured launch on The Useful Apps.</small></button>
+        <button type="button" class="opt" data-k="spot" aria-pressed="false"><span class="mini" aria-hidden="true"><i></i><i class="y"></i><i></i></span><b>$200</b><span class="on">Featured spot in a roundup</span><small>Your own section with screenshots and your link, plus a permanent listing on The Useful Apps.</small></button>
+        <button type="button" class="opt" data-k="top" aria-pressed="true"><span class="mini" aria-hidden="true"><i class="y"></i><i></i><i></i></span><b>$400</b><span class="on">#1 spot in a roundup</span><small>The first app readers meet, a newsletter feature and a permanent listing on The Useful Apps.</small></button>
+        <button type="button" class="opt" data-k="review" aria-pressed="false"><span class="mini" aria-hidden="true"><i class="y w"></i><i class="y"></i></span><b>$500</b><span class="on">Dedicated review</span><small>A whole post about your app, a newsletter feature, X and LinkedIn posts, and a permanent listing on The Useful Apps.</small></button>
       </div>
       <label class="addon" id="b-nlrow" hidden><input id="b-nl" type="checkbox"> Add a newsletter feature for $50</label>
       <div class="fl">
@@ -1157,6 +1166,17 @@ page = f"""<!doctype html>
         <a class="alt-l" id="b-mail" href="mailto:raja@theusefultech.com">Rather get an invoice by email?</a>
       </div>
     </aside>
+  </div>
+  <div class="ret-band">
+    <div>
+      <span class="ret-k">For funded Apple software brands</span>
+      <h3>All-In Brand Partner Retainer · $1,500/mo or $3,600/quarter (Save $900)</h3>
+      <p>Own the Sitewide Sponsor Bar, Home Spotlight &amp; Competitor Alternatives Takeover across rival apps on The Useful Apps, plus 4 Friday newsletter features each month and 1 featured Medium roundup placement.</p>
+    </div>
+    <div class="ret-acts">
+      <a class="btn" href="/apps/developers/#promote">Book Brand Partner Retainer {ARROW}</a>
+      <span class="ret-sub">Indie maker? See <a href="/apps/developers/#featured">Useful Apps Launch Packs ($249 / $449)</a></span>
+    </div>
   </div>
 </div></section>
 

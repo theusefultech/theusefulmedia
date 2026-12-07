@@ -46,11 +46,10 @@ OWN_STATS = ROOT / "stats" / "data.json"
 
 
 def read_own_stats():
-    """4 Dec 2026: mymedium.info stopped updating around 20 Nov. stats/data.json is read from
-    Medium's own stats every morning, so it wins whenever it is 3 days old or less."""
+    """stats/data.json is refreshed weekly from Medium's own stats, so it wins whenever it is 10 days old or less."""
     d = json.loads(OWN_STATS.read_text())
     upd = dt.datetime.fromisoformat(d["updated"].replace("Z", "+00:00"))
-    if (dt.datetime.now(dt.timezone.utc) - upd).days > 3:
+    if (dt.datetime.now(dt.timezone.utc) - upd).days > 10:
         raise ValueError(f"stats/data.json is from {d['updated']}")
     a = d["account"]
     out = {"followers": a["followers"], "posts": a["posts"], "views": a["views"],
@@ -213,6 +212,35 @@ def main():
             p.write_text(s)
             changed = True
             print("updated", rel)
+
+    # Keep live stats/index.html numbers in sync with stats/data.json and facts.json (7 Dec 2026)
+    sp = ROOT / "stats" / "index.html"
+    if sp.exists() and OWN_STATS.exists():
+        d = json.loads(OWN_STATS.read_text())
+        a = d.get("account") or {}
+        s0 = s = sp.read_text()
+        if a.get("followers"):
+            nf = f"{int(a['followers']):,}"
+            s = re.sub(r'data-to="\d+"([^>]*>)[\d,]+(</b>)', rf'data-to="{int(a["followers"])}"\g<1>{nf}\2', s, count=1)
+            for key in ("followers",):
+                if old.get(key) and old[key] != nf:
+                    s = s.replace(old[key], nf)
+        if a.get("emailSubscribers"):
+            ns = f"{int(a['emailSubscribers']):,}"
+            s = re.sub(r'\b7,9\d\d\b', ns, s)
+        if facts.get("appsListed"):
+            s = re.sub(r'next to [\d,]+ others', f'next to {facts["appsListed"]} others', s)
+        if facts.get("sponsors"):
+            s = re.sub(r'\b\d+ apps have booked a spot\.', f'{facts["sponsors"]} apps have booked a spot.', s)
+        if d.get("updated"):
+            u = dt.date.fromisoformat(d["updated"][:10])
+            utxt = f"{u.day} {u.strftime('%B %Y')}"
+            s = re.sub(r'"dateModified": "[^"]+"', f'"dateModified": "{d["updated"]}"', s)
+            s = re.sub(r'(Last reading:|last on|on) \d{1,2} [A-Z][a-z]+ 202\d\.', rf'\1 {utxt}.', s)
+        if s != s0:
+            sp.write_text(s)
+            changed = True
+            print("updated stats/index.html")
 
     # booked dates: keep today and later only
     slots = json.loads(SLOTS.read_text())

@@ -153,7 +153,7 @@ aud_rows = ''.join(f'<li><b>{E(v)}</b><span class="au-bar" aria-hidden="true"><i
 
 checks = [
     ('eye', 'Count my followers yourself', f'My follower count is public on <a href="https://medium.com/@theusefultech" target="_blank" rel="noopener">my Medium profile</a>. It should read {n(A["followers"])} or more.'),
-    ('cal', 'Read from Medium every morning', f'A script reads my own Medium stats dashboard each day and rebuilds this page. Last reading: {upd_txt}.'),
+    ('cal', 'Updated from Medium every week', f'My Medium stats dashboard is refreshed every Monday and rebuilt onto this page. Last reading: {upd_txt}.'),
     ('link', 'Your own link counts every click', 'Send a UTM link or an App Store campaign link when you book. Clicks, installs and sales then show in your own analytics, not mine.'),
     ('quote', 'Sponsors said it in writing', 'The quotes on this page are copied word for word from sponsors’ emails. Only the names are left off.'),
 ]
@@ -167,7 +167,7 @@ faq = [
     ("How many people see a sponsored post on The Useful Tech?",
      f"Medium shows each post about {n(per_r)} times in feeds and search (the average for every post from the last 12 months), emails it to {n(subs)} readers, and the newsletters reach {nl} subscribers with a {F['openRate']} open rate. Your app also gets a listing on The Useful Apps."),
     ("How do I know the numbers are real?",
-     f"The follower count is public on the Medium profile. The rest is read from Medium's own stats dashboard every morning, last on {upd_txt}. Your own tracked link shows every click and sale your post sends."),
+     f"The follower count is public on the Medium profile. The rest is refreshed from Medium's own stats dashboard every week, last on {upd_txt}. Your own tracked link shows every click and sale your post sends."),
     ("Can I see numbers for a single post?",
      "Per-post numbers stay private for every sponsor, the same way yours will. Your tracked link gives you your own numbers."),
     ("What happens after I pay?",

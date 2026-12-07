@@ -172,6 +172,8 @@ faq = [
      "Per-post numbers stay private for every sponsor, the same way yours will. Your tracked link gives you your own numbers."),
     ("What happens after I pay?",
      "You get the draft within 5 days, approve every line, and it goes live on the day you picked. The post stays up for good."),
+    ("Is the post free to read?",
+     "Sponsored posts are member-only, like the rest of the blog, so Medium keeps recommending them to its paying readers. If you want yours free for everyone, say so when you book and it will be."),
 ]
 
 # ---------- sponsors: MacPaw timeline, Mail thread, Dock ----------

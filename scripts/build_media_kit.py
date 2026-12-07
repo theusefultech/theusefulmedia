@@ -3,8 +3,7 @@
 Every number comes from facts.json, which refresh_facts.py keeps current, so the kit never goes stale.
 Run: python3 scripts/build_media_kit.py   (needs playwright with chromium)
 """
-import base64, json, pathlib, datetime as dt
-from playwright.sync_api import sync_playwright
+import base64, json, pathlib, shutil, subprocess, tempfile, datetime as dt
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 F = json.loads((ROOT / "work-with-me/facts.json").read_text())
@@ -62,7 +61,7 @@ h2{{font-size:24px;letter-spacing:-.02em;margin:0 0 14px;font-weight:600}}h3{{fo
 </style></head><body>
 <section class="pg"><div class="top">{MARK}The Useful Tech · Media kit</div>
 <h1>Put your app in front of <em>{F["followers"]}<br>Medium followers</em> who read about Apple apps</h1>
-<p class="lede">The Useful Tech is a Medium publication and newsletter about Mac and iPhone apps. Readers come to decide what to install next. Every sponsored post is written from real use: I install your app and use it before I write a word. Sponsored posts stay up for good.</p>
+<p class="lede">The Useful Tech is a Medium publication and newsletter about Mac and iPhone apps. Readers come to decide what to install next. Every sponsored post is written from real use: I install your app and use it before I write a word. Sponsored posts are member-only by default so Medium keeps recommending them to paying readers (free for everyone on request), and stay up for good.</p>
 <div class="stats">{"".join(f'<div><b>{v}</b><span>{l}</span></div>' for v, l in stats)}</div>
 <h3>Apps I have worked with</h3><div class="icons">{"".join(f'<img src="{img(p)}">' for p in ICONS)}</div>
 <div class="foot"><a style="color:inherit;text-decoration:none" href="https://theusefulmedia.com/work-with-me/">theusefulmedia.com/work-with-me · book a spot</a><span>Numbers as of {day}</span></div></section>
@@ -76,9 +75,23 @@ h2{{font-size:24px;letter-spacing:-.02em;margin:0 0 14px;font-weight:600}}h3{{fo
 <div class="foot"><span>The Useful Tech by Raja</span><span>Page 2</span></div></section>
 </body></html>"""
 
-with sync_playwright() as p:
-    b = p.chromium.launch(); pg = b.new_page()
-    pg.set_content(HTML, wait_until="load"); pg.wait_for_timeout(300)
-    pg.pdf(path=str(ROOT / "work-with-me/media-kit.pdf"), format="A4", print_background=True)
-    b.close()
+OUT = ROOT / "work-with-me/media-kit.pdf"
+LEGACY = ROOT / "sponsor/media-kit.pdf"
+try:
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b = p.chromium.launch(); pg = b.new_page()
+        pg.set_content(HTML, wait_until="load"); pg.wait_for_timeout(300)
+        pg.pdf(path=str(OUT), format="A4", print_background=True)
+        b.close()
+except ModuleNotFoundError:
+    chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as tf:
+        tf.write(HTML); tmp = tf.name
+    try:
+        subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={OUT}", f"file://{tmp}"], check=True)
+    finally:
+        pathlib.Path(tmp).unlink(missing_ok=True)
+if LEGACY.parent.exists():
+    shutil.copyfile(OUT, LEGACY)
 print("media kit built", day)

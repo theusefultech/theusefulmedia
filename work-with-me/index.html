@@ -713,6 +713,7 @@ body .row.you .get { min-height: 40px; display: inline-flex; align-items: center
 .prices { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 8px; }
 .prices a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); color: inherit; text-decoration: none; border: 2px solid transparent; transition: border-color .2s, transform .2s; }
 .prices a:hover, .prices a:focus-visible { border-color: var(--purple); transform: translateY(-1px); }
+.prices a.ret-pick { border-color: color-mix(in srgb, var(--purple) 36%, transparent); background: color-mix(in srgb, var(--purple) 6%, var(--surface)); }
 .prices span { display: grid; gap: 2px; min-width: 0; } .prices b { font: 700 16px var(--display); }
 .prices small { color: var(--text-soft); font-size: 13px; line-height: 1.35; }
 .prices em { font: 700 17px var(--display); font-style: normal; color: var(--purple-strong); white-space: nowrap; }
@@ -776,14 +777,15 @@ body .row.you .get { min-height: 40px; display: inline-flex; align-items: center
       <h1>Put your app in front of <a class="hl" href="https://medium.com/@theusefultech" style="text-decoration:none">78,000 Medium followers</a> who read about Apple apps</h1>
       <div class="proof" data-visual>
         <div class="stack" id="heroStack"></div>
-        <p><b>The #1 Apple blog on Medium.</b> <b data-fact="sponsors">40</b> apps paid for a spot since September, from indie Mac tools to MacPaw.</p>
+        <p><b>The #1 Apple blog on Medium.</b> <b data-fact="sponsors">54</b> apps paid for a spot, from solo Mac tools to MacPaw.</p>
       </div>
       <ul class="prices" aria-label="Prices">
+        <li><a class="ret-pick" href="#build" data-pick="full campaign"><span><b>Brand Partner Retainer</b><small>Sponsor Bar, Home Spotlight, 4 newsletters/mo &amp; Medium roundup · $3,600/qtr</small></span><em>$1,500/mo</em></a></li>
         <li><a href="#build" data-pick="top spot in a roundup"><span><b>#1 spot in a roundup</b><small>Top of the post, your own section, newsletter feature</small></span><em>$400</em></a></li>
         <li><a href="#build" data-pick="spot in a roundup"><span><b>Featured spot in a roundup</b><small>Your own section, screenshots and your link. Newsletter feature +$50</small></span><em>$200</em></a></li>
         <li><a href="#build" data-pick="dedicated review"><span><b>Dedicated review</b><small>A full post about your app, plus newsletter, X and LinkedIn</small></span><em>$500</em></a></li>
       </ul>
-      <p class="quote-note">Bigger brands and multi-post plans get a quote by email.</p>
+      <p class="quote-note">Quarterly Brand Partner Retainers save $900. Indie launch packs on The Useful Apps start at $249.</p>
       <div class="hero-cta">
         <a class="btn primary" href="#build">Book a spot <svg class="arrow"><use href="#i-arrow"/></svg></a>
         <span class="hero-nums"><b data-fact="followers">78,821</b> followers · <b data-fact="readRatio">50.3%</b> read to the end</span>
@@ -807,7 +809,7 @@ body .row.you .get { min-height: 40px; display: inline-flex; align-items: center
   <section id="results">
     <div class="head">
       <h2>Apps keep booking, and the posts stay up for good</h2>
-      <p class="sub"><b data-fact="sponsors">40</b> apps paid for a spot since September. Flip through the months to see who booked and when.</p>
+      <p class="sub"><b data-fact="sponsors">54</b> apps paid for a spot. Flip through the months to see who booked and when.</p>
     </div>
     <div class="dock-wrap">
       <div class="cats" id="cats" role="group" aria-label="Filter sponsors by category"></div>
@@ -900,7 +902,7 @@ body .row.you .get { min-height: 40px; display: inline-flex; align-items: center
           <label for="appLink">App website<input id="appLink" type="text" placeholder="e.g. yourapp.com" autocomplete="off"></label>
           <label for="appEmail">Your email<input id="appEmail" type="email" placeholder="you@yourapp.com" autocomplete="email"></label>
           <div class="ret-fields" id="retFields" hidden>
-            <label for="retPlan">Retainer plan<select id="retPlan"><option value="retainer-monthly-1500">Monthly retainer ($1,500/month)</option><option value="retainer-quarterly-3600">Quarterly retainer ($3,600/quarter — save $900)</option><option value="custom-campaign">Custom brand campaign</option></select></label>
+            <label for="retPlan">Retainer plan<select id="retPlan"><option value="retainer-monthly-1500">Monthly retainer ($1,500/month)</option><option value="retainer-quarterly-3600">Quarterly retainer ($3,600/quarter, save $900)</option><option value="custom-campaign">Custom brand campaign</option></select></label>
             <label for="retContact">Your name and role<input id="retContact" type="text" placeholder="e.g. Sarah, Head of Growth" autocomplete="name"></label>
             <label for="retGoal">What you want from it (optional)<input id="retGoal" type="text" placeholder="e.g. Mac 3.0 launch + competitor takeover"></label>
           </div>
@@ -973,8 +975,8 @@ body .row.you .get { min-height: 40px; display: inline-flex; align-items: center
 
   <section class="close" id="closeCta">
     <div>
-      <h2>Put your app at #1 in my next roundup</h2>
-      <p>Pick your spot, pay, and your draft arrives within 5 days. Planning something bigger? Email me for a quote.</p>
+      <h2>Put your app at #1, or lock in a Q1 Brand Partner Retainer</h2>
+      <p>Pick a single placement and pay in 1 step, or request open Brand Partner Retainer dates right above.</p>
       <div class="cta-row">
         <a class="btn primary" href="#build">Book a spot <svg class="arrow"><use href="#i-arrow"/></svg></a>
         <div class="copy-row"><span>raja@theusefultech.com</span><button class="icon-btn copy-email" type="button" data-tip="Copy email" aria-label="Copy email address"><svg class="cp"><use href="#i-copy"/></svg><svg class="ok"><use href="#i-check"/></svg></button></div>
@@ -1064,7 +1066,7 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
     var m = mark ? function (x) { return '<mark>' + esc(x) + '</mark>'; } : function (x) { return x; };
     var a = appName.value.trim() || '[your app]', l = appLink.value.trim() || '[your website]';
     var price = priceOf();
-    var what = chosen === 'spot in a roundup' && T.nl ? 'the featured spot in a roundup with a newsletter feature ($' + price + ')' : chosen === 'full campaign' ? 'the All-In Brand Partner Retainer ($1,500/month or $3,600/quarter' + (T.extras.length ? ': ' + T.extras.join(', ') : '') + ')' : 'the ' + chosen + (price ? ' ($' + price + ')' : '');
+    var what = chosen === 'spot in a roundup' && T.nl ? 'the featured spot in a roundup with a newsletter feature ($' + price + ')' : chosen === 'full campaign' ? 'the All-In Brand Partner Retainer ($1,500/month or $3,600/quarter)' : 'the ' + chosen + (price ? ' ($' + price + ')' : '');
     var when = T.day ? ' I\'d like it to go live on ' + m(T.day) + '.' : '';
     var ask = price ? 'Please send the invoice so I can pay and book it.' : 'Please send open dates and retainer details so we can lock in a slot.';
     return 'Hi Raja,\n\nI\'d like to book ' + m(what) + ' for ' + m(a) + ' (' + m(l) + ').' + when + '\n\n' + ask + '\n\nThanks,';
@@ -1103,7 +1105,7 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
     setDd(bDay, T.day, 'Pick a day');
     var shown = price ? '$' + price : '$1,500/mo · $3,600/qtr';
     if (shown !== lastPrice) { bPrice.textContent = shown; bPrice.classList.remove('pop'); void bPrice.offsetWidth; if (lastPrice !== null) bPrice.classList.add('pop'); lastPrice = shown; }
-    bNote.textContent = price ? (payLink() ? 'Standard price. You get the draft within 5 days of paying' : 'Standard price. I reply with a PayPal invoice within 1 working day. You get the draft within 5 days of paying')+' and approve every line before it goes live.' : 'All-In Brand Partner Retainer ($1,500/mo rolling or $3,600/quarter, saving $900). Submit right here—no mail app needed—and I reply within 1 working day with open dates and competitor takeover slots.';
+    bNote.textContent = price ? (payLink() ? 'Standard price. You get the draft within 5 days of paying' : 'Standard price. I reply with a PayPal invoice within 1 working day. You get the draft within 5 days of paying')+' and approve every line before it goes live.' : 'All-In Brand Partner Retainer ($1,500/mo rolling or $3,600/quarter, saving $900). Submit right here with no mail app needed, and I reply within 1 working day with open dates and competitor takeover slots.';
     payTxt.textContent = price ? (payLink() ? 'Pay $' + price + ' and book' : 'Book for $' + price) : 'Request retainer dates';
   }
   T.chosen = function () { return chosen; };
@@ -1164,7 +1166,7 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
           if (!j || !j.ok) throw new Error((j && j.error) || 'That did not go through. Try again or tap Email me instead.');
           status.textContent = '';
           if (retDone) {
-            retDone.innerHTML = '<b>Request received — I\'ll reply within 1 working day.</b>We\'ll email <b>' + esc(em) + '</b> with open dates, competitor takeover availability, and your Brand Partner Retainer options.';
+            retDone.innerHTML = '<b>Request received. I\'ll reply within 1 working day.</b>We\'ll email <b>' + esc(em) + '</b> with open dates, competitor takeover availability, and your Brand Partner Retainer options.';
             retDone.hidden = false;
           }
           if (window.turnstile && wmTsId !== null) try { turnstile.reset(wmTsId); wmTsToken = ''; } catch (er) {}
@@ -1493,9 +1495,9 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
     'spot in a roundup': [['156K', 'views on my biggest roundup'], ['Your own section', 'screenshots and your link'], ['For good', 'the post never comes down']],
     'dedicated review': [['A full post', 'about your app alone'], ['Newsletter', 'feature included'], ['For good', 'the post never comes down']],
     'newsletter feature': [['1,501', 'subscribers'], ['About 750', 'opens per issue'], ['2%', 'of readers click']],
-    'full campaign': [['2 posts', 'plus a newsletter issue'], ['4 channels', 'Medium, newsletter, X and LinkedIn'], ['For good', 'no post ever comes down']]
+    'full campaign': [['78,800+ followers', '1 Medium roundup feature every month'], ['4 Friday newsletters', '55% open rate + Useful Apps Sponsor Bar & Spotlight'], ['Competitor takeover', 'featured across rival app alternatives pages']]
   };
-  var NAMES = { 'top spot in a roundup': '#1 spot in a roundup', 'spot in a roundup': 'Featured spot in a roundup', 'dedicated review': 'Dedicated review', 'newsletter feature': 'Newsletter feature', 'full campaign': 'Full campaign' };
+  var NAMES = { 'top spot in a roundup': '#1 spot in a roundup', 'spot in a roundup': 'Featured spot in a roundup', 'dedicated review': 'Dedicated review', 'newsletter feature': 'Newsletter feature', 'full campaign': 'Brand Partner Retainer ($1,500/mo · $3,600/qtr)' };
   var PICKS = ['2 dedicated posts', 'a dedicated newsletter issue', 'an X post', 'a LinkedIn post'];
   var grid = $('estGrid'), estName = $('estName'), camp = $('campaign'), pickRow = $('pickRow');
   T.extras = PICKS.slice();
@@ -1510,7 +1512,7 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
     var rows = EST[name] || EST['top spot in a roundup'];
     estName.textContent = NAMES[name] || name;
     grid.innerHTML = rows.map(function (r, i) { return '<div class="est' + (reduce ? '' : ' flip') + '" style="animation-delay:' + (i * 70) + 'ms"><b>' + r[0] + '</b><span>' + r[1] + '</span></div>'; }).join('');
-    camp.hidden = name !== 'full campaign';
+    camp.hidden = true;
   }
   document.querySelector('.offers').addEventListener('click', function (e) {
     var o = e.target.closest('.offer'); if (o) setTimeout(function () { renderEst(o.getAttribute('data-name')); if (T.refresh) T.refresh(); }, 0);
@@ -1595,7 +1597,8 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
     T.exact = !qs.get('id');
     T.hint = qs.get('id') ? (qs.get('app') || '').replace(/[-_]+/g, ' ').trim() : '';
     if (qa) { document.documentElement.classList.add('has-app'); input.value = qa; run(qa); }
-    var sp = { top: 'top spot in a roundup', featured: 'spot in a roundup', review: 'dedicated review' }[qs.get('spot') || ''];
+    var spKey = qs.get('spot') || qs.get('plan') || '';
+    var sp = { top: 'top spot in a roundup', featured: 'spot in a roundup', review: 'dedicated review', retainer: 'full campaign', brand: 'full campaign', campaign: 'full campaign' }[spKey];
     if (sp) { var so = document.querySelector('.offer[data-name="' + sp + '"]'); if (so) so.click(); }
     if (T.refresh) T.refresh();
   } catch (e) {}

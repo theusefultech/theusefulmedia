@@ -242,7 +242,7 @@ ld = [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
     {"@context": "https://schema.org", "@type": "OfferCatalog", "name": "Sponsored spots & Brand Partner Retainers on The Useful Tech", "itemListElement": [
         {"@type": "Offer", "name": nm, "price": pr, "priceCurrency": "USD"} for nm, pr in
-        [("Featured spot in a roundup", "200"), ("Indie Featured Launch (The Useful Apps)", "249"), ("#1 spot in a roundup", "400"), ("Indie Full Launch & Review (The Useful Apps)", "449"), ("Dedicated review", "500"), ("All-In Apple Brand Partner Retainer (Monthly)", "1500"), ("All-In Apple Brand Partner Retainer (Quarterly — Save $900)", "3600")]]},
+        [("Featured spot in a roundup", "200"), ("Indie Featured Launch (The Useful Apps)", "249"), ("#1 spot in a roundup", "400"), ("Indie Full Launch & Review (The Useful Apps)", "449"), ("Dedicated review", "500"), ("All-In Apple Brand Partner Retainer (Monthly)", "1500"), ("All-In Apple Brand Partner Retainer (Quarterly, Save $900)", "3600")]]},
 ]
 
 CSS = """
@@ -1174,7 +1174,7 @@ page = f"""<!doctype html>
       <p>Own the Sitewide Sponsor Bar, Home Spotlight &amp; Competitor Alternatives Takeover across rival apps on The Useful Apps, plus 4 Friday newsletter features each month and 1 featured Medium roundup placement.</p>
     </div>
     <div class="ret-acts">
-      <a class="btn" href="/apps/developers/#promote">Book Brand Partner Retainer {ARROW}</a>
+      <a class="btn" href="/work-with-me/?spot=retainer#build">Book Brand Partner Retainer {ARROW}</a>
       <span class="ret-sub">Indie maker? See <a href="/apps/developers/#featured">Useful Apps Launch Packs ($249 / $449)</a></span>
     </div>
   </div>

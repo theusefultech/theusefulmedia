@@ -542,19 +542,24 @@ def build_tech_page(issues):
         k = it["format"].get("key")
         if k in ("find", "dive", "five") and k not in latest:
             latest[k] = it
+    def clean_hero(t):
+        return re.sub(r"\s+this (?:Cyber Monday|Black Friday)\b", "", t or "", flags=re.I)
+
     for k, it in latest.items():
         num = f"#{it['num']:03d}" if it.get("num") else ""
+        htitle = clean_hero(it["title"])
         page = re.sub(rf'(<span class="tag" data-latest="{k}">)[^<]*(</span>)', lambda m: m.group(1) + num + m.group(2), page)
         page = re.sub(rf'(<p class="recent" data-latest="{k}"><span>Recent one</span>)<a[^>]*>.*?</a>',
-                      lambda m: m.group(1) + f'<a href="/tech/library/{esc(it["slug"])}/">{esc(it["title"])}</a>', page, flags=re.S)
-        page = re.sub(rf'(<span class="mail-subj" data-latest="{k}">)[^<]*(</span>)', lambda m: m.group(1) + esc(it["title"]) + m.group(2), page)
+                      lambda m: m.group(1) + f'<a href="/tech/library/{esc(it["slug"])}/">{esc(htitle)}</a>', page, flags=re.S)
+        page = re.sub(rf'(<span class="mail-subj" data-latest="{k}">)[^<]*(</span>)', lambda m: m.group(1) + esc(htitle) + m.group(2), page)
         page = re.sub(rf'(<span class="mail-prev" data-latest="{k}">)[^<]*(</span>)', lambda m: m.group(1) + esc(cap(it["subtitle"], 90)) + m.group(2), page)
     open(path, "w", encoding="utf-8").write(page)
     # Home hero inbox (18 Nov 2026): same latest issue per series, with its link and thumbnail
     if os.path.exists("index.html"):
         home = open("index.html", encoding="utf-8").read()
         for k, it in latest.items():
-            home = re.sub(rf'(<span class="mail-subj" data-latest="{k}">)[^<]*(</span>)', lambda m: m.group(1) + esc(it["title"]) + m.group(2), home)
+            htitle = clean_hero(it["title"])
+            home = re.sub(rf'(<span class="mail-subj" data-latest="{k}">)[^<]*(</span>)', lambda m: m.group(1) + esc(htitle) + m.group(2), home)
             home = re.sub(rf'href="[^"]*"( data-latest-link="{k}")', lambda m: f'href="/tech/library/{esc(it["slug"])}/"' + m.group(1), home)
             if it.get("image"):
                 thumb = re.sub(r"width=\d+", "width=200", it["image"])

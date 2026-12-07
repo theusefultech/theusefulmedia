@@ -634,11 +634,20 @@ p { margin: 0; }
 </style>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://theusefulmedia.com/"}, {"@type": "ListItem", "position": 2, "name": "Sponsor a post", "item": "https://theusefulmedia.com/work-with-me/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does it cost to sponsor The Useful Tech?","acceptedAnswer":{"@type":"Answer","text":"For funded Apple brands, our All-In Brand Partner Retainer is $1,500/month or $3,600/quarter (saving $900), covering the Sitewide Sponsor Bar, Home Spotlight and Competitor Alternatives Takeover on The Useful Apps, 4 Friday newsletter features/month, and 1 Medium roundup feature. Single Medium placements are $200 (featured spot), $250 (featured spot + newsletter), $400 (#1 spot), and $500 (dedicated review). Self-serve Indie Launch Packs on The Useful Apps are $249 and $449."}},{"@type":"Question","name":"How many views does a sponsored roundup get?","acceptedAnswer":{"@type":"Answer","text":"The Useful Tech has 78,821 followers, 3.42M views and a 50.3% read ratio, and the biggest app roundup has 156K views. Posts stay up for good, so Google keeps sending readers long after launch."}},{"@type":"Question","name":"How do I see clicks and sales?","acceptedAnswer":{"@type":"Answer","text":"Every sponsor gets their own tracked UTM or App Store campaign link so every click, install and sale shows up directly in your own analytics."}},{"@type":"Question","name":"Is the post free to read?","acceptedAnswer":{"@type":"Answer","text":"Sponsored posts are member-only so Medium keeps recommending them to paying readers, or free for everyone on request when you book."}},{"@type":"Question","name":"Where are your readers, and what do they read on?","acceptedAnswer":{"@type":"Answer","text":"54% of readers are in the United States, followed by the UK, Australia, Germany and India. 85% use a Mac or iPhone."}},{"@type":"Question","name":"Does the post stay up?","acceptedAnswer":{"@type":"Answer","text":"For good. Sponsored posts never come down, and your link keeps working in every one."}},{"@type":"Question","name":"How fast can it go live?","acceptedAnswer":{"@type":"Answer","text":"You get the draft within 5 days of payment and your license. Once you approve it, it goes live on the next open day or a day you pick."}},{"@type":"Question","name":"How does payment work?","acceptedAnswer":{"@type":"Answer","text":"You pay when you book on this page with PayPal in US dollars, and the draft starts as soon as it lands. Inside India, you pay by UPI or bank transfer in rupees. Brand Partner Retainers are billed by PayPal invoice."}}]}</script>
 <script src="/apps/hit.js" defer></script>
 <link rel="stylesheet" href="/assets/chrome.css">
 <style>body > .tum-h { margin: calc(-18px - env(safe-area-inset-top, 0px)) -20px 18px; padding-top: env(safe-area-inset-top, 0px); } body > .tum-f { margin: 64px -20px calc(-80px - env(safe-area-inset-bottom, 0px)); padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }/* 4 Dec 2026 audit fixes */
 .cal button { min-height: 40px; aspect-ratio: auto; }
 .cal.nudge { animation: nudge .5s ease; }
+.fields select { font: 16px var(--display); padding: 13px 15px; border-radius: 12px; border: 1px solid rgb(255 255 255 / .18); background: rgb(255 255 255 / .06); color: var(--on-dark); width: 100%; box-sizing: border-box; }
+.fields select option { color: #17172B; background: #fff; }
+.ret-fields { display: grid; gap: 12px; }
+.ret-fields[hidden] { display: none; }
+.wm-ts { padding: 0 16px 8px; }
+.wm-done { margin: 0 16px 14px; padding: 14px 16px; border-radius: 12px; background: color-mix(in srgb, var(--mint) 14%, transparent); border: 1px solid color-mix(in srgb, var(--mint) 40%, transparent); font-size: 14px; line-height: 1.5; }
+.wm-done b { display: block; margin-bottom: 4px; }
+.wm-done[hidden] { display: none; }
 @keyframes nudge { 0%,100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 .close .links a { display: inline-flex; align-items: center; min-height: 40px; }
 .bill-in a { color: var(--purple-strong); }
@@ -889,6 +898,12 @@ body .row.you .get { min-height: 40px; display: inline-flex; align-items: center
         <div class="fields">
           <label for="appName">App name<input id="appName" type="text" placeholder="e.g. Renamer" autocomplete="off"></label>
           <label for="appLink">App website<input id="appLink" type="text" placeholder="e.g. yourapp.com" autocomplete="off"></label>
+          <label for="appEmail">Your email<input id="appEmail" type="email" placeholder="you@yourapp.com" autocomplete="email"></label>
+          <div class="ret-fields" id="retFields" hidden>
+            <label for="retPlan">Retainer plan<select id="retPlan"><option value="retainer-monthly-1500">Monthly retainer ($1,500/month)</option><option value="retainer-quarterly-3600">Quarterly retainer ($3,600/quarter — save $900)</option><option value="custom-campaign">Custom brand campaign</option></select></label>
+            <label for="retContact">Your name and role<input id="retContact" type="text" placeholder="e.g. Sarah, Head of Growth" autocomplete="name"></label>
+            <label for="retGoal">What you want from it (optional)<input id="retGoal" type="text" placeholder="e.g. Mac 3.0 launch + competitor takeover"></label>
+          </div>
         </div>
         <div class="cal-wrap">
           <div class="cal-head"><span>Pick a go-live day</span><span class="cal-key"><i class="k-open"></i>Open <i class="k-booked"></i>Booked</span></div>
@@ -905,6 +920,8 @@ body .row.you .get { min-height: 40px; display: inline-flex; align-items: center
           <div class="total"><dt>Total</dt><dd id="bPrice">$400</dd></div>
         </dl>
         <p class="bill-note" id="bNote">Standard price. You get the draft within 5 days of paying and approve every line before it goes live.</p>
+        <div class="wm-ts" id="wmTs" data-sitekey="0x4AAAAAAFViFXFljYt1RcrW"></div>
+        <div class="wm-done" id="retDone" hidden role="status"></div>
         <div class="mail-acts">
           <a class="btn primary" id="payBtn" href="mailto:raja@theusefultech.com"><svg><use href="#i-key"/></svg><span id="payTxt">Book for $400</span></a>
           <a class="btn ghost" id="mailMsg" href="mailto:raja@theusefultech.com"><svg><use href="#i-mail"/></svg>Email me instead</a>
@@ -1057,6 +1074,21 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
   function priceOf() { return PRICE[chosen] + (chosen === 'spot in a roundup' && T.nl ? 50 : 0); }
   function payLink() { return chosen === 'spot in a roundup' && T.nl ? PAY_NL : PAY[chosen]; }
   var nlRow = document.getElementById('nlRow'), nlAdd = document.getElementById('nlAdd');
+  var appEmail = document.getElementById('appEmail'), retFields = document.getElementById('retFields'), retPlan = document.getElementById('retPlan'), retContact = document.getElementById('retContact'), retGoal = document.getElementById('retGoal'), retDone = document.getElementById('retDone'), wmTsEl = document.getElementById('wmTs');
+  var wmTsId = null, wmTsToken = '', wmTsLook = 'interaction-only';
+  function wmTsLoad() {
+    if (!wmTsEl || wmTsId !== null) return;
+    if (window.turnstile && turnstile.render) {
+      try { wmTsId = turnstile.render(wmTsEl, { sitekey: wmTsEl.dataset.sitekey, appearance: wmTsLook, callback: function (tok) { wmTsToken = tok || ''; }, 'expired-callback': function () { wmTsToken = ''; } }); } catch (e) {}
+      return;
+    }
+    if (!document.querySelector('script[src*="challenges.cloudflare.com/turnstile"]')) {
+      var s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async = true; document.head.appendChild(s);
+    }
+    setTimeout(wmTsLoad, 250);
+  }
+  var bWrap = document.querySelector('.builder');
+  if (bWrap) bWrap.addEventListener('focusin', wmTsLoad, { once: true });
   nlAdd.addEventListener('click', function () { T.nl = !T.nl; nlAdd.setAttribute('aria-pressed', T.nl ? 'true' : 'false'); nlAdd.textContent = T.nl ? 'Added, $50' : 'Add for $50'; T.refresh(); });
   var bPlace = document.getElementById('bPlace'), bApp = document.getElementById('bApp'), bDay = document.getElementById('bDay'), bPrice = document.getElementById('bPrice'), bNote = document.getElementById('bNote'), payBtn = document.getElementById('payBtn'), payTxt = document.getElementById('payTxt');
   function setDd(el, val, ph) { el.textContent = val || ph; el.classList.toggle('ph', !val); }
@@ -1066,19 +1098,20 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
     var price = priceOf(), a = appName.value.trim();
     bPlace.textContent = NICE[chosen] || chosen;
     nlRow.hidden = chosen !== 'spot in a roundup';
+    if (retFields) retFields.hidden = chosen !== 'full campaign';
     setDd(bApp, a, 'Add your app');
     setDd(bDay, T.day, 'Pick a day');
     var shown = price ? '$' + price : '$1,500/mo · $3,600/qtr';
     if (shown !== lastPrice) { bPrice.textContent = shown; bPrice.classList.remove('pop'); void bPrice.offsetWidth; if (lastPrice !== null) bPrice.classList.add('pop'); lastPrice = shown; }
-    bNote.textContent = price ? (payLink() ? 'Standard price. You get the draft within 5 days of paying' : 'Standard price. I reply with a PayPal invoice within 1 working day. You get the draft within 5 days of paying')+' and approve every line before it goes live.' : 'All-In Brand Partner Retainer ($1,500/mo rolling or $3,600/quarter, saving $900). I reply within 1 working day with open dates and competitor takeover slots.';
-    payTxt.textContent = price ? (payLink() ? 'Pay $' + price + ' and book' : 'Book for $' + price) : 'Book Brand Partner Retainer';
+    bNote.textContent = price ? (payLink() ? 'Standard price. You get the draft within 5 days of paying' : 'Standard price. I reply with a PayPal invoice within 1 working day. You get the draft within 5 days of paying')+' and approve every line before it goes live.' : 'All-In Brand Partner Retainer ($1,500/mo rolling or $3,600/quarter, saving $900). Submit right here—no mail app needed—and I reply within 1 working day with open dates and competitor takeover slots.';
+    payTxt.textContent = price ? (payLink() ? 'Pay $' + price + ' and book' : 'Book for $' + price) : 'Request retainer dates';
   }
   T.chosen = function () { return chosen; };
   offers.forEach(function (o) {
     o.addEventListener('click', function () {
       offers.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
       o.setAttribute('aria-pressed', 'true'); chosen = o.getAttribute('data-name'); build();
-      status.textContent = '';
+      status.textContent = ''; if (retDone) retDone.hidden = true;
     });
   });
   var mailA = document.getElementById('mailMsg');
@@ -1089,13 +1122,59 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
     // 24 Nov 2026 (Daily growth report phase 2): a tap on Book or Pay counts as a checkout tap for this placement (apps/hit.js)
     payBtn.setAttribute('data-buy', { 'top spot in a roundup': 'med-top', 'spot in a roundup': 'med-spot', 'dedicated review': 'med-review', 'full campaign': 'med-campaign' }[chosen] || 'med-other');
     if (link && PRICE[chosen]) { payBtn.href = link; payBtn.target = '_blank'; payBtn.rel = 'noopener'; }
-    else { payBtn.href = href; payBtn.removeAttribute('target'); payBtn.removeAttribute('rel'); }
+    else { payBtn.href = '#build'; payBtn.removeAttribute('target'); payBtn.removeAttribute('rel'); }
   }
   T.refresh = function () { build(); syncMail(); };
-  /* 4 Dec 2026 (Raja "A"): no payment without an app and a go-live day, and the booking is remembered so nothing is typed twice after PayPal. */
+  /* 7 Dec 2026: inline retainer inquiry (replaces mailto dead-end) + auto-log indie booking details on Pay click */
+  function normUrl(u) { u = (u || '').trim(); return !u ? '' : (/^https?:\/\//i.test(u) ? u : 'https://' + u); }
+  function validMail(s) { return /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test((s || '').trim()); }
+  async function waitTs() {
+    wmTsLoad();
+    for (var i = 0; i < 30 && !wmTsToken; i++) await new Promise(function (r) { setTimeout(r, 200); });
+    return wmTsToken;
+  }
   payBtn.addEventListener('click', function (e) {
-    if (!PRICE[chosen]) return;
     var cal = document.getElementById('cal'), reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!PRICE[chosen]) {
+      e.preventDefault();
+      var an = appName.value.trim(), em = appEmail ? appEmail.value.trim() : '';
+      if (an.length < 2) { status.textContent = 'Add your app name first.'; appName.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); appName.focus(); return; }
+      if (!validMail(em)) { status.textContent = 'Add your work email so I can reply.'; appEmail.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); appEmail.focus(); return; }
+      if (retDone) retDone.hidden = true;
+      payBtn.style.pointerEvents = 'none'; status.textContent = 'Sending request…';
+      waitTs().then(function (tok) {
+        if (!tok) {
+          if (window.turnstile && turnstile.render && wmTsLook !== 'always') {
+            try { if (wmTsId !== null) turnstile.remove(wmTsId); } catch (er) {}
+            wmTsId = null; wmTsLook = 'always'; wmTsEl.innerHTML = ''; wmTsLoad();
+            throw new Error('Tick the quick check box above, then press Request retainer dates again.');
+          }
+          throw new Error('Your privacy blocker paused our form. Tap "Email me instead" right next to this button.');
+        }
+        var planVal = retPlan ? retPlan.value : 'retainer-monthly-1500';
+        var planLabel = retPlan && retPlan.selectedOptions && retPlan.selectedOptions[0] ? retPlan.selectedOptions[0].textContent : planVal;
+        var whyBits = ['Brand Partner Retainer: ' + planLabel];
+        if (T.day) whyBits.push('Target start: ' + T.day);
+        if (T.extras && T.extras.length) whyBits.push('Includes: ' + T.extras.join(', '));
+        if (T.ref) whyBits.push('Ref: ' + T.ref);
+        return fetch('/apps/api/submit', {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ kind: 'advertise', src: 'work-with-me-retainer', name: an, url: normUrl(appLink.value), email: em, budget: planVal, contact: retContact ? retContact.value.trim() : '', goal: retGoal ? retGoal.value.trim() : '', why: whyBits.join(' | '), token: tok })
+        }).then(function (r) { return r.json(); }).then(function (j) {
+          if (!j || !j.ok) throw new Error((j && j.error) || 'That did not go through. Try again or tap Email me instead.');
+          status.textContent = '';
+          if (retDone) {
+            retDone.innerHTML = '<b>Request received — I\'ll reply within 1 working day.</b>We\'ll email <b>' + esc(em) + '</b> with open dates, competitor takeover availability, and your Brand Partner Retainer options.';
+            retDone.hidden = false;
+          }
+          if (window.turnstile && wmTsId !== null) try { turnstile.reset(wmTsId); wmTsToken = ''; } catch (er) {}
+        });
+      }).catch(function (err) {
+        status.textContent = (err && err.message) || 'Could not send right now. Tap Email me instead.';
+        if (window.turnstile && wmTsId !== null) try { turnstile.reset(wmTsId); wmTsToken = ''; } catch (er) {}
+      }).finally(function () { payBtn.style.pointerEvents = ''; });
+      return;
+    }
     var need = !appName.value.trim() ? appName : !T.day ? cal : null;
     if (need) {
       e.preventDefault();
@@ -1104,7 +1183,16 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
       if (need === appName) appName.focus(); else { cal.classList.remove('nudge'); void cal.offsetWidth; cal.classList.add('nudge'); }
       return;
     }
-    try { localStorage.setItem('tut-booking', JSON.stringify({ what: NICE[chosen] || chosen, app: appName.value.trim(), link: appLink.value.trim(), day: T.day, price: priceOf(), ref: T.ref, at: Date.now() })); } catch (er) {}
+    var emNow = appEmail ? appEmail.value.trim() : '';
+    try { localStorage.setItem('tut-booking', JSON.stringify({ what: NICE[chosen] || chosen, app: appName.value.trim(), link: appLink.value.trim(), email: emNow, day: T.day, price: priceOf(), ref: T.ref, at: Date.now() })); } catch (er) {}
+    if (validMail(emNow) && wmTsToken) {
+      try {
+        fetch('/apps/api/submit', {
+          method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ kind: 'advertise', src: 'work-with-me-checkout', name: appName.value.trim(), url: normUrl(appLink.value), email: emNow, budget: '$' + priceOf(), why: 'Clicked PayPal checkout: ' + (NICE[chosen] || chosen) + ' ($' + priceOf() + ') | Go-live day: ' + T.day + (T.nl ? ' | +$50 newsletter' : '') + (T.ref ? ' | Ref: ' + T.ref : ''), token: wmTsToken })
+        }).catch(function () {});
+      } catch (er) {}
+    }
   });
   /* Back from PayPal checkout */
   try {

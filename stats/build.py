@@ -1517,7 +1517,7 @@ page = f"""<!doctype html>
   </div>
 
   <div class="ts-slot" id="stTs" data-sitekey="0x4AAAAAAFViFXFljYt1RcrW"></div>
-  <p class="bk-foot">Looking for directory-only listings on The Useful Apps? See <a href="/apps/developers/#featured">Launch Packs ($249 / $449)</a>.</p>
+  <p class="bk-foot">Looking for directory-only listings on The Useful Apps? See <a href="/apps/developers/#featured">Launch Packs ($249 / $449)</a> · Need a custom 72-hour app film? See <a href="/launch-video/">Launch Video Sprint ($599 / $999)</a> · Or <a href="/ai-visibility/">AI Search Visibility Sprint ($750)</a>.</p>
 </div></section>
 
 <section class="sec" aria-labelledby="a-h">

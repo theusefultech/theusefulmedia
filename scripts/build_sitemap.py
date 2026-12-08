@@ -11,7 +11,7 @@ import datetime, pathlib, re, subprocess
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://theusefulmedia.com"
 SKIP_DIRS = {".git", ".github", "scripts", "assets", "node_modules"}
-PRIORITY = ["", "work-with-me/", "tech/", "products/", "free/", "studio/", "wristkeeper/", "about/", "contact/", "links/"]
+PRIORITY = ["", "work-with-me/", "launch-video/", "ai-visibility/", "tech/", "products/", "free/", "studio/", "wristkeeper/", "about/", "contact/", "links/"]
 
 
 def last_commit(path):

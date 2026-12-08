@@ -1,5 +1,5 @@
 /* Shared menu and footer for pages with their own design (Advertise and others). Scoped tum- classes. 14 Nov 2026 */
-.tum-h { position: sticky; top: 0; z-index: 50; background: var(--bg, #FAFAF8);   border-bottom: 1px solid var(--line, #E6E3EF); font-family: var(--display, system-ui); }
+.tum-h { position: sticky; top: 0; z-index: 60; background: var(--bg, #FAFAF8); border-bottom: 1px solid var(--line, #E6E3EF); font-family: var(--display, system-ui); }
 .tum-h-in { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px); min-height: 64px; display: flex; align-items: center; gap: 16px; }
 .tum-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text, #17172B); font-weight: 600; letter-spacing: -.02em; white-space: nowrap; margin-right: auto; }
 .tum-logo svg { width: 28px; height: 19px; fill: currentColor; }

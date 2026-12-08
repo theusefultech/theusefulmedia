@@ -1,5 +1,7 @@
 /* Grouped menus and page finder (18 Nov 2026). Uses the site's own colour variables, so light and pitch-black dark both follow the theme. */
-.tmn-h { --tmn-card: var(--bg, #FAFAF8); --tmn-soft: color-mix(in srgb, var(--text, #17172B) 5%, var(--bg, #FAFAF8)); }
+.tmn-h { z-index: 60; --tmn-card: var(--bg, #FAFAF8); --tmn-soft: color-mix(in srgb, var(--text, #17172B) 5%, var(--bg, #FAFAF8)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tmn-h { --tmn-card: #111113; --tmn-soft: #1A1A1D; } }
+:root[data-theme="dark"] .tmn-h { --tmn-card: #111113; --tmn-soft: #1A1A1D; }
 .tmn-h .nav[data-tmn] { gap: 2px; }
 .tmn-tb { font: inherit; font-size: 0.95rem; color: var(--graphite, #5A5A73); background: none; border: 0; min-height: 44px; padding: 0 0.7rem; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; position: relative; white-space: nowrap; }
 .tmn-tb:hover, .tmn-tb[aria-expanded="true"] { color: var(--text, #17172B); background: var(--tmn-soft); }
@@ -22,8 +24,10 @@
 .tmn-ib:hover { background: var(--tmn-soft); }
 .tmn-ib svg { width: 22px; height: 22px; }
 /* panels */
-.tmn-panels { position: absolute; left: 0; right: 0; top: 100%; pointer-events: none; }
-.tmn-panel { position: absolute; left: 50%; top: 6px; width: min(1180px, calc(100vw - 32px)); transform: translate(-50%, -6px); background: var(--tmn-card); border: 1px solid var(--rule, rgba(23,23,43,.14)); border-radius: 20px; box-shadow: 0 30px 70px -30px rgba(0,0,0,.35); padding: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; opacity: 0; visibility: hidden; transition: opacity .16s, transform .16s, visibility 0s .16s; }
+.tmn-panels { position: absolute; left: 0; right: 0; top: 100%; z-index: 65; pointer-events: none; }
+.tmn-panel { position: absolute; left: 50%; top: 6px; z-index: 65; isolation: isolate; width: min(1180px, calc(100vw - 32px)); transform: translate(-50%, -6px); background-color: var(--tmn-card, #FAFAF8); border: 1px solid var(--rule, rgba(23,23,43,.14)); border-radius: 20px; box-shadow: 0 30px 70px -24px rgba(0,0,0,.38); padding: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; opacity: 0; visibility: hidden; transition: opacity .16s, transform .16s, visibility 0s .16s; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tmn-panel { border-color: rgba(242,241,248,.16); box-shadow: 0 30px 70px -18px rgba(0,0,0,.85); } }
+:root[data-theme="dark"] .tmn-panel { border-color: rgba(242,241,248,.16); box-shadow: 0 30px 70px -18px rgba(0,0,0,.85); }
 .tmn-panel.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); pointer-events: auto; transition: opacity .16s, transform .16s; }
 /* 30 Nov 2026 (Nightbar report): an invisible bridge over the gap under the bar, and no cross-fade when switching menus */
 .tmn-panel.on::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
@@ -40,7 +44,7 @@
 .tmn-it small { display: block; color: var(--graphite, #5A5A73); font-size: 0.8rem; line-height: 1.35; margin-top: 2px; }
 .tmn-new { font: 500 10.5px/1.4 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: var(--purple, #7C5CFC); background: var(--lilac, #ECE7FF); border-radius: 6px; padding: 1px 6px; }
 /* phone sheet */
-.tmn-sheet { position: fixed; left: 0; right: 0; top: 68px; bottom: 0; z-index: 30; background: var(--bg, #FAFAF8); overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid var(--rule, rgba(23,23,43,.14)); }
+.tmn-sheet { position: fixed; left: 0; right: 0; top: 68px; bottom: 0; z-index: 70; background: var(--bg, #FAFAF8); overflow-y: auto; overscroll-behavior: contain; border-top: 1px solid var(--rule, rgba(23,23,43,.14)); }
 .tmn-sheet[hidden], .tmn-pal[hidden] { display: none; }
 .tmn-sh-body { font-variant-numeric: tabular-nums; padding: 12px clamp(14px, 4vw, 28px) 32px; display: flex; flex-direction: column; gap: 6px; max-width: 640px; margin: 0 auto; }
 .tmn-sh-body > .tmn-promo, .tmn-sh-body > .tmn-go, .tmn-sh-body > .tmn-cta { min-height: 48px; justify-content: flex-start; }

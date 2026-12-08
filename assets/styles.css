@@ -71,10 +71,8 @@ a { color: inherit; }
 
 /* Header */
 .site-header {
-  position: sticky; top: 0; z-index: 5;
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
-  
-  
+  position: sticky; top: 0; z-index: 60;
+  background: var(--bg);
   border-bottom: 1px solid var(--rule);
   view-transition-name: site-header;
 }

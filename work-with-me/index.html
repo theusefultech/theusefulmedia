@@ -275,11 +275,11 @@ p { margin: 0; }
 @media (max-width: 820px) { .aud { grid-template-columns: minmax(0, 1fr); } }
 
 /* Placements */
-.offers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.offers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .offer { text-align: left; font: inherit; color: inherit; background: var(--surface); border: 2px solid var(--line); border-radius: var(--r); padding: 14px; display: grid; gap: 12px; align-content: start; cursor: pointer; transition: border-color .2s ease, transform .25s ease, box-shadow .25s ease; position: relative; }
 .offer:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .offer[aria-pressed="true"] { border-color: var(--purple); box-shadow: 0 0 0 4px var(--purple-soft); }
-.offer .check { position: absolute; top: 12px; right: 12px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); display: grid; place-items: center; color: #fff; transition: all .2s ease; }
+.offer .check { position: absolute; top: 12px; right: 12px; z-index: 2; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); display: grid; place-items: center; color: #fff; transition: all .2s ease; }
 .offer[aria-pressed="true"] .check { background: var(--purple); border-color: var(--purple); }
 .offer .check svg { width: 13px; height: 13px; opacity: 0; transform: scale(.5); transition: all .2s ease; }
 .offer[aria-pressed="true"] .check svg { opacity: 1; transform: scale(1); }
@@ -313,11 +313,11 @@ p { margin: 0; }
 .offer:hover .layers i:nth-child(1) { transform: scale(.86) translateY(-10px); }
 .offer:hover .layers i:nth-child(2) { transform: scale(.93) translateY(-5px); }
 .offer .note { font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 11px;   color: var(--purple-strong); }
-.offer h3 { font-size: 19px; }
-.offer p { font-size: 14px; color: var(--text-soft); }
-.offer .txt { display: grid; gap: 6px; padding: 0 4px 6px; }
-@media (max-width: 960px) { .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .offers { grid-template-columns: minmax(0, 1fr); } }
+.offer h3 { font-size: 17px; }
+.offer p { font-size: 13.5px; color: var(--text-soft); }
+.offer .txt { display: grid; gap: 6px; padding: 0 2px 6px; }
+@media (max-width: 1020px) { .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); } .offer[data-name="full campaign"] { grid-column: span 2; } }
+@media (max-width: 520px) { .offers { grid-template-columns: minmax(0, 1fr); } .offer[data-name="full campaign"] { grid-column: auto; } }
 
 .builder { margin-top: 18px; background: var(--night); color: var(--on-dark); border-radius: 24px; padding: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 28px; position: relative; overflow: hidden; }
 .builder > * { position: relative; }
@@ -634,7 +634,7 @@ p { margin: 0; }
 </style>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://theusefulmedia.com/"}, {"@type": "ListItem", "position": 2, "name": "Sponsor a post", "item": "https://theusefulmedia.com/work-with-me/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does it cost to sponsor The Useful Tech?","acceptedAnswer":{"@type":"Answer","text":"For funded Apple brands, our All-In Brand Partner Retainer is $1,500/month or $3,600/quarter (saving $900), covering the Sitewide Sponsor Bar, Home Spotlight and Competitor Alternatives Takeover on The Useful Apps, 4 Friday newsletter features/month, and 1 Medium roundup feature. Single Medium placements are $200 (featured spot), $250 (featured spot + newsletter), $400 (#1 spot), and $500 (dedicated review). Self-serve Indie Launch Packs on The Useful Apps are $249 and $449."}},{"@type":"Question","name":"How many views does a sponsored roundup get?","acceptedAnswer":{"@type":"Answer","text":"The Useful Tech has 78,821 followers, 3.42M views and a 50.3% read ratio, and the biggest app roundup has 156K views. Posts stay up for good, so Google keeps sending readers long after launch."}},{"@type":"Question","name":"How do I see clicks and sales?","acceptedAnswer":{"@type":"Answer","text":"Every sponsor gets their own tracked UTM or App Store campaign link so every click, install and sale shows up directly in your own analytics."}},{"@type":"Question","name":"Is the post free to read?","acceptedAnswer":{"@type":"Answer","text":"Sponsored posts are member-only so Medium keeps recommending them to paying readers, or free for everyone on request when you book."}},{"@type":"Question","name":"Where are your readers, and what do they read on?","acceptedAnswer":{"@type":"Answer","text":"54% of readers are in the United States, followed by the UK, Australia, Germany and India. 85% use a Mac or iPhone."}},{"@type":"Question","name":"Does the post stay up?","acceptedAnswer":{"@type":"Answer","text":"For good. Sponsored posts never come down, and your link keeps working in every one."}},{"@type":"Question","name":"How fast can it go live?","acceptedAnswer":{"@type":"Answer","text":"You get the draft within 5 days of payment and your license. Once you approve it, it goes live on the next open day or a day you pick."}},{"@type":"Question","name":"How does payment work?","acceptedAnswer":{"@type":"Answer","text":"You pay when you book on this page with PayPal in US dollars, and the draft starts as soon as it lands. Inside India, you pay by UPI or bank transfer in rupees. Brand Partner Retainers are billed by PayPal invoice."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does it cost to sponsor The Useful Tech?","acceptedAnswer":{"@type":"Answer","text":"For funded Apple brands, our All-In Brand Partner Retainer is $1,500/month or $3,600/quarter (saving $900), covering the Sitewide Sponsor Bar, Home Spotlight and Competitor Alternatives Takeover on The Useful Apps, 4 Friday newsletter features/month, and 1 Medium roundup feature. Our AI Search Visibility Sprint is $750 once (Featured Launch + llms.txt, 2 custom rival comparison pages, Medium roundup feature, Friday newsletter, and Day 14 citation check). Single Medium placements are $200 (featured spot), $250 (featured spot + newsletter), $400 (#1 spot), and $500 (dedicated review). Self-serve Indie Launch Packs on The Useful Apps are $249 and $449."}},{"@type":"Question","name":"How many views does a sponsored roundup get?","acceptedAnswer":{"@type":"Answer","text":"The Useful Tech has 78,821 followers, 3.42M views and a 50.3% read ratio, and the biggest app roundup has 156K views. Posts stay up for good, so Google keeps sending readers long after launch."}},{"@type":"Question","name":"How do I see clicks and sales?","acceptedAnswer":{"@type":"Answer","text":"Every sponsor gets their own tracked UTM or App Store campaign link so every click, install and sale shows up directly in your own analytics."}},{"@type":"Question","name":"Is the post free to read?","acceptedAnswer":{"@type":"Answer","text":"Sponsored posts are member-only so Medium keeps recommending them to paying readers, or free for everyone on request when you book."}},{"@type":"Question","name":"Where are your readers, and what do they read on?","acceptedAnswer":{"@type":"Answer","text":"54% of readers are in the United States, followed by the UK, Australia, Germany and India. 85% use a Mac or iPhone."}},{"@type":"Question","name":"Does the post stay up?","acceptedAnswer":{"@type":"Answer","text":"For good. Sponsored posts never come down, and your link keeps working in every one."}},{"@type":"Question","name":"How fast can it go live?","acceptedAnswer":{"@type":"Answer","text":"You get the draft within 5 days of payment and your license. Once you approve it, it goes live on the next open day or a day you pick."}},{"@type":"Question","name":"How does payment work?","acceptedAnswer":{"@type":"Answer","text":"You pay when you book on this page with PayPal in US dollars, and the draft starts as soon as it lands. Inside India, you pay by UPI or bank transfer in rupees. Brand Partner Retainers are billed by PayPal invoice."}}]}</script>
 <script src="/apps/hit.js" defer></script>
 <link rel="stylesheet" href="/assets/chrome.css">
 <style>body > .tum-h { margin: calc(-18px - env(safe-area-inset-top, 0px)) -20px 18px; padding-top: env(safe-area-inset-top, 0px); } body > .tum-f { margin: 64px -20px calc(-80px - env(safe-area-inset-bottom, 0px)); padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }/* 4 Dec 2026 audit fixes */
@@ -781,6 +781,7 @@ body .row.you .get { min-height: 40px; display: inline-flex; align-items: center
       </div>
       <ul class="prices" aria-label="Prices">
         <li><a class="ret-pick" href="#build" data-pick="full campaign"><span><b>Brand Partner Retainer</b><small>Sponsor Bar, Home Spotlight, 4 newsletters/mo &amp; Medium roundup · $3,600/qtr</small></span><em>$1,500/mo</em></a></li>
+        <li><a href="/ai-visibility/"><span><b>AI Search Visibility Sprint</b><small>Featured Launch + llms.txt, 2 rival comparison pages, Medium + newsletter</small></span><em>$750</em></a></li>
         <li><a href="#build" data-pick="top spot in a roundup"><span><b>#1 spot in a roundup</b><small>Top of the post, your own section, newsletter feature</small></span><em>$400</em></a></li>
         <li><a href="#build" data-pick="spot in a roundup"><span><b>Featured spot in a roundup</b><small>Your own section, screenshots and your link. Newsletter feature +$50</small></span><em>$200</em></a></li>
         <li><a href="#build" data-pick="dedicated review"><span><b>Dedicated review</b><small>A full post about your app, plus newsletter, X and LinkedIn</small></span><em>$500</em></a></li>
@@ -875,6 +876,11 @@ body .row.you .get { min-height: 40px; display: inline-flex; align-items: center
         <span class="check"><svg><use href="#i-check"/></svg></span>
         <div class="mini" aria-hidden="true" data-visual><div class="art"><div class="hero-i"></div><s></s><s></s><s></s></div></div>
         <div class="txt"><span class="note">Most depth</span><h3>Dedicated review</h3><b class="price">$500</b><p>A full post about your app only, a newsletter feature, posts on X and LinkedIn and a listing on The Useful Apps.</p></div>
+      </button>
+      <button type="button" class="offer" data-name="ai visibility sprint" data-offer="med-ai-sprint" aria-pressed="false">
+        <span class="check"><svg><use href="#i-check"/></svg></span>
+        <div class="mini" aria-hidden="true" data-visual><div class="layers"><i></i><i></i><i></i></div></div>
+        <div class="txt"><span class="note">AI search + SEO</span><h3>AI Search Visibility Sprint</h3><b class="price">$750</b><p>Featured Launch + llms.txt, 2 custom rival comparison pages, Medium roundup feature, Friday newsletter &amp; Day 14 check.</p></div>
       </button>
       <button type="button" class="offer" data-name="full campaign" data-offer="med-campaign" aria-pressed="false">
         <span class="check"><svg><use href="#i-check"/></svg></span>
@@ -1056,12 +1062,12 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
   /* Prices and PayPal checkout links. A placement with no link falls back to an email asking for the PayPal invoice. */
   // 16 Nov 2026: fixed price list (Raja: 'fix it once and for all'). $200 is the floor for any paid spot, so the $100 roundup spot and the $150 newsletter-only spot are gone.
   // 27 Nov 2026 (Raja "A"): a price ladder that matches the pitches. #1 spot from $400, featured spot from $200.
-  var PRICE = { 'top spot in a roundup': 400, 'spot in a roundup': 200, 'dedicated review': 500, 'full campaign': 0 };
+  var PRICE = { 'top spot in a roundup': 400, 'spot in a roundup': 200, 'dedicated review': 500, 'ai visibility sprint': 750, 'full campaign': 0 };
   // 14 Nov 2026: new prices. Payment links are added as Raja creates them; until then the button emails a booking and Raja sends a PayPal invoice.
   // 27 Nov 2026: PayPal links made for the new ladder ($400 #1 spot, $200 featured spot)
-  var PAY = { 'top spot in a roundup': 'https://www.paypal.com/ncp/payment/PLB-9VYCYVT3YHVS', 'spot in a roundup': 'https://www.paypal.com/ncp/payment/PLB-N66ZPEUYJJH7', 'dedicated review': 'https://www.paypal.com/ncp/payment/PLB-Q72ESGPN5WMV', 'full campaign': '' };
+  var PAY = { 'top spot in a roundup': 'https://www.paypal.com/ncp/payment/PLB-9VYCYVT3YHVS', 'spot in a roundup': 'https://www.paypal.com/ncp/payment/PLB-N66ZPEUYJJH7', 'dedicated review': 'https://www.paypal.com/ncp/payment/PLB-Q72ESGPN5WMV', 'ai visibility sprint': '', 'full campaign': '' };
   var PAY_NL = 'https://www.paypal.com/ncp/payment/PLB-PLYHJBWS3F3D'; // 4 Dec 2026: $250 featured spot + newsletter feature
-  var NICE = { 'top spot in a roundup': '#1 spot in a roundup', 'spot in a roundup': 'Featured spot in a roundup', 'dedicated review': 'Dedicated review', 'newsletter feature': 'Newsletter feature', 'full campaign': 'Brand Partner Retainer ($1,500/mo or $3,600/qtr)' };
+  var NICE = { 'top spot in a roundup': '#1 spot in a roundup', 'spot in a roundup': 'Featured spot in a roundup', 'dedicated review': 'Dedicated review', 'ai visibility sprint': 'AI Search Visibility Sprint ($750)', 'newsletter feature': 'Newsletter feature', 'full campaign': 'Brand Partner Retainer ($1,500/mo or $3,600/qtr)' };
   function parts(mark) {
     var m = mark ? function (x) { return '<mark>' + esc(x) + '</mark>'; } : function (x) { return x; };
     var a = appName.value.trim() || '[your app]', l = appLink.value.trim() || '[your website]';
@@ -1122,8 +1128,9 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
     var href = mailto(); mailA.href = href;
     var link = payLink();
     // 24 Nov 2026 (Daily growth report phase 2): a tap on Book or Pay counts as a checkout tap for this placement (apps/hit.js)
-    payBtn.setAttribute('data-buy', { 'top spot in a roundup': 'med-top', 'spot in a roundup': 'med-spot', 'dedicated review': 'med-review', 'full campaign': 'med-campaign' }[chosen] || 'med-other');
+    payBtn.setAttribute('data-buy', { 'top spot in a roundup': 'med-top', 'spot in a roundup': 'med-spot', 'dedicated review': 'med-review', 'ai visibility sprint': 'med-ai-sprint', 'full campaign': 'med-campaign' }[chosen] || 'med-other');
     if (link && PRICE[chosen]) { payBtn.href = link; payBtn.target = '_blank'; payBtn.rel = 'noopener'; }
+    else if (chosen === 'ai visibility sprint') { payBtn.href = '/ai-visibility/#book'; payBtn.removeAttribute('target'); payBtn.removeAttribute('rel'); }
     else { payBtn.href = '#build'; payBtn.removeAttribute('target'); payBtn.removeAttribute('rel'); }
   }
   T.refresh = function () { build(); syncMail(); };
@@ -1494,10 +1501,11 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
     'top spot in a roundup': [['156K', 'views on my biggest roundup'], ['Your own section', 'screenshots and your link'], ['#1', 'above every other app in the post']],
     'spot in a roundup': [['156K', 'views on my biggest roundup'], ['Your own section', 'screenshots and your link'], ['For good', 'the post never comes down']],
     'dedicated review': [['A full post', 'about your app alone'], ['Newsletter', 'feature included'], ['For good', 'the post never comes down']],
+    'ai visibility sprint': [['2 rival pages', '6-row comparison tables + FAQ schema'], ['llms.txt + Featured', '7-day Useful Apps launch included'], ['Medium + newsletter', '78,821 followers + 1,538 readers']],
     'newsletter feature': [['1,538', 'subscribers'], ['About 850', 'opens per issue'], ['2%', 'of readers click']],
     'full campaign': [['78,800+ followers', '1 Medium roundup feature every month'], ['4 Friday newsletters', '55% open rate + Useful Apps Sponsor Bar & Spotlight'], ['Competitor takeover', 'featured across rival app alternatives pages']]
   };
-  var NAMES = { 'top spot in a roundup': '#1 spot in a roundup', 'spot in a roundup': 'Featured spot in a roundup', 'dedicated review': 'Dedicated review', 'newsletter feature': 'Newsletter feature', 'full campaign': 'Brand Partner Retainer ($1,500/mo · $3,600/qtr)' };
+  var NAMES = { 'top spot in a roundup': '#1 spot in a roundup', 'spot in a roundup': 'Featured spot in a roundup', 'dedicated review': 'Dedicated review', 'ai visibility sprint': 'AI Search Visibility Sprint ($750) · /ai-visibility/', 'newsletter feature': 'Newsletter feature', 'full campaign': 'Brand Partner Retainer ($1,500/mo · $3,600/qtr)' };
   var PICKS = ['2 dedicated posts', 'a dedicated newsletter issue', 'an X post', 'a LinkedIn post'];
   var grid = $('estGrid'), estName = $('estName'), camp = $('campaign'), pickRow = $('pickRow');
   T.extras = PICKS.slice();
@@ -1598,7 +1606,7 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
     T.hint = qs.get('id') ? (qs.get('app') || '').replace(/[-_]+/g, ' ').trim() : '';
     if (qa) { document.documentElement.classList.add('has-app'); input.value = qa; run(qa); }
     var spKey = qs.get('spot') || qs.get('plan') || '';
-    var sp = { top: 'top spot in a roundup', featured: 'spot in a roundup', review: 'dedicated review', retainer: 'full campaign', brand: 'full campaign', campaign: 'full campaign' }[spKey];
+    var sp = { top: 'top spot in a roundup', featured: 'spot in a roundup', review: 'dedicated review', ai: 'ai visibility sprint', sprint: 'ai visibility sprint', retainer: 'full campaign', brand: 'full campaign', campaign: 'full campaign' }[spKey];
     if (sp) { var so = document.querySelector('.offer[data-name="' + sp + '"]'); if (so) so.click(); }
     if (T.refresh) T.refresh();
   } catch (e) {}

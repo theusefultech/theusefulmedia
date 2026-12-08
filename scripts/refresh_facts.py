@@ -41,6 +41,7 @@ PAGES = [
     "index.html",
     "about/index.html",
     "work-with-me/index.html",
+    "ai-visibility/index.html",
     "studio/index.html",
     "products/index.html",
     "tech/index.html",

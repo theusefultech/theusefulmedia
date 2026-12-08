@@ -4,23 +4,25 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("tumc-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Done-For-You App Launch Video Sprint ($599 / $999) · The Useful Media Co</title>
-<meta name="description" content="Custom 30-second launch film, vertical reel cut, voiceover, and Featured Launch on The Useful Apps in 72 hours. $599 for video, or $999 with Medium (78,821 followers) and newsletter distribution.">
+<title>Done-For-You App Launch Video Sprint ($599 / $999) · 72h Delivery</title>
+<meta name="description" content="Custom 30-second Mac or iPhone app launch film, 9:16 vertical reel, scripted voiceover, and Featured Launch on The Useful Apps in 72 hours. $599 for video, or $999 with Medium (78,821 followers) and newsletter distribution.">
 <link rel="canonical" href="https://theusefulmedia.com/launch-video/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Useful Media Co">
 <meta property="og:title" content="Done-For-You App Launch Video Sprint ($599 / $999)">
-<meta property="og:description" content="A custom 30-second launch film with voiceover in 72 hours, plus optional distribution to 78,821 Medium followers, 2,000+ newsletter readers, and The Useful Apps.">
+<meta property="og:description" content="Custom 30-second launch film with voiceover in 72 hours, plus optional distribution to 78,821 Medium followers, 2,000+ newsletter readers, and The Useful Apps.">
 <meta property="og:url" content="https://theusefulmedia.com/launch-video/">
-<meta property="og:image" content="https://theusefulmedia.com/studio/media/useful-studio-launch.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="720">
+<meta property="og:image" content="https://theusefulmedia.com/launch-video/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Done-For-You App Launch Video Sprint ($599 / $999): Custom app launch film in 72 hours with voiceover and Apple audience distribution.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://theusefulmedia.com/studio/media/useful-studio-launch.jpg">
+<meta name="twitter:image" content="https://theusefulmedia.com/launch-video/og.jpg">
 <meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/chrome.css">
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="/assets/site.js" defer></script>
 <script src="/apps/hit.js" defer></script>
 <script type="application/ld+json">
 {
@@ -50,8 +52,10 @@
     {
       "@type": "Service",
       "name": "Done-For-You Apple & AI App Launch Video Sprint",
+      "alternateName": ["Mac App Launch Video Production", "iOS App Promo Video Sprint"],
       "provider": {"@id": "https://theusefulmedia.com/#org"},
       "url": "https://theusefulmedia.com/launch-video/",
+      "image": "https://theusefulmedia.com/launch-video/og.jpg",
       "serviceType": "App launch video production and Apple audience distribution",
       "description": "Done-for-you 30-second launch film for Mac, iPhone, iPad, and AI apps delivered in 72 hours with voiceover, 16:9 and 9:16 cuts, beat-synced cleared music, and Featured Launch on The Useful Apps. Optional $999 pack adds an App Store preview cut, Medium roundup spot (78,821 followers), and newsletter feature (2,000+ readers).",
       "offers": [
@@ -88,7 +92,7 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Does every launch video include voiceover and music?",
+          "name": "Is voiceover included?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes. Every sprint includes scripted voiceover narration, beat-synced cleared music, and 1 revision round so your film is never silent."
@@ -96,18 +100,18 @@
         },
         {
           "@type": "Question",
-          "name": "Do we approve the video and Medium roundup draft first?",
+          "name": "Do we approve drafts first?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. You review the first video cut on Day 2 and approve every line of the Medium roundup section before anything publishes."
+            "text": "Yes. You review the Day 2 video cut and approve every line of any Medium roundup section before anything publishes."
           }
         },
         {
           "@type": "Question",
-          "name": "Can we make unlimited videos ourselves instead?",
+          "name": "Want unlimited DIY videos or AI search citations too?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Useful Studio for Claude Code is available as a one-time Mac download at theusefulmedia.com/studio/ if you want to render videos yourself."
+            "text": "Render unlimited videos yourself on Mac with Useful Studio ($79 at theusefulmedia.com/studio/), or pair with our $750 AI Visibility Sprint at theusefulmedia.com/ai-visibility/ for ChatGPT, Claude, Gemini, Perplexity, and Google AI."
           }
         }
       ]
@@ -116,128 +120,141 @@
 }
 </script>
 <style>
-:root {
-  --bg: #FAFAF8;
-  --surface: #FFFFFF;
-  --sunk: #F1F0F6;
-  --text: #17172B;
-  --text-soft: #595970;
-  --purple: #7C5CFC;
-  --purple-strong: #5838E6;
-  --purple-soft: #EFEAFF;
-  --stage: #121219;
-  --stage-2: #1E1E28;
-  --stage-fg: #F4F4F8;
-  --stage-muted: #A9A8BF;
-  --font: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+.site-header { background: var(--bg) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } /* slop-ok: solid bar so headings never show through */
+.site-header .tmn-cta { background: #6A47F5 !important; color: #FFFFFF !important; }
+
+.lv {
+  --lv-bg: #FAFAF8;
+  --lv-surface: #FFFFFF;
+  --lv-sunk: #F1F0F6;
+  --lv-text: #17172B;
+  --lv-soft: #595970;
+  --lv-purple: #7C5CFC;
+  --lv-purple-strong: #5838E6;
+  --lv-purple-soft: #EFEAFF;
+  --lv-stage: #121219;
+  --lv-stage-2: #1F1F2B;
+  --lv-stage-fg: #F4F4F8;
+  --lv-stage-muted: #AAA9C0;
+  --lv-sec-btn: #EAE8F5;
+  --lv-sec-btn-hover: #DFDAF8;
+  --lv-ring: rgb(23 23 43 / .08);
+  --lv-font: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: var(--lv-text);
+  font: 400 17px/1.55 var(--lv-font);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #000000;
-    --surface: #111114;
-    --sunk: #1B1B20;
-    --text: #F4F4F8;
-    --text-soft: #A6A5BA;
-    --purple: #9C84FF;
-    --purple-strong: #C2B3FF;
-    --purple-soft: #251F46;
-    --stage: #111114;
-    --stage-2: #1C1C23;
-    --stage-fg: #F4F4F8;
-    --stage-muted: #A6A5BA;
-    color-scheme: dark;
+  :root:not([data-theme="light"]) .lv {
+    --lv-bg: #000000;
+    --lv-surface: #111114;
+    --lv-sunk: #1B1B22;
+    --lv-text: #F4F4F8;
+    --lv-soft: #A6A5BA;
+    --lv-purple: #9C84FF;
+    --lv-purple-strong: #C2B3FF;
+    --lv-purple-soft: #251F46;
+    --lv-stage: #111114;
+    --lv-stage-2: #1E1E28;
+    --lv-stage-fg: #F4F4F8;
+    --lv-stage-muted: #A6A5BA;
+    --lv-sec-btn: #252532;
+    --lv-sec-btn-hover: #322C54;
+    --lv-ring: rgb(255 255 255 / .10);
   }
 }
-:root[data-theme="dark"] {
-  --bg: #000000;
-  --surface: #111114;
-  --sunk: #1B1B20;
-  --text: #F4F4F8;
-  --text-soft: #A6A5BA;
-  --purple: #9C84FF;
-  --purple-strong: #C2B3FF;
-  --purple-soft: #251F46;
-  --stage: #111114;
-  --stage-2: #1C1C23;
-  --stage-fg: #F4F4F8;
-  --stage-muted: #A6A5BA;
-  color-scheme: dark;
+:root[data-theme="dark"] .lv {
+  --lv-bg: #000000;
+  --lv-surface: #111114;
+  --lv-sunk: #1B1B22;
+  --lv-text: #F4F4F8;
+  --lv-soft: #A6A5BA;
+  --lv-purple: #9C84FF;
+  --lv-purple-strong: #C2B3FF;
+  --lv-purple-soft: #251F46;
+  --lv-stage: #111114;
+  --lv-stage-2: #1E1E28;
+  --lv-stage-fg: #F4F4F8;
+  --lv-stage-muted: #A6A5BA;
+  --lv-sec-btn: #252532;
+  --lv-sec-btn-hover: #322C54;
+  --lv-ring: rgb(255 255 255 / .10);
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 400 17px/1.55 var(--font);
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { font-weight: 700; letter-spacing: -.025em; text-wrap: balance; }
-a { color: var(--purple-strong); }
-img, video { max-width: 100%; display: block; }
-:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; border-radius: 8px; }
 
-.wrap {
+.lv h1, .lv h2, .lv h3, .lv p { margin: 0; }
+.lv h1, .lv h2, .lv h3 {
+  font-family: var(--lv-font);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  color: var(--lv-text);
+}
+.lv a { color: var(--lv-purple-strong); text-underline-offset: 3px; }
+.lv img, .lv video { max-width: 100%; display: block; }
+.lv :focus-visible { outline: 3px solid var(--lv-purple); outline-offset: 3px; border-radius: 8px; }
+
+.lv-wrap {
+  width: 100%;
   max-width: 1080px;
   margin: 0 auto;
-  padding: 36px clamp(18px, 4vw, 32px) 92px;
+  padding: 40px clamp(18px, 4vw, 32px) 16px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 68px;
+  overflow-x: clip;
 }
+.lv-wrap > *, .lv-hero > *, .lv-head > *, .lv-sec > *, .lv-tiers > *, .lv-proof > *, .lv-book > * { min-width: 0; max-width: 100%; }
 
-/* Buttons (no pill radii, flat purple) */
-.btn {
+/* Buttons (2 weights only: 400 and 700) */
+.lv-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 13px 22px;
-  border-radius: 12px;
-  font: 700 16px/1 var(--font);
+  border-radius: 14px;
+  font: 700 16px/1 var(--lv-font);
   text-decoration: none;
   border: 0;
   cursor: pointer;
   min-height: 48px;
   transition: transform .16s ease, background .16s ease;
 }
-.btn:hover { transform: translateY(-2px); }
-.btn:active { transform: translateY(0) scale(.98); }
-.btn.primary { background: #6C4AF4; color: #FFFFFF; }
-.btn.primary:hover { background: #5B38E6; }
-.btn.secondary { background: var(--sunk); color: var(--text); }
-.btn.secondary:hover { background: var(--purple-soft); color: var(--purple-strong); }
-.btn.dark-alt { background: rgb(255 255 255 / .12); color: #FFFFFF; }
-.btn.dark-alt:hover { background: rgb(255 255 255 / .20); }
+.lv-btn:hover { transform: translateY(-2px); }
+.lv-btn:active { transform: translateY(0) scale(.98); }
+.lv-btn.primary { background: #6C4AF4; color: #FFFFFF; }
+.lv-btn.primary:hover { background: #5B38E6; color: #FFFFFF; }
+.lv-btn.secondary { background: var(--lv-sec-btn); color: var(--lv-text); }
+.lv-btn.secondary:hover { background: var(--lv-sec-btn-hover); color: var(--lv-purple-strong); }
+.lv-btn.dark-alt { background: rgb(255 255 255 / .12); color: #FFFFFF; }
+.lv-btn.dark-alt:hover { background: rgb(255 255 255 / .20); color: #FFFFFF; }
 
 /* Widescreen Cinema Screening-Room Hero */
-.hero { display: grid; gap: 22px; }
-.hero-head {
+.lv-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.lv-head {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr);
-  gap: 18px 32px;
-  align-items: end;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .95fr);
+  gap: 18px 36px;
+  align-items: center;
 }
-.hero h1 { font-size: clamp(34px, 4.8vw, 54px); line-height: 1.04; max-width: 16ch; }
-.hero h1 span { color: var(--purple-strong); }
-.hero-right { display: grid; gap: 14px; justify-items: start; }
-.hero-sub { font-size: 17px; color: var(--text-soft); max-width: 38ch; }
-.hero-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
-.hero-meta { font-size: 14px; color: var(--text-soft); }
-.hero-meta b { color: var(--text); font-weight: 700; }
+.lv-hero h1 { font-size: clamp(32px, 4.8vw, 54px); line-height: 1.04; max-width: 16ch; }
+.lv-hero h1 span { color: var(--lv-purple-strong); }
+.lv-right { display: grid; gap: 14px; justify-items: start; }
+.lv-sub { font-size: 17px; color: var(--lv-soft); max-width: 40ch; }
+.lv-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.lv-meta { font-size: 14px; color: var(--lv-soft); }
+.lv-meta b { color: var(--lv-text); font-weight: 700; }
 
 /* Interactive Screening Monitor */
-.cinema {
-  background: var(--stage);
-  color: var(--stage-fg);
+.lv-cinema {
+  background: var(--lv-stage);
+  color: var(--lv-stage-fg);
   border-radius: 26px;
   padding: 16px;
   display: grid;
   gap: 14px;
-  box-shadow: 0 12px 24px -12px rgb(18 18 32 / .28);
+  box-shadow: inset 0 0 0 1px var(--lv-ring), 0 12px 24px -12px rgb(18 18 32 / .26);
 }
-.screen-box {
+.lv-screen {
   position: relative;
   background: #000000;
   border-radius: 16px;
@@ -245,30 +262,57 @@ img, video { max-width: 100%; display: block; }
   aspect-ratio: 16 / 9;
   display: grid;
   place-items: center;
+  cursor: pointer;
 }
-.screen-box video {
+.lv-screen video {
   width: 100%;
   height: 100%;
   object-fit: contain;
   background: #000000;
 }
-.screen-box.portrait video {
+.lv-screen.portrait video {
   width: auto;
   height: 100%;
   aspect-ratio: 9 / 16;
   border-radius: 14px;
 }
-.play-bar {
+.lv-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 18px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: opacity .18s ease;
+}
+.lv-overlay.is-playing { opacity: 0; pointer-events: none; }
+.lv-play-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #6C4AF4;
+  color: #FFFFFF;
+  font: 700 16px/1 var(--lv-font);
+  padding: 15px 24px;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px -8px rgb(0 0 0 / .55);
+  transition: transform .16s ease, background .16s ease;
+}
+.lv-overlay:hover .lv-play-fab { background: #5B38E6; transform: scale(1.03); }
+.lv-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 14px;
   padding: 2px 4px;
 }
-.ctrl {
-  font: 700 14px/1 var(--font);
-  background: var(--stage-2);
-  color: var(--stage-fg);
+.lv-ctrl {
+  font: 700 14px/1 var(--lv-font);
+  background: var(--lv-stage-2);
+  color: var(--lv-stage-fg);
   border: 0;
   border-radius: 10px;
   padding: 10px 14px;
@@ -276,193 +320,192 @@ img, video { max-width: 100%; display: block; }
   cursor: pointer;
   transition: background .15s ease;
 }
-.ctrl:hover { background: #2D2D3C; }
-.ctrl.on { background: #6C4AF4; color: #FFFFFF; }
-.scrub {
+.lv-ctrl:hover { background: #2D2D3C; }
+.lv-ctrl.on { background: #6C4AF4; color: #FFFFFF; }
+.lv-scrub {
   flex: 1 1 160px;
   height: 8px;
   border-radius: 6px;
-  background: var(--stage-2);
+  background: var(--lv-stage-2);
   position: relative;
   overflow: hidden;
   cursor: pointer;
 }
-.scrub i {
+.lv-scrub i {
   position: absolute;
   inset: 0 auto 0 0;
   width: 0;
   background: #9C84FF;
   border-radius: 6px;
 }
-.tcode {
+.lv-tcode {
   font-size: 14px;
   font-variant-numeric: tabular-nums;
-  color: var(--stage-muted);
+  color: var(--lv-stage-muted);
   white-space: nowrap;
 }
-.reel-tabs {
+.lv-tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
-@media (min-width: 780px) {
-  .reel-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-.reel-btn {
+.lv-tab {
   text-align: left;
-  background: var(--stage-2);
-  color: var(--stage-fg);
+  background: var(--lv-stage-2);
+  color: var(--lv-stage-fg);
   border: 2px solid transparent;
   border-radius: 14px;
   padding: 12px 14px;
   cursor: pointer;
   display: grid;
   gap: 3px;
-  font: 400 14px/1.35 var(--font);
+  font: 400 14px/1.35 var(--lv-font);
   transition: border-color .15s ease, background .15s ease;
 }
-.reel-btn:hover { background: #262634; }
-.reel-btn[aria-selected="true"] {
+.lv-tab:hover { background: #282838; }
+.lv-tab[aria-selected="true"] {
   border-color: #9C84FF;
   background: #231E3E;
 }
-.reel-btn b { font-size: 15px; font-weight: 700; color: #FFFFFF; }
-.reel-btn span { color: var(--stage-muted); font-size: 13px; }
+.lv-tab b { font-size: 15px; font-weight: 700; color: #FFFFFF; }
+.lv-tab span { color: var(--lv-stage-muted); font-size: 13px; }
 
 /* Sections */
-.sec { display: grid; gap: 22px; }
-.sec-head {
+.lv-sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.lv-sec-head {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: 10px 24px;
 }
-.sec h2 { font-size: clamp(26px, 3.5vw, 36px); line-height: 1.08; }
-.sec-note { font-size: 16px; color: var(--text-soft); max-width: 48ch; }
+.lv-sec h2 { font-size: clamp(26px, 3.5vw, 36px); line-height: 1.08; }
+.lv-sec-note { font-size: 16px; color: var(--lv-soft); max-width: 48ch; }
 
-/* Two-Tier Package Comparison (2 columns, zero 3-card stack) */
-.tier-grid {
+/* Two-Tier Package Comparison */
+.lv-tiers {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
   align-items: stretch;
 }
-.tier-card {
-  background: var(--surface);
+.lv-card {
+  background: var(--lv-surface);
   border-radius: 24px;
   padding: 28px;
   display: grid;
   gap: 18px;
   align-content: start;
-  border: 2px solid transparent;
+  box-shadow: inset 0 0 0 1px var(--lv-ring);
 }
-.tier-card.featured {
-  border-color: var(--purple);
+.lv-card.featured {
+  box-shadow: inset 0 0 0 2px var(--lv-purple);
 }
-.tier-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.tier-top h3 { font-size: 22px; }
-.tier-price { font-size: 38px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.tier-price span { font-size: 15px; font-weight: 400; color: var(--text-soft); margin-left: 5px; }
-.tier-sub { font-size: 15px; color: var(--text-soft); }
-.tier-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.tier-list li {
+.lv-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.lv-top h3 { font-size: 22px; }
+.lv-price { font-size: 38px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.lv-price span { font-size: 15px; font-weight: 400; color: var(--lv-soft); margin-left: 5px; }
+.lv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lv-list li {
   display: flex;
   align-items: flex-start;
   gap: 10px;
   font-size: 15px;
 }
-.tier-list svg { width: 18px; height: 18px; flex: none; margin-top: 3px; color: var(--purple-strong); }
-.tier-card .btn { width: 100%; margin-top: 4px; }
+.lv-list svg { width: 18px; height: 18px; flex: none; margin-top: 3px; color: var(--lv-purple-strong); }
+.lv-card .lv-btn { width: 100%; margin-top: 4px; }
 
-/* Real Distribution Proof Strip (2 real live captures) */
-.proof-row {
+/* Real Distribution Proof Strip */
+.lv-proof {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
-.proof-card {
+.lv-shot {
   display: grid;
   gap: 12px;
   text-decoration: none;
   color: inherit;
-  background: var(--surface);
+  background: var(--lv-surface);
   border-radius: 22px;
   padding: 14px;
+  box-shadow: inset 0 0 0 1px var(--lv-ring);
   transition: transform .18s ease;
 }
-.proof-card:hover { transform: translateY(-3px); }
-.proof-img {
+.lv-shot:hover { transform: translateY(-3px); }
+.lv-shot-img {
   border-radius: 14px;
   overflow: hidden;
-  background: var(--sunk);
+  background: var(--lv-sunk);
   aspect-ratio: 16 / 10;
 }
-.proof-img img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-.shot-dark { display: none; }
+.lv-shot-img img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.lv-dark { display: none; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .shot-light { display: none; }
-  :root:not([data-theme="light"]) .shot-dark { display: block; }
+  :root:not([data-theme="light"]) .lv-light { display: none; }
+  :root:not([data-theme="light"]) .lv-dark { display: block; }
 }
-:root[data-theme="dark"] .shot-light { display: none; }
-:root[data-theme="dark"] .shot-dark { display: block; }
-.proof-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 2px 4px; }
-.proof-meta h3 { font-size: 17px; }
-.proof-meta p { font-size: 14px; color: var(--text-soft); margin-top: 2px; }
-.proof-go { font-size: 14px; font-weight: 700; color: var(--purple-strong); white-space: nowrap; }
+:root[data-theme="dark"] .lv-light { display: none; }
+:root[data-theme="dark"] .lv-dark { display: block; }
+.lv-shot-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 2px 4px; }
+.lv-shot-meta h3 { font-size: 17px; }
+.lv-shot-meta p { font-size: 14px; color: var(--lv-soft); margin-top: 2px; }
+.lv-go { font-size: 14px; font-weight: 700; color: var(--lv-purple-strong); white-space: nowrap; }
 
 /* Bespoke 72-Hour SVG Filmstrip */
-.timeline-stage {
-  background: var(--surface);
+.lv-timeline {
+  background: var(--lv-surface);
   border-radius: 24px;
   padding: 20px;
+  box-shadow: inset 0 0 0 1px var(--lv-ring);
 }
-.timeline-svg { width: 100%; height: auto; display: block; }
-.tl-mobile { display: none; }
+.lv-tl-svg { width: 100%; height: auto; display: block; }
+.lv-tl-mob { display: none; }
 
-/* Booking & Invoice Studio Panel */
-.book-shell {
-  background: var(--stage);
-  color: var(--stage-fg);
+/* Booking Panel */
+.lv-book {
+  background: var(--lv-stage);
+  color: var(--lv-stage-fg);
   border-radius: 28px;
   padding: 34px;
   display: grid;
   grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
   gap: 32px;
   align-items: start;
+  box-shadow: inset 0 0 0 1px var(--lv-ring);
 }
-.book-left { display: grid; gap: 16px; }
-.book-left h2 { font-size: clamp(28px, 3.5vw, 38px); color: #FFFFFF; line-height: 1.08; }
-.book-switch {
+.lv-book-left { display: grid; gap: 16px; }
+.lv-book-left h2 { font-size: clamp(28px, 3.5vw, 38px); color: #FFFFFF; line-height: 1.08; }
+.lv-switch {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
-.plan-opt {
+.lv-opt {
   text-align: left;
   padding: 13px 14px;
   border-radius: 14px;
   border: 2px solid transparent;
-  background: var(--stage-2);
-  color: var(--stage-fg);
+  background: var(--lv-stage-2);
+  color: var(--lv-stage-fg);
   cursor: pointer;
-  font: 400 14px/1.3 var(--font);
+  font: 400 14px/1.3 var(--lv-font);
   display: grid;
   gap: 3px;
 }
-.plan-opt[aria-pressed="true"] {
+.lv-opt[aria-pressed="true"] {
   border-color: #9C84FF;
   background: #251F46;
 }
-.plan-opt b { font-size: 18px; font-weight: 700; color: #FFFFFF; font-variant-numeric: tabular-nums; }
-.plan-opt span { color: var(--stage-muted); font-size: 13px; }
-.book-note { font-size: 15px; color: var(--stage-muted); max-width: 38ch; }
-.book-note a { color: #C5B7FF; }
+.lv-opt b { font-size: 18px; font-weight: 700; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+.lv-opt span { color: var(--lv-stage-muted); font-size: 13px; }
+.lv-note { font-size: 15px; color: var(--lv-stage-muted); max-width: 38ch; }
+.lv-note a { color: #C5B7FF; }
 
-.book-form { display: grid; gap: 14px; }
-.field { display: grid; gap: 6px; font-size: 14px; font-weight: 700; color: #E4E3F2; }
-.field input {
-  font: 400 16px var(--font);
+.lv-form { display: grid; gap: 14px; }
+.lv-field { display: grid; gap: 6px; font-size: 14px; font-weight: 700; color: #E4E3F2; }
+.lv-field input {
+  font: 400 16px var(--lv-font);
   padding: 13px 15px;
   border-radius: 12px;
   border: 0;
@@ -471,106 +514,125 @@ img, video { max-width: 100%; display: block; }
   width: 100%;
   min-height: 48px;
 }
-.field input::placeholder { color: #9C9BB3; }
-.field input:focus { outline: 2px solid #9C84FF; outline-offset: 1px; }
-.book-acts { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px; }
-.book-acts .btn { flex: 1 1 180px; }
-.form-status { font-size: 14px; color: #C5B7FF; min-height: 20px; }
-.form-done {
+.lv-field input::placeholder { color: #9C9BB3; }
+.lv-field input:focus { outline: 2px solid #9C84FF; outline-offset: 1px; }
+.lv-book-acts { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px; }
+.lv-book-acts .lv-btn { flex: 1 1 180px; }
+.lv-status { font-size: 14px; color: #C5B7FF; min-height: 20px; }
+.lv-done {
   padding: 14px 16px;
   border-radius: 14px;
   background: rgb(61 220 169 / .16);
   color: #EFFFF9;
   font-size: 15px;
 }
-.form-done[hidden] { display: none; }
-.booked-banner {
+.lv-done[hidden] { display: none; }
+.lv-booked {
   padding: 16px 20px;
   border-radius: 16px;
-  background: var(--purple-soft);
-  color: var(--text);
+  background: var(--lv-purple-soft);
+  color: var(--lv-text);
   font-size: 15px;
 }
-.booked-banner[hidden] { display: none; }
+.lv-booked[hidden] { display: none; }
 
 /* FAQ */
-.faq { display: grid; gap: 10px; }
-.faq details { background: var(--surface); border-radius: 18px; padding: 18px 22px; }
-.faq summary {
+.lv-faq { display: grid; gap: 10px; }
+.lv-faq details {
+  background: var(--lv-surface);
+  border-radius: 18px;
+  padding: 18px 22px;
+  box-shadow: inset 0 0 0 1px var(--lv-ring);
+}
+.lv-faq summary {
   font-weight: 700; font-size: 17px; cursor: pointer; list-style: none;
   display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  color: var(--lv-text);
 }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font-size: 20px; font-weight: 400; color: var(--purple-strong); }
-.faq details[open] summary::after { content: "-"; }
-.faq details p { margin-top: 8px; font-size: 15px; color: var(--text-soft); max-width: 64ch; }
+.lv-faq summary::-webkit-details-marker { display: none; }
+.lv-faq summary::after { content: "+"; font-size: 20px; font-weight: 400; color: var(--lv-purple-strong); }
+.lv-faq details[open] summary::after { content: "-"; }
+.lv-faq details p { margin-top: 8px; font-size: 15px; color: var(--lv-soft); max-width: 64ch; }
 
 @media (max-width: 840px) {
-  .hero-head, .tier-grid, .proof-row, .book-shell { grid-template-columns: 1fr; }
-  .book-shell { padding: 24px 20px; gap: 24px; }
+  .lv-head, .lv-tiers, .lv-proof, .lv-book { grid-template-columns: 1fr; }
+  .lv-book { padding: 24px 20px; gap: 24px; }
 }
 @media (max-width: 640px) {
-  .wrap { gap: 52px; padding-top: 24px; }
-  .reel-tabs, .book-switch { grid-template-columns: 1fr; }
-  .tl-desktop { display: none; }
-  .tl-mobile { display: block; }
-  .cinema { padding: 12px; border-radius: 20px; }
-  .proof-meta { flex-direction: column; gap: 6px; }
+  .lv-wrap { gap: 52px; padding-top: 24px; }
+  .lv-tabs, .lv-switch { grid-template-columns: 1fr; }
+  .lv-tl-desk { display: none; }
+  .lv-tl-mob { display: block; }
+  .lv-cinema { padding: 12px; border-radius: 20px; }
+  .lv-screen.portrait { aspect-ratio: 9 / 14; }
+  .lv-shot-meta { flex-direction: column; gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .lv *, .lv *::before, .lv *::after { animation: none !important; transition: none !important; }
 }
 </style>
 </head>
 <body>
-<header class="tum-h"><div class="tum-h-in">
-  <a class="tum-logo" href="/"><img src="/logo.svg" alt="" width="28" height="28" style="width:28px;height:28px;border-radius:7px"><span>The Useful Media Co</span></a>
-  <nav class="tum-nav" aria-label="Main"><a href="/tech/">Newsletter</a><a href="/library/">Library</a><a href="/free/">Free</a><a href="/products/">Shop</a><a href="/our-apps/">My apps</a><a href="/apps/">The Useful Apps</a><a href="/work-with-me/">Sponsor a post</a><a href="/about/">About</a><script src="/assets/menu.js?v=11"></script></nav>
-  <a class="tum-cta" href="#book">Book Sprint</a>
-  <button class="tum-mb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="tum-sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-</div><div class="tum-sheet" id="tum-sheet" hidden><nav aria-label="Menu"><a href="/tech/"><b>Newsletter</b><small>3 emails a week</small></a><a href="/library/"><b>Library</b><small>Nonfiction worth reading</small></a><a href="/free/"><b>Free</b><small>Free guides and cheat sheets</small></a><a href="/products/"><b>Shop</b><small>Guides and templates</small></a><a href="/our-apps/"><b>My apps</b><small>Wristkeeper, Textlore and Tinystack</small></a><a href="/apps/"><b>The Useful Apps</b><small>The right app for any job</small></a><a href="/work-with-me/"><b>Sponsor a post</b><small>Put your app in a post</small></a><a href="/about/"><b>About</b><small>Who runs this</small></a></nav></div></header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="The Useful Media Co home"><img class="mark" src="/logo.svg" alt="" width="28" height="28" style="width:28px;height:28px;border-radius:7px"><span class="brand-name">The Useful Media Co</span></a>
+    <div class="header-end">
+      <nav class="nav" aria-label="Main"><a href="/tech/">Newsletter</a><a href="/library/">Library</a><a href="/free/">Free</a><a href="/products/">Shop</a><a href="/our-apps/">My apps</a><a href="/apps/">The Useful Apps</a><a href="/work-with-me/">Sponsor a post</a><a href="/about/">About</a><script src="/assets/menu.js?v=12"></script></nav>
+      <button class="theme-toggle" type="button" data-mode="system" aria-label="Colour theme: match your device" data-cursor="Theme">
+        <svg class="t-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="half" d="M12 4a8 8 0 0 1 0 16z"/></svg>
+        <svg class="t-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><g class="rays"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+        <svg class="t-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
 
-<main class="wrap">
-  <div class="booked-banner" id="bookedBanner" hidden role="status">
+<main id="main" class="lv">
+<div class="lv-wrap">
+  <div class="lv-booked" id="bookedBanner" hidden role="status">
     <b>Booked.</b> Email <a href="mailto:raja@theusefultech.com?subject=Launch%20Video%20Sprint%20Booked">raja@theusefultech.com</a> with your logo and 4 screens to start Day 1.
   </div>
 
-  <section class="hero" aria-labelledby="hero-h">
-    <div class="hero-head">
+  <section class="lv-hero" aria-labelledby="hero-h">
+    <div class="lv-head">
       <h1 id="hero-h">A custom app launch film in <span>72 hours</span></h1>
-      <div class="hero-right">
-        <p class="hero-sub">Motion design, voiceover, and Apple audience distribution without $5,000 agency delays.</p>
-        <div class="hero-acts">
-          <a class="btn primary" href="#book" data-pick="999">Book from $599</a>
-          <span class="hero-meta"><b>72h delivery</b> · Voiceover included · <b data-fact="sponsorsTotal">54</b> sponsors</span>
+      <div class="lv-right">
+        <p class="lv-sub">Motion design, scripted voiceover, and Apple audience distribution without $5,000 agency delays.</p>
+        <div class="lv-acts">
+          <a class="lv-btn primary" href="#tiers">See $599 &amp; $999 tiers</a>
+          <span class="lv-meta"><b>72h delivery</b> · Voiceover included · <b data-fact="sponsorsTotal">54</b> sponsors</span>
         </div>
       </div>
     </div>
 
-    <div class="cinema" aria-label="Live screening monitor showing 4 real videos rendered by Useful Studio">
-      <div class="screen-box" id="screenBox">
-        <video id="stageVid" src="/studio/media/useful-studio-launch.mp4" poster="/studio/media/useful-studio-poster.webp" muted playsinline loop preload="metadata" aria-label="Real Useful Studio launch film sample"></video>
+    <div class="lv-cinema" data-visual aria-label="Live screening monitor showing 4 real videos rendered by Useful Studio">
+      <div class="lv-screen" id="screenBox">
+        <video id="stageVid" src="/studio/media/useful-studio-launch.mp4" poster="/studio/media/useful-studio-poster.webp" playsinline loop preload="metadata" aria-label="Real Useful Studio launch film sample"></video>
+        <button class="lv-overlay" id="playOverlay" type="button" aria-label="Play launch film sample with voiceover">
+          <span class="lv-play-fab"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg><span>Play with sound</span></span>
+        </button>
       </div>
-      <div class="play-bar">
-        <button class="ctrl" type="button" id="playBtn">Play</button>
-        <button class="ctrl" type="button" id="soundBtn">Sound off</button>
-        <div class="scrub" id="scrub" aria-label="Video progress"><i id="prog"></i></div>
-        <span class="tcode" id="tcode">00:00 / 01:12</span>
+      <div class="lv-bar">
+        <button class="lv-ctrl" type="button" id="playBtn">Play</button>
+        <button class="lv-ctrl" type="button" id="soundBtn">Sound on</button>
+        <div class="lv-scrub" id="scrub" role="slider" aria-label="Video progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="prog"></i></div>
+        <span class="lv-tcode" id="tcode">00:00 / 01:12</span>
       </div>
-      <div class="reel-tabs" role="tablist" aria-label="Switch sample video format">
-        <button class="reel-btn" type="button" role="tab" aria-selected="true" data-src="/studio/media/useful-studio-launch.mp4" data-poster="/studio/media/useful-studio-poster.webp" data-shape="wide">
+      <div class="lv-tabs" role="tablist" aria-label="Switch sample video format">
+        <button class="lv-tab" type="button" role="tab" aria-selected="true" data-src="/studio/media/useful-studio-launch.mp4" data-poster="/studio/media/useful-studio-poster.webp" data-dur="01:12" data-shape="wide">
           <b>16:9 Launch Film</b>
           <span>Site &amp; YouTube</span>
         </button>
-        <button class="reel-btn" type="button" role="tab" aria-selected="false" data-src="/studio/media/useful-studio-launch-vertical.mp4" data-poster="/studio/media/useful-studio-launch-vertical.webp" data-shape="portrait">
+        <button class="lv-tab" type="button" role="tab" aria-selected="false" data-src="/studio/media/useful-studio-launch-vertical.mp4" data-poster="/studio/media/useful-studio-launch-vertical.webp" data-dur="00:40" data-shape="portrait">
           <b>9:16 Vertical Reel</b>
           <span>Reels &amp; Shorts</span>
         </button>
-        <button class="reel-btn" type="button" role="tab" aria-selected="false" data-src="/studio/media/appstore-plotwren.mp4" data-poster="/studio/media/appstore-plotwren.webp" data-shape="portrait">
+        <button class="lv-tab" type="button" role="tab" aria-selected="false" data-src="/studio/media/appstore-plotwren.mp4" data-poster="/studio/media/appstore-plotwren.webp" data-dur="00:21" data-shape="portrait">
           <b>App Store Preview</b>
           <span>iOS &amp; Mac Store</span>
         </button>
-        <button class="reel-btn" type="button" role="tab" aria-selected="false" data-src="/studio/media/launch-plotwren.mp4" data-poster="/studio/media/launch-plotwren.webp" data-shape="wide">
+        <button class="lv-tab" type="button" role="tab" aria-selected="false" data-src="/studio/media/launch-plotwren.mp4" data-poster="/studio/media/launch-plotwren.webp" data-dur="00:34" data-shape="wide">
           <b>App Feature Reveal</b>
           <span>Real screens framed</span>
         </button>
@@ -578,220 +640,288 @@ img, video { max-width: 100%; display: block; }
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="tiers-h">
-    <div class="sec-head">
+  <section id="tiers" class="lv-sec" aria-labelledby="tiers-h">
+    <div class="lv-sec-head">
       <h2 id="tiers-h">Video only, or launch with our Apple audience</h2>
-      <p class="sec-note">Both tiers include voiceover and a Featured Launch on <a href="/apps/">The Useful Apps</a> (<span data-fact="appsListed">692</span> apps).</p>
+      <p class="lv-sec-note">Both tiers include voiceover and a Featured Launch on <a href="/apps/">The Useful Apps</a> (<span data-fact="appsListed">692</span> apps).</p>
     </div>
 
-    <div class="tier-grid">
-      <div class="tier-card">
-        <div class="tier-top">
+    <div class="lv-tiers">
+      <div class="lv-card">
+        <div class="lv-top">
           <h3>Video Sprint</h3>
-          <div class="tier-price">$599<span>once</span></div>
+          <div class="lv-price">$599<span>once</span></div>
         </div>
-        <ul class="tier-list">
+        <ul class="lv-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>30s 16:9 film + 9:16 vertical cut</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Voiceover + beat-synced cleared music</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>1 revision round before final MP4s</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Featured Launch on <a href="/apps/">The Useful Apps</a></span></li>
         </ul>
-        <a class="btn secondary" href="#book" data-pick="599">Book $599 Sprint</a>
+        <a class="lv-btn secondary" href="#book" data-pick="599">Book $599 Sprint</a>
       </div>
 
-      <div class="tier-card featured">
-        <div class="tier-top">
+      <div class="lv-card featured">
+        <div class="lv-top">
           <h3>Video + Distribution</h3>
-          <div class="tier-price">$999<span>once</span></div>
+          <div class="lv-price">$999<span>once</span></div>
         </div>
-        <ul class="tier-list">
+        <ul class="lv-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Everything in $599 + App Store Preview</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><a href="https://medium.com/@theusefultech" target="_blank" rel="noopener">Medium roundup</a> (<span data-fact="followers">78,821</span> followers)</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><a href="/tech/">Newsletter feature</a> (<span data-fact="newsletterReadersTotal">2,000+</span> readers)</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Approve video &amp; Medium draft first</span></li>
         </ul>
-        <a class="btn primary" href="#book" data-pick="999">Book $999 Pack</a>
+        <a class="lv-btn primary" href="#book" data-pick="999">Book $999 Pack</a>
       </div>
     </div>
 
-    <div class="proof-row">
-      <a class="proof-card" href="/apps/">
-        <div class="proof-img">
-          <img class="shot-light" src="/ai-visibility/proof-directory-light.webp" alt="Featured Launch listing on The Useful Apps directory" width="960" height="580" loading="lazy">
-          <img class="shot-dark" src="/ai-visibility/proof-directory-dark.webp" alt="Featured Launch listing on The Useful Apps directory in dark mode" width="960" height="580" loading="lazy">
+    <div class="lv-proof">
+      <a class="lv-shot" href="/apps/app/cleanshot-x/" target="_blank" rel="noopener">
+        <div class="lv-shot-img">
+          <img class="lv-light" src="/ai-visibility/proof-directory-light.webp" alt="Featured Launch listing on The Useful Apps directory" width="960" height="580" loading="lazy">
+          <img class="lv-dark" src="/ai-visibility/proof-directory-dark.webp" alt="Featured Launch listing on The Useful Apps directory in dark mode" width="960" height="580" loading="lazy">
         </div>
-        <div class="proof-meta">
+        <div class="lv-shot-meta">
           <div>
             <h3>Featured Launch</h3>
             <p><span data-fact="appsListed">692</span> curated Apple apps.</p>
           </div>
-          <span class="proof-go">Directory &rarr;</span>
+          <span class="lv-go">Open live &rarr;</span>
         </div>
       </a>
-      <a class="proof-card" href="/stats/">
-        <div class="proof-img">
-          <img class="shot-light" src="/ai-visibility/proof-editorial-light.webp" alt="Live Medium roundup post on The Useful Tech" width="960" height="580" loading="lazy">
-          <img class="shot-dark" src="/ai-visibility/proof-editorial-dark.webp" alt="Live Medium roundup post on The Useful Tech in dark mode" width="960" height="580" loading="lazy">
+      <a class="lv-shot" href="/tech/library/the-useful-find-019-paste-vs-the-free-mac-clipboard-history/" target="_blank" rel="noopener">
+        <div class="lv-shot-img">
+          <img class="lv-light" src="/ai-visibility/proof-editorial-light.webp" alt="Live Useful Find #019 editorial issue on The Useful Tech" width="960" height="580" loading="lazy">
+          <img class="lv-dark" src="/ai-visibility/proof-editorial-dark.webp" alt="Live Useful Find #019 editorial issue in dark mode" width="960" height="580" loading="lazy">
         </div>
-        <div class="proof-meta">
+        <div class="lv-shot-meta">
           <div>
             <h3>Medium + Newsletter</h3>
             <p><span data-fact="sponsorsTotal">54</span> paid app sponsors.</p>
           </div>
-          <span class="proof-go">Live stats &rarr;</span>
+          <span class="lv-go">Read issue &rarr;</span>
         </div>
       </a>
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="flow-h">
+  <section class="lv-sec" aria-labelledby="flow-h">
     <h2 id="flow-h">72-hour sprint timeline</h2>
-    <div class="timeline-stage">
-      <svg class="timeline-svg tl-desktop" viewBox="0 0 1000 150" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="72-hour workflow: Day 1 brief, Day 2 cut and voiceover, Day 3 final MP4s and Featured Launch live">
+    <div class="lv-timeline">
+      <svg class="lv-tl-svg lv-tl-desk" viewBox="0 0 1000 150" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="72-hour workflow: Day 1 brief, Day 2 cut and voiceover, Day 3 final MP4s and Featured Launch live">
         <line x1="120" y1="54" x2="880" y2="54" stroke="#7C5CFC" stroke-width="3" stroke-dasharray="6 6"/>
         <g>
-          <rect x="20" y="16" width="290" height="118" rx="20" fill="var(--sunk)"/>
+          <rect x="20" y="16" width="290" height="118" rx="20" fill="var(--lv-sunk)"/>
           <circle cx="58" cy="54" r="18" fill="#6C4AF4"/>
           <text x="58" y="60" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system,system-ui,sans-serif" font-size="14" font-weight="700">D1</text>
-          <text x="90" y="60" fill="var(--text)" font-family="-apple-system,system-ui,sans-serif" font-size="18" font-weight="700">Brief</text>
-          <text x="40" y="102" fill="var(--text-soft)" font-family="-apple-system,system-ui,sans-serif" font-size="14">Logo, colors, 4 screens.</text>
+          <text x="90" y="60" fill="var(--lv-text)" font-family="-apple-system,system-ui,sans-serif" font-size="18" font-weight="700">Brief</text>
+          <text x="40" y="102" fill="var(--lv-soft)" font-family="-apple-system,system-ui,sans-serif" font-size="14">Logo, colors, 4 screens.</text>
         </g>
         <g>
-          <rect x="355" y="16" width="290" height="118" rx="20" fill="var(--sunk)"/>
+          <rect x="355" y="16" width="290" height="118" rx="20" fill="var(--lv-sunk)"/>
           <circle cx="393" cy="54" r="18" fill="#6C4AF4"/>
           <text x="393" y="60" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system,system-ui,sans-serif" font-size="14" font-weight="700">D2</text>
-          <text x="425" y="60" fill="var(--text)" font-family="-apple-system,system-ui,sans-serif" font-size="18" font-weight="700">First cut</text>
-          <text x="375" y="102" fill="var(--text-soft)" font-family="-apple-system,system-ui,sans-serif" font-size="14">Watch + 1 revision.</text>
+          <text x="425" y="60" fill="var(--lv-text)" font-family="-apple-system,system-ui,sans-serif" font-size="18" font-weight="700">First cut</text>
+          <text x="375" y="102" fill="var(--lv-soft)" font-family="-apple-system,system-ui,sans-serif" font-size="14">Watch + 1 revision.</text>
         </g>
         <g>
-          <rect x="690" y="16" width="290" height="118" rx="20" fill="var(--sunk)"/>
+          <rect x="690" y="16" width="290" height="118" rx="20" fill="var(--lv-sunk)"/>
           <circle cx="728" cy="54" r="18" fill="#6C4AF4"/>
           <text x="728" y="60" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system,system-ui,sans-serif" font-size="14" font-weight="700">D3</text>
-          <text x="760" y="60" fill="var(--text)" font-family="-apple-system,system-ui,sans-serif" font-size="18" font-weight="700">Ship</text>
-          <text x="710" y="102" fill="var(--text-soft)" font-family="-apple-system,system-ui,sans-serif" font-size="14">Final MP4s + live launch.</text>
+          <text x="760" y="60" fill="var(--lv-text)" font-family="-apple-system,system-ui,sans-serif" font-size="18" font-weight="700">Ship</text>
+          <text x="710" y="102" fill="var(--lv-soft)" font-family="-apple-system,system-ui,sans-serif" font-size="14">Final MP4s + live launch.</text>
         </g>
       </svg>
 
-      <svg class="timeline-svg tl-mobile" viewBox="0 0 340 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="72-hour workflow: Day 1 brief, Day 2 cut, Day 3 ship">
+      <svg class="lv-tl-svg lv-tl-mob" viewBox="0 0 340 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="72-hour workflow: Day 1 brief, Day 2 cut, Day 3 ship">
         <line x1="38" y1="42" x2="38" y2="230" stroke="#7C5CFC" stroke-width="3" stroke-dasharray="5 5"/>
-        <rect x="10" y="10" width="320" height="74" rx="16" fill="var(--sunk)"/>
+        <rect x="10" y="10" width="320" height="74" rx="16" fill="var(--lv-sunk)"/>
         <circle cx="38" cy="47" r="16" fill="#6C4AF4"/>
         <text x="38" y="52" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="700">D1</text>
-        <text x="68" y="44" fill="var(--text)" font-family="-apple-system,system-ui,sans-serif" font-size="16" font-weight="700">Brief</text>
-        <text x="68" y="65" fill="var(--text-soft)" font-family="-apple-system,system-ui,sans-serif" font-size="13">Logo, colors, 4 screens.</text>
+        <text x="68" y="44" fill="var(--lv-text)" font-family="-apple-system,system-ui,sans-serif" font-size="16" font-weight="700">Brief</text>
+        <text x="68" y="65" fill="var(--lv-soft)" font-family="-apple-system,system-ui,sans-serif" font-size="13">Logo, colors, 4 screens.</text>
 
-        <rect x="10" y="98" width="320" height="74" rx="16" fill="var(--sunk)"/>
+        <rect x="10" y="98" width="320" height="74" rx="16" fill="var(--lv-sunk)"/>
         <circle cx="38" cy="135" r="16" fill="#6C4AF4"/>
         <text x="38" y="140" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="700">D2</text>
-        <text x="68" y="132" fill="var(--text)" font-family="-apple-system,system-ui,sans-serif" font-size="16" font-weight="700">First cut</text>
-        <text x="68" y="153" fill="var(--text-soft)" font-family="-apple-system,system-ui,sans-serif" font-size="13">Watch + 1 revision.</text>
+        <text x="68" y="132" fill="var(--lv-text)" font-family="-apple-system,system-ui,sans-serif" font-size="16" font-weight="700">First cut</text>
+        <text x="68" y="153" fill="var(--lv-soft)" font-family="-apple-system,system-ui,sans-serif" font-size="13">Watch + 1 revision.</text>
 
-        <rect x="10" y="186" width="320" height="74" rx="16" fill="var(--sunk)"/>
+        <rect x="10" y="186" width="320" height="74" rx="16" fill="var(--lv-sunk)"/>
         <circle cx="38" cy="223" r="16" fill="#6C4AF4"/>
         <text x="38" y="228" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system,system-ui,sans-serif" font-size="13" font-weight="700">D3</text>
-        <text x="68" y="220" fill="var(--text)" font-family="-apple-system,system-ui,sans-serif" font-size="16" font-weight="700">Ship</text>
-        <text x="68" y="241" fill="var(--text-soft)" font-family="-apple-system,system-ui,sans-serif" font-size="13">Final MP4s + live launch.</text>
+        <text x="68" y="220" fill="var(--lv-text)" font-family="-apple-system,system-ui,sans-serif" font-size="16" font-weight="700">Ship</text>
+        <text x="68" y="241" fill="var(--lv-soft)" font-family="-apple-system,system-ui,sans-serif" font-size="13">Final MP4s + live launch.</text>
       </svg>
     </div>
   </section>
 
-  <section id="book" class="book-shell" aria-labelledby="book-h">
-    <div class="book-left">
+  <section id="book" class="lv-book" aria-labelledby="book-h">
+    <div class="lv-book-left">
       <h2 id="book-h">Lock your sprint</h2>
-      <div class="book-switch" role="group" aria-label="Choose sprint tier">
-        <button class="plan-opt" type="button" data-tier="599" aria-pressed="false">
+      <div class="lv-switch" role="group" aria-label="Choose sprint tier">
+        <button class="lv-opt" type="button" data-tier="599" aria-pressed="false">
           <b>$599</b>
           <span>Video Sprint</span>
         </button>
-        <button class="plan-opt" type="button" data-tier="999" aria-pressed="true">
+        <button class="lv-opt" type="button" data-tier="999" aria-pressed="true">
           <b>$999</b>
           <span>Video + Distribution</span>
         </button>
       </div>
-      <p class="book-note">4 sprints monthly. PayPal or invoice. Monthly coverage: <a href="/work-with-me/?plan=retainer#build">$1,500/mo Retainer</a>. DIY on Mac: <a href="/studio/">Useful Studio ($79)</a>.</p>
+      <p class="lv-note">4 sprints monthly. PayPal or invoice. Live audience proof: <a href="/stats/">/stats/</a>. Monthly coverage: <a href="/work-with-me/?plan=retainer#build">$1,500/mo Retainer</a>.</p>
     </div>
 
-    <form class="book-form" id="videoForm" novalidate>
-      <label class="field">App name<input id="vApp" type="text" placeholder="CleanShot X" autocomplete="off" required></label>
-      <label class="field">App link<input id="vUrl" type="url" placeholder="https://yourapp.com" autocomplete="off" required></label>
-      <label class="field">Work email<input id="vEmail" type="email" placeholder="you@yourapp.com" autocomplete="email" required></label>
-      <label class="field">Launch date / notes<input id="vNotes" type="text" placeholder="Launching 18 Dec" autocomplete="off"></label>
+    <form class="lv-form" id="videoForm" novalidate>
+      <label class="lv-field">App name<input id="vApp" type="text" placeholder="CleanShot X" autocomplete="off" required></label>
+      <label class="lv-field">App link<input id="vUrl" type="url" placeholder="https://yourapp.com" autocomplete="off" required></label>
+      <label class="lv-field">Work email<input id="vEmail" type="email" placeholder="you@yourapp.com" autocomplete="email" required></label>
+      <label class="lv-field">Launch date / notes<input id="vNotes" type="text" placeholder="Launching 18 Dec" autocomplete="off"></label>
       <div id="vTs" data-sitekey="0x4AAAAAAFViFXFljYt1RcrW"></div>
-      <div class="book-acts">
-        <button type="button" class="btn primary" id="vSubmit" data-buy="launch-video-book">Reserve $999 Pack</button>
-        <a class="btn dark-alt" id="vMail" href="mailto:raja@theusefultech.com?subject=Launch%20Video%20Sprint%20(%24999)">Email Raja</a>
+      <div class="lv-book-acts">
+        <button type="button" class="lv-btn primary" id="vSubmit" data-buy="launch-video-book">Reserve $999 Pack</button>
+        <a class="lv-btn dark-alt" id="vMail" href="mailto:raja@theusefultech.com?subject=Launch%20Video%20Sprint%20(%24999)">Email Raja</a>
       </div>
-      <div class="form-status" id="vStatus" aria-live="polite"></div>
-      <div class="form-done" id="vDone" hidden role="status"></div>
+      <div class="lv-status" id="vStatus" aria-live="polite"></div>
+      <div class="lv-done" id="vDone" hidden role="status"></div>
     </form>
   </section>
 
-  <section class="sec" aria-labelledby="faq-h">
+  <section class="lv-sec" aria-labelledby="faq-h">
     <h2 id="faq-h">Quick answers</h2>
-    <div class="faq">
+    <div class="lv-faq">
       <details>
         <summary>Is voiceover included?</summary>
-        <p>Yes. Every sprint includes scripted voiceover, beat-synced cleared music, and 1 revision round.</p>
+        <p>Yes. Every sprint includes scripted voiceover narration, beat-synced cleared music, and 1 revision round.</p>
       </details>
       <details>
         <summary>Do we approve drafts first?</summary>
-        <p>Yes. You approve the Day 2 cut and any Medium draft before launch.</p>
+        <p>Yes. You review the Day 2 video cut and approve every line of any Medium draft before launch.</p>
       </details>
       <details>
-        <summary>Need AI search citations too?</summary>
-        <p>Pair with our <a href="/ai-visibility/">$750 AI Visibility Sprint</a> for ChatGPT, Claude, Gemini, Perplexity, and Google AI.</p>
+        <summary>Want unlimited DIY videos or AI search citations too?</summary>
+        <p>Render unlimited videos yourself on Mac with <a href="/studio/">Useful Studio ($79)</a>, or pair with our <a href="/ai-visibility/">$750 AI Visibility Sprint</a> for ChatGPT, Claude, Gemini, Perplexity, and Google AI.</p>
       </details>
     </div>
   </section>
+</div>
 </main>
 
-<footer class="tum-f"><div class="tum-f-in">
-  <div class="tum-f-top"><div><a class="tum-logo" href="/"><img src="/logo.svg" alt="" width="28" height="28" style="width:28px;height:28px;border-radius:7px"><span>The Useful Media Co</span></a><p>Raja's 1-person company in Chennai: the #1 Apple blog on Medium, The Useful Life, the apps I make and the guides I sell.</p></div>
-  <div class="tum-f-cols"><div><h3>Read</h3><ul><li><a href="https://theusefultech.com" target="_blank" rel="noopener">The Useful Tech</a></li><li><a href="https://medium.com/the-useful-life" target="_blank" rel="noopener">The Useful Life</a></li><li><a href="/tech/">Newsletter</a></li><li><a href="/tech/library/">Past issues</a></li><li><a href="/library/">The Useful Library</a></li></ul></div>
+<footer class="site-footer sf2">
+  <div class="wrap">
+    <div class="sf2-top">
+      <div class="sf2-brand">
+        <a class="sf2-logo" href="/"><img class="mark" src="/logo.svg" alt="" width="28" height="28" style="width:28px;height:28px;border-radius:7px"><span>The Useful Media Co</span></a>
+        <p>Raja's 1-person company in Chennai: the #1 Apple blog on Medium, The Useful Life, the apps I make and the guides I sell.</p>
+        <div class="nl-band sf2-nl">
+          <div class="signup">
+            <form class="signup-form" data-signup data-campaign="footer" novalidate>
+              <label class="visually-hidden" for="email-footer">Email address</label>
+              <input id="email-footer" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@email.com" required>
+              <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button type="submit"><span class="btn-label">Get the newsletter</span></button>
+            </form>
+            <div class="signup-msg" aria-live="polite"></div>
+            <p class="nl-fine">The Useful Tech, 3 short emails a week. Free.</p>
+          </div>
+        </div>
+      </div>
+      <div class="sf2-cols">
+        <div><h3>Read</h3><ul><li><a href="https://theusefultech.com" target="_blank" rel="noopener">The Useful Tech</a></li><li><a href="https://medium.com/the-useful-life" target="_blank" rel="noopener">The Useful Life</a></li><li><a href="/tech/">Newsletter</a></li><li><a href="/tech/library/">Past issues</a></li><li><a href="/library/">The Useful Library</a></li></ul></div>
         <div><h3>The Useful Apps</h3><ul><li><a href="/apps/">Find an app</a></li><li><a href="/apps/deals/">App deals</a></li><li><a href="/apps/best/">Best app for each job</a></li><li><a href="/free/">Free guides</a></li></ul></div>
-        <div><h3>Made by me</h3><ul><li><a href="/wristkeeper/">Wristkeeper</a></li><li><a href="https://textlore.app/" target="_blank" rel="noopener">Textlore for Mac</a></li><li><a href="/products/">Shop</a></li><li><a href="/studio/">Useful Studio</a></li><li><a href="/launch-video/">Launch Video Sprint</a></li></ul></div>
-        <div><h3>Company</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/work-with-me/">Sponsor a post</a></li><li><a href="/ai-visibility/">AI Visibility Sprint</a></li></ul></div></div></div>
-  <div class="tum-f-base"><span>&copy; 2026 The Useful Media Co. Chennai, India. <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span><a href="mailto:raja@theusefultech.com">raja@theusefultech.com</a></div>
-</div></footer>
+        <div><h3>Made by me</h3><ul><li><a href="/wristkeeper/">Wristkeeper</a></li><li><a href="https://textlore.app/" target="_blank" rel="noopener">Textlore for Mac</a></li><li><a href="/products/">Shop</a></li><li><a href="/studio/">Useful Studio</a></li><li><a href="/stack/">Tinystack (waitlist)</a></li></ul></div>
+        <div><h3>Company</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/work-with-me/">Sponsor a post</a></li><li><a href="/wristkeeper/privacy/">Wristkeeper privacy</a></li></ul></div>
+      </div>
+    </div>
+    <div class="sf2-base">
+      <span>&copy; <span data-year>2026</span> The Useful Media Co. Chennai, India. <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></span>
+      <p class="mail-line"><a class="mail" href="mailto:raja@theusefultech.com">raja@theusefultech.com</a><button class="copy" type="button" data-copy="raja@theusefultech.com"><span class="copy-label">Copy email</span></button></p>
+      <div class="sf2-social">
+        <a href="https://www.instagram.com/theusefultech/" target="_blank" rel="noopener" aria-label="The Useful Tech on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.youtube.com/@theusefultech9850" target="_blank" rel="noopener" aria-label="The Useful Tech on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://theusefultech.com" target="_blank" rel="noopener" aria-label="The Useful Tech on Medium"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="7" cy="12" rx="5" ry="5.6" fill="currentColor"/><ellipse cx="15.6" cy="12" rx="2.5" ry="5.3" fill="currentColor"/><ellipse cx="20.6" cy="12" rx="1" ry="4.7" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="ring-bg" cx="22" cy="22" r="20"/><circle class="ring" cx="22" cy="22" r="20" pathLength="100"/><path class="arrow" d="M22 29V15M16 21l6-6 6 6"/></svg></button>
+<div class="progress" aria-hidden="true"></div>
+<div class="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
-  var PAYPAL_URLS = { "599": "", "999": "" };
+  fetch("/work-with-me/facts.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (f) {
+    if (!f) return;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-fact]"), function (el) {
+      var k = el.getAttribute("data-fact");
+      if (f[k] != null) el.textContent = f[k];
+    });
+  }).catch(function () {});
+
+  var PAYPAL_URLS = {
+    "599": "https://www.paypal.com/ncp/payment/PLB-PY8CJCCP9HJ9",
+    "999": "https://www.paypal.com/ncp/payment/PLB-PY8CJCCP9HJ9"
+  };
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Screening room video switcher
+  // Screening room video switcher (click screen or Play plays with voiceover)
   var vid = document.getElementById("stageVid"),
       box = document.getElementById("screenBox"),
+      overlay = document.getElementById("playOverlay"),
       playBtn = document.getElementById("playBtn"),
       soundBtn = document.getElementById("soundBtn"),
       scrub = document.getElementById("scrub"),
       prog = document.getElementById("prog"),
       tcode = document.getElementById("tcode"),
-      tabs = document.querySelectorAll(".reel-btn");
+      tabs = document.querySelectorAll(".lv-tab");
 
   function mmss(s) {
     s = Math.max(0, Math.floor(s || 0));
     return ("0" + Math.floor(s / 60)).slice(-2) + ":" + ("0" + (s % 60)).slice(-2);
   }
-  function syncPlay() {
-    playBtn.textContent = vid.paused ? "Play" : "Pause";
-    playBtn.classList.toggle("on", !vid.paused);
-  }
-  playBtn.addEventListener("click", function () {
-    if (vid.paused) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
-    else vid.pause();
-  });
-  soundBtn.addEventListener("click", function () {
-    vid.muted = !vid.muted;
+  function syncSound() {
     soundBtn.textContent = vid.muted ? "Sound off" : "Sound on";
     soundBtn.classList.toggle("on", !vid.muted);
-    if (!vid.muted && vid.paused) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+  }
+  function syncPlay() {
+    var playing = !vid.paused;
+    playBtn.textContent = playing ? "Pause" : "Play";
+    playBtn.classList.toggle("on", playing);
+    overlay.classList.toggle("is-playing", playing);
+  }
+  function togglePlay(unmuteOnPlay) {
+    if (vid.paused) {
+      if (unmuteOnPlay) { vid.muted = false; syncSound(); }
+      var p = vid.play();
+      if (p && p.catch) p.catch(function () {
+        vid.muted = true; syncSound();
+        var p2 = vid.play(); if (p2 && p2.catch) p2.catch(function () {});
+      });
+    } else {
+      vid.pause();
+    }
+  }
+  overlay.addEventListener("click", function (e) { e.stopPropagation(); togglePlay(true); });
+  box.addEventListener("click", function () { togglePlay(true); });
+  playBtn.addEventListener("click", function () { togglePlay(true); });
+  soundBtn.addEventListener("click", function () {
+    vid.muted = !vid.muted;
+    syncSound();
+    if (!vid.muted && vid.paused) togglePlay(false);
   });
   vid.addEventListener("play", syncPlay);
   vid.addEventListener("pause", syncPlay);
+  vid.addEventListener("loadedmetadata", function () {
+    if (vid.duration && isFinite(vid.duration)) {
+      tcode.textContent = mmss(vid.currentTime) + " / " + mmss(vid.duration);
+    }
+  });
   vid.addEventListener("timeupdate", function () {
-    var d = vid.duration || 30;
-    prog.style.width = Math.min(100, (vid.currentTime / d) * 100) + "%";
+    var d = (vid.duration && isFinite(vid.duration)) ? vid.duration : 30;
+    var pct = Math.min(100, (vid.currentTime / d) * 100);
+    prog.style.width = pct + "%";
+    scrub.setAttribute("aria-valuenow", String(Math.round(pct)));
     tcode.textContent = mmss(vid.currentTime) + " / " + mmss(d);
   });
   scrub.addEventListener("click", function (e) {
@@ -801,26 +931,28 @@ img, video { max-width: 100%; display: block; }
   tabs.forEach(function (btn) {
     btn.addEventListener("click", function () {
       tabs.forEach(function (x) { x.setAttribute("aria-selected", x === btn ? "true" : "false"); });
-      var wasMuted = vid.muted;
       box.classList.toggle("portrait", btn.dataset.shape === "portrait");
       vid.pause();
       vid.src = btn.dataset.src;
       vid.poster = btn.dataset.poster;
-      vid.muted = wasMuted;
       vid.load();
       prog.style.width = "0%";
-      if (!reduce) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+      scrub.setAttribute("aria-valuenow", "0");
+      tcode.textContent = "00:00 / " + (btn.dataset.dur || "00:30");
+      if (!reduce) togglePlay(true);
     });
   });
+  syncSound();
+  syncPlay();
 
-  // Booking tier switcher + Turnstile booking/invoice flow
+  // Booking tier switcher + ?app= personalization + Turnstile flow
   var qs = new URLSearchParams(location.search);
   if (qs.get("booked") === "1") {
     var bn = document.getElementById("bookedBanner");
     if (bn) bn.hidden = false;
   }
   var tier = qs.get("tier") === "599" ? "599" : "999";
-  var tierBtns = document.querySelectorAll(".plan-opt");
+  var tierBtns = document.querySelectorAll(".lv-opt");
   var vApp = document.getElementById("vApp"),
       vUrl = document.getElementById("vUrl"),
       vEmail = document.getElementById("vEmail"),
@@ -835,6 +967,13 @@ img, video { max-width: 100%; display: block; }
   function normUrl(u) { u = (u || "").trim(); return !u ? "" : (/^https?:\/\//i.test(u) ? u : "https://" + u); }
   function validMail(s) { return /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test((s || "").trim()); }
   function esc(s) { return s.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+
+  var rawApp = (qs.get("app") || "").replace(/[-_]+/g, " ").trim().slice(0, 36);
+  if (rawApp) {
+    var h1 = document.getElementById("hero-h");
+    if (h1) h1.innerHTML = "A custom launch film for <span>" + esc(rawApp) + "</span> in 72 hours";
+    vApp.value = rawApp;
+  }
 
   function tierLabel(t) { return t === "599" ? "Launch Video Sprint ($599)" : "Launch Video + Distribution Pack ($999)"; }
   function syncTier(t) {
@@ -922,6 +1061,5 @@ img, video { max-width: 100%; display: block; }
   });
 })();
 </script>
-<script src="/assets/chrome.js" defer></script>
 </body>
 </html>

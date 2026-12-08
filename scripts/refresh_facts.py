@@ -1,48 +1,81 @@
 #!/usr/bin/env python3
-"""Keeps the public numbers on theusefulmedia.com current.
+"""Keeps every public number on theusefulmedia.com current from 1 central source (work-with-me/facts.json).
 
-1. Reads The Useful Tech's public Medium stats from mymedium.info/@theusefultech
-   (followers, total articles, total views, read ratio) and writes them to
-   work-with-me/facts.json. If the page can't be read, the old numbers stay.
-2. Rewrites every place those numbers are typed into the site (homepage, about,
-   sponsor, studio, llms.txt and any data-fact span), so nothing is left stale.
-   facts.json is the single source: change a number there and every page follows.
-3. Drops booked sponsor dates that are already in the past from work-with-me/slots.json.
+1. Pulls live stats with 3-attempt retries and sanity bounds:
+   - Medium: stats/data.json when <=10 days old, else mymedium.info/@theusefultech (never rolls verified counts backwards).
+   - Site visitors, app clicks & booked sponsor dates: https://theusefulmedia.com/apps/api/reach
+   - Newsletter subscribers (Tech + Life + combined): https://useful-signup.raja-822.workers.dev/?count=tech|life
+   - Useful Apps listed count: https://theusefulmedia.com/apps/data/search.json
+   - Useful Apps buying guides count: https://theusefulmedia.com/apps/sitemap.xml (/apps/best/*/)
+   - Local single-source counts: products/index.html (guides), work-with-me/sponsors.json (sponsors + sponsorsTotal).
+2. Rewrites every page that displays dynamic numbers (data-fact, data-fact-n, data-fact-to, rounded counts, stats/index.html, llms.txt).
+3. Drops past booked sponsor dates from work-with-me/slots.json.
+4. Writes work-with-me/refresh-status.json so the Mac self-healing watchdog can detect and auto-repair any source failure.
 
-Run by .github/workflows/refresh-facts.yml once a day. Safe to run any time.
-
-Numbers the daily job can't read (Beehiiv and HQ need sign-in) come in as arguments,
-from Repo pickup when the Daily site stats email task hands them over:
-  python3 scripts/refresh_facts.py --newsletter 1,340 --book 2026-11-17,2026-11-23
---newsletter replaces the subscriber count everywhere; --book adds booked sponsor dates.
+Run daily by .github/workflows/refresh-facts.yml and backed up by the Mac freshness watchdog. Safe to run any time.
 """
 import argparse
 import datetime as dt
 import json
 import re
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FACTS = ROOT / "work-with-me" / "facts.json"
 SLOTS = ROOT / "work-with-me" / "slots.json"
+SPONSORS = ROOT / "work-with-me" / "sponsors.json"
+STATUS_FILE = ROOT / "work-with-me" / "refresh-status.json"
+OWN_STATS = ROOT / "stats" / "data.json"
+
 STATS_URL = "https://mymedium.info/@theusefultech/"
-PAGES = ["index.html", "about/index.html", "work-with-me/index.html", "studio/index.html",
-         "products/index.html", "network/index.html", "tech/index.html", "llms.txt"]
+REACH_URL = "https://theusefulmedia.com/apps/api/reach"
+SUBS_TECH_URL = "https://useful-signup.raja-822.workers.dev/?count=tech"
+SUBS_LIFE_URL = "https://useful-signup.raja-822.workers.dev/?count=life"
+APPS_URL = "https://theusefulmedia.com/apps/data/search.json"
+APPS_SITEMAP_URL = "https://theusefulmedia.com/apps/sitemap.xml"
+
+PAGES = [
+    "index.html",
+    "about/index.html",
+    "work-with-me/index.html",
+    "studio/index.html",
+    "products/index.html",
+    "tech/index.html",
+    "links/index.html",
+    "team/index.html",
+    "cohort/index.html",
+    "library/about/index.html",
+    "wristkeeper/press/index.html",
+    "skypane/index.html",
+    "llms.txt",
+]
+
+REACH_BOOKED = []
+CLICKS_MIN = 100
 
 
-def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (theusefulmedia.com facts refresh)"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8", "ignore")
+def fetch(url, retries=3):
+    last_err = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(
+                url,
+                headers={"User-Agent": "Mozilla/5.0 (theusefulmedia.com facts refresh)"},
+            )
+            with urllib.request.urlopen(req, timeout=25) as r:
+                return r.read().decode("utf-8", "ignore")
+        except Exception as e:
+            last_err = e
+            if attempt + 1 < retries:
+                time.sleep(2 * (attempt + 1))
+    raise last_err
 
 
 def num(s):
-    return int(re.sub(r"[^\d]", "", s))
-
-
-OWN_STATS = ROOT / "stats" / "data.json"
+    return int(re.sub(r"[^\d]", "", str(s or "0")) or 0)
 
 
 def read_own_stats():
@@ -52,14 +85,19 @@ def read_own_stats():
     if (dt.datetime.now(dt.timezone.utc) - upd).days > 10:
         raise ValueError(f"stats/data.json is from {d['updated']}")
     a = d["account"]
-    out = {"followers": a["followers"], "posts": a["posts"], "views": a["views"],
-           "readRatio": round(a["reads"] / a["views"] * 100, 1)}
+    out = {
+        "followers": int(a["followers"]),
+        "posts": int(a["posts"]),
+        "views": int(a["views"]),
+        "readRatio": round(a["reads"] / a["views"] * 100, 1),
+        "source": "stats/data.json",
+    }
     if out["followers"] < 50000 or out["posts"] < 400 or out["views"] < 3_000_000:
         raise ValueError(f"stats look wrong: {out}")
     return out
 
 
-def read_medium():
+def read_medium(old_facts):
     try:
         return read_own_stats()
     except Exception as e:
@@ -67,41 +105,46 @@ def read_medium():
     h = fetch(STATS_URL)
     t = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", h)
     t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t))
-    out = {}
+    out = {"source": "mymedium.info"}
     m = re.search(r"Followers:\s*([\d,]+)", t)
-    if m: out["followers"] = num(m.group(1))
+    if m:
+        out["followers"] = num(m.group(1))
     m = re.search(r"Total Articles\s*([\d,]+)", t)
-    if m: out["posts"] = num(m.group(1))
+    if m:
+        out["posts"] = num(m.group(1))
     m = re.search(r"Total Views\s*([\d,]+)", t)
-    if m: out["views"] = num(m.group(1))
+    if m:
+        out["views"] = num(m.group(1))
     m = re.search(r"Read Ratio\s*([\d.]+)%", t)
-    if m: out["readRatio"] = float(m.group(1))
-    # sanity: never write a number that looks broken
+    if m:
+        out["readRatio"] = float(m.group(1))
     if out.get("followers", 0) < 50000 or out.get("posts", 0) < 400 or out.get("views", 0) < 3_000_000:
         raise ValueError(f"stats look wrong: {out}")
+    # Monotonicity guard: never let a stale third-party mirror roll verified counts backwards
+    prev_f = num(old_facts.get("followers"))
+    prev_p = num(old_facts.get("posts"))
+    if prev_f and out["followers"] < prev_f:
+        out["followers"] = prev_f
+    if prev_p and out["posts"] < prev_p:
+        out["posts"] = prev_p
+    prev_vm = re.match(r"([\d.]+)M$", str(old_facts.get("views", "")))
+    if prev_vm and (out["views"] / 1e6) < float(prev_vm.group(1)):
+        out["views"] = int(round(float(prev_vm.group(1)) * 1e6))
     return out
 
 
-REACH_URL = "https://theusefulmedia.com/apps/api/reach"
-SUBS_URL = "https://useful-signup.raja-822.workers.dev/?count=tech"
-REACH_BOOKED = []  # filled by read_reach
-CLICKS_MIN = 100  # the clicks tile stays hidden until it shows a number worth showing
-
-
-def read_reach(facts):
-    """M06: site visitors and clicks sent to apps (useful-apps Worker), newsletter subscribers (useful-signup Worker)."""
+def read_reach(facts, status):
     try:
         r = json.loads(fetch(REACH_URL))
         v, first = int(r.get("visitors") or 0), r.get("visitorsSince")
         if v >= 100:
             facts["siteVisitors"] = f"{v:,}"
-            if not first:
-                pass  # keep the old label rather than guess the period
-            elif (dt.date.today() - dt.date.fromisoformat(first)).days >= 29:
-                facts["siteVisitorsLabel"] = "site visitors in the last 30 days"
-            else:
-                d = dt.date.fromisoformat(first)
-                facts["siteVisitorsLabel"] = f"site visitors since {d.day} {d.strftime('%b')}"
+            if first:
+                if (dt.date.today() - dt.date.fromisoformat(first)).days >= 29:
+                    facts["siteVisitorsLabel"] = "site visitors in the last 30 days"
+                else:
+                    d = dt.date.fromisoformat(first)
+                    facts["siteVisitorsLabel"] = f"site visitors since {d.day} {d.strftime('%b')}"
         c = int(r.get("appClicks") or 0)
         if c >= CLICKS_MIN:
             facts["appClicks"] = f"{c:,}"
@@ -112,67 +155,147 @@ def read_reach(facts):
                 d = dt.date.fromisoformat(cf)
                 facts["appClicksLabel"] = f"clicks sent to apps since {d.day} {d.strftime('%b')}"
         else:
-            facts.pop("appClicks", None); facts.pop("appClicksLabel", None)
+            facts.pop("appClicks", None)
+            facts.pop("appClicksLabel", None)
         b = r.get("booked")
-        if isinstance(b, list):  # 23 Nov 2026 (Raja, "ok stats A"): booked sponsor dates from HQ, via the Worker
+        if isinstance(b, list):
             REACH_BOOKED.extend(d for d in b if isinstance(d, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", d))
+        status["reach"] = "ok"
         print("reach:", r)
     except Exception as e:
+        status["reach"] = f"error: {e}"
         print("reach not read, keeping old numbers:", e, file=sys.stderr)
+
+    tech_n = num(facts.get("newsletterSubs"))
+    life_n = num(facts.get("lifeNewsletterSubs"))
     try:
-        n = json.loads(fetch(SUBS_URL)).get("subscribers")
+        n = json.loads(fetch(SUBS_TECH_URL)).get("subscribers")
         if isinstance(n, int) and 500 <= n <= 100000:
+            tech_n = n
             facts["newsletterSubs"] = f"{n:,}"
-            print("newsletter:", n)
+            status["newsletterTech"] = "ok"
+            print("newsletter tech:", n)
     except Exception as e:
-        print("newsletter count not read, keeping old number:", e, file=sys.stderr)
+        status["newsletterTech"] = f"error: {e}"
+        print("newsletter tech count not read, keeping old number:", e, file=sys.stderr)
+
+    try:
+        nl = json.loads(fetch(SUBS_LIFE_URL)).get("subscribers")
+        if isinstance(nl, int) and 100 <= nl <= 100000:
+            life_n = nl
+            facts["lifeNewsletterSubs"] = f"{nl:,}"
+            status["newsletterLife"] = "ok"
+            print("newsletter life:", nl)
+    except Exception as e:
+        status["newsletterLife"] = f"error: {e}"
+        print("newsletter life count not read, keeping old number:", e, file=sys.stderr)
+
+    if tech_n >= 500:
+        facts["newsletterSubsPlus"] = f"{(tech_n // 100) * 100:,}+"
+    if tech_n >= 500 and life_n >= 100:
+        total_nl = tech_n + life_n
+        facts["newsletterReadersTotal"] = f"{(total_nl // 100) * 100:,}+"
 
 
-APPS_URL = "https://theusefulmedia.com/apps/data/search.json"
-
-
-def read_apps(facts):
-    """27 Nov 2026 (Raja "A"): 1 app number site-wide, the apps listed in The Useful Apps directory right now."""
+def read_apps(facts, status):
     try:
         n = len(json.loads(fetch(APPS_URL)).get("apps", []))
         if 100 <= n <= 5000:
             facts["appsListed"] = f"{n:,}"
+            status["appsListed"] = "ok"
+            print("appsListed:", n)
+            if isinstance(facts.get("focus"), dict) and "bio" in facts["focus"]:
+                n_plus = f"{(n // 10) * 10}+"
+                facts["focus"]["bio"] = re.sub(
+                    r"\b\d{3}\+ hand-picked Mac and iPhone apps",
+                    f"{n_plus} hand-picked Mac and iPhone apps",
+                    facts["focus"]["bio"],
+                )
     except Exception as e:
-        print("app count not read, keeping the old one:", e, file=sys.stderr)
+        status["appsListed"] = f"error: {e}"
+        print("app count not read, keeping old one:", e, file=sys.stderr)
+
+    try:
+        sm = fetch(APPS_SITEMAP_URL)
+        guides_n = len(re.findall(r"<loc>https://theusefulmedia\.com/apps/best/[^<]+/</loc>", sm))
+        if 10 <= guides_n <= 500:
+            facts["appGuides"] = str(guides_n)
+            status["appGuides"] = "ok"
+            print("appGuides:", guides_n)
+    except Exception as e:
+        status["appGuides"] = f"error: {e}"
+        print("app guides count not read, keeping old one:", e, file=sys.stderr)
+
+
+def read_local_counts(facts, status):
+    # Gumroad guides count from products/index.html non-app product cards
+    prod = ROOT / "products" / "index.html"
+    if prod.exists():
+        pcards = re.findall(r'class="pcard"[^>]*data-cats="([^"]+)"', prod.read_text(errors="ignore"))
+        non_apps = [c for c in pcards if "apps" not in c.split()]
+        if 10 <= len(non_apps) <= 500:
+            facts["guides"] = str(len(non_apps))
+            status["guides"] = "ok"
+    # Sponsors counts from work-with-me/sponsors.json
+    if SPONSORS.exists():
+        doc = json.loads(SPONSORS.read_text())
+        rows = doc.get("sponsors") or []
+        since = doc.get("countFrom", "2026-09-01")
+        since_n = sum(1 for r in rows if re.match(r"\d{4}-\d{2}", r.get("paid", "")) and r["paid"] >= since[:len(r["paid"])])
+        if rows:
+            facts["sponsors"] = str(since_n)
+            facts["sponsorsTotal"] = str(len(rows))
+            status["sponsors"] = "ok"
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--newsletter", help="Beehiiv The Useful Tech active subscribers, e.g. 1,340")
+    ap.add_argument("--newsletter", help="Beehiiv The Useful Tech active subscribers, e.g. 1,537")
     ap.add_argument("--book", help="comma-separated YYYY-MM-DD dates with a committed sponsored post")
     args = ap.parse_args()
+
     facts = json.loads(FACTS.read_text())
     old = dict(facts)
-    read_reach(facts)
-    read_apps(facts)
+    status = {"runAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+
+    read_local_counts(facts, status)
+    read_reach(facts, status)
+    read_apps(facts, status)
+
     if args.newsletter:
         n = num(args.newsletter)
         if 500 <= n <= 100000:
             facts["newsletterSubs"] = f"{n:,}"
+            facts["newsletterSubsPlus"] = f"{(n // 100) * 100:,}+"
+
     try:
-        m = read_medium()
+        m = read_medium(old)
         facts["followers"] = f"{m['followers']:,}"
         facts["posts"] = str(m["posts"])
         facts["views"] = f"{m['views'] / 1e6:.2f}M"
         if "readRatio" in m:
             facts["readRatio"] = f"{m['readRatio']:.1f}%"
+        status["medium"] = f"ok ({m.get('source', 'unknown')})"
         print("medium:", m)
-    except Exception as e:  # keep old numbers, still fix the pages and slots
+    except Exception as e:
+        status["medium"] = f"error: {e}"
         print("medium stats not read, keeping old numbers:", e, file=sys.stderr)
+
+    # Ensure derived keys always exist
+    tech_n = num(facts.get("newsletterSubs"))
+    if tech_n >= 500 and not facts.get("newsletterSubsPlus"):
+        facts["newsletterSubsPlus"] = f"{(tech_n // 100) * 100:,}+"
+    open_pct = float(str(facts.get("openRate", "55%")).rstrip("%") or 55) / 100.0
+    est_opens = max(100, int(round((tech_n * open_pct) / 50.0) * 50))
 
     followers = num(facts["followers"])
     posts = int(facts["posts"])
-    k = followers // 1000                      # 78
-    rounded = f"{k},000"                       # 78,000
-    posts_plus = f"{posts // 10 * 10}+"        # 470+
+    k = followers // 1000
+    rounded = f"{k},000"
+    posts_plus = f"{posts // 10 * 10}+"
 
     changed = False
-    pretty_day = dt.date.today().strftime("%-d %b %Y")  # 11 Nov 2026, the date shown on the sponsor page
+    pretty_day = dt.date.today().strftime("%-d %b %Y")
     for rel in PAGES:
         p = ROOT / rel
         if not p.exists():
@@ -184,36 +307,86 @@ def main():
             if a and b and a != b and re.search(r"\d", a) and len(a) >= 3:
                 s = s.replace(a, b)
         # every <x data-fact="key">value</x>
-        s = re.sub(r'(data-fact="(\w+)">)([^<]*)(<)',
-                   lambda mm: mm.group(1) + (mm.group(3) if mm.group(2) == "updated" else facts.get(mm.group(2), mm.group(3))) + mm.group(4), s)
+        s = re.sub(
+            r'(data-fact="(\w+)">)([^<]*)(<)',
+            lambda mm: mm.group(1) + (mm.group(3) if mm.group(2) == "updated" else str(facts.get(mm.group(2), mm.group(3)))) + mm.group(4),
+            s,
+        )
         # count-up numbers tied to a fact: data-count="510" data-fact-n="appsListed">510<
-        s = re.sub(r'data-count="\d+" data-fact-n="(\w+)">[^<]*<',
-                   lambda mm: (f'data-count="{num(facts[mm.group(1)])}" data-fact-n="{mm.group(1)}">{facts[mm.group(1)]}<' if facts.get(mm.group(1)) else mm.group(0)), s)
-        # 4 Dec 2026: the views count-up ("3.39" animating to a "3.42M" label) ends on the real number
+        s = re.sub(
+            r'data-count="\d+" data-fact-n="(\w+)">[^<]*<',
+            lambda mm: (
+                f'data-count="{num(facts[mm.group(1)])}" data-fact-n="{mm.group(1)}">{facts[mm.group(1)]}<'
+                if facts.get(mm.group(1))
+                else mm.group(0)
+            ),
+            s,
+        )
+        # ink/data-to numbers tied to a fact: data-to="1008" data-fact-to="gumroadOrders">1,008<
+        s = re.sub(
+            r'data-to="\d+" data-fact-to="(\w+)">[^<]*<',
+            lambda mm: (
+                f'data-to="{num(facts[mm.group(1)])}" data-fact-to="{mm.group(1)}">{facts[mm.group(1)]}<'
+                if facts.get(mm.group(1))
+                else mm.group(0)
+            ),
+            s,
+        )
+        # views count-up ending on real number
         vm = re.match(r"([\d.]+)M$", facts.get("views", ""))
         if vm:
-            s = re.sub(r'data-count="[\d.]+" data-dec="2" data-suffix="M">[^<]*<',
-                       f'data-count="{vm.group(1)}" data-dec="2" data-suffix="M">{facts["views"]}<', s)
-        # tiles that wait for a number (data-need="key") are hidden until facts.json has it
-        s = re.sub(r'(<[a-z]+ [^>]*data-need="(\w+)")( hidden)?', lambda mm: mm.group(1) + ("" if facts.get(mm.group(2)) else " hidden"), s)
-        if s != s0:  # numbers moved, so the "as of" date moves too
+            s = re.sub(
+                r'data-count="[\d.]+" data-dec="2" data-suffix="M">[^<]*<',
+                f'data-count="{vm.group(1)}" data-dec="2" data-suffix="M">{facts["views"]}<',
+                s,
+            )
+        # tiles that wait for a number (data-need="key")
+        s = re.sub(
+            r'(<[a-z]+ [^>]*data-need="(\w+)")( hidden)?',
+            lambda mm: mm.group(1) + ("" if facts.get(mm.group(2)) else " hidden"),
+            s,
+        )
+        if s != s0:
             s = re.sub(r'(data-fact="updated">)[^<]*(<)', rf"\g<1>{pretty_day}\2", s)
-        # rounded follower counts: 78,000 / 78,000+ / 78K+ / data-count="78" data-suffix="K+"
+        # rounded follower counts
         s = re.sub(r"\b\d{2},000(?=\+?\s+(?:Apple users|readers|followers|Mac users|people|Apple Watch|MacBook|iPhone))", rounded, s)
         s = re.sub(r"\b\d{2},000\+ followers", rounded + "+ followers", s)
         s = re.sub(r"\b\d{2}K\+", f"{k}K+", s)
         s = re.sub(r'data-count="\d{2}" data-suffix="K\+"', f'data-count="{k}" data-suffix="K+"', s)
-        # rounded post counts: 460+ posts / data-count="460" data-suffix="+">460+
-        s = re.sub(r'data-count="\d{3}" data-suffix="\+">\d{3}\+',
-                   f'data-count="{posts // 10 * 10}" data-suffix="+">{posts_plus}', s)
+        # rounded post counts
+        s = re.sub(
+            r'data-count="\d{3}" data-suffix="\+">\d{3}\+',
+            f'data-count="{posts // 10 * 10}" data-suffix="+">{posts_plus}',
+            s,
+        )
         s = re.sub(r"\b\d{3}\+ (posts|articles|stories)", rf"{posts_plus} \1", s)
         s = re.sub(r'(aria-label=")\d{2}K\+:', rf"\g<1>{k}K+:", s)
+
+        # Page-specific structured syncs
+        if rel == "work-with-me/index.html":
+            s = re.sub(
+                r"'newsletter feature': \[\['[\d,]+', 'subscribers'\], \['About [\d,]+', 'opens per issue'\]",
+                f"'newsletter feature': [['{facts['newsletterSubs']}', 'subscribers'], ['About {est_opens:,}', 'opens per issue']",
+                s,
+            )
+        elif rel == "products/index.html" and facts.get("guides"):
+            g = facts["guides"]
+            s = re.sub(r'content="\d+ guides, templates and bundles', f'content="{g} guides, templates and bundles', s)
+            s = re.sub(r'<p class="lede rise rise-2">\d+ guides and 2 apps', f'<p class="lede rise rise-2">{g} guides and 2 apps', s)
+        elif rel == "llms.txt":
+            if facts.get("appGuides"):
+                s = re.sub(r"(\[Best-of guides\]\([^)]+\): )\d+ guides", rf"\g<1>{facts['appGuides']} guides", s)
+            if facts.get("newsletterSubsPlus"):
+                s = re.sub(r"[\d,]+\+ newsletter readers", f"{facts['newsletterSubsPlus']} newsletter readers", s)
+            if facts.get("sponsors"):
+                s = re.sub(r"\b\d+\+ paid sponsor spots since September", f"{facts['sponsors']}+ paid sponsor spots since September", s)
+
         if s != s0:
             p.write_text(s)
             changed = True
             print("updated", rel)
 
-    # Keep live stats/index.html numbers in sync with stats/data.json and facts.json (7 Dec 2026)
+    # Keep live stats/index.html in sync with stats/data.json and facts.json
     sp = ROOT / "stats" / "index.html"
     if sp.exists() and OWN_STATS.exists():
         d = json.loads(OWN_STATS.read_text())
@@ -222,21 +395,29 @@ def main():
         if a.get("followers"):
             nf = f"{int(a['followers']):,}"
             s = re.sub(r'data-to="\d+"([^>]*>)[\d,]+(</b>)', rf'data-to="{int(a["followers"])}"\g<1>{nf}\2', s, count=1)
-            for key in ("followers",):
-                if old.get(key) and old[key] != nf:
-                    s = s.replace(old[key], nf)
+            if old.get("followers") and old["followers"] != nf:
+                s = s.replace(old["followers"], nf)
         if a.get("emailSubscribers"):
             ns = f"{int(a['emailSubscribers']):,}"
-            s = re.sub(r'\b7,9\d\d\b', ns, s)
+            s = re.sub(r"\b7,9\d\d\b", ns, s)
         if facts.get("appsListed"):
-            s = re.sub(r'next to [\d,]+ others', f'next to {facts["appsListed"]} others', s)
-        if facts.get("sponsors"):
-            s = re.sub(r'\b\d+ apps have booked a spot\.', f'{facts["sponsors"]} apps have booked a spot.', s)
+            s = re.sub(r"next to [\d,]+ others", f'next to {facts["appsListed"]} others', s)
+        if facts.get("newsletterReadersTotal"):
+            nrt = facts["newsletterReadersTotal"]
+            s = re.sub(r"featured to [\d,]+\+ newsletter subscribers", f"featured to {nrt} newsletter subscribers", s)
+            s = re.sub(r"newsletters reach [\d,]+\+ subscribers", f"newsletters reach {nrt} subscribers", s)
+            s = re.sub(r'(<b class="ink">)[\d,]+\+(</b>\s*subscribers)', rf"\g<1>{nrt}\2", s)
+            if old.get("newsletterReadersTotal") and old["newsletterReadersTotal"] != nrt:
+                s = s.replace(old["newsletterReadersTotal"], nrt)
+        sp_total = facts.get("sponsorsTotal") or facts.get("sponsors")
+        if sp_total:
+            s = re.sub(r"\b\d+ apps have booked a spot\.", f"{sp_total} apps have booked a spot.", s)
+            s = re.sub(r"<span>\d+ sponsors</span>", f"<span>{sp_total} sponsors</span>", s)
         if d.get("updated"):
             u = dt.date.fromisoformat(d["updated"][:10])
             utxt = f"{u.day} {u.strftime('%B %Y')}"
             s = re.sub(r'"dateModified": "[^"]+"', f'"dateModified": "{d["updated"]}"', s)
-            s = re.sub(r'(Last reading:|last on|on) \d{1,2} [A-Z][a-z]+ 202\d\.', rf'\1 {utxt}.', s)
+            s = re.sub(r"(Last reading:|last on|on) \d{1,2} [A-Z][a-z]+ 202\d\.", rf"\1 {utxt}.", s)
         if s != s0:
             sp.write_text(s)
             changed = True
@@ -256,6 +437,10 @@ def main():
         slots["updated"] = today
         FACTS.write_text(json.dumps(facts, indent=2, ensure_ascii=False) + "\n")
         SLOTS.write_text(json.dumps(slots, indent=2, ensure_ascii=False) + "\n")
+
+    status["factsUpdated"] = facts.get("updated")
+    status["changed"] = bool(facts != old or changed)
+    STATUS_FILE.write_text(json.dumps(status, indent=2, ensure_ascii=False) + "\n")
     print("done")
 
 

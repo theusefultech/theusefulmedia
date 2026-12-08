@@ -1017,7 +1017,7 @@ page = f"""<!doctype html>
   <div class="hero-g">
     <div>
       <h1 id="h1">Put your app in front of <span class="hl">{n(A['followers'])}</span> Apple fans.</h1>
-      <p class="lead">Every post on The Useful Tech is shown about {n(per_r)} times on Medium, lands in {n(subs)} inboxes and goes out in my newsletters. {F['sponsors']} apps have booked a spot. Pick yours below and pay in 1 step.</p>
+      <p class="lead">Every post on The Useful Tech is shown about {n(per_r)} times on Medium, lands in {n(subs)} inboxes and goes out in my newsletters. {F.get('sponsorsTotal', F['sponsors'])} apps have booked a spot. Pick yours below and pay in 1 step.</p>
       <div class="hero-cta"><a class="btn" href="{BOOK}">Book a spot, from $200 {ARROW}</a><a class="tlink" href="#gallery">See real sponsored posts</a></div>
     </div>
     <div class="stage" data-visual>
@@ -1195,7 +1195,7 @@ page = f"""<!doctype html>
   <p><a class="btn" href="{BOOK}">Book a spot {ARROW}</a></p>
 </div></section>
 
-<div class="livestrip"><div class="wrap"><span>Live numbers, read from Medium on {upd_txt}</span><span>{n(A['followers'])} followers</span><span>{n(subs)} email subscribers</span><span>{imp_m}M impressions</span><span>{F['sponsors']} sponsors</span></div></div>
+<div class="livestrip"><div class="wrap"><span>Live numbers, read from Medium on {upd_txt}</span><span>{n(A['followers'])} followers</span><span>{n(subs)} email subscribers</span><span>{imp_m}M impressions</span><span>{F.get('sponsorsTotal', F['sponsors'])} sponsors</span></div></div>
 
 </main>
 <div class="sticky"><span>Spots from $200</span><a href="{BOOK}">Book a spot</a></div>

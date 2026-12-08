@@ -43,9 +43,12 @@ def main():
         if not f.exists():
             missing.append(r["n"])
     count = sum(1 for r in rows if re.match(r"\d{4}-\d{2}", r.get("paid", "")) and r["paid"] >= since[:len(r["paid"])])
+    total = len(rows)
     facts = json.loads(FACTS.read_text())
-    if facts.get("sponsors") != str(count):
-        facts["sponsors"] = str(count); FACTS.write_text(json.dumps(facts, indent=2, ensure_ascii=False) + "\n")
+    if facts.get("sponsors") != str(count) or facts.get("sponsorsTotal") != str(total):
+        facts["sponsors"] = str(count)
+        facts["sponsorsTotal"] = str(total)
+        FACTS.write_text(json.dumps(facts, indent=2, ensure_ascii=False) + "\n")
     h = PAGE.read_text()
     icons = {"sponsors": [{"n": r["n"], "d": r["d"], "i": r["i"], "paid": r.get("paid", "")} for r in rows], "aff": doc.get("aff", [])}
     h = re.sub(r"var ICONS = \{.*?\};\n", lambda m: "var ICONS = " + json.dumps(icons, ensure_ascii=False) + ";\n", h, count=1, flags=re.S)

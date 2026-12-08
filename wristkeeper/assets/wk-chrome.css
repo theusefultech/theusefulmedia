@@ -36,3 +36,5 @@
 /* In-page download buttons (4 Dec 2026): the header/footer colour variables don't reach <main>, so .wkx-btn there had no background. Use the site's purple accent button. */
 main .wkx-btn{min-height:48px;padding:0 22px;font-size:16px;background:var(--accent);color:var(--on-accent);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 8px 20px -8px rgba(101,71,224,.7);transition:transform .3s,box-shadow .3s}
 main .wkx-btn:hover{background:var(--accent);transform:translateY(-2px)}
+/* 8 Dec 2026: CI fonts are wider than Safari; keep the header inside 390px on every subpage */
+@media (max-width:420px){.wkx-top .wkx-wrap{gap:10px;padding:0 16px}.wkx-logo{font-size:18px}.wkx-logo img{width:26px;height:26px}.wkx-btn{white-space:normal;line-height:1.15;text-align:center;padding:4px 10px}}

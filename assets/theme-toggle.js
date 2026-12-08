@@ -10,7 +10,7 @@
     ".t-system .half{fill:currentColor;stroke:none}.t-dark path{fill:currentColor}.t-light .rays{transform-origin:12px 12px;transition:transform 700ms cubic-bezier(.3,1.5,.4,1)}" +
     ".theme-toggle:hover .t-light .rays{transform:rotate(45deg)}.theme-toggle:hover .t-dark{transform:rotate(-18deg)}" +
     ":root.theming::view-transition-old(root),:root.theming::view-transition-new(root){animation:none;mix-blend-mode:normal}" +
-    "@media (max-width:480px){.theme-toggle{width:34px;height:34px}.theme-toggle svg{inset:7px}}";
+    "@media (max-width:480px){.theme-toggle{width:34px;height:34px}.theme-toggle svg{inset:7px}.tum-h-in{gap:8px}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var root = document.documentElement, KEY = "tumc-theme", saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}

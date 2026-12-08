@@ -52,7 +52,29 @@ h2 { font-size: clamp(28px, 7vw, 48px); }
 .signup-form input[type=email] { flex: 1; min-width: 0; height: 52px; padding: 0 16px; border-radius: 15px; border: 1px solid rgba(255,255,255,.16); background: rgba(0,0,0,.45); color: #fff; font: inherit; font-size: 16px; }
 .signup-form input::placeholder { color: rgba(255,255,255,.45); }
 .signup-form input:focus { outline: 2px solid var(--ice); outline-offset: 1px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 20px; border-radius: 15px; border: 0; font: 600 16px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 22px; border-radius: 15px; border: 0; font: 600 16px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform .15s, background .15s; }
+.btn:hover { transform: translateY(-1px); }
+.btn-purple { background: #7C5CFC; color: #fff; }
+.btn-purple:hover { background: #6A47F5; }
+.btn-outline { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.22); }
+.btn-outline:hover { background: rgba(255,255,255,.14); }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.top-right { display: flex; align-items: center; gap: 14px; }
+.top-dl { padding: 8px 14px; border-radius: 11px; background: #fff; color: #000; font: 600 13px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; text-decoration: none; }
+.craft { padding-top: 72px; }
+.craft-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 28px; }
+.craft-card { margin: 0; border-radius: var(--r); background: #0d0f14; border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; }
+.craft-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #0b0c10; }
+.craft-card.panel-shot img { object-fit: contain; background: #08090e; padding: 14px; }
+.craft-card figcaption { padding: 16px 18px 20px; display: grid; gap: 6px; }
+.craft-card figcaption b { font-size: 18px; font-weight: 600; color: #fff; }
+.craft-card figcaption span { font-size: 14.5px; line-height: 1.45; color: var(--dim); }
+.card-cta { display: flex; margin-top: 16px; width: 100%; height: 46px; font-size: 15px; border-radius: 13px; }
+.card-main .card-cta { background: #000; color: #fff; }
+.card:not(.card-main) .card-cta { background: #7C5CFC; color: #fff; }
+@media (min-width: 761px) {
+  .craft-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
+}
 .btn-white { background: #fff; color: #000; }
 .btn-white:active { transform: scale(.98); }
 .btn-sm { height: 44px; padding: 0 16px; font-size: 15px; border-radius: 13px; }

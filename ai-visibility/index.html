@@ -586,7 +586,7 @@
     <div class="aiv-book-left">
       <h2 id="book-h">Reserve your sprint</h2>
       <div class="aiv-price">$750<span>once</span></div>
-      <p class="aiv-note">4 sprints/month. Pay via PayPal (USD) or UPI. Want ongoing rival takeovers? See the <a href="/work-with-me/?plan=retainer#build">$1,500/mo Retainer</a>. Need a launch film too? See the <a href="/launch-video/">Launch Video Sprint ($599)</a>.</p>
+      <p class="aiv-note">4 sprints/month. PayPal (USD) or UPI. Ongoing: <a href="/work-with-me/?plan=retainer#build">$1,500/mo Retainer</a> · <a href="/launch-video/">Launch Video ($599)</a>.</p>
     </div>
 
     <form class="aiv-form" id="sprintForm" novalidate>
@@ -596,7 +596,7 @@
       <label class="aiv-field">2 main rivals<input id="sRivals" type="text" placeholder="Shottr, Loom" autocomplete="off"></label>
       <div id="sTs" data-sitekey="0x4AAAAAAFViFXFljYt1RcrW"></div>
       <div class="aiv-book-acts">
-        <button type="button" class="aiv-btn primary" id="sSubmit" data-buy="ai-sprint-book">Book Sprint ($750)</button>
+        <button type="button" class="aiv-btn primary" id="sSubmit" data-buy="ai-sprint-book">Pay $750 &amp; Start</button>
         <a class="aiv-btn dark-alt" id="sMail" href="mailto:raja@theusefultech.com?subject=AI%20Search%20Visibility%20Sprint%20(%24750)">Email Raja</a>
       </div>
       <div class="aiv-status" id="sStatus" aria-live="polite"></div>
@@ -679,7 +679,7 @@
     });
   }).catch(function () {});
 
-  var PAYPAL_URL = "";
+  var PAYPAL_URL = "https://www.paypal.com/ncp/payment/PLB-LE3HA6NY5QPB";
   var sApp = document.getElementById("sApp"), sUrl = document.getElementById("sUrl"), sEmail = document.getElementById("sEmail"), sRivals = document.getElementById("sRivals");
   var sSubmit = document.getElementById("sSubmit"), sMail = document.getElementById("sMail"), sStatus = document.getElementById("sStatus"), sDone = document.getElementById("sDone"), sTs = document.getElementById("sTs");
   var tsId = null, tsTok = "", tsLook = "interaction-only";

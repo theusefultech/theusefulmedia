@@ -501,7 +501,7 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
 
   var T = window.TUT = { day: '', nl: false, ref: '', appTitle: 'Your app', appIcon: '' };
   var PRICE = { 'top spot in a roundup': 400, 'spot in a roundup': 200, 'dedicated review': 500, 'ai visibility sprint': 750, 'full campaign': 0 };
-  var PAY = { 'top spot in a roundup': 'https://www.paypal.com/ncp/payment/PLB-9VYCYVT3YHVS', 'spot in a roundup': 'https://www.paypal.com/ncp/payment/PLB-N66ZPEUYJJH7', 'dedicated review': 'https://www.paypal.com/ncp/payment/PLB-Q72ESGPN5WMV', 'ai visibility sprint': '', 'full campaign': '' };
+  var PAY = { 'top spot in a roundup': 'https://www.paypal.com/ncp/payment/PLB-9VYCYVT3YHVS', 'spot in a roundup': 'https://www.paypal.com/ncp/payment/PLB-N66ZPEUYJJH7', 'dedicated review': 'https://www.paypal.com/ncp/payment/PLB-Q72ESGPN5WMV', 'ai visibility sprint': 'https://www.paypal.com/ncp/payment/PLB-LE3HA6NY5QPB', 'full campaign': '' };
   var PAY_NL = 'https://www.paypal.com/ncp/payment/PLB-PLYHJBWS3F3D';
   var STAGE = {
     'top spot in a roundup': {
@@ -625,7 +625,6 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
   function validMail(s) { return /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test((s || '').trim()); }
   async function waitTs() { wmTsLoad(); for (var i = 0; i < 30 && !wmTsToken; i++) await new Promise(function (r) { setTimeout(r, 200); }); return wmTsToken; }
   payBtn.addEventListener('click', function (e) {
-    if (chosen === 'ai visibility sprint') return;
     if (!PRICE[chosen]) {
       e.preventDefault();
       var an = appName.value.trim(), em = appEmail.value.trim();

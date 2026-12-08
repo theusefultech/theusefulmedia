@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-08",
  "people": [
+  {
+   "slug": "justali",
+   "name": "JustAli",
+   "channels": [
+    "JustAli"
+   ],
+   "books": [
+    {
+     "title": "Twilight series",
+     "author": "",
+     "note": "Reading the whole series for the first time, finds it fun but dramatic",
+     "video": "Rpx5y0G9pdo",
+     "url": null,
+     "ts": 522,
+     "date": "2026-12-07"
+    }
+   ]
+  },
   {
    "slug": "trevor-warenfelt",
    "name": "Trevor Warenfelt",
@@ -8083,6 +8101,13 @@
   }
  ],
  "ranking": [
+  {
+   "title": "Twilight series",
+   "author": "",
+   "people": [
+    "justali"
+   ]
+  },
   {
    "title": "Dune Messiah",
    "author": "",

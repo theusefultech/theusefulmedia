@@ -2,7 +2,7 @@
  "note": "Hand-checked sponsor proof for theusefulmedia.com/stats/. Only the strongest results (Raja, 4 Dec 2026): no make-good rebookings, no small sales counts. Every line backed by the HQ deal record or the sponsor's own email. Never prices except what the sponsor page already shows, never per-post numbers.",
  "star": {
   "name": "MacPaw",
-  "icon": "/work-with-me/icons/macpaw.jpg",
+  "icon": "/work-with-me/icons/macpaw.webp",
   "big": "Booked 3 times in 4 weeks",
   "line": "The makers of CleanMyMac and Setapp started with a $2,000 campaign for their AI assistant Eney: a full review and a dedicated newsletter issue. Then they booked CleanMyMac into the Black Friday deals post, and a “presented by” spot on top of that.",
   "quote": "The article looks great.",
@@ -14,17 +14,17 @@
  "names": [
   {
    "name": "SaneBox",
-   "icon": "/work-with-me/icons/sanebox.jpg",
+   "icon": "/work-with-me/icons/sanebox.webp",
    "line": "Also sponsors MacStories and Mac Power Users. Booked a full review."
   },
   {
    "name": "Bartender",
-   "icon": "/work-with-me/icons/bartender.jpg",
+   "icon": "/work-with-me/icons/bartender.webp",
    "line": "The Mac menu bar organizer."
   },
   {
    "name": "Craft",
-   "icon": "/work-with-me/icons/craft.jpg",
+   "icon": "/work-with-me/icons/craft.webp",
    "line": "Apple's Mac App of the Year in 2021."
   },
   {
@@ -34,12 +34,12 @@
   },
   {
    "name": "Bike",
-   "icon": "/work-with-me/icons/bike.jpg",
+   "icon": "/work-with-me/icons/bike.webp",
    "line": "Hog Bay Software, maker of the outliner Bike."
   },
   {
    "name": "Excire Foto",
-   "icon": "/work-with-me/icons/excire-foto.jpg",
+   "icon": "/work-with-me/icons/excire-foto.webp",
    "line": "AI photo search for Mac."
   }
  ],
@@ -48,39 +48,49 @@
    "q": "Thank you for your Black Friday article. It brought in more sales than I paid you.",
    "who": "Developer",
    "app": "Mac AI chat app",
-   "icon": "/work-with-me/icons/vinaa.jpg"
-  },
-  {
-   "q": "Your audience conversion rate is the highest for [my app].",
-   "who": "Developer",
-   "app": "Mac AI chat app",
-   "icon": "/work-with-me/icons/vinaa.jpg"
+   "icon": "/work-with-me/icons/vinaa.webp"
   },
   {
    "q": "We have already seen two sales come through from the piece.",
    "who": "Founder",
    "app": "Mac screen recording app",
-   "icon": "/work-with-me/icons/screen-charm.jpg"
-  },
-  {
-   "q": "The content is perfect, you have written it way better than I would have.",
-   "who": "Developer",
-   "app": "Mac AI chat app",
-   "icon": ""
+   "icon": "/work-with-me/icons/screen-charm.webp"
   },
   {
    "q": "You would be the only creator focusing on Medium.",
    "who": "Partnerships lead",
    "app": "Popular notes app",
-   "icon": "/work-with-me/icons/craft.jpg"
+   "icon": "/work-with-me/icons/craft.webp"
+  },
+  {
+   "q": "The article looks great.",
+   "who": "Maksym",
+   "app": "MacPaw (booked 3 times in 4 weeks)",
+   "icon": "/work-with-me/icons/macpaw.webp"
   }
  ],
+ "flipQuote": {
+  "q": "Your audience conversion rate is the highest for [my app].",
+  "who": "Developer",
+  "app": "Mac AI chat app"
+ },
+ "discovery": {
+  "asOf": "8 December 2026",
+  "window": "last 28 days",
+  "pageviews": 7487,
+  "google": 737,
+  "chatgpt": 255,
+  "perplexity": 11,
+  "mjtsai": 102,
+  "dailyStart": 46,
+  "dailyPeak": 436
+ },
  "gallery": [
   {
    "kind": "Dedicated review",
    "price": "$500",
    "who": "MacPaw, for Eney",
-   "icon": "/work-with-me/icons/macpaw.jpg",
+   "icon": "/work-with-me/icons/macpaw.webp",
    "title": "5 Boring Mac Chores You Can Finally Hand Off to AI",
    "img": "1*7Su5oPFzbtS5yW4LaW8MLw.png",
    "url": "https://medium.com/p/140d12ff3ad1",
@@ -90,7 +100,7 @@
    "kind": "#1 spot in a roundup",
    "price": "$400",
    "who": "Secrets",
-   "icon": "/work-with-me/icons/secrets.jpg",
+   "icon": "/work-with-me/icons/secrets.webp",
    "title": "6 One-Time Apps That Do More Than the Subscriptions You Pay For",
    "img": "1*ah0CDNN81WAfDk2RmoQYow.png",
    "url": "https://medium.com/p/472d1c1ec8db",
@@ -100,7 +110,7 @@
    "kind": "Featured spot in a roundup",
    "price": "$200",
    "who": "DockFlow",
-   "icon": "/work-with-me/icons/dockflow.jpg",
+   "icon": "/work-with-me/icons/dockflow.webp",
    "title": "6 Mac Apps That Fix a Cluttered Desktop Without Deleting a Single File",
    "img": "1*vgdAS5Chphyhqk0rJNjwKQ.png",
    "url": "https://medium.com/p/2203aa87db11",
@@ -110,7 +120,7 @@
    "kind": "Deal in a seasonal roundup",
    "price": "$200",
    "who": "MacPaw, for CleanMyMac",
-   "icon": "/work-with-me/icons/macpaw.jpg",
+   "icon": "/work-with-me/icons/macpaw.webp",
    "title": "The Black Friday deals roundup",
    "img": "1*ibBNwxij3znZtqnHiBEcyw.png",
    "url": "https://medium.com/p/1b9f829052f9",
@@ -118,10 +128,10 @@
   }
  ],
  "apps": {
-  "asOf": "4 December 2026",
-  "views": 4814,
-  "clicks": 297,
-  "note": "The Useful Apps, D1 human_views and app_clicks since launch on 5 Nov 2026"
+  "asOf": "8 December 2026",
+  "views": 7487,
+  "clicks": 412,
+  "note": "The Useful Apps, real human views and outbound app clicks (last 28 days)"
  },
  "benchmarkOpen": {
   "v": "41%",

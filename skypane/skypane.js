@@ -97,8 +97,8 @@
         if (skyNow) skyNow.textContent = city + " right now: " + t + " and " + wx + ". Skypane would show " + names[meWorld] + ".";
         if (meChip) { meChip.textContent = city + " · now"; meChip.hidden = false; }
       })
-      .catch(function () { if (chipText) chipText.textContent = "Mac only · launches Thu 10 Dec"; });
-  } else if (chipText) chipText.textContent = "Mac only · launches Thu 10 Dec";
+      .catch(function () { if (chipText) chipText.textContent = "Mac only · out now"; });
+  } else if (chipText) chipText.textContent = "Mac only · out now";
 
   // ---------- before / after (shown once job 105's stills exist) ----------
   var baSec = $("[data-ba-section]");

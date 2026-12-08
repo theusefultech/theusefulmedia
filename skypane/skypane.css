@@ -34,16 +34,15 @@ h2 { font-size: clamp(28px, 7vw, 48px); }
 .hero-video { opacity: 0; transition: opacity .6s; }
 .hero-video.on { opacity: 1; }
 .hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.25) 0, rgba(0,0,0,0) 10%, rgba(0,0,0,0) 66%, #000 100%); pointer-events: none; }
-.tag-real { position: absolute; z-index: 2; top: 12px; right: 12px; padding: 5px 9px; border-radius: 12px; background: rgba(0,0,0,.55);   font: 500 11px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: rgba(255,255,255,.85); }
-.hero .tag-real { top: auto; bottom: 64px; right: 12px; }
+.real-note { position: absolute; z-index: 2; top: 12px; right: 14px; margin: 0; font: 500 11px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: rgba(255,255,255,.9); text-shadow: 0 1px 3px rgba(0,0,0,.8), 0 0 12px rgba(0,0,0,.6); }
+.hero .real-note { top: auto; bottom: 64px; right: 12px; }
 @media (max-width: 760px) { .top { display: none; } }
 .hint { position: absolute; z-index: 2; left: 50%; top: 58%; transform: translateX(-50%); padding: 8px 14px; border-radius: 12px; background: rgba(0,0,0,.5);   font-size: 13px; opacity: 0; transition: opacity .5s; pointer-events: none; white-space: nowrap; }
 .hint.on { opacity: 1; }
 .hero-copy { position: relative; z-index: 3; width: min(1120px, 100% - 40px); margin: -52px auto 0; padding: 0 0 8px; }
 .hero-copy h1 { margin: 10px 0 16px;  }
 .lead { margin: 14px 0 0; max-width: 34em; color: rgba(255,255,255,.86); }
-.chip { display: inline-flex; gap: 8px; align-items: center; margin: 0; padding: 7px 12px; border-radius: 12px; background: rgba(0,0,0,.5);   border: 1px solid var(--line); font: 500 12.5px/1.2 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
-.dot { width: 7px; height: 7px; border-radius: 50%; background: #7cf29c; box-shadow: 0 0 0 3px rgba(124,242,156,.2); flex: none; }
+.sky-now { margin: 0; font: 500 13px/1.2 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: var(--dim); }
 
 /* signup */
 .glass { background: var(--glass);   border: 1px solid var(--line); border-radius: var(--r); }
@@ -131,7 +130,8 @@ main > section:not(.hero):not(.last) { padding: 88px 0 0; }
 .tile b { display: block; font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
 .tile span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.4; color: var(--dim); }
 
-.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 26px; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 26px; }
+@media (max-width: 520px) { .cards { grid-template-columns: 1fr; } }
 .card { padding: 20px 16px; border-radius: 20px; background: #0d0f14; border: 1px solid var(--line); }
 .card-main { background: #fff; color: #000; }
 .card-k { margin: 0; font-size: 15px; font-weight: 600; }
@@ -188,7 +188,7 @@ details p { margin: 0 0 16px; color: rgba(255,255,255,.78); max-width: 38em; }
   .hero-media { position: absolute; inset: 0; height: auto; min-height: 0; }
   .hero-copy { margin: 0 auto; }
   .hint { top: 46%; left: 66%; }
-  .hero .tag-real { top: 72px; bottom: auto; right: 32px; }
+  .hero .real-note { top: 72px; bottom: auto; right: 32px; }
   .hero-media img, .hero-media video { object-position: 50% 50%; }
   .hero-media::after { background: linear-gradient(90deg, rgba(0,0,0,.82) 0, rgba(0,0,0,.4) 42%, rgba(0,0,0,0) 65%), linear-gradient(180deg, rgba(0,0,0,0) 70%, #000 100%); }
   .hero-copy { padding-bottom: 72px; }

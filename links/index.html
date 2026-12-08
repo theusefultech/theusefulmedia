@@ -42,14 +42,13 @@
   .who h1 { margin: 0; font-size: 1.45rem; line-height: 1.1; letter-spacing: -0.03em; font-weight: 600; align-self: end; }
   .who .handle { margin: 2px 0 0; color: var(--graphite); font-size: 0.8rem; align-self: start; }
   .bio { margin: 12px 0 0; font-size: 0.98rem; line-height: 1.4; }
-  .chips { display: flex; gap: 8px; margin: 12px -16px 0; padding: 0 16px 2px; list-style: none; overflow-x: auto; scrollbar-width: none; }
-  .chips::-webkit-scrollbar { display: none; }
-  .chips li { flex: none; }
-  .chips a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 12px; text-decoration: none; white-space: nowrap;
+  .jumps { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0 0 2px; list-style: none; }
+  .jumps li { flex: none; }
+  .jumps a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 12px; text-decoration: none; white-space: nowrap;
     font-size: 0.84rem; font-weight: 500; border: 1px solid var(--rule-strong); transition: background-color 200ms ease, transform 160ms ease; }
-  .chips a:hover { background: var(--lilac); }
-  .chips a:active { transform: scale(0.95); }
-  .chips svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+  .jumps a:hover { background: var(--lilac); }
+  .jumps a:active { transform: scale(0.95); }
+  .jumps svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 
   /* Posts grid, styled like the Instagram grid */
   .grid-head { margin: 22px 2px 10px; }
@@ -213,7 +212,7 @@
       <p class="handle mono in" style="--i:2">#1 Apple blog on Medium</p>
     </div>
     <p class="bio in" style="--i:3">I test every Apple app so you don't have to.</p>
-    <ul class="chips in" style="--i:4">
+    <ul class="jumps in" style="--i:4">
       <li><a href="/apps/?utm_source=instagram&utm_medium=linkinbio&utm_campaign=tut" data-go>The Useful Apps</a></li>
       <li><a href="/apps/deals/?utm_source=instagram&utm_medium=linkinbio&utm_campaign=tut" data-go>App deals</a></li>
       <li><a href="#newsletter">Free newsletter</a></li>
@@ -349,22 +348,22 @@
     </a>
     <a class="prod in" style="--i:14" href="https://theusefultech.gumroad.com/l/siri-prompts?utm_source=instagram&utm_medium=linkinbio&utm_campaign=tut" data-go>
       <span class="prod-thumb"><img width="600" height="600" src="/assets/products/siri-prompts.webp" alt="" loading="lazy"></span>
-      <span class="prod-copy"><span class="tag">New</span><span class="prod-name">100 Siri AI Prompts</span><span class="prod-line">The Siri prompts you will use again and again.</span></span>
+      <span class="prod-copy"><span class="prod-name">100 Siri AI Prompts</span><span class="prod-line">The Siri prompts you will use again and again.</span></span>
       <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>
     </a>
     <a class="prod in" style="--i:15" href="https://theusefultech.gumroad.com/l/mac-setup-guide?utm_source=instagram&utm_medium=linkinbio&utm_campaign=tut" data-go>
       <span class="prod-thumb"><img width="600" height="600" src="/assets/products/mac-setup-guide.webp" alt="" loading="lazy"></span>
-      <span class="prod-copy"><span class="tag tag--hot">Bestseller</span><span class="prod-name">The Mac Setup Guide</span><span class="prod-line">From unboxing to a Mac set up your way in a weekend.</span></span>
+      <span class="prod-copy"><span class="prod-name">The Mac Setup Guide</span><span class="prod-line">From unboxing to a Mac set up your way in a weekend.</span></span>
       <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>
     </a>
     <a class="prod in" style="--i:16" href="https://theusefultech.gumroad.com/l/claude-app-playbook?utm_source=instagram&utm_medium=linkinbio&utm_campaign=tut" data-go>
       <span class="prod-thumb"><img width="600" height="600" src="/assets/products/claude-app-playbook.webp" alt="" loading="lazy"></span>
-      <span class="prod-copy"><span class="tag">New</span><span class="prod-name">The Claude App Playbook</span><span class="prod-line">Build an iPhone app with Claude in a weekend, no code.</span></span>
+      <span class="prod-copy"><span class="prod-name">The Claude App Playbook</span><span class="prod-line">Build an iPhone app with Claude in a weekend, no code.</span></span>
       <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>
     </a>
     <a class="prod in" style="--i:17" href="https://theusefultech.gumroad.com/l/cowork-mastery-guide?utm_source=instagram&utm_medium=linkinbio&utm_campaign=tut" data-go>
       <span class="prod-thumb"><img width="600" height="600" src="/assets/products/cowork-mastery-guide.webp" alt="" loading="lazy"></span>
-      <span class="prod-copy"><span class="tag tag--hot">Bestseller</span><span class="prod-name">Cowork Mastery</span><span class="prod-line">Make Claude Cowork do the busywork on your Mac.</span></span>
+      <span class="prod-copy"><span class="prod-name">Cowork Mastery</span><span class="prod-line">Make Claude Cowork do the busywork on your Mac.</span></span>
       <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>
     </a>
   </div>

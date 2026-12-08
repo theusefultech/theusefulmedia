@@ -196,6 +196,11 @@ footer a { color: var(--purple-strong); }
       <a class="l" href="#free-vs-paid">Free vs paid</a>
       <a class="l" href="#pricing">Pricing</a>
       <a class="btn buy sm" href="https://theusefultech.gumroad.com/l/useful-studio?wanted=true">Get it · $79</a>
+      <button class="theme-toggle" type="button" data-mode="system" aria-label="Colour theme: match your device">
+        <svg class="t-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path class="half" d="M12 4a8 8 0 0 1 0 16z"/></svg>
+        <svg class="t-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><g class="rays"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+        <svg class="t-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
     </nav>
   </div>
   <div class="ruler" id="ruler">
@@ -431,5 +436,6 @@ footer a { color: var(--purple-strong); }
   window.addEventListener('scroll', onScroll, {passive: true}); window.addEventListener('resize', all); window.addEventListener('load', all); all();
 })();
 </script>
+<script src="/assets/theme-toggle.js" defer></script>
 </body>
 </html>

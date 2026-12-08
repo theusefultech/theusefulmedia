@@ -25,6 +25,95 @@
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://theusefulmedia.com/"}, {"@type": "ListItem", "position": 2, "name": "Shop: guides, templates and bundles from The Useful Media Co", "item": "https://theusefulmedia.com/products/"}]}</script>
 <script src="/apps/hit.js" defer></script>
+<style>
+.shop-hero { padding-top: clamp(1.25rem, 3vw, 2.25rem); padding-bottom: clamp(1.25rem, 2.5vw, 2rem); display: grid; gap: clamp(1.25rem, 2.5vw, 1.85rem); }
+.shop-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; }
+.shop-head h1 { margin: 0; font-size: clamp(2rem, 4.2vw, 3.35rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 700; max-width: 19ch; }
+.shop-head p { margin: 0; color: var(--graphite); font-size: clamp(0.98rem, 1.2vw, 1.08rem); max-width: 38ch; line-height: 1.45; }
+
+.shop-showcase { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
+.show-bundle {
+  display: grid; grid-template-rows: 1fr auto; gap: 22px; text-decoration: none;
+  background: #141418; color: #F5F5F7; border-radius: 26px; padding: clamp(20px, 3vw, 30px);
+  overflow: hidden; position: relative; transition: transform 240ms ease, box-shadow 240ms ease;
+}
+.show-bundle:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0, 0, 0, .2); }
+.show-fan {
+  position: relative; height: clamp(178px, 21vw, 242px); display: flex; align-items: center; justify-content: center;
+  overflow: hidden; border-radius: 16px; background: #1D1D24;
+}
+.show-fan img {
+  position: absolute; width: 46%; max-width: 245px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .42); transition: transform 420ms cubic-bezier(.22, 1, .36, 1);
+}
+.show-fan img:nth-child(1) { transform: translateX(-46%) rotate(-7deg) scale(.92); z-index: 1; }
+.show-fan img:nth-child(2) { transform: translateY(-2px) scale(1.04); z-index: 3; }
+.show-fan img:nth-child(3) { transform: translateX(46%) rotate(7deg) scale(.92); z-index: 2; }
+.show-bundle:hover .show-fan img:nth-child(1) { transform: translateX(-54%) rotate(-10deg) scale(.94); }
+.show-bundle:hover .show-fan img:nth-child(2) { transform: translateY(-6px) scale(1.07); }
+.show-bundle:hover .show-fan img:nth-child(3) { transform: translateX(54%) rotate(10deg) scale(.94); }
+
+.show-bundle-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px 18px; }
+.show-bundle-copy { display: grid; gap: 6px; flex: 1; min-width: 0; }
+.show-bundle-copy h2 { margin: 0; font-size: clamp(1.3rem, 2.2vw, 1.72rem); line-height: 1.12; letter-spacing: -0.025em; font-weight: 700; color: #FFFFFF; }
+.show-bundle-copy p { margin: 0; font-size: 0.95rem; line-height: 1.42; color: rgba(245, 245, 247, .74); }
+.show-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: #7C5CFC; color: #FFFFFF; font-weight: 700; font-size: 0.94rem;
+  padding: 12px 18px; border-radius: 12px; white-space: nowrap; flex: none;
+  transition: background 180ms ease;
+}
+.show-bundle:hover .show-cta { background: #6A47F5; }
+
+.show-side { display: grid; grid-template-rows: 1fr 1fr; gap: 18px; }
+.show-card {
+  display: grid; grid-template-columns: 144px minmax(0, 1fr); gap: 16px; align-items: center;
+  padding: 18px 20px; border-radius: 22px; text-decoration: none;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+.show-card:hover { transform: translateY(-3px); }
+.show-card img { width: 144px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; box-shadow: 0 10px 22px rgba(0, 0, 0, .18); }
+.show-card-body { display: grid; gap: 5px; min-width: 0; }
+.show-card-body h3 { margin: 0; font-size: clamp(1.08rem, 1.5vw, 1.25rem); line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
+.show-card-body p { margin: 0; font-size: 0.9rem; line-height: 1.4; }
+.show-price { font-size: 0.88rem; font-weight: 700; margin-top: 4px; }
+
+.show-card.is-purple { background: #7C5CFC; color: #FFFFFF; }
+.show-card.is-purple p { color: rgba(255, 255, 255, .86); }
+.show-card.is-purple .show-price { color: #FFFFFF; }
+.show-card.is-soft { background: #EFEFF4; color: #17172B; }
+.show-card.is-soft p { color: #525268; }
+.show-card.is-soft .show-price { color: #5638E6; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .show-bundle { background: #111113; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+  :root:not([data-theme="light"]) .show-fan { background: #1A1A1F; }
+  :root:not([data-theme="light"]) .show-card.is-soft { background: #16161B; color: #F2F2F4; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+  :root:not([data-theme="light"]) .show-card.is-soft p { color: #A7A7AF; }
+  :root:not([data-theme="light"]) .show-card.is-soft .show-price { color: #B8A7FF; }
+}
+:root[data-theme="dark"] .show-bundle { background: #111113; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+:root[data-theme="dark"] .show-fan { background: #1A1A1F; }
+:root[data-theme="dark"] .show-card.is-soft { background: #16161B; color: #F2F2F4; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+:root[data-theme="dark"] .show-card.is-soft p { color: #A7A7AF; }
+:root[data-theme="dark"] .show-card.is-soft .show-price { color: #B8A7FF; }
+
+@media (max-width: 920px) {
+  .shop-showcase { grid-template-columns: 1fr; }
+  .show-side { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+}
+@media (max-width: 640px) {
+  .show-bundle-foot { flex-direction: column; align-items: flex-start; }
+  .show-side { grid-template-columns: 1fr; }
+  .show-fan { height: 172px; }
+  .show-fan img { width: 52%; }
+  .show-card { grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 14px; }
+  .show-card img { width: 104px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .show-bundle, .show-fan img, .show-card { transition: none; }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,18 +132,47 @@
 </header>
 <main id="main">
 
-<section class="intro is-compact wrap shop-intro">
-  <h1 class="rise" data-split="words">Guides and templates that make your Apple devices and AI tools do more.</h1>
-  <p class="lede rise rise-2">36 guides and 2 apps built from years of writing about Apple. Pay once and download instantly.</p>
-</section>
+<section class="wrap shop-hero" aria-label="Featured products">
+  <div class="shop-head">
+    <h1>Apple &amp; AI guides, templates, and native apps</h1>
+    <p>36 guides and 2 apps built from daily Mac and iPhone workflows. Pay once and download instantly.</p>
+  </div>
 
-<section class="wrap">
-  <div class="shop-spot" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;padding:22px 26px;border-radius:22px;background:var(--lilac)">
-    <div style="display:grid;gap:6px;max-width:620px">
-      <h2 style="margin:0;font-size:clamp(20px,2.4vw,26px);letter-spacing:-0.025em">The Useful Tech Everything Bundle: all 29 guides and templates</h2>
-      <p style="margin:0;color:var(--graphite);font-size:15px">Instant access to Cowork Mastery, every Claude playbook, Craft planner and prompt vault. Or <a href="/team/">Claude at Work: Team Kit</a> for teams of 5 to 50.</p>
+  <div class="shop-showcase">
+    <a class="show-bundle" href="https://theusefultech.gumroad.com/l/bdezhud?wanted=true" target="_blank" rel="noopener">
+      <div class="show-fan" aria-hidden="true">
+        <img src="/assets/products/power-system.webp" alt="" width="480" height="300">
+        <img src="/assets/products/everything-bundle.webp" alt="" width="480" height="300">
+        <img src="/assets/products/2027-life-planner.webp" alt="" width="480" height="300">
+      </div>
+      <div class="show-bundle-foot">
+        <div class="show-bundle-copy">
+          <h2>The Useful Tech Everything Bundle</h2>
+          <p>All 29 guides, Claude playbooks, Craft planners, and prompt vaults in 1 instant download.</p>
+        </div>
+        <span class="show-cta">Get all 29 · $149</span>
+      </div>
+    </a>
+
+    <div class="show-side">
+      <a class="show-card is-purple" href="/studio/">
+        <img src="/assets/products/useful-studio.webp" alt="Useful Studio cover" width="320" height="240">
+        <div class="show-card-body">
+          <h3>Useful Studio</h3>
+          <p>1 line in Claude Code renders a branded launch video on your Mac.</p>
+          <span class="show-price">$79 · Claude Code plugin</span>
+        </div>
+      </a>
+
+      <a class="show-card is-soft" href="/team/">
+        <img src="/assets/products/claude-code-playbook.webp" alt="Claude at Work Team Kit cover" width="320" height="240">
+        <div class="show-card-body">
+          <h3>Claude at Work: Team Kit</h3>
+          <p>Roll out tested Claude playbooks and workflows across teams of 5 to 50.</p>
+          <span class="show-price">From $149/yr · Team license</span>
+        </div>
+      </a>
     </div>
-    <a class="btn" href="https://theusefultech.gumroad.com/l/bdezhud?wanted=true" target="_blank" rel="noopener">Get all 29 · $149</a>
   </div>
 </section>
 

@@ -154,9 +154,11 @@ h1, h2, h3 { letter-spacing: -.03em; text-wrap: balance; font-weight: 700; }
 .ink-cell span { font-size: 13.5px; color: var(--text-soft); }
 .proof-cases { display: grid; gap: 10px; }
 .pcase { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--sunk); }
-.pcase img { width: 40px; height: 40px; border-radius: 10px; flex: none; background: #fff; }
+.pcase.is-featured { background: var(--purple-soft); box-shadow: inset 3px 0 0 var(--purple); }
+.pcase img { width: 40px; height: 40px; border-radius: 10px; flex: none; background: #fff; object-fit: cover; }
 .pcase b { display: block; font-size: 14.5px; }
 .pcase span { font-size: 13.5px; color: var(--text-soft); }
+.pcase.is-featured span { color: var(--text); opacity: .88; }
 @media (max-width: 860px) { .proof-grid { grid-template-columns: 1fr; } }
 
 /* Sponsor Calendar Dock */
@@ -198,11 +200,13 @@ h1, h2, h3 { letter-spacing: -.03em; text-wrap: balance; font-weight: 700; }
 .inbox-list button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; padding: 13px 15px; transition: background .16s ease; }
 .inbox-list button:hover, .inbox-list button[aria-selected="true"] { background: var(--surface); }
 .inbox-list button[aria-selected="true"] { box-shadow: inset 3px 0 0 var(--purple); }
-.inbox-list .ava { width: 34px; height: 34px; border-radius: 9px; background: var(--purple); color: #fff; display: grid; place-items: center; }
+.inbox-list .ava { width: 34px; height: 34px; border-radius: 9px; background: var(--purple); color: #fff; display: grid; place-items: center; overflow: hidden; }
+.inbox-list .ava img { width: 34px; height: 34px; object-fit: cover; display: block; background: #fff; }
 .inbox-list b { font-size: 13px; display: block; }
 .inbox-list span { font-size: 12.5px; color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
 .reader { padding: 24px; display: grid; gap: 16px; align-content: center; }
 .reader .from { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-soft); }
+.reader .from img { width: 36px; height: 36px; border-radius: 9px; object-fit: cover; background: #fff; flex: none; }
 .reader .from b { display: block; color: var(--text); font-size: 14px; }
 .bubble { background: var(--purple); color: #fff; border-radius: 18px 18px 18px 4px; padding: 18px 20px; font-size: clamp(17px, 2vw, 21px); line-height: 1.38; }
 @media (max-width: 780px) { .inbox { grid-template-columns: 1fr; } .inbox-list { display: flex; overflow-x: auto; scrollbar-width: none; } .inbox-list button { flex: 0 0 220px; } }
@@ -303,7 +307,7 @@ h1, h2, h3 { letter-spacing: -.03em; text-wrap: balance; font-weight: 700; }
       <h1 id="hero-h">Put your Apple app in front of <span data-fact="followers">78,821</span> readers</h1>
       <div class="stage-proof">
         <div class="stack" id="heroStack"></div>
-        <span><b data-fact="sponsors">40</b> paid sponsors since Sept 2026 · MacPaw to solo Mac tools</span>
+        <span><b data-fact="sponsors">40</b> paid sponsors · Vinaa, MacPaw, CleanShot X</span>
       </div>
     </div>
 
@@ -319,7 +323,7 @@ h1, h2, h3 { letter-spacing: -.03em; text-wrap: balance; font-weight: 700; }
       <div class="stage-bar">
         <div class="stage-meta">
           <h2 id="stageTitle">#1 spot in a Medium roundup</h2>
-          <p id="stageSub">Top slot on Medium, Friday newsletter feature, and Useful Apps listing.</p>
+          <p id="stageSub">Top slot on Medium, Friday newsletter, Useful Apps listing.</p>
         </div>
         <div class="stage-actions">
           <a class="btn primary" id="stageCta" href="#build">Book for $400 <svg><use href="#i-arrow"/></svg></a>
@@ -355,7 +359,7 @@ h1, h2, h3 { letter-spacing: -.03em; text-wrap: balance; font-weight: 700; }
   <section id="results" aria-labelledby="res-h">
     <div class="sec-h">
       <h2 id="res-h">Verified reach and past sponsors</h2>
-      <p><a href="https://theusefultech.com/6-mac-apps-that-fix-everything-annoying-about-the-dock-9e264511a45e?sk=880ad77b8e8a379d1ee35df4a05ef453" target="_blank" rel="noopener">Read a live sponsored post</a> · <a href="/apps/developers/">Indie packs from $249</a></p>
+      <p><a href="https://theusefultech.com/6-mac-apps-that-fix-everything-annoying-about-the-dock-9e264511a45e?sk=880ad77b8e8a379d1ee35df4a05ef453" target="_blank" rel="noopener">Sample sponsored post</a> · <a href="/apps/developers/">Indie packs ($249)</a></p>
     </div>
 
     <div class="proof-grid">
@@ -364,7 +368,7 @@ h1, h2, h3 { letter-spacing: -.03em; text-wrap: balance; font-weight: 700; }
           <div class="ink-cell">
             <svg viewBox="0 0 180 28" aria-hidden="true"><rect x="0" y="10" width="180" height="8" rx="4" fill="currentColor" opacity=".12"/><rect x="0" y="10" width="154" height="8" rx="4" fill="#7C5CFC"/></svg>
             <b class="ink-num" data-fact="topPostViews">156K</b>
-            <span>Views on 1 Mac roundup</span>
+            <span>Top Mac roundup views</span>
           </div>
           <div class="ink-cell">
             <svg viewBox="0 0 180 28" aria-hidden="true"><rect x="0" y="10" width="180" height="8" rx="4" fill="currentColor" opacity=".12"/><rect x="0" y="10" width="91" height="8" rx="4" fill="#12B886"/></svg>
@@ -374,7 +378,7 @@ h1, h2, h3 { letter-spacing: -.03em; text-wrap: balance; font-weight: 700; }
           <div class="ink-cell">
             <svg viewBox="0 0 180 28" aria-hidden="true"><rect x="0" y="10" width="180" height="8" rx="4" fill="currentColor" opacity=".12"/><rect x="0" y="10" width="153" height="8" rx="4" fill="#7C5CFC"/></svg>
             <b class="ink-num" data-fact="appleShare">85%</b>
-            <span>Mac and iPhone readers</span>
+            <span>Mac &amp; iPhone readers</span>
           </div>
           <div class="ink-cell">
             <svg viewBox="0 0 180 28" aria-hidden="true"><rect x="0" y="10" width="180" height="8" rx="4" fill="currentColor" opacity=".12"/><rect x="0" y="10" width="100" height="8" rx="4" fill="#12B886"/></svg>
@@ -383,8 +387,9 @@ h1, h2, h3 { letter-spacing: -.03em; text-wrap: balance; font-weight: 700; }
           </div>
         </div>
         <div class="proof-cases">
+          <div class="pcase is-featured"><img src="/work-with-me/icons/vinaa.webp" alt="Vinaa" width="40" height="40"><div><b>Vinaa: paid back in 1 post</b><span>"Brought in more sales than I paid you" + highest conversion rate.</span></div></div>
           <div class="pcase"><img src="/work-with-me/icons/macpaw.webp" alt="MacPaw" width="40" height="40"><div><b>MacPaw booked twice</b><span>$2,000 Eney campaign, then CleanMyMac.</span></div></div>
-          <div class="pcase"><img src="/work-with-me/icons/screen-charm.webp" alt="Screen Charm" width="40" height="40"><div><b>Screen Charm: sales in 48 hours</b><span>First 2 orders landed in 2 days.</span></div></div>
+          <div class="pcase"><img src="/work-with-me/icons/screen-charm.webp" alt="Screen Charm" width="40" height="40"><div><b>Screen Charm: sales in 48h</b><span>First 2 orders landed in 2 days.</span></div></div>
         </div>
       </div>
 
@@ -412,7 +417,7 @@ h1, h2, h3 { letter-spacing: -.03em; text-wrap: balance; font-weight: 700; }
     <div class="builder">
       <div>
         <h2 id="book-h">Book your spot</h2>
-        <p class="lede">Pick an open go-live day. Pay on this page or request retainer dates.</p>
+        <p class="lede">Pick an open day. Pay here or request retainer dates.</p>
         <div class="fields">
           <label for="appName">App name<input id="appName" type="text" placeholder="e.g. CleanShot X" autocomplete="off"></label>
           <label for="appLink">App website<input id="appLink" type="text" placeholder="e.g. yourapp.com" autocomplete="off"></label>
@@ -437,7 +442,7 @@ h1, h2, h3 { letter-spacing: -.03em; text-wrap: balance; font-weight: 700; }
           <div id="nlRow" hidden><dt>Newsletter add-on</dt><dd><button type="button" class="nl-add" id="nlAdd" aria-pressed="false">Add for $50</button></dd></div>
           <div class="total"><dt>Total</dt><dd id="bPrice">$400</dd></div>
         </dl>
-        <p class="bill-note" id="bNote">Draft arrives within 5 days. Approve every line before it publishes.</p>
+        <p class="bill-note" id="bNote">Draft in 5 days. Approve every line first.</p>
         <div class="wm-ts" id="wmTs" data-sitekey="0x4AAAAAAFViFXFljYt1RcrW"></div>
         <div class="wm-done" id="retDone" hidden role="status"></div>
         <div class="mail-acts">
@@ -445,7 +450,7 @@ h1, h2, h3 { letter-spacing: -.03em; text-wrap: balance; font-weight: 700; }
           <a class="btn ghost" id="mailMsg" href="mailto:raja@theusefultech.com"><svg><use href="#i-mail"/></svg>Email instead</a>
           <span class="status" id="status" aria-live="polite"></span>
         </div>
-        <p class="bill-in">India? Email for UPI. Indie app? See <a href="/apps/developers/#featured">Useful Apps Launch Packs ($249/$449)</a>.</p>
+        <p class="bill-in">India? Email for UPI. Indie? <a href="/apps/developers/#featured">Useful Apps Packs ($249/$449)</a>.</p>
         <pre id="msgText" hidden></pre>
       </div>
     </div>
@@ -454,9 +459,9 @@ h1, h2, h3 { letter-spacing: -.03em; text-wrap: balance; font-weight: 700; }
   <section aria-labelledby="how-h">
     <div class="sec-h"><h2 id="how-h">Live in 7 days</h2></div>
     <div class="rail">
-      <div class="stop"><div class="stop-top"><span class="stop-ic"><svg><use href="#i-key"/></svg></span><span class="stop-day">Day 1</span></div><h3>Book &amp; license</h3><p>Pay and share a TestFlight or key.</p></div>
-      <div class="stop"><div class="stop-top"><span class="stop-ic"><svg><use href="#i-pen"/></svg></span><span class="stop-day">Day 5</span></div><h3>Get draft</h3><p>Hands-on testing and screenshots.</p></div>
-      <div class="stop"><div class="stop-top"><span class="stop-ic"><svg><use href="#i-ok"/></svg></span><span class="stop-day">Your call</span></div><h3>Approve</h3><p>Nothing publishes without your OK.</p></div>
+      <div class="stop"><div class="stop-top"><span class="stop-ic"><svg><use href="#i-key"/></svg></span><span class="stop-day">Day 1</span></div><h3>Book &amp; license</h3><p>Pay and send a license.</p></div>
+      <div class="stop"><div class="stop-top"><span class="stop-ic"><svg><use href="#i-pen"/></svg></span><span class="stop-day">Day 5</span></div><h3>Get draft</h3><p>Hands-on test and screenshots.</p></div>
+      <div class="stop"><div class="stop-top"><span class="stop-ic"><svg><use href="#i-ok"/></svg></span><span class="stop-day">Your call</span></div><h3>Approve</h3><p>Publishes only after your OK.</p></div>
       <div class="stop last"><div class="stop-top"><span class="stop-ic"><svg><use href="#i-rocket"/></svg></span><span class="stop-day">Launch</span></div><h3>Stay live</h3><p>Medium, newsletter, Useful Apps.</p></div>
     </div>
   </section>
@@ -464,10 +469,10 @@ h1, h2, h3 { letter-spacing: -.03em; text-wrap: balance; font-weight: 700; }
   <section id="faq" aria-labelledby="faq-h">
     <div class="sec-h"><h2 id="faq-h">FAQ</h2></div>
     <div class="faq">
-      <details><summary>How do I track clicks?</summary><p>Send a UTM or App Store campaign link so every click and sale shows in your analytics.</p></details>
-      <details><summary>Member-only or free to read?</summary><p>Member-only by default for Medium reach, or free if you request it.</p></details>
+      <details><summary>How do I track clicks?</summary><p>Send a UTM or App Store link to track every click and sale.</p></details>
+      <details><summary>Member-only or free to read?</summary><p>Member-only by default for reach, or free on request.</p></details>
       <details><summary>Who reads The Useful Tech?</summary><p><span data-fact="usShare">54%</span> US readers. <span data-fact="appleShare">85%</span> use a Mac or iPhone.</p></details>
-      <details><summary>Which apps fit?</summary><p>Consumer Mac and iPhone apps (utilities, notes, AI, photo, health, privacy). No crypto.</p></details>
+      <details><summary>Which apps fit?</summary><p>Consumer Mac and iPhone apps. No crypto.</p></details>
     </div>
   </section>
 
@@ -496,7 +501,7 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
   function img(o) { return '<img src="' + o.i + '" alt="' + o.n + '" width="34" height="34">'; }
   function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
 
-  $('heroStack').innerHTML = ['MacPaw', 'Craft', 'CleanShot X', 'Bartender', 'Gentler Streak', 'Hookmark'].map(function (n) { return img(byName(n)); }).join('');
+  $('heroStack').innerHTML = ['Vinaa', 'MacPaw', 'Craft', 'CleanShot X', 'Bartender', 'Hookmark'].map(function (n) { return img(byName(n)); }).join('');
   $('aff').insertAdjacentHTML('beforeend', ICONS.aff.map(function (o) { return '<span class="it">' + img(o) + o.n + '</span>'; }).join(''));
 
   var T = window.TUT = { day: '', nl: false, ref: '', appTitle: 'Your app', appIcon: '' };
@@ -708,16 +713,21 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
 
   /* Sponsor Inbox */
   var notes = [
-    { who: 'Developer', app: 'Mac AI chat app · 1 Dec', q: 'Thank you for your Black Friday article. It brought in more sales than I paid you.' },
-    { who: 'Developer', app: 'Mac AI chat app · 26 Nov', q: 'I already got 3 sales from your post. Your audience conversion rate is the highest for [my app].' },
-    { who: 'Founder', app: 'Mac screen recorder · 2 Sep', q: 'I am thrilled to let you know that we have already seen two sales come through from the piece.' },
-    { who: 'CEO', app: 'AI transcription app · 26 Aug', q: 'The Useful Tech is one of the few Mac/iOS app blogs where the picks feel genuinely used.' }
+    { who: 'Vinaa', app: 'AI chat for Mac · 1 Dec', icon: '/work-with-me/icons/vinaa.webp', q: 'Thank you for your Black Friday article. It brought in more sales than I paid you.' },
+    { who: 'Vinaa', app: 'AI chat for Mac · 26 Nov', icon: '/work-with-me/icons/vinaa.webp', q: 'I already got 3 sales from your post. Your audience conversion rate is the highest for Vinaa.' },
+    { who: 'Vinaa', app: 'AI chat for Mac · 17 Nov', icon: '/work-with-me/icons/vinaa.webp', q: 'The content is perfect, you have written it way better than I would have.' },
+    { who: 'Screen Charm', app: 'Mac screen recorder · 2 Sep', icon: '/work-with-me/icons/screen-charm.webp', q: 'I am thrilled to let you know that we have already seen two sales come through from the piece.' },
+    { who: 'AI transcription CEO', app: 'Sponsored partner · 26 Aug', icon: '', q: 'The Useful Tech is one of the few Mac/iOS app blogs where the picks feel genuinely used.' }
   ];
   var list = $('inboxList'), reader = $('reader');
-  list.innerHTML = notes.map(function (n, i) { return '<button role="tab" type="button" aria-selected="' + (i === 0) + '" data-i="' + i + '"><span class="ava"><svg width="16" height="16"><use href="#i-mail"/></svg></span><span><b>' + n.who + '</b><span>' + n.q + '</span></span></button>'; }).join('');
+  list.innerHTML = notes.map(function (n, i) {
+    var ava = n.icon ? '<img src="' + n.icon + '" alt="' + n.who + '" width="34" height="34">' : '<svg width="16" height="16"><use href="#i-mail"/></svg>';
+    return '<button role="tab" type="button" aria-selected="' + (i === 0) + '" data-i="' + i + '"><span class="ava">' + ava + '</span><span><b>' + n.who + '</b><span>' + n.q + '</span></span></button>';
+  }).join('');
   function showNote(i) {
     var n = notes[i];
-    reader.innerHTML = '<div class="from"><span><b>' + n.who + '</b>' + n.app + '</span></div><div class="bubble">' + n.q + '</div>';
+    var av = n.icon ? '<img src="' + n.icon + '" alt="' + n.who + '" width="36" height="36">' : '';
+    reader.innerHTML = '<div class="from">' + av + '<span><b>' + n.who + '</b>' + n.app + '</span></div><div class="bubble">' + n.q + '</div>';
     Array.prototype.forEach.call(list.children, function (b, j) { b.setAttribute('aria-selected', String(j === i)); });
   }
   list.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) showNote(+b.getAttribute('data-i')); });

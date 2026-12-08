@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("tumc-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Useful Tech: Apple and AI finds, 3 times a week</title>
 <meta name="description" content="Hidden settings, unique app picks and AI features worth using, from the #1 Apple writer on Medium. Free.">
 <link rel="canonical" href="https://theusefulmedia.com/tech/">
@@ -16,15 +16,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://theusefulmedia.com/#org", "name": "The Useful Media Co", "url": "https://theusefulmedia.com/"}, {"@type": "WebPage", "@id": "https://theusefulmedia.com/tech/", "url": "https://theusefulmedia.com/tech/", "name": "The Useful Tech newsletter", "description": "3 emails a week that make your iPhone and Mac more useful.", "publisher": {"@id": "https://theusefulmedia.com/#org"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://theusefulmedia.com/"}, {"@type": "ListItem", "position": 2, "name": "The Useful Tech newsletter", "item": "https://theusefulmedia.com/tech/"}]}</script>
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/tech/tech.css">
 <script src="/assets/ink.js?v=1" defer></script>
 <script src="/assets/site.js" defer></script>
 <script src="/tech/tech.js" defer></script>
-
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://theusefulmedia.com/"}, {"@type": "ListItem", "position": 2, "name": "The Useful Tech: Apple and AI finds, 3 times a week", "item": "https://theusefulmedia.com/tech/"}]}</script>
 <script src="/apps/hit.js" defer></script>
 <link rel="icon" href="/tech/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/tech/apple-touch-icon.png">
 </head>
@@ -45,12 +43,11 @@
 </header>
 
 <main id="main">
-
-<section class="nl-hero wrap" aria-labelledby="nl-title">
-  <div class="nl-hero-copy">
-    <h1 id="nl-title" class="rise">3 emails a week that make your iPhone and Mac more useful</h1>
-    <p class="nl-lede rise rise-2">Hidden settings, apps nobody else covers, and the AI features worth turning on. Free, from the #1 Apple writer on Medium.</p>
-    <div class="signup rise rise-3" id="join">
+<section class="mail-hero wrap" aria-labelledby="nl-title">
+  <div class="mail-head">
+    <h1 id="nl-title">3 Apple emails a week, under 3 minutes each</h1>
+    <p class="nl-lede">Hidden iPhone and Mac settings, apps worth paying for, and AI tools that save time. Free.</p>
+    <div class="signup" id="join">
       <form class="signup-form" data-signup novalidate>
         <label class="visually-hidden" for="email-top">Email address</label>
         <input id="email-top" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@email.com" required>
@@ -60,177 +57,66 @@
       <div class="signup-msg" aria-live="polite"></div>
       <div class="ts-slot"></div>
     </div>
-    <p class="nl-proof rise rise-3"><span class="nl-dots" aria-hidden="true"><i></i><i></i><i></i></span>Join <span data-fact="newsletterSubsPlus">1,500+</span> Apple users. The average issue gets opened by <span data-fact="openRate">55%</span> of them.</p>
+    <p class="nl-proof"><span class="nl-dots" aria-hidden="true"><i></i><i></i><i></i></span><b data-fact="newsletterSubsPlus">1,500+</b> Apple readers · <b data-fact="openRate">55%</b> average open rate</p>
   </div>
 
-  <div class="phone-wrap" aria-hidden="true">
-    <div class="phone" data-visual>
-      <div class="phone-notch"></div>
-      <div class="phone-screen">
-        <div class="inbox-top"><span>Inbox</span><b>3 unread</b></div>
-        <button class="mail-row" type="button" tabindex="-1">
-          <i class="unread"></i>
-          <span class="mail-from">The Useful Tech <em>Mon</em></span>
-          <span class="mail-subj" data-latest="find">1 focus timer that lives in your Mac menu bar and on your Apple Watch</span>
-          <span class="mail-prev" data-latest="find">What your Mac&#x27;s free timers can do, what Flow adds, and when Pro is worth it.</span>
-        </button>
-        <button class="mail-row" type="button" tabindex="-1">
-          <i class="unread"></i>
-          <span class="mail-from">The Useful Tech <em>Wed</em></span>
-          <span class="mail-subj" data-latest="dive">Set up a new Mac in 45 minutes, with the 8 apps to install on day 1</span>
-          <span class="mail-prev" data-latest="dive">5 settings, 8 apps in order, and a backup before you need one</span>
-        </button>
-        <button class="mail-row" type="button" tabindex="-1">
-          <i class="unread"></i>
-          <span class="mail-from">The Useful Tech <em>Fri</em></span>
-          <span class="mail-subj" data-latest="five">5 new Mac apps from November, from a photo restorer to a trackpad that taps back</span>
-          <span class="mail-prev" data-latest="five">LocalSR, Floodtide, Tactile, Bloop.email and Dimble, all free to try</span>
-        </button>
-        <div class="mail-ghost"></div>
-        <div class="mail-ghost short"></div>
+  <div class="mail-fan" aria-label="3 weekly newsletter formats">
+    <a class="sheet sheet-mon" href="/tech/library/the-useful-find-021-flow-focus-timer-mac-menu-bar/">
+      <div class="sheet-top">
+        <img src="/work-with-me/icons/flow.jpg" alt="Flow focus timer icon" width="44" height="44">
+        <div><b>Monday · The Useful Find</b><span data-latest="find">Issue #021 · 2 min</span></div>
       </div>
-    </div>
-  </div>
-</section>
+      <h2 data-latest="find">1 focus timer that lives in your Mac menu bar and Apple Watch</h2>
+      <p data-latest="find">What Apple's free timers cover, what Flow adds, and when Pro pays off.</p>
+      <span class="sheet-go">Read Monday issue</span>
+    </a>
 
-<section class="section wrap issues" aria-labelledby="issues-title">
-  <h2 id="issues-title" class="nl-h2">What lands in your inbox</h2>
-  <div class="issue-grid">
-
-    <article class="issue">
-      <div class="thumb">
-        <svg viewBox="0 0 400 250" role="img" aria-label="A Mac window with app permission toggles under a magnifying glass">
-          <rect width="400" height="250" fill="#7C5CFC"/>
-          <circle cx="330" cy="40" r="70" fill="#8F74FF"/>
-          <rect x="58" y="40" width="284" height="174" rx="14" fill="#FAFAF8"/>
-          <rect x="58" y="40" width="284" height="26" rx="14" fill="#ECE7FF"/>
-          <rect x="58" y="56" width="284" height="10" fill="#ECE7FF"/>
-          <circle cx="75" cy="53" r="4.5" fill="#17172B" opacity=".25"/><circle cx="89" cy="53" r="4.5" fill="#17172B" opacity=".25"/><circle cx="103" cy="53" r="4.5" fill="#17172B" opacity=".25"/>
-          <rect x="58" y="66" width="70" height="148" fill="#F1EEFF"/>
-          <rect x="70" y="80" width="44" height="7" rx="3.5" fill="#7C5CFC"/>
-          <rect x="70" y="96" width="36" height="7" rx="3.5" fill="#17172B" opacity=".18"/>
-          <rect x="70" y="112" width="40" height="7" rx="3.5" fill="#17172B" opacity=".18"/>
-          <rect x="70" y="128" width="30" height="7" rx="3.5" fill="#17172B" opacity=".18"/>
-          <g>
-            <rect x="144" y="84" width="22" height="22" rx="6" fill="#17172B"/>
-            <rect x="176" y="91" width="80" height="8" rx="4" fill="#17172B" opacity=".3"/>
-            <rect x="290" y="86" width="36" height="18" rx="9" fill="#7C5CFC"/><circle cx="317" cy="95" r="7" fill="#FAFAF8"/>
-          </g>
-          <g>
-            <rect x="144" y="122" width="22" height="22" rx="6" fill="#B9A6FF"/>
-            <rect x="176" y="129" width="64" height="8" rx="4" fill="#17172B" opacity=".3"/>
-            <rect x="290" y="124" width="36" height="18" rx="9" fill="#7C5CFC"/><circle cx="317" cy="133" r="7" fill="#FAFAF8"/>
-          </g>
-          <g>
-            <rect x="144" y="160" width="22" height="22" rx="6" fill="#17172B" opacity=".55"/>
-            <rect x="176" y="167" width="72" height="8" rx="4" fill="#17172B" opacity=".3"/>
-            <rect x="290" y="162" width="36" height="18" rx="9" fill="#17172B" opacity=".15"/><circle cx="299" cy="171" r="7" fill="#FAFAF8"/>
-          </g>
-          <circle cx="292" cy="133" r="40" fill="#ECE7FF" fill-opacity=".35" stroke="#17172B" stroke-width="9"/>
-          <path d="M321 162l34 34" stroke="#17172B" stroke-width="15" stroke-linecap="round"/>
-        </svg>
-        <span class="tag" data-latest="find">#021</span>
+    <a class="sheet sheet-wed" href="/tech/library/the-deep-dive-021-set-up-a-new-mac-in-45-minutes/">
+      <div class="sheet-top">
+        <img src="/work-with-me/icons/cleanshot-x.jpg" alt="CleanShot X Mac app icon" width="44" height="44">
+        <div><b>Wednesday · The Deep Dive</b><span data-latest="dive">Issue #021 · 3 min</span></div>
       </div>
-      <p class="issue-day">Monday</p>
-      <h3>The Useful Find</h3>
-      <p>One hidden iPhone, Mac or AI feature, explained in 2 minutes.</p>
-      <p class="recent" data-latest="find"><span>Recent one</span><a href="/tech/library/the-useful-find-021-flow-focus-timer-mac-menu-bar/">1 focus timer that lives in your Mac menu bar and on your Apple Watch</a></p>
-    </article>
+      <h2 data-latest="dive">Set up a new Mac in 45 minutes, with 8 apps to install on day 1</h2>
+      <p data-latest="dive">5 settings to flip first, 8 apps in order, and 1 backup before you need it.</p>
+      <span class="sheet-go">Read Wednesday issue</span>
+    </a>
 
-    <article class="issue">
-      <div class="thumb">
-        <svg viewBox="0 0 400 250" role="img" aria-label="Five app icons with one lifted above the rest">
-          <rect width="400" height="250" fill="#17172B"/>
-          <g fill="#7C5CFC">
-            <rect x="0" y="188" width="400" height="3" opacity=".35"/>
-            <rect x="0" y="202" width="400" height="5" opacity=".5"/>
-            <rect x="0" y="219" width="400" height="7" opacity=".7"/>
-            <rect x="0" y="238" width="400" height="12" opacity=".9"/>
-          </g>
-          <rect x="44" y="104" width="52" height="52" rx="14" fill="#2B2B4A"/>
-          <circle cx="70" cy="130" r="12" fill="#8F74FF"/>
-          <rect x="110" y="100" width="56" height="56" rx="15" fill="#ECE7FF"/>
-          <path d="M126 140l12-22 12 22z" fill="#17172B"/>
-          <rect x="164" y="46" width="76" height="76" rx="20" fill="#7C5CFC"/>
-          <rect x="182" y="66" width="40" height="8" rx="4" fill="#FAFAF8"/><rect x="182" y="80" width="28" height="8" rx="4" fill="#FAFAF8" opacity=".7"/><rect x="182" y="94" width="34" height="8" rx="4" fill="#FAFAF8" opacity=".5"/>
-          <path d="M252 40l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#FAFAF8"/>
-          <path d="M150 34l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#B9A6FF"/>
-          <rect x="238" y="100" width="56" height="56" rx="15" fill="#B9A6FF"/>
-          <circle cx="266" cy="128" r="14" fill="none" stroke="#17172B" stroke-width="6"/>
-          <rect x="308" y="104" width="52" height="52" rx="14" fill="#FAFAF8"/>
-          <path d="M322 130h24M334 118v24" stroke="#7C5CFC" stroke-width="6" stroke-linecap="round"/>
-          <ellipse cx="202" cy="160" rx="34" ry="5" fill="#000" opacity=".35"/>
-        </svg>
-        <span class="tag" data-latest="dive">#021</span>
+    <a class="sheet sheet-fri" href="/tech/library/the-useful-five-020-5-new-mac-apps-from-november/">
+      <div class="sheet-top">
+        <img src="/work-with-me/icons/bartender.jpg" alt="Bartender Mac utility icon" width="44" height="44">
+        <div><b>Friday · The Useful Five</b><span data-latest="five">Issue #020 · 2 min</span></div>
       </div>
-      <p class="issue-day">Wednesday</p>
-      <h3>The Deep Dive</h3>
-      <p>One topic, covered properly.</p>
-      <p class="recent" data-latest="dive"><span>Recent one</span><a href="/tech/library/the-deep-dive-021-set-up-a-new-mac-in-45-minutes/">Set up a new Mac in 45 minutes, with the 8 apps to install on day 1</a></p>
-    </article>
-
-    <article class="issue">
-      <div class="thumb">
-        <svg viewBox="0 0 400 250" role="img" aria-label="An iPhone settings screen with 5 toggles">
-          <rect width="400" height="250" fill="#ECE7FF"/>
-          <circle cx="70" cy="200" r="90" fill="#DCD3FF"/>
-          <g transform="rotate(-8 200 140)">
-            <rect x="140" y="22" width="122" height="240" rx="24" fill="#17172B"/>
-            <rect x="148" y="30" width="106" height="224" rx="18" fill="#FAFAF8"/>
-            <rect x="182" y="38" width="38" height="11" rx="5.5" fill="#17172B"/>
-            <rect x="158" y="62" width="46" height="9" rx="4.5" fill="#17172B"/>
-            <g>
-              <rect x="158" y="86" width="46" height="7" rx="3.5" fill="#17172B" opacity=".3"/><rect x="218" y="83" width="26" height="14" rx="7" fill="#7C5CFC"/><circle cx="237" cy="90" r="5" fill="#FAFAF8"/>
-              <rect x="158" y="112" width="38" height="7" rx="3.5" fill="#17172B" opacity=".3"/><rect x="218" y="109" width="26" height="14" rx="7" fill="#17172B" opacity=".15"/><circle cx="225" cy="116" r="5" fill="#FAFAF8"/>
-              <rect x="158" y="138" width="50" height="7" rx="3.5" fill="#17172B" opacity=".3"/><rect x="218" y="135" width="26" height="14" rx="7" fill="#7C5CFC"/><circle cx="237" cy="142" r="5" fill="#FAFAF8"/>
-              <rect x="158" y="164" width="34" height="7" rx="3.5" fill="#17172B" opacity=".3"/><rect x="218" y="161" width="26" height="14" rx="7" fill="#7C5CFC"/><circle cx="237" cy="168" r="5" fill="#FAFAF8"/>
-              <rect x="158" y="190" width="44" height="7" rx="3.5" fill="#17172B" opacity=".3"/><rect x="218" y="187" width="26" height="14" rx="7" fill="#17172B" opacity=".15"/><circle cx="225" cy="194" r="5" fill="#FAFAF8"/>
-            </g>
-          </g>
-          <g transform="translate(318 70)">
-            <circle r="30" fill="#7C5CFC"/>
-            <circle r="11" fill="#ECE7FF"/>
-            <g stroke="#7C5CFC" stroke-width="12" stroke-linecap="round">
-              <path d="M0-36v-6M0 36v6M-36 0h-6M36 0h6M-25-25l-4-4M25 25l4 4M-25 25l-4 4M25-25l4-4"/>
-            </g>
-          </g>
-        </svg>
-        <span class="tag" data-latest="five">#020</span>
-      </div>
-      <p class="issue-day">Friday</p>
-      <h3>The Useful Five</h3>
-      <p>5 quick picks across settings, apps and deals.</p>
-      <p class="recent" data-latest="five"><span>Recent one</span><a href="/tech/library/the-useful-five-020-5-new-mac-apps-from-november/">5 new Mac apps from November, from a photo restorer to a trackpad that taps back</a></p>
-    </article>
-
+      <h2 data-latest="five">5 new Mac apps from November, from photo restore to haptics</h2>
+      <p data-latest="five">LocalSR, Floodtide, Tactile, Bloop.email and Dimble, all free to try.</p>
+      <span class="sheet-go">Read Friday issue</span>
+    </a>
   </div>
 </section>
 
 <section class="section wrap voices" aria-labelledby="voices-title">
   <div class="voices-grid">
     <div class="voices-copy">
-      <h2 id="voices-title" data-split="words">A Mac user since 1985 learned 4 new tricks from 1 post</h2>
-      <p>Real Medium comments and reviews of my Apple and AI guides, word for word.</p>
+      <h2 id="voices-title">A Mac user since 1985 learned 4 new tricks from 1 post</h2>
+      <p>Real Medium comments and reader reviews, word for word.</p>
       <div class="voices-nav">
         <button class="vbtn" type="button" data-dir="-1" aria-label="Previous quote"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
         <span class="vcount" aria-live="polite"><b>1</b> / 3</span>
         <button class="vbtn" type="button" data-dir="1" aria-label="Next quote"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
       </div>
       <div class="vbars" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
-      <p class="vhint">Drag the top card, or use the arrows.</p>
     </div>
     <div class="deck" role="region" aria-roledescription="carousel" aria-label="Reader quotes" tabindex="0">
       <figure class="qcard tone-ink" data-i="0" aria-hidden="false">
         <div class="qtop"><span class="qsrc">Medium comment</span></div>
-        <blockquote><p>Thanks for another helpful article, Raja. I've been using Macs since 1985 and <mark>I learned four new tricks today</mark> from your article.</p></blockquote>
+        <blockquote><p>I've been using Macs since 1985 and <mark>I learned four new tricks today</mark> from your article.</p></blockquote>
         <figcaption><span class="qav" aria-hidden="true">DI</span><span class="qwho"><b>Doug Ingram</b><span class="qitem">The Useful Tech reader</span></span></figcaption>
       </figure><figure class="qcard tone-purple" data-i="1" aria-hidden="true">
         <div class="qtop"><span class="qsrc">Gumroad review</span><span class="qstars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
-        <blockquote><p>Opened up the PDF today at about 1pm and now it's 10pm. I followed all the instructions chapter by chapter to create the Renewals app and <mark>I now have a working app on my phone.</mark> Raja's instructions and prompts are clear and easy to follow.</p></blockquote>
+        <blockquote><p>Followed the instructions chapter by chapter and <mark>I now have a working app on my phone.</mark></p></blockquote>
         <figcaption><span class="qav" aria-hidden="true">LM</span><span class="qwho"><b>Laurie McCarriar</b><span class="qitem">The Claude App Playbook</span></span></figcaption>
       </figure><figure class="qcard tone-lilac" data-i="2" aria-hidden="true">
         <div class="qtop"><span class="qsrc">Gumroad review</span></div>
-        <blockquote><p>I have to shout from the rooftops how amazing this guide is!!!!! <mark>Life changing!</mark> Each step was so easy to follow and any follow up questions I had were answered super quick!</p></blockquote>
+        <blockquote><p><mark>Life changing!</mark> Each step was easy to follow and every follow-up question was answered quick.</p></blockquote>
         <figcaption><span class="qav" aria-hidden="true">DB</span><span class="qwho"><b>Deanna Bugalski</b><span class="qitem">Cowork Mastery</span></span></figcaption>
       </figure>
     </div>
@@ -238,41 +124,34 @@
 </section>
 
 <section class="section wrap about" aria-labelledby="about-title">
-  <div class="about-grid">
+  <div class="about-card">
     <div class="about-copy">
-      <h2 id="about-title" class="nl-h2">Who writes it</h2>
-      <p>I'm Raja. I've spent almost 10 years writing about Apple, across 490+ posts. <a href="https://medium.com/@theusefultech">78,000 people follow The Useful Tech on Medium</a>, the #1 Apple blog there. The newsletter is the short version: what's worth your time this week, without the 10-minute read.</p>
-      <ul class="facts">
-        <li><span data-ink class="num" data-count="78" data-suffix="K+">78K+</span><span class="label"><a href="https://medium.com/@theusefultech">Medium followers</a></span></li>
-        <li><span data-ink class="num" data-count="490" data-suffix="+">490+</span><span class="label">Articles written</span></li>
-        <li><span data-ink class="num" data-count="55" data-suffix="%">55%</span><span class="label">Average open rate</span></li>
-      </ul>
+      <h2 id="about-title" class="nl-h2">Written by Raja</h2>
+      <p>10 years testing Apple apps across 497 posts for <a href="https://medium.com/@theusefultech">78,821 Medium followers</a>. This newsletter is the 3-minute version, plus <a href="/apps/">692 hand-picked apps</a>.</p>
     </div>
-    <aside class="objection">
-      <p class="obj-q">&ldquo;3 emails a week sounds like a lot&rdquo;</p>
-      <p>Each one takes under 3 minutes to read. If an issue ever isn't worth it, one click unsubscribes you.</p>
-      <div class="obj-clock" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><path class="hand" d="M32 32V15"/><path class="sweep" d="M32 5a27 27 0 0 1 23.4 13.5L32 32z"/></svg><span>Under 3 min</span></div>
-    </aside>
+    <div class="about-clock">
+      <svg viewBox="0 0 64 64" role="img" aria-label="Under 3 minutes per issue"><circle cx="32" cy="32" r="27"/><path class="hand" d="M32 32V15"/><path class="sweep" d="M32 5a27 27 0 0 1 23.4 13.5L32 32z"/></svg>
+      <div><b>Under 3 min each</b><span>Mon · Wed · Fri · 1-click unsubscribe</span></div>
+    </div>
   </div>
 </section>
 
 <section class="wrap" aria-labelledby="cta-title">
   <div class="nl-cta">
-    <h2 id="cta-title">Get the next issue free</h2>
+    <h2 id="cta-title">Get Friday's issue free</h2>
     <div class="signup">
       <form class="signup-form" data-signup novalidate>
         <label class="visually-hidden" for="email-bottom">Email address</label>
         <input id="email-bottom" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@email.com" required>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit"><span class="btn-label">Send me the next issue</span></button>
+        <button type="submit"><span class="btn-label">Join free</span></button>
       </form>
       <div class="signup-msg" aria-live="polite"></div>
       <div class="ts-slot"></div>
     </div>
-    <p class="nl-cta-note">Monday, Wednesday and Friday. Free. Unsubscribe in one click.</p>
+    <p class="nl-cta-note"><a href="/tech/library/">Browse all past issues</a> · <a href="/apps/">Explore The Useful Apps</a></p>
   </div>
 </section>
-
 </main>
 
 <footer class="site-footer sf2">
@@ -307,7 +186,6 @@
       <div class="sf2-social">
         <a href="https://www.instagram.com/theusefultech/" target="_blank" rel="noopener" aria-label="The Useful Tech on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://www.youtube.com/@theusefultech9850" target="_blank" rel="noopener" aria-label="The Useful Tech on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg></a>
-        <a href="https://x.com/UsefulCreator_" target="_blank" rel="noopener" aria-label="Raja on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 3h3.1l-6.8 7.8L21.8 21h-6.3l-4.9-6.4L4.9 21H1.8l7.3-8.3L1.4 3h6.4l4.4 5.9zM16.4 19.2h1.7L7.1 4.7H5.3z" fill="currentColor"/></svg></a>
         <a href="https://theusefultech.com" target="_blank" rel="noopener" aria-label="The Useful Tech on Medium"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="7" cy="12" rx="5" ry="5.6" fill="currentColor"/><ellipse cx="15.6" cy="12" rx="2.5" ry="5.3" fill="currentColor"/><ellipse cx="20.6" cy="12" rx="1" ry="4.7" fill="currentColor"/></svg></a>
       </div>
     </div>

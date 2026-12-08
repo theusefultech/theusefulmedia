@@ -40,7 +40,7 @@ def ver(rel):
     fp=os.path.join(R,rel)
     try: return hashlib.md5(open(fp,'rb').read()).hexdigest()[:8]
     except Exception: return "1"
-RAJA={"@type":"Person","@id":BASE+"/library/about/#raja","name":"Raja","alternateName":"Rajasekaran Ponnuchamy","url":BASE+"/library/about/","jobTitle":"Founder, The Useful Media Co","worksFor":{"@id":BASE+"/#org"},"knowsAbout":["Nonfiction books","Habits","Productivity","Personal finance","Stoicism"],"sameAs":["https://medium.com/@theusefultech","https://www.instagram.com/theuseful_life_/","https://x.com/UsefulCreator_",BASE+"/about/"]}
+RAJA={"@type":"Person","@id":BASE+"/library/about/#raja","name":"Raja","alternateName":"Rajasekaran Ponnuchamy","url":BASE+"/library/about/","jobTitle":"Founder, The Useful Media Co","worksFor":{"@id":BASE+"/#org"},"knowsAbout":["Nonfiction books","Habits","Productivity","Personal finance","Stoicism"],"sameAs":["https://medium.com/@theusefultech","https://www.instagram.com/theuseful_life_/",BASE+"/about/"]}
 PUBLISHED="2026-11-12"
 UPDATED={}  # path -> ISO date of the last real content change; default PUBLISHED
 def nice(iso):

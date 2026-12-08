@@ -339,3 +339,5 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 .join-quote{max-width:34em;margin:10px auto 22px;font-style:italic;opacity:.85}.join-quote span{display:block;margin-top:4px;font-style:normal;font-size:.85em;opacity:.75}
 
 h1 em, h2 em, h1 i, h2 i, .display em { font-style: normal; }
+/* 8 Dec 2026 (L-056): per-screen hover lift on the feature trio. Mouse only. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.feat-shots img{transition:transform 380ms cubic-bezier(.3,1.4,.4,1),opacity 220ms ease,box-shadow 220ms ease}.feat-shots:has(img:hover) img:not(:hover){opacity:.82}.feat-shots img:hover{position:relative;z-index:2;transform:translateY(-12px) scale(1.03);box-shadow:0 0 0 2px #B9A8FF,0 18px 28px -10px rgba(0,0,0,.6)}}

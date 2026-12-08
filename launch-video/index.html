@@ -259,22 +259,27 @@
   background: #000000;
   border-radius: 16px;
   overflow: hidden;
+  width: 100%;
   aspect-ratio: 16 / 9;
-  display: grid;
-  place-items: center;
   cursor: pointer;
 }
 .lv-screen video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
   background: #000000;
 }
+.lv-screen.portrait {
+  background: #0B0B10;
+}
 .lv-screen.portrait video {
-  width: auto;
-  height: 100%;
-  aspect-ratio: 9 / 16;
-  border-radius: 14px;
+  inset: 14px 0;
+  width: 100%;
+  height: calc(100% - 28px);
+  object-fit: contain;
+  background: transparent;
 }
 .lv-overlay {
   position: absolute;
@@ -564,7 +569,8 @@
   .lv-tl-desk { display: none; }
   .lv-tl-mob { display: block; }
   .lv-cinema { padding: 12px; border-radius: 20px; }
-  .lv-screen.portrait { aspect-ratio: 9 / 14; }
+  .lv-screen.portrait { aspect-ratio: 9 / 16; max-height: 70svh; }
+  .lv-screen.portrait video { inset: 8px 0; height: calc(100% - 16px); }
   .lv-shot-meta { flex-direction: column; gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -882,13 +888,14 @@
   }
   function syncSound() {
     soundBtn.textContent = vid.muted ? "Sound off" : "Sound on";
-    soundBtn.classList.toggle("on", !vid.muted);
+    soundBtn.classList.toggle("on", !vid.muted && !vid.paused);
   }
   function syncPlay() {
     var playing = !vid.paused;
     playBtn.textContent = playing ? "Pause" : "Play";
     playBtn.classList.toggle("on", playing);
     overlay.classList.toggle("is-playing", playing);
+    syncSound();
   }
   function togglePlay(unmuteOnPlay) {
     if (vid.paused) {
@@ -911,6 +918,7 @@
     if (!vid.muted && vid.paused) togglePlay(false);
   });
   vid.addEventListener("play", syncPlay);
+  vid.addEventListener("playing", syncPlay);
   vid.addEventListener("pause", syncPlay);
   vid.addEventListener("loadedmetadata", function () {
     if (vid.duration && isFinite(vid.duration)) {

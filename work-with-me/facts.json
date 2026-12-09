@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "followers": "78,821",
   "views": "3.42M",
   "posts": "497",
   "readRatio": "50.3%",
-  "newsletterSubs": "1,540",
+  "newsletterSubs": "1,543",
   "openRate": "55%",
   "clickRate": "2%",
   "sponsors": "40",
@@ -13,7 +13,7 @@
   "macShare": "42%",
   "iphoneShare": "44%",
   "topPostViews": "156K",
-  "guides": "36",
+  "guides": "37",
   "apps": [
     {
       "name": "Wristkeeper",
@@ -61,7 +61,7 @@
   },
   "lifeFollowers": "12,692",
   "mediumFollowersTotal": "91K+",
-  "lifeNewsletterSubs": "511",
+  "lifeNewsletterSubs": "513",
   "newsletterReadersTotal": "2,000+",
   "gumroadOrders": "1,008",
   "payingBuyers": "451",
@@ -71,12 +71,12 @@
   "factsCheckedAt": "2026-12-04",
   "sponsorsSince": "September 2026",
   "reads": "1.7M",
-  "siteVisitors": "4,533",
+  "siteVisitors": "4,671",
   "siteVisitorsLabel": "site visitors in the last 30 days",
-  "appClicks": "413",
+  "appClicks": "425",
   "appClicksLabel": "clicks sent to apps since 20 Nov",
-  "appsListed": "693",
+  "appsListed": "694",
   "sponsorsTotal": "54",
   "newsletterSubsPlus": "1,500+",
-  "appGuides": "43"
+  "appGuides": "44"
 }

@@ -1,5 +1,21 @@
 [
  {
+  "slug": "the-deep-dive-022-hand-your-morning-inbox-to-claude",
+  "url": "https://newsletter.theusefultech.com/p/the-deep-dive-022-hand-your-morning-inbox-to-claude",
+  "title": "Set up a daily Gmail brief in Claude in 20 minutes",
+  "subtitle": "Connect Gmail to the Claude app on Mac, run 1 prompt, schedule it for 7:30 AM and add 2 safety lines so drafts never send and failures show up.",
+  "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,width=1200,onerror=redirect/uploads/asset/file/83084051-e822-4e42-b073-ffbe297c06c9/c8aa12a5-52df-471c-a49c-2a57fbae4898.jpeg?t=1796730707",
+  "format": {
+   "key": "extra",
+   "day": "",
+   "short": "Extra",
+   "name": "Extra"
+  },
+  "num": null,
+  "date": "2026-12-09T17:00:00+00:00",
+  "date_label": "Dec 9, 2026"
+ },
+ {
   "slug": "the-useful-find-021-flow-focus-timer-mac-menu-bar",
   "url": "https://newsletter.theusefultech.com/p/the-useful-find-021-flow-focus-timer-mac-menu-bar",
   "title": "1 focus timer that lives in your Mac menu bar and on your Apple Watch",

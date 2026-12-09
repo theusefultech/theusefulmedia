@@ -5,7 +5,8 @@ compatibility_date = "2026-11-01"
 workers_dev = false
 routes = [
   { pattern = "theusefulmedia.com/kept/api/*", zone_name = "theusefulmedia.com" },
-  { pattern = "theusefulmedia.com/kept/cal/*", zone_name = "theusefulmedia.com" }
+  { pattern = "theusefulmedia.com/kept/cal/*", zone_name = "theusefulmedia.com" },
+  { pattern = "theusefulmedia.com/library/api/applied/*", zone_name = "theusefulmedia.com" }
 ]
 
 [[d1_databases]]

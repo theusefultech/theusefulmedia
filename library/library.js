@@ -1017,3 +1017,116 @@
     document.head.appendChild(st);
   }
 })();
+// Applied card (10 Dec 2026, Raja "A"): 1-tap reactions on every book page, a day-30 "Still using it?" email,
+// and the Applied score once a book has 10 day-30 answers. API: /library/api/applied/* (kept Worker).
+(function () {
+  var m = location.pathname.match(/^\/library\/books\/([a-z0-9-]+)\/?$/);
+  var hero = document.querySelector(".book-hero");
+  if (!m || !hero) return;
+  var book = m[1], h1 = hero.querySelector("h1"), title = h1 ? h1.textContent.trim() : "this book";
+  var API = "/library/api/applied/";
+  var LIFE_EP = "https://useful-signup.raja-822.workers.dev/", SITEKEY = "0x4AAAAAAFPMggcqkSSP8L92";
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  var dev = ls("lib:dev");
+  if (!dev || !/^[a-f0-9]{32}$/.test(dev)) { var a = new Uint8Array(16); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function (_, i) { a[i] = Math.random() * 256; }); dev = Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); ls("lib:dev", dev); }
+  var mine = {}; try { mine = JSON.parse(ls("lib:applied:" + book) || "{}") || {}; } catch (e) {}
+  var KINDS = [
+    ["applying", "✓", "Still applying it", "1 email on day 30"],
+    ["changed", "↺", "Changed a habit", "It stuck for me"],
+    ["summary", "½", "Summary was enough", "Skip the full read"],
+    ["reread", "★", "Re-read worthy", "Keep it on the shelf"]
+  ];
+  var names = null; try { names = new Intl.DisplayNames(["en"], { type: "region" }); } catch (e) {}
+  function where(c) { if (!c) return "a reader"; var S = { US: "the US", GB: "the UK", AE: "the UAE", NL: "the Netherlands", PH: "the Philippines" }; if (S[c]) return "in " + S[c]; try { return "in " + (names ? names.of(c) : c); } catch (e) { return "a reader"; } }
+  function post(path, body) { return fetch(API + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  var sec = document.createElement("section");
+  sec.className = "applied reveal in"; sec.id = "applied"; sec.setAttribute("data-visual", "");
+  sec.innerHTML = '<h2 class="ap-h">Is ' + esc(title) + ' still working 30 days later?</h2>' +
+    '<p class="ap-sub">Readers stamp this card on day 30. No stars, no opinions. Just whether it stuck.</p>' +
+    '<div class="ap-ask" hidden></div>' +
+    '<div class="ap-card" aria-live="polite"><div class="ap-top"><b>' + esc(title) + '</b><span>Applied card</span></div><div class="ap-body"><div class="ap-pending">Loading the card</div></div></div>' +
+    '<div class="ap-react" role="group" aria-label="Your reaction"></div>' +
+    '<form class="ap-form" hidden novalidate><label for="ap-email">Get 1 email on day 30 asking if it stuck. Your answer adds a stamp.</label>' +
+    '<div class="ap-row"><input id="ap-email" type="email" autocomplete="email" placeholder="you@example.com" required><button type="submit" class="btn btn-ink">Remind me on day 30</button></div>' +
+    '<label class="ap-news"><input type="checkbox" checked> Also send me The Useful Life lessons, 3 a week</label><p class="ap-msg" role="status"></p><div class="ap-ts"></div></form>';
+  hero.parentNode.insertBefore(sec, hero.nextSibling);
+  var body = sec.querySelector(".ap-body"), react = sec.querySelector(".ap-react"), form = sec.querySelector(".ap-form"), ask = sec.querySelector(".ap-ask");
+
+  function paint(s) {
+    if (!s || !s.ok) { body.innerHTML = '<div class="ap-pending">The card is resting. Reactions still count.</div>'; return; }
+    if (s.pct != null) {
+      var rows = (s.recent || []).map(function (r) { return '<div class="ap-line"><span>Day 30 · ' + esc(where(r.where)) + '</span><span class="ap-stamp ' + (r.yes ? "keep" : "drop") + '">' + (r.yes ? "STILL APPLYING" : "DROPPED IT") + "</span></div>"; }).join("");
+      body.innerHTML = '<div class="ap-lines">' + rows + '</div><div class="ap-score"><span class="ap-big">' + s.pct + '%</span><p><b>still applying at day 30</b><br>' + s.answers + " readers · " + s.yes + " still applying, " + s.no + " dropped</p></div>";
+    } else {
+      var n = s.answers || 0, dots = "";
+      for (var i = 0; i < s.min; i++) dots += '<u class="' + (i < n ? "f" : "") + '"></u>';
+      body.innerHTML = '<div class="ap-pending"><b>' + n + " of " + s.min + " day-30 stamps in.</b> The score opens at " + s.min + '.<div class="ap-dots" aria-hidden="true">' + dots + "</div></div>";
+    }
+    react.querySelectorAll("button").forEach(function (b) { var c = s.counts && s.counts[b.dataset.k]; var n = b.querySelector(".ap-n"); n.textContent = c >= 10 ? c + " readers" : ""; });
+  }
+  KINDS.forEach(function (k) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "ap-r" + (mine[k[0]] ? " on" : ""); b.dataset.k = k[0];
+    b.setAttribute("aria-pressed", mine[k[0]] ? "true" : "false");
+    b.innerHTML = '<i aria-hidden="true">' + k[1] + "</i><span>" + k[2] + "</span><small>" + k[3] + '</small><em class="ap-n"></em>';
+    b.addEventListener("click", function () {
+      if (k[0] === "applying") { form.hidden = false; form.querySelector("input[type=email]").focus(); loadTS(); }
+      if (mine[k[0]]) return;
+      mine[k[0]] = 1; ls("lib:applied:" + book, JSON.stringify(mine));
+      b.classList.add("on", "press"); b.setAttribute("aria-pressed", "true");
+      setTimeout(function () { b.classList.remove("press"); }, 450);
+      post("react", { book: book, kind: k[0], dev: dev }).then(paint).catch(function () {});
+    });
+    react.appendChild(b);
+  });
+
+  var ts = { id: null, token: "" };
+  function loadTS() {
+    if (window.turnstile) return renderTS();
+    if (document.querySelector('script[src*="turnstile/v0/api.js"]')) { var t = setInterval(function () { if (window.turnstile) { clearInterval(t); renderTS(); } }, 200); return; }
+    var sc = document.createElement("script"); sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; sc.async = true;
+    sc.onload = function () { var t = setInterval(function () { if (window.turnstile) { clearInterval(t); renderTS(); } }, 100); };
+    document.head.appendChild(sc);
+  }
+  function renderTS() { if (ts.id !== null || !window.turnstile) return; try { ts.id = window.turnstile.render(sec.querySelector(".ap-ts"), { sitekey: SITEKEY, appearance: "interaction-only", callback: function (t) { ts.token = t; } }); } catch (e) {} }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = form.querySelector("input[type=email]").value.trim().toLowerCase(), msg = form.querySelector(".ap-msg"), btn = form.querySelector("button");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "That email looks off. Check it and try again."; return; }
+    btn.disabled = true; msg.textContent = "";
+    post("react", { book: book, kind: "applying", dev: dev, email: email, title: title }).then(function (s) {
+      btn.disabled = false;
+      if (!s || !s.ok) { msg.textContent = (s && s.error) || "Something went wrong. Try again in a minute."; return; }
+      paint(s);
+      msg.innerHTML = '<span class="ap-stamp keep">BOOKED</span> Day-30 check-in set. Look out for an email from Raja.';
+      form.querySelector(".ap-row").hidden = true; form.querySelector(".ap-news").hidden = true;
+      if (form.querySelector(".ap-news input").checked) {
+        var t0 = Date.now();
+        (function wait() {
+          if (!ts.token && Date.now() - t0 < 6000) return setTimeout(wait, 200);
+          fetch(LIFE_EP, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email, token: ts.token, list: "life", utm_source: "theusefulmedia.com", utm_medium: "library", utm_campaign: "applied-" + book }) }).catch(function () {});
+        })();
+      }
+    }).catch(function () { btn.disabled = false; msg.textContent = "Couldn't reach the Library. Check your connection."; });
+  });
+
+  var q = new URLSearchParams(location.search), tok = q.get("applied");
+  if (tok && /^[a-f0-9]{32}$/.test(tok)) {
+    ask.hidden = false;
+    ask.innerHTML = "<p><b>Day 30.</b> Are you still applying " + esc(title) + "?</p><div class=\"ap-row\"><button type=\"button\" class=\"btn btn-ink\" data-y=\"1\">Still applying it</button><button type=\"button\" class=\"btn btn-line\" data-y=\"0\">Dropped it</button></div>";
+    ask.querySelectorAll("button").forEach(function (b) {
+      if (q.get("a") === b.dataset.y) b.classList.add("hint");
+      b.addEventListener("click", function () {
+        ask.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+        post("answer", { t: tok, yes: b.dataset.y === "1" }).then(function (s) {
+          if (!s || !s.ok) { ask.innerHTML = "<p>" + esc((s && s.error) || "This link has expired.") + "</p>"; return; }
+          ask.innerHTML = '<p><span class="ap-stamp ' + (b.dataset.y === "1" ? "keep" : "drop") + ' drop-in">' + (b.dataset.y === "1" ? "STILL APPLYING" : "DROPPED IT") + "</span> " + (s.already ? "Your stamp was already on the card." : "Stamped. Thanks for telling the next reader.") + "</p>";
+          paint(s);
+        }).catch(function () { ask.querySelectorAll("button").forEach(function (x) { x.disabled = false; }); });
+      });
+    });
+    setTimeout(function () { sec.scrollIntoView({ behavior: "smooth", block: "start" }); }, 300);
+  }
+  post("stats", { book: book }).then(paint).catch(function () { paint(null); });
+})();

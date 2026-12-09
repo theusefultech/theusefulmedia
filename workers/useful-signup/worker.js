@@ -9,7 +9,9 @@
 //   BEEHIIV_API_KEY   your Beehiiv API key
 //   TURNSTILE_SECRET  the secret key from your Cloudflare Turnstile widget
 
-const LISTS = { tech: { publication: "pub_e9c964d1-d07f-4b1f-9905-12be2a906734", automations: ["aut_a90a43c7-eb07-487d-a046-d6c68dfd52f3"], campaign: "tech", page: "https://theusefulmedia.com/tech/" }, life: { publication: "pub_3c3feaa5-eef4-41d5-8a8e-b140479e87bb", automations: [], campaign: "library", page: "https://theusefulmedia.com/library/" } };
+const LISTS = { tech: { publication: "pub_e9c964d1-d07f-4b1f-9905-12be2a906734", automations: ["aut_a90a43c7-eb07-487d-a046-d6c68dfd52f3"], campaign: "tech", page: "https://theusefulmedia.com/tech/" }, life: { publication: "pub_3c3feaa5-eef4-41d5-8a8e-b140479e87bb", automations: [], campaign: "library", page: "https://theusefulmedia.com/library/" },
+  // 9 Dec 2026 (Raja): Dockside, the free weekly newsletter for Apple app developers
+  dockside: { publication: "pub_b8351ed3-52ef-44f3-bd46-5c231cb40d5f", automations: [], campaign: "dockside", page: "https://theusefulmedia.com/apps/developers/" } };
 const WELCOME_AUTOMATION_ID = "aut_a90a43c7-eb07-487d-a046-d6c68dfd52f3";
 const ALLOWED_ORIGINS = [
   "https://theusefulmedia.com",

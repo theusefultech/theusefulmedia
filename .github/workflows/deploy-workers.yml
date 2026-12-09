@@ -16,6 +16,7 @@ jobs:
       - uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          wranglerVersion: "4.139.0" # 9 Dec 2026: Kept's service binding to a named entrypoint needs Wrangler 4
           accountId: 8228f116d9475a10166686e7391f95ef
           workingDirectory: workers/${{ matrix.worker }}
           command: deploy

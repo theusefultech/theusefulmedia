@@ -7,6 +7,7 @@
    Check-ins only happen on a tap in the page (POST), so email scanners that open links never log anything. */
 import { KIT } from "./kit.js";
 import { appliedApi, runApplied } from "./applied.js";
+import { clockApi } from "./clock.js";
 
 const SITE = "https://theusefulmedia.com";
 const ORIGINS = [SITE, "https://www.theusefulmedia.com"];
@@ -342,6 +343,12 @@ export default {
       const o = req.headers.get("origin");
       if (o && !ORIGINS.includes(o)) return bad(req, "Not allowed", 403);
       try { return await appliedApi(req, env, url.pathname.replace(/^\/library\/api\//, "").replace(/\/$/, ""), J, bad); } catch (e) { console.log("applied api", e && e.stack); return bad(req, "Something broke on our side. Try again in a minute.", 500); }
+    }
+    if (url.pathname.startsWith("/library/api/clock/")) {
+      if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors(req), "access-control-allow-methods": "POST", "access-control-allow-headers": "content-type" } });
+      const o = req.headers.get("origin");
+      if (o && !ORIGINS.includes(o)) return bad(req, "Not allowed", 403);
+      try { return await clockApi(req, env, url.pathname.replace(/^\/library\/api\//, "").replace(/\/$/, ""), J, bad); } catch (e) { console.log("clock api", e && e.stack); return bad(req, "Something broke on our side. Try again in a minute.", 500); }
     }
     if (url.pathname.startsWith("/kept/api")) {
       try { return await api(req, env, url, ctx); } catch (e) { console.log("kept api", e && e.stack); return bad(req, "Something broke on our side. Try again in a minute.", 500); }

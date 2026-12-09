@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Today | Kept</title>
+<meta name="description" content="Your Kept day: today&#x27;s action, check-in and your 30 days.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://theusefulmedia.com/kept/today/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem("tumc-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/kept/kept.css?v=1">
+</head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ribbon" viewBox="0 0 14 20"><path d="M1 0h12v20l-6-5-6 5z" fill="#7C5CFC"/></symbol><symbol id="check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<div class="wrap" data-page="today"><header class="brand"><a class="mark" href="/kept/"><svg aria-hidden="true"><use href="#ribbon"/></svg>Kept</a><a class="who" href="/kept/settings/">Settings</a></header>
+<main>
+<div id="signedOut" hidden><h1 class="g-title">Sign in to Kept</h1><p class="muted" style="margin:10px 0 14px">We'll email you a link. It keeps you signed in on this device for 90 days.</p><form class="signin" novalidate><input class="field" type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email"><button class="btn" type="submit" style="margin-top:10px">Email me a sign-in link</button><p class="err" role="status"></p></form>
+<p class="small muted" style="margin-top:14px">No spot yet? <a href="/kept/#join">Save one here</a>.</p></div>
+<div id="today" hidden>
+  <p class="small muted" id="bookName" style="margin-bottom:6px"></p>
+  <div id="preStart" class="pre" hidden data-visual="countdown">
+    <p class="big" id="preDays"></p>
+    <p class="muted" style="margin-top:6px">Day 1 is <b id="preDate"></b>. Do these 2 things now and day 1 takes 10 seconds.</p>
+    <p style="margin-top:14px"><a href="#" id="preGuide"><b>1. Find last week's daily phone time</b></a></p>
+  </div>
+  <div class="day" id="dayBox"><b id="dayNum"></b><span>of 30</span></div>
+  <div class="act" id="actBox"><p id="actA"></p><small id="actW"></small><a class="g" id="actG" hidden href="#"></a></div>
+  <div id="btns">
+    <div class="two"><button class="btn" id="didIt" type="button">I did it</button><button class="btn ghost" id="notToday" type="button">Not today</button></div>
+    <input class="field note" id="note" maxlength="140" placeholder="1-line note for your crew (optional)" aria-label="Optional note">
+    <p class="toast" id="toast" aria-live="polite"></p>
+    <p id="yday" hidden class="small"><button type="button" id="ydayKept" style="color:var(--purple-strong);font-weight:700;padding:6px 0">Log yesterday as kept</button></p>
+  </div>
+  <div class="ba" id="baBox" hidden data-visual="ink numbers">
+    <span class="lbl">Daily phone time, week before day 1</span>
+    <svg class="inknum n1" id="n1" viewBox="0 0 320 68"><text x="0" y="56"></text><line x1="4" y1="64" x2="190" y2="64"/></svg>
+    <span class="lbl">Week before day 30</span>
+    <svg class="inknum n2" id="n2" viewBox="0 0 320 68" style="color:var(--purple)"><text x="0" y="56"></text><line x1="4" y1="64" x2="190" y2="64"/></svg>
+    <p id="baLine" style="font-weight:700;margin-top:6px"></p>
+  </div>
+  <div class="numbox" id="numBox" data-which="before">
+    <p id="numQ"></p>
+    <form id="numForm" novalidate>
+      <div class="hm"><label>Hours<input name="h" inputmode="numeric" pattern="[0-9]*" maxlength="2" aria-label="Hours"></label><label>Minutes<input name="m" inputmode="numeric" pattern="[0-9]*" maxlength="2" aria-label="Minutes"></label></div>
+      <button class="btn" type="submit">Save my number</button>
+      <p class="err" id="numErr" role="alert"></p>
+      <p class="small"><a id="numHow" href="#">Where do I find it?</a></p>
+    </form>
+    <p id="numDone" class="muted" hidden></p>
+  </div>
+  <div class="duecard" id="gridBox" data-visual="30-day card"><h3>Your 30 days <span id="keptCount"></span></h3><div class="grid30" id="grid30"></div></div>
+  <div class="calbox card">
+    <p><b>Your 30 days in your calendar</b></p>
+    <p class="small muted" style="margin-top:4px">Every day's action at your time, plus the short blocks each week asks for. It updates by itself.</p>
+    <div class="btns">
+      <a class="btn" id="calLink" href="#">Add to Apple Calendar or Outlook</a>
+      <a class="btn ghost" id="calGoogle" href="#" rel="noopener">Add to Google Calendar</a>
+      <a class="small" id="calFile" href="#" style="text-align:center;padding:8px">Or download the calendar file</a>
+    </div>
+  </div>
+  <div class="crew"><h3>Your crew</h3><p class="small muted" id="crewDate"></p></div>
+</div>
+</main>
+<footer class="foot"><span>Kept is from <a href="/library/">The Useful Life</a></span><a href="/kept/settings/">Settings</a></footer>
+</div>
+<script src="/kept/kept.js?v=1" defer></script></body></html>

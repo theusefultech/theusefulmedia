@@ -1,0 +1,60 @@
+// Kept, month 1: Indistractable by Nir Eyal. 9 Dec 2026 (Raja, build plan "A").
+// 4 weeks follow the book's 4 parts. Each day: 1 action, 1 short line on why, and what lands in the calendar.
+// Ideas are the book's, the wording is ours. Members never have to read the book.
+export const KIT = {
+  id: "indistractable",
+  book: "Indistractable",
+  author: "Nir Eyal",
+  link: "https://theusefulmedia.com/go/indistractable-nir-eyal",
+  measure: "daily phone time",
+  weeks: [
+    { n: 1, title: "Handle the urge first", from: 1, to: 7, part: "Part 1, Master internal triggers" },
+    { n: 2, title: "Plan your day in blocks", from: 8, to: 14, part: "Part 2, Make time for traction" },
+    { n: 3, title: "Cut what pulls you in", from: 15, to: 21, part: "Part 3, Hack back external triggers" },
+    { n: 4, title: "Lock in a limit", from: 22, to: 30, part: "Part 4, Prevent distraction with pacts" },
+  ],
+  // a: the action (shown big), w: why (1 line), s: short email subject, g: guide to open that day (optional)
+  days: [
+    null,
+    { a: "Find last week's daily phone time and save it. That's your day 1 number.", w: "2 minutes now gives you a real before and after on day 30.", s: "Day 1: your before number", g: "average" },
+    { a: "When you reach for your phone today, wait 10 minutes and note what you felt.", w: "The book's first idea: distraction starts with a feeling you want to escape, not with the app.", s: "Day 2: wait 10 minutes" },
+    { a: "Each time you reach for the phone, name the feeling in 1 word: bored, tense, lonely, tired.", w: "Naming it makes the urge smaller. Your 9 PM note takes 2 minutes.", s: "Day 3: name the feeling" },
+    { a: "Wait 10 minutes before you open the app you reach for most. If you still want it after 10, go ahead.", w: "Eyal's 10-minute rule: the urge usually fades before the timer ends.", s: "Day 4: the 10-minute rule" },
+    { a: "When the urge comes, watch it rise and fall like a wave. Don't act on it until it drops.", w: "Eyal calls this surfing the urge. You are practising the wait, not fighting yourself.", s: "Day 5: let the urge pass" },
+    { a: "Pick 1 dull task today and make a small game of it: a timer, a count, a new angle.", w: "A task you find interesting gives the urge less to push against.", s: "Day 6: make 1 dull task a game" },
+    { a: "Read your 6 notes back. Circle the feeling that showed up most, and plan 15 minutes for tomorrow's planning block.", w: "Knowing your top trigger is the whole point of week 1.", s: "Day 7: your top trigger" },
+    { a: "In your 15-minute planning block, put 3 blocks in tomorrow's calendar: 1 for you, 1 for people, 1 for work.", w: "Week 2: you can't call something a distraction unless you know what it pulled you away from.", s: "Day 8: plan 3 blocks" },
+    { a: "Follow today's 3 blocks. When the phone pulls you mid-block, note it and go back.", w: "A planned block turns 'I should focus' into a time you already agreed to.", s: "Day 9: follow your 3 blocks" },
+    { a: "Follow today's 3 blocks. Make the 'you' block something that refills you: a walk, sleep, a book.", w: "If you skip time for yourself, the phone fills that gap for you.", s: "Day 10: protect the 'you' block" },
+    { a: "Follow today's 3 blocks. Give the 'people' block to 1 person, phone face down.", w: "The people you live with get the time you planned, not what's left over.", s: "Day 11: 1 person, phone face down" },
+    { a: "Follow today's 3 blocks. Show your work block plan to 1 person you work with.", w: "When someone else knows your plan, interruptions drop.", s: "Day 12: share your work plan" },
+    { a: "Follow today's 3 blocks. Tonight, move 1 block that didn't fit to a better time.", w: "The plan gets better each week. It never has to be perfect.", s: "Day 13: fix 1 block" },
+    { a: "In your 15-minute planning block, plan next week's blocks and look back at this one.", w: "Halfway. Your mid-point email has your check-ins so far.", s: "Day 14: halfway" },
+    { a: "Set up 1 Focus mode for your work block, then switch off 1 notification you don't need.", w: "Week 3: ask of every ping, is this serving me or am I serving it?", s: "Day 15: set up 1 Focus mode", g: "focus" },
+    { a: "Switch off 1 more notification today. Start with the app that pinged you most.", w: "Each ping you remove is 1 less pull you have to resist.", s: "Day 16: 1 more notification off" },
+    { a: "Switch off 1 more notification, then mute 1 group chat you only skim.", w: "Group chats are the loudest pull with the least in them.", s: "Day 17: mute 1 group chat" },
+    { a: "Switch off 1 more notification, then move every app you reach for on autopilot off your first Home Screen.", w: "If the app takes 2 more taps to open, the urge often passes first.", s: "Day 18: clear your first screen" },
+    { a: "Switch off 1 more notification, then check email at 2 set times today instead of all day.", w: "Batching email cuts dozens of small pulls into 2 planned ones.", s: "Day 19: email at 2 set times" },
+    { a: "Switch off 1 more notification, then charge your phone outside the bedroom tonight.", w: "The first and last hour of the day are where phone time grows quietly.", s: "Day 20: phone out of the bedroom" },
+    { a: "Switch off 1 more notification. Count how many you've switched off this week.", w: "7 days in, that is 7 fewer pulls on your attention every day.", s: "Day 21: count what you cut" },
+    { a: "Set 1 app limit on the app that eats the most of your day, at a time you choose now.", w: "Week 4: decide in advance, while you're calm, not in the moment.", s: "Day 22: set 1 app limit", g: "limit" },
+    { a: "Keep your app limit. When it hits, close the app instead of tapping 'ignore'.", w: "The limit works only when ignoring it takes effort.", s: "Day 23: keep the limit" },
+    { a: "Keep your limit, and tell 1 person about it today.", w: "A promise someone else knows about is harder to break.", s: "Day 24: tell 1 person" },
+    { a: "Keep your limit. Put a small price on breaking it: ₹100 or $2 into a jar each time.", w: "Eyal's price pact: a small cost you set yourself.", s: "Day 25: put a price on it" },
+    { a: "Keep your limit. Say it to yourself as who you are: 'I don't check my phone in the first hour.'", w: "People keep rules that match who they think they are.", s: "Day 26: say who you are" },
+    { a: "Keep your limit. If it was easy all week, cut it by 15 minutes.", w: "A limit you never hit isn't doing anything yet.", s: "Day 27: tighten if it's easy" },
+    { a: "Keep your limit, and plan your week 5 blocks like you did on day 14.", w: "The test ends on day 30. The habits don't have to.", s: "Day 28: plan beyond day 30" },
+    { a: "Keep your limit. Tomorrow you check last week's daily average again.", w: "This week is your after number. Make it count.", s: "Day 29: 1 day to go" },
+    { a: "Find last week's daily phone time again and save it. That's your after number.", w: "Same screen as day 1. Your before and after sit side by side.", s: "Day 30: your after number", g: "average" },
+  ],
+  // calendar: [day, "HH:MM" or "nudge", minutes, title, guide]
+  cal: [
+    // every day 1 to 30: today's action at the member's nudge time (title from the day's subject)
+    ...Array.from({ length: 30 }, (_, i) => [i + 1, "nudge", 10, null, i === 0 || i === 29 ? "average" : i === 14 ? "focus" : i === 21 ? "limit" : undefined]),
+    ...[2, 3, 4, 5, 6, 7].map((d) => [d, "21:00", 5, "Kept: 2-minute urge note"]),
+    [7, "18:00", 15, "Kept: plan tomorrow's 3 blocks (15 min)"],
+    [14, "18:00", 15, "Kept: plan next week's blocks (15 min)"],
+    ...[15, 16, 17, 18, 19, 20, 21].map((d) => [d, "13:00", 5, "Kept: switch off 1 notification (5 min)"]),
+    [28, "18:00", 15, "Kept: plan week 5 (15 min)"],
+  ],
+};

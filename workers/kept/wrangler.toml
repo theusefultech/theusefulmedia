@@ -1,0 +1,26 @@
+# Kept, The Useful Life monthly book test (9 Dec 2026, Raja build plan "A")
+name = "kept"
+main = "index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+routes = [
+  { pattern = "theusefulmedia.com/kept/api/*", zone_name = "theusefulmedia.com" },
+  { pattern = "theusefulmedia.com/kept/cal/*", zone_name = "theusefulmedia.com" }
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "useful-kept"
+database_id = "c00c2cd8-60f7-4c5e-8193-717a7601abfd"
+
+# Email goes through the useful-apps Worker's private KeptMail entrypoint, which holds the Resend key.
+[[services]]
+binding = "MAIL"
+service = "useful-apps"
+entrypoint = "KeptMail"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[observability]
+enabled = true

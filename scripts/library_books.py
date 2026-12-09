@@ -16,7 +16,7 @@ BOOKS = [
    (S, "Rule 3: Quit Social Media", "Judge each tool by what it adds to your life. Skim for the 30-day test."),
    (R, "Rule 4: Drain the Shallows", "Schedule every minute of your workday and shrink shallow work."),
    (X, "Conclusion", "A recap of the story so far.")],
-  "ideas": [("Rule 1", "Pick your depth style", "Monastic, bimodal, rhythmic or journalistic: choose the deep work schedule your life can actually hold."),
+  "ideas": [("Rule 1", "Pick your depth style", "Monastic, bimodal, rhythmic or journalistic: choose the deep work schedule your life can hold."),
             ("Rule 1", "The shutdown ritual", "End each workday with the same short routine and a set phrase, so work stops following you home."),
             ("Rule 2", "Take breaks from focus", "Schedule when you go online and stay offline between those blocks."),
             ("Rule 4", "Schedule every minute", "Give every block of your workday a job on paper. Fix the plan when it breaks.")],

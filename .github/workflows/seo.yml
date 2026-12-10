@@ -41,11 +41,13 @@ jobs:
         run: python3 scripts/deslop.py
       - name: Library quality bar (noindex until a page passes, parity row 10)
         run: python3 scripts/library_quality.py
+      - name: New in the Library page and RSS feed (parity row 14)
+        run: python3 scripts/library_changes.py
       - name: Commit SEO fixes
         run: |
           git config user.name "useful-archive-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A -- '*.html' '*.webp' library/data/quality.json
+          git add -A -- '*.html' '*.webp' library/data/quality.json library/data/changes.json library/feed.xml
           if git diff --staged --quiet; then echo "No SEO changes"; else git commit -m "SEO pass" && git push; fi
       - name: Wait for GitHub Pages to deploy
         run: sleep 90

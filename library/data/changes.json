@@ -1,0 +1,1370 @@
+{
+ "/library/": {
+  "added": "2026-11-12",
+  "desc": "Search by the problem you want to fix. Get the 1 idea from the best nonfiction books, which chapters to read, and a daily book guessing game.",
+  "title": "The Useful Library: fix real problems with ideas from nonfiction books",
+  "type": "Library"
+ },
+ "/library/2026/": {
+  "added": "2026-12-01",
+  "desc": "The 20 nonfiction books of 2026 people talked about most, sorted by what they help with: habits, focus, money, mindset and people. 1 idea to keep from each, and who it's for.",
+  "title": "Books that defined 2026: the 20 nonfiction books worth your time",
+  "type": "Library"
+ },
+ "/library/2027/": {
+  "added": "2026-11-24",
+  "desc": "Pick 1 goal for 2027: better habits, more focus, better money or a steadier mind. Get the 3 books to read in January, February and March, with the chapters that matter. Free.",
+  "title": "Your 2027 reading plan: 1 goal, 3 books to start the year",
+  "type": "Library"
+ },
+ "/library/about/": {
+  "added": "2026-11-12",
+  "desc": "Who writes The Useful Library, how chapter verdicts and fixes are chosen, and how the site makes money.",
+  "title": "About The Useful Library and Raja",
+  "type": "Library"
+ },
+ "/library/ask/": {
+  "added": "2026-12-10",
+  "desc": "13 real questions from readers, answered with the books that fix them: short books that can change your life, how to build a reading habit when you keep quitting books, a book about being content, where your worth isn't your productivity, a book to stop feeling you should have done more and more.",
+  "title": "Is there a book for that? Real reader questions, answered",
+  "type": "Library"
+ },
+ "/library/ask/apply-what-you-read-in-self-help-books/": {
+  "added": "2026-12-10",
+  "desc": "Someone finishes a self-help chapter fired up, but a few days later can't recall the ideas or put them to use. They want a way to turn reading into doing. Our answer: Tiny Habits, Atomic Habits.",
+  "title": "A book that helps you apply what you read? Tiny Habits, Atomic Habits",
+  "type": "Is there a book for that?"
+ },
+ "/library/ask/book-for-office-book-exchange/": {
+  "added": "2026-12-10",
+  "desc": "Someone who isn't a big reader has to bring a book to a blind company exchange and wants something any coworker could enjoy, not a random bestseller. Our answer: The Psychology of Money, Four Thousand Weeks, Man's Search for Meaning.",
+  "title": "A safe book for a blind office book exchange? The Psychology of Money, Four Thousand Weeks, Man's Search for Meaning",
+  "type": "Is there a book for that?"
+ },
+ "/library/ask/book-for-overthinking/": {
+  "added": "2026-12-10",
+  "desc": "A short ask: books that help with overthinking. Our answer: Meditations, The Courage to Be Disliked, The Craving Mind.",
+  "title": "A self-help book for overthinking? Meditations, The Courage to Be Disliked, The Craving Mind",
+  "type": "Is there a book for that?"
+ },
+ "/library/ask/book-to-stay-disciplined/": {
+  "added": "2026-12-10",
+  "desc": "Asked 3 times in a week across 3 subreddits: a book that helps you stay disciplined. Our answer: Atomic Habits, Tiny Habits, The Willpower Instinct.",
+  "title": "A book that makes you disciplined? Atomic Habits, Tiny Habits, The Willpower Instinct",
+  "type": "Is there a book for that?"
+ },
+ "/library/ask/books-about-being-content-not-productive/": {
+  "added": "2026-12-10",
+  "desc": "Living with a flatmate who loves hustle quotes, someone wants books that say doing less is fine and that worth isn't output. Our answer: Four Thousand Weeks, Rest, Meditations.",
+  "title": "A book about being content, where your worth isn't your productivity? Four Thousand Weeks, Rest, Meditations",
+  "type": "Is there a book for that?"
+ },
+ "/library/ask/books-for-mental-strength-and-discipline/": {
+  "added": "2026-12-10",
+  "desc": "Someone wants books that build a stronger mind, emotional control, discipline and a winning mentality. Our answer: The Obstacle Is the Way, Mindset, Atomic Habits, The 7 Habits of Highly Effective People.",
+  "title": "A book for mental strength, confidence and discipline? The Obstacle Is the Way, Mindset, Atomic Habits",
+  "type": "Is there a book for that?"
+ },
+ "/library/ask/books-for-your-mid-20s/": {
+  "added": "2026-12-10",
+  "desc": "A 24 year old enjoying The Psychology of Money and Atomic Habits wants the next books on money, investing, psychology and adult life, without generic motivation. Our answer: I Will Teach You to Be Rich, The Little Book of Common Sense Investing, Thinking, Fast and Slow, Four Thousand Weeks.",
+  "title": "What to read in your mid-20s after Atomic Habits and The Psychology of Money? I Will Teach You to Be Rich, The Little Book of Common Sense Investing, Thinking, Fast and Slow",
+  "type": "Is there a book for that?"
+ },
+ "/library/ask/books-that-make-you-question-life/": {
+  "added": "2026-12-10",
+  "desc": "A 22 year old developer who doomscrolls after work switched to paper books with The Courage to Be Disliked and wants more real books on life, behavior and philosophy. Our answer: Man's Search for Meaning, Meditations, Thinking, Fast and Slow, Digital Minimalism.",
+  "title": "Books that make you question how you think about life? Man's Search for Meaning, Meditations, Thinking, Fast and Slow",
+  "type": "Is there a book for that?"
+ },
+ "/library/ask/books-to-feel-comfortable-alone/": {
+  "added": "2026-12-10",
+  "desc": "Someone feels watched whenever they go out on their own, keeps worrying what strangers think, and wants to be comfortable in their own company. Our answer: The Courage to Be Disliked, Digital Minimalism, Meditations.",
+  "title": "A book to feel at ease going places alone? The Courage to Be Disliked, Digital Minimalism, Meditations",
+  "type": "Is there a book for that?"
+ },
+ "/library/ask/books-to-rebuild-self-worth/": {
+  "added": "2026-12-10",
+  "desc": "After a hard win, someone feels they've achieved nothing and keeps thinking they should have done more. They want a healthier way to see themselves. Our answer: The Courage to Be Disliked, Mindset, The Subtle Art of Not Giving a F*ck.",
+  "title": "A book to stop feeling you should have done more? The Courage to Be Disliked, Mindset, The Subtle Art of Not Giving a F*ck",
+  "type": "Is there a book for that?"
+ },
+ "/library/ask/how-to-build-a-reading-habit/": {
+  "added": "2026-12-10",
+  "desc": "A beginner starts books full of motivation, then loses the thread and drifts off. They want a daily amount and books to start with. Our answer: Tiny Habits, Atomic Habits.",
+  "title": "How to build a reading habit when you keep quitting books? Tiny Habits, Atomic Habits",
+  "type": "Is there a book for that?"
+ },
+ "/library/ask/short-books-that-change-your-life/": {
+  "added": "2026-12-10",
+  "desc": "Someone starting a 10,000 mile road trip after a breakup wants short books that help them grow, and wants to finish them. Our answer: Man's Search for Meaning, Meditations, The Obstacle Is the Way, The Courage to Be Disliked.",
+  "title": "Short books that can change your life? Man's Search for Meaning, Meditations, The Obstacle Is the Way",
+  "type": "Is there a book for that?"
+ },
+ "/library/ask/stuck-on-one-passage-of-meditations/": {
+  "added": "2026-12-10",
+  "desc": "A reader has spent weeks on Book 2, passage 4 (how long you've put things off) and wonders if that's normal or if the book is just slow. Our answer: Meditations, The Obstacle Is the Way.",
+  "title": "Is it normal to be stuck on 1 passage of Meditations for weeks?? Meditations, The Obstacle Is the Way",
+  "type": "Is there a book for that?"
+ },
+ "/library/awards/2026/": {
+  "added": "2026-12-10",
+  "desc": "The Useful Library Awards 2026: readers pick the book that helped them most this year in habits, focus, money and mindset, plus Book of the Year. Vote until 31 Dec. Winners on 1 Jan 2027.",
+  "title": "Best self-help books of 2026, voted by readers · The Useful Library Awards",
+  "type": "Awards"
+ },
+ "/library/best/": {
+  "added": "2026-12-10",
+  "desc": "Ranked book lists for 1 problem each: overthinking, procrastination, focus, discipline, habits, personal finance, debt, investing, people pleasing, productivity, dopamine and self improvement.",
+  "title": "The best nonfiction books for overthinking, focus, habits, money and more",
+  "type": "Library"
+ },
+ "/library/best/discipline/": {
+  "added": "2026-12-10",
+  "desc": "5 books for discipline and consistency, ranked: Atomic Habits first. Each says which situation it fits, the chapter to start with, and how much of it is worth reading.",
+  "title": "The best books for discipline and consistency, ranked (and which chapters to read)",
+  "type": "Best books for"
+ },
+ "/library/best/dopamine/": {
+  "added": "2026-12-10",
+  "desc": "4 books for dopamine and phone addiction, ranked: Digital Minimalism first. Each says which situation it fits, the chapter to start with, and how much of it is worth reading.",
+  "title": "The best books for dopamine and phone addiction, ranked (and which chapters to read)",
+  "type": "Best books for"
+ },
+ "/library/best/focus/": {
+  "added": "2026-12-10",
+  "desc": "5 books for focus and concentration, ranked: Deep Work first. Each says which situation it fits, the chapter to start with, and how much of it is worth reading.",
+  "title": "The best books for focus and concentration, ranked (and which chapters to read)",
+  "type": "Best books for"
+ },
+ "/library/best/getting-out-of-debt/": {
+  "added": "2026-12-10",
+  "desc": "4 books for getting out of debt, ranked: The Total Money Makeover first. Each says which situation it fits, the chapter to start with, and how much of it is worth reading.",
+  "title": "The best books for getting out of debt, ranked (and which chapters to read)",
+  "type": "Best books for"
+ },
+ "/library/best/habits/": {
+  "added": "2026-12-10",
+  "desc": "5 books for habits, ranked: Atomic Habits first. Each says which situation it fits, the chapter to start with, and how much of it is worth reading.",
+  "title": "The best books for habits, ranked (and which chapters to read)",
+  "type": "Best books for"
+ },
+ "/library/best/investing-for-beginners/": {
+  "added": "2026-12-10",
+  "desc": "4 books for investing for beginners, ranked: The Little Book of Common Sense Investing first. Each says which situation it fits, the chapter to start with, and how much of it is worth reading.",
+  "title": "The best books for investing for beginners, ranked (and which chapters to read)",
+  "type": "Best books for"
+ },
+ "/library/best/overthinking/": {
+  "added": "2026-12-10",
+  "desc": "5 books for overthinking, ranked: Meditations first. Each says which situation it fits, the chapter to start with, and how much of it is worth reading.",
+  "title": "The best books for overthinking, ranked (and which chapters to read)",
+  "type": "Best books for"
+ },
+ "/library/best/people-pleasers/": {
+  "added": "2026-12-10",
+  "desc": "4 books for people pleasers, ranked: The Courage to Be Disliked first. Each says which situation it fits, the chapter to start with, and how much of it is worth reading.",
+  "title": "The best books for people pleasers, ranked (and which chapters to read)",
+  "type": "Best books for"
+ },
+ "/library/best/personal-finance/": {
+  "added": "2026-12-10",
+  "desc": "5 books for personal finance, ranked: I Will Teach You to Be Rich first. Each says which situation it fits, the chapter to start with, and how much of it is worth reading.",
+  "title": "The best books for personal finance, ranked (and which chapters to read)",
+  "type": "Best books for"
+ },
+ "/library/best/procrastination/": {
+  "added": "2026-12-10",
+  "desc": "5 books for procrastination, ranked: Atomic Habits first. Each says which situation it fits, the chapter to start with, and how much of it is worth reading.",
+  "title": "The best books for procrastination, ranked (and which chapters to read)",
+  "type": "Best books for"
+ },
+ "/library/best/productivity/": {
+  "added": "2026-12-10",
+  "desc": "6 books for productivity and time management, ranked: Four Thousand Weeks first. Each says which situation it fits, the chapter to start with, and how much of it is worth reading.",
+  "title": "The best books for productivity and time management, ranked (and which chapters to read)",
+  "type": "Best books for"
+ },
+ "/library/best/self-improvement/": {
+  "added": "2026-12-10",
+  "desc": "5 books for self improvement, ranked: Atomic Habits first. Each says which situation it fits, the chapter to start with, and how much of it is worth reading.",
+  "title": "The best books for self improvement, ranked (and which chapters to read)",
+  "type": "Best books for"
+ },
+ "/library/books-like/": {
+  "added": "2026-12-10",
+  "desc": "Finished a nonfiction book? Get the next ones in reading order, what each adds, and which chapters you can skip because you've read the ideas already.",
+  "title": "Books like Atomic Habits, Deep Work and The Psychology of Money: what to read next",
+  "type": "Library"
+ },
+ "/library/books-like/atomic-habits/": {
+  "added": "2026-12-10",
+  "desc": "4 books like Atomic Habits in reading order, starting with Tiny Habits: what each adds, which chapters you can skip because Atomic Habits already covered them, and how many readers still apply each one.",
+  "title": "Books like Atomic Habits, and what to read after it",
+  "type": "What to read next"
+ },
+ "/library/books-like/deep-work/": {
+  "added": "2026-12-10",
+  "desc": "4 books like Deep Work in reading order, starting with Indistractable: what each adds, which chapters you can skip because Deep Work already covered them, and how many readers still apply each one.",
+  "title": "Books like Deep Work, and what to read after it",
+  "type": "What to read next"
+ },
+ "/library/books-like/essentialism/": {
+  "added": "2026-12-10",
+  "desc": "4 books like Essentialism in reading order, starting with The ONE Thing: what each adds, which chapters you can skip because Essentialism already covered them, and how many readers still apply each one.",
+  "title": "Books like Essentialism, and what to read after it",
+  "type": "What to read next"
+ },
+ "/library/books-like/four-thousand-weeks/": {
+  "added": "2026-12-10",
+  "desc": "4 books like Four Thousand Weeks in reading order, starting with Essentialism: what each adds, which chapters you can skip because Four Thousand Weeks already covered them, and how many readers still apply each one.",
+  "title": "Books like Four Thousand Weeks, and what to read after it",
+  "type": "What to read next"
+ },
+ "/library/books-like/i-will-teach-you-to-be-rich/": {
+  "added": "2026-12-10",
+  "desc": "4 books like I Will Teach You to Be Rich in reading order, starting with The Psychology of Money: what each adds, which chapters you can skip because I Will Teach You to Be Rich already covered them, and how many readers still apply each one.",
+  "title": "Books like I Will Teach You to Be Rich, and what to read after it",
+  "type": "What to read next"
+ },
+ "/library/books-like/mans-search-for-meaning/": {
+  "added": "2026-12-10",
+  "desc": "4 books like Man's Search for Meaning in reading order, starting with Meditations: what each adds, which chapters you can skip because Man's Search for Meaning already covered them, and how many readers still apply each one.",
+  "title": "Books like Man's Search for Meaning, and what to read after it",
+  "type": "What to read next"
+ },
+ "/library/books-like/meditations/": {
+  "added": "2026-12-10",
+  "desc": "4 books like Meditations in reading order, starting with The Obstacle Is the Way: what each adds, which chapters you can skip because Meditations already covered them, and how many readers still apply each one.",
+  "title": "Books like Meditations, and what to read after it",
+  "type": "What to read next"
+ },
+ "/library/books-like/mindset/": {
+  "added": "2026-12-10",
+  "desc": "4 books like Mindset in reading order, starting with Atomic Habits: what each adds, which chapters you can skip because Mindset already covered them, and how many readers still apply each one.",
+  "title": "Books like Mindset, and what to read after it",
+  "type": "What to read next"
+ },
+ "/library/books-like/the-courage-to-be-disliked/": {
+  "added": "2026-12-10",
+  "desc": "4 books like The Courage to Be Disliked in reading order, starting with The Subtle Art of Not Giving a F*ck: what each adds, which chapters you can skip because The Courage to Be Disliked already covered them, and how many readers still apply each one.",
+  "title": "Books like The Courage to Be Disliked, and what to read after it",
+  "type": "What to read next"
+ },
+ "/library/books-like/the-power-of-habit/": {
+  "added": "2026-12-10",
+  "desc": "4 books like The Power of Habit in reading order, starting with Atomic Habits: what each adds, which chapters you can skip because The Power of Habit already covered them, and how many readers still apply each one.",
+  "title": "Books like The Power of Habit, and what to read after it",
+  "type": "What to read next"
+ },
+ "/library/books-like/the-psychology-of-money/": {
+  "added": "2026-12-10",
+  "desc": "4 books like The Psychology of Money in reading order, starting with I Will Teach You to Be Rich: what each adds, which chapters you can skip because The Psychology of Money already covered them, and how many readers still apply each one.",
+  "title": "Books like The Psychology of Money, and what to read after it",
+  "type": "What to read next"
+ },
+ "/library/books-like/thinking-fast-and-slow/": {
+  "added": "2026-12-10",
+  "desc": "3 books like Thinking, Fast and Slow in reading order, starting with The Psychology of Money: what each adds, which chapters you can skip because Thinking, Fast and Slow already covered them, and how many readers still apply each one.",
+  "title": "Books like Thinking, Fast and Slow, and what to read after it",
+  "type": "What to read next"
+ },
+ "/library/books/": {
+  "added": "2026-11-12",
+  "desc": "Every nonfiction book in The Useful Library, sorted by the part of life it helps with, with the verdict or fix it is used for.",
+  "title": "Books: what to read, skim or skip",
+  "type": "Library"
+ },
+ "/library/books/atomic-habits/": {
+  "added": "2026-11-12",
+  "desc": "Atomic Habits by James Clear, part by part: read 6 of 20 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Atomic Habits: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/broke-millennial/": {
+  "added": "2026-11-19",
+  "desc": "Broke Millennial by Erin Lowry, part by part: read 6 of 19 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Broke Millennial: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/deep-work/": {
+  "added": "2026-11-12",
+  "desc": "Deep Work by Cal Newport, part by part: read 3 of 9 parts, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Deep Work: which parts to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/digital-minimalism/": {
+  "added": "2026-11-12",
+  "desc": "Digital Minimalism by Cal Newport, part by part: read 3 of 7 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Digital Minimalism: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/essentialism/": {
+  "added": "2026-11-12",
+  "desc": "Essentialism by Greg McKeown, part by part: read 5 of 21 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Essentialism: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/four-thousand-weeks/": {
+  "added": "2026-11-12",
+  "desc": "Four Thousand Weeks by Oliver Burkeman, part by part: read 6 of 17 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Four Thousand Weeks: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/i-will-teach-you-to-be-rich/": {
+  "added": "2026-11-12",
+  "desc": "I Will Teach You to Be Rich by Ramit Sethi, part by part: read 3 of 10 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "I Will Teach You to Be Rich: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/indistractable/": {
+  "added": "2026-11-12",
+  "desc": "Indistractable by Nir Eyal, part by part: read 3 of 7 parts, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Indistractable: which parts to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/make-time/": {
+  "added": "2026-11-18",
+  "desc": "Make Time by Jake Knapp and John Zeratsky, part by part: read 4 of 10 sections, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Make Time: which sections to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/mans-search-for-meaning/": {
+  "added": "2026-11-13",
+  "desc": "Man's Search for Meaning by Viktor E. Frankl, part by part: read 3 of 6 parts, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Man's Search for Meaning: which parts to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/meditations/": {
+  "added": "2026-11-12",
+  "desc": "Meditations by Marcus Aurelius, part by part: read 4 of 12 books, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Meditations: which books to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/mindset/": {
+  "added": "2026-11-13",
+  "desc": "Mindset by Carol S. Dweck, part by part: read 3 of 8 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Mindset: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/rest/": {
+  "added": "2026-11-18",
+  "desc": "Rest by Alex Soojung-Kim Pang, part by part: read 4 of 13 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Rest: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/the-7-habits-of-highly-effective-people/": {
+  "added": "2026-11-14",
+  "desc": "The 7 Habits of Highly Effective People by Stephen R. Covey, part by part: read 5 of 13 sections, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The 7 Habits of Highly Effective People: which sections to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/the-courage-to-be-disliked/": {
+  "added": "2026-11-16",
+  "desc": "The Courage to Be Disliked by Ichiro Kishimi and Fumitake Koga, part by part: read 3 of 7 parts, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The Courage to Be Disliked: which parts to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/the-craving-mind/": {
+  "added": "2026-11-17",
+  "desc": "The Craving Mind by Judson Brewer, part by part: read 3 of 14 parts, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The Craving Mind: which parts to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/the-little-book-of-common-sense-investing/": {
+  "added": "2026-11-12",
+  "desc": "The Little Book of Common Sense Investing by John C. Bogle, part by part: read 6 of 20 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The Little Book of Common Sense Investing: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/the-millionaire-next-door/": {
+  "added": "2026-11-15",
+  "desc": "The Millionaire Next Door by Thomas J. Stanley and William D. Danko, part by part: read 3 of 8 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The Millionaire Next Door: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/the-obstacle-is-the-way/": {
+  "added": "2026-11-12",
+  "desc": "The Obstacle Is the Way by Ryan Holiday, part by part: read 2 of 5 parts, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The Obstacle Is the Way: which parts to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/the-one-thing/": {
+  "added": "2026-11-14",
+  "desc": "The ONE Thing by Gary Keller with Jay Papasan, part by part: read 4 of 18 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The ONE Thing: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/the-power-of-habit/": {
+  "added": "2026-11-12",
+  "desc": "The Power of Habit by Charles Duhigg, part by part: read 6 of 11 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The Power of Habit: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/the-psychology-of-money/": {
+  "added": "2026-11-12",
+  "desc": "The Psychology of Money by Morgan Housel, part by part: read 6 of 20 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The Psychology of Money: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/the-subtle-art-of-not-giving-a-f-ck/": {
+  "added": "2026-11-16",
+  "desc": "The Subtle Art of Not Giving a F*ck by Mark Manson, part by part: read 4 of 9 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The Subtle Art of Not Giving a F*ck: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/the-total-money-makeover/": {
+  "added": "2026-11-15",
+  "desc": "The Total Money Makeover by Dave Ramsey, part by part: read 4 of 13 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The Total Money Makeover: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/the-willpower-instinct/": {
+  "added": "2026-11-17",
+  "desc": "The Willpower Instinct by Kelly McGonigal, part by part: read 5 of 11 parts, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The Willpower Instinct: which parts to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/thinking-fast-and-slow/": {
+  "added": "2026-11-19",
+  "desc": "Thinking, Fast and Slow by Daniel Kahneman, part by part: read 3 of 8 parts, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Thinking, Fast and Slow: which parts to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/tiny-habits/": {
+  "added": "2026-11-12",
+  "desc": "Tiny Habits by BJ Fogg, part by part: read 4 of 10 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Tiny Habits: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/your-money-or-your-life/": {
+  "added": "2026-11-12",
+  "desc": "Your Money or Your Life by Vicki Robin and Joe Dominguez, part by part: read 4 of 9 steps, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Your Money or Your Life: which steps to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/challenge/": {
+  "added": "2026-11-12",
+  "desc": "Read 1 nonfiction book a month in 2027, only the chapters that matter, and test 1 idea for 30 days. Monthly prompts, a tracker and a private Discord channel.",
+  "title": "The Useful Reading Challenge 2027: 12 books, 12 changes",
+  "type": "Library"
+ },
+ "/library/compare/": {
+  "added": "2026-12-09",
+  "desc": "Atomic Habits vs Tiny Habits, Deep Work vs Digital Minimalism and more: a pick in 3 questions, chapter verdicts side by side, and how many readers still apply each book.",
+  "title": "Book vs book: which nonfiction book should you read?",
+  "type": "Library"
+ },
+ "/library/compare/atomic-habits-vs-the-power-of-habit/": {
+  "added": "2026-12-09",
+  "desc": "Atomic Habits or The Power of Habit? A 1-line pick, 3 questions that pick for you, which chapters of each are worth reading, where they agree and differ, and how many readers still apply each one 30 days later.",
+  "title": "Atomic Habits vs The Power of Habit: which one should you read?",
+  "type": "Book vs book"
+ },
+ "/library/compare/atomic-habits-vs-tiny-habits/": {
+  "added": "2026-12-09",
+  "desc": "Atomic Habits or Tiny Habits? A 1-line pick, 3 questions that pick for you, which chapters of each are worth reading, where they agree and differ, and how many readers still apply each one 30 days later.",
+  "title": "Atomic Habits vs Tiny Habits: which one should you read?",
+  "type": "Book vs book"
+ },
+ "/library/compare/deep-work-vs-digital-minimalism/": {
+  "added": "2026-12-09",
+  "desc": "Deep Work or Digital Minimalism? A 1-line pick, 3 questions that pick for you, which chapters of each are worth reading, where they agree and differ, and how many readers still apply each one 30 days later.",
+  "title": "Deep Work vs Digital Minimalism: which one should you read?",
+  "type": "Book vs book"
+ },
+ "/library/compare/indistractable-vs-deep-work/": {
+  "added": "2026-12-09",
+  "desc": "Indistractable or Deep Work? A 1-line pick, 3 questions that pick for you, which chapters of each are worth reading, where they agree and differ, and how many readers still apply each one 30 days later.",
+  "title": "Indistractable vs Deep Work: which one should you read?",
+  "type": "Book vs book"
+ },
+ "/library/episodes/": {
+  "added": "2026-12-10",
+  "desc": "Every book mentioned on Huberman Lab, The Tim Ferriss Show, The Diary Of A CEO, My First Million, episode by episode, updated daily.",
+  "title": "Books mentioned on podcasts: Joe Rogan, Huberman, Tim Ferriss and more",
+  "type": "Library"
+ },
+ "/library/episodes/diary-of-a-ceo/": {
+  "added": "2026-12-10",
+  "desc": "31 books mentioned on The Diary Of A CEO across 20 episodes, with who mentioned each one and what they said. Newest: 13-Year AI Researcher: They Hid The 60-Page AI Report!.",
+  "title": "Books mentioned on Diary of a CEO: every episode, updated daily",
+  "type": "Podcast shelf"
+ },
+ "/library/episodes/huberman-lab/": {
+  "added": "2026-12-10",
+  "desc": "22 books mentioned on Huberman Lab across 7 episodes, with who mentioned each one and what they said. Newest: Essentials: How to Learn Better & Create Your Best Future.",
+  "title": "Books mentioned on Huberman Lab: every episode, updated daily",
+  "type": "Podcast shelf"
+ },
+ "/library/episodes/my-first-million/": {
+  "added": "2026-12-10",
+  "desc": "11 books mentioned on My First Million across 4 episodes, with who mentioned each one and what they said. Newest: we need to talk about Jensen.",
+  "title": "Books mentioned on My First Million: every episode, updated daily",
+  "type": "Podcast shelf"
+ },
+ "/library/episodes/tim-ferriss/": {
+  "added": "2026-12-10",
+  "desc": "51 books mentioned on The Tim Ferriss Show across 17 episodes, with who mentioned each one and what they said. Newest: #892: Jason Fried: The Case Against Planning, Gliding and Not Grinding, 21 Days Without Co.",
+  "title": "Books mentioned on Tim Ferriss: every episode, updated daily",
+  "type": "Podcast shelf"
+ },
+ "/library/focus/": {
+  "added": "2026-11-12",
+  "desc": "Everything in The Useful Library about focus and productivity: real problems with 3 fixes each, the books worth reading, and single ideas to try today.",
+  "title": "Focus and productivity: problems, books and ideas",
+  "type": "Library"
+ },
+ "/library/game/": {
+  "added": "2026-11-12",
+  "desc": "Guess today's nonfiction book from 6 clues. Every wrong guess opens the next clue. Share your grid. A new book every day.",
+  "title": "Mystery Book: the daily nonfiction book guessing game",
+  "type": "Game"
+ },
+ "/library/gift/": {
+  "added": "2026-11-24",
+  "desc": "Pick who you're buying for and get 3 nonfiction books that fit them, with why each one fits and a note to write inside the cover. Free, no sign-up.",
+  "title": "Gift a book: the right nonfiction book for everyone on your list",
+  "type": "Library"
+ },
+ "/library/habits/": {
+  "added": "2026-11-12",
+  "desc": "Everything in The Useful Library about habits and discipline: real problems with 3 fixes each, the books worth reading, and single ideas to try today.",
+  "title": "Habits and discipline: problems, books and ideas",
+  "type": "Library"
+ },
+ "/library/ideas/": {
+  "added": "2026-11-12",
+  "desc": "Single ideas from the best nonfiction books, each with 1 thing to try today, sorted by habits, focus, money and mindset.",
+  "title": "Ideas: 1 idea from a book, 2 minutes to try",
+  "type": "Library"
+ },
+ "/library/ideas/10-minute-rule/": {
+  "added": "2026-12-10",
+  "desc": "The 10-minute rule: when the urge to check your phone or switch tasks hits, you may give in, but only after waiting 10 minutes. From Indistractable by Nir Eyal, with an example, why it works and 3 steps to try today.",
+  "title": "The 10-minute rule: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/crossover-point/": {
+  "added": "2026-12-10",
+  "desc": "The crossover point is the month your investment income is larger than your monthly spending. From then on, work is optional. From Your Money or Your Life by Vicki Robin and Joe Dominguez, with an example, why it works and 3 steps to try today.",
+  "title": "The crossover point: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/debt-snowball/": {
+  "added": "2026-12-10",
+  "desc": "The debt snowball pays off debts from the smallest balance to the largest, rolling each paid-off payment into the next debt. From The Total Money Makeover by Dave Ramsey, with an example, why it works and 3 steps to try today.",
+  "title": "The debt snowball: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/dichotomy-of-control/": {
+  "added": "2026-12-10",
+  "desc": "The dichotomy of control is the Stoic split between what is up to you (your judgments and actions) and what isn't (everything else). From Meditations by Marcus Aurelius, with an example, why it works and 3 steps to try today.",
+  "title": "The dichotomy of control: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/digital-declutter/": {
+  "added": "2026-12-10",
+  "desc": "The digital declutter is Cal Newport's 30-day break from optional technology, after which you add back only what clearly serves something you value. From Digital Minimalism by Cal Newport, with an example, why it works and 3 steps to try today.",
+  "title": "The digital declutter: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/efficiency-trap/": {
+  "added": "2026-12-10",
+  "desc": "The efficiency trap: the faster you get through tasks, the more tasks arrive, so getting more efficient never leaves you with free time. From Four Thousand Weeks by Oliver Burkeman, with an example, why it works and 3 steps to try today.",
+  "title": "The efficiency trap: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/eisenhower-matrix/": {
+  "added": "2026-12-10",
+  "desc": "The Eisenhower matrix sorts tasks by 2 questions, is it urgent and is it important, into 4 boxes. From The 7 Habits of Highly Effective People by Stephen R. Covey, with an example, why it works and 3 steps to try today.",
+  "title": "The Eisenhower matrix: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/embrace-boredom/": {
+  "added": "2026-12-10",
+  "desc": "Embrace boredom is Cal Newport's rule for training focus: take breaks from focus, not breaks from distraction. From Deep Work by Cal Newport, with an example, why it works and 3 steps to try today.",
+  "title": "Embrace boredom: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/fixed-vs-growth-mindset/": {
+  "added": "2026-12-10",
+  "desc": "A fixed mindset believes your ability is set. A growth mindset believes it can grow through effort, better methods and help from others. From Mindset by Carol S. Dweck, with an example, why it works and 3 steps to try today.",
+  "title": "Fixed vs growth mindset: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/habit-loop/": {
+  "added": "2026-12-10",
+  "desc": "The habit loop is the 3-step pattern behind every habit: a cue sets off a routine, and a reward teaches your brain to repeat it. From The Power of Habit by Charles Duhigg, with an example, why it works and 3 steps to try today.",
+  "title": "The habit loop: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/habit-stacking/": {
+  "added": "2026-12-10",
+  "desc": "Habit stacking means tying a new habit to one you already do, with the formula: After [current habit], I will [new habit]. From Atomic Habits by James Clear, with an example, why it works and 3 steps to try today.",
+  "title": "Habit stacking: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/implementation-intentions/": {
+  "added": "2026-12-10",
+  "desc": "An implementation intention is a plan that names when and where you'll act: I will [behavior] at [time] in [location]. From Atomic Habits by James Clear, with an example, why it works and 3 steps to try today.",
+  "title": "Implementation intentions: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/keystone-habits/": {
+  "added": "2026-12-10",
+  "desc": "A keystone habit is a habit that, once changed, sets off changes in other habits too. From The Power of Habit by Charles Duhigg, with an example, why it works and 3 steps to try today.",
+  "title": "Keystone habits: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/man-in-the-car-paradox/": {
+  "added": "2026-12-10",
+  "desc": "The man in the car paradox: when you see someone in a nice car, you picture yourself in it and how people would admire you. You never think about the driver. From The Psychology of Money by Morgan Housel, with an example, why it works and 3 steps to try today.",
+  "title": "The man in the car paradox: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/memento-mori/": {
+  "added": "2026-12-10",
+  "desc": "Memento mori is Latin for \"remember that you will die\": a Stoic habit of keeping death in mind so you spend today on what matters. From Meditations by Marcus Aurelius, with an example, why it works and 3 steps to try today.",
+  "title": "Memento mori: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/moral-licensing/": {
+  "added": "2026-12-10",
+  "desc": "Moral licensing is when doing something good makes you feel you've earned the right to do something bad. From The Willpower Instinct by Kelly McGonigal, with an example, why it works and 3 steps to try today.",
+  "title": "Moral licensing: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/never-miss-twice/": {
+  "added": "2026-12-10",
+  "desc": "Never miss twice is James Clear's rule for streaks: missing a habit once is fine, but get back on it the very next time. From Atomic Habits by James Clear, with an example, why it works and 3 steps to try today.",
+  "title": "Never miss twice: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/pay-yourself-first/": {
+  "added": "2026-12-10",
+  "desc": "Pay yourself first means your savings and investments come out of your pay the day it arrives, before rent, bills or spending. From I Will Teach You to Be Rich by Ramit Sethi, with an example, why it works and 3 steps to try today.",
+  "title": "Pay yourself first: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/productive-meditation/": {
+  "added": "2026-12-10",
+  "desc": "Productive meditation means using time when your body is busy and your mind is free, like a walk or a commute, to think through 1 problem. From Deep Work by Cal Newport, with an example, why it works and 3 steps to try today.",
+  "title": "Productive meditation: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/separation-of-tasks/": {
+  "added": "2026-12-10",
+  "desc": "Separation of tasks is Alfred Adler's idea, explained in The Courage to Be Disliked, that you handle your tasks and leave other people's tasks to them. From The Courage to Be Disliked by Ichiro Kishimi and Fumitake Koga, with an example, why it works and 3 steps to try today.",
+  "title": "Separation of tasks: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/shutdown-ritual/": {
+  "added": "2026-12-10",
+  "desc": "A shutdown ritual is the same short routine at the end of every workday, finished with a set phrase, so work stops following you home. From Deep Work by Cal Newport, with an example, why it works and 3 steps to try today.",
+  "title": "The shutdown ritual: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/temptation-bundling/": {
+  "added": "2026-12-10",
+  "desc": "Temptation bundling pairs something you want to do with something you need to do, so you only get the treat while doing the chore. From Atomic Habits by James Clear, with an example, why it works and 3 steps to try today.",
+  "title": "Temptation bundling: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/the-2-minute-rule/": {
+  "added": "2026-11-12",
+  "desc": "There are 2 different 2 minute rules. James Clear's shrinks a new habit to 2 minutes. David Allen's says do any task under 2 minutes now. What each fixes, and how to try it today.",
+  "title": "The 2 minute rule: Atomic Habits vs Getting Things Done",
+  "type": "Idea"
+ },
+ "/library/ideas/time-blocking/": {
+  "added": "2026-12-10",
+  "desc": "Time blocking means giving every part of your workday a block on paper before it starts, so you decide what to do with each hour instead of reacting. From Deep Work by Cal Newport, with an example, why it works and 3 steps to try today.",
+  "title": "Time blocking: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/ideas/what-the-hell-effect/": {
+  "added": "2026-12-10",
+  "desc": "The what-the-hell effect is the urge to give up completely after 1 slip: I already blew it, so I might as well go all the way. From The Willpower Instinct by Kelly McGonigal, with an example, why it works and 3 steps to try today.",
+  "title": "The what-the-hell effect: what it is, an example, and how to try it today",
+  "type": "Idea"
+ },
+ "/library/kindle-india/": {
+  "added": "2026-12-02",
+  "desc": "The Kindle Store on Amazon.in closes after 26 February 2027 and Kindle Unlimited ends. What changes, what you keep, and 5 ways to keep reading ebooks in India.",
+  "title": "Kindle Store closing in India: what to do before 26 Feb 2027",
+  "type": "Library"
+ },
+ "/library/mindset/": {
+  "added": "2026-11-12",
+  "desc": "Everything in The Useful Library about mindset and emotions: real problems with 3 fixes each, the books worth reading, and single ideas to try today.",
+  "title": "Mindset and emotions: problems, books and ideas",
+  "type": "Library"
+ },
+ "/library/money/": {
+  "added": "2026-11-12",
+  "desc": "Everything in The Useful Library about money and wealth mindset: real problems with 3 fixes each, the books worth reading, and single ideas to try today.",
+  "title": "Money and wealth mindset: problems, books and ideas",
+  "type": "Library"
+ },
+ "/library/people/": {
+  "added": "2026-11-15",
+  "desc": "79 founders, scientists and authors and the books they recommend, each linked to the moment they said it.",
+  "title": "Bookshelves: the books famous people recommend",
+  "type": "Library"
+ },
+ "/library/people/accepting-the-universe/": {
+  "added": "2026-11-18",
+  "desc": "Every book Accepting the Universe has recommended on video, 4 so far, each linked to the exact moment.",
+  "title": "Books Accepting the Universe recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/aleks/": {
+  "added": "2026-11-18",
+  "desc": "Every book Aleks has recommended on video, 7 so far, each linked to the exact moment.",
+  "title": "Books Aleks recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/ali-abdaal/": {
+  "added": "2026-11-17",
+  "desc": "Every book Ali Abdaal has recommended on video, 45 so far, each linked to the exact moment.",
+  "title": "Books Ali Abdaal recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/andrew-huberman/": {
+  "added": "2026-11-18",
+  "desc": "Every book Andrew Huberman has recommended on video, 8 so far, each linked to the exact moment.",
+  "title": "Books Andrew Huberman recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/anna-howard/": {
+  "added": "2026-11-18",
+  "desc": "Every book Anna Howard has recommended on video, 6 so far, each linked to the exact moment.",
+  "title": "Books Anna Howard recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/arri/": {
+  "added": "2026-11-18",
+  "desc": "Every book Arri has recommended on video, 5 so far, each linked to the exact moment.",
+  "title": "Books Arri recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/arthur-brooks/": {
+  "added": "2026-11-18",
+  "desc": "Every book Arthur Brooks has recommended on video, 3 so far, each linked to the exact moment.",
+  "title": "Books Arthur Brooks recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/athena/": {
+  "added": "2026-11-18",
+  "desc": "Every book Athena has recommended on video, 9 so far, each linked to the exact moment.",
+  "title": "Books Athena recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/aun-abdi/": {
+  "added": "2026-11-18",
+  "desc": "Every book Aun Abdi has recommended on video, 5 so far, each linked to the exact moment.",
+  "title": "Books Aun Abdi recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/bjorn/": {
+  "added": "2026-11-18",
+  "desc": "Every book Björn has recommended on video, 70 so far, each linked to the exact moment.",
+  "title": "Books Björn recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/bren-booth-jones/": {
+  "added": "2026-11-18",
+  "desc": "Every book Bren Booth-Jones has recommended on video, 6 so far, each linked to the exact moment.",
+  "title": "Books Bren Booth-Jones recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/caitlyn/": {
+  "added": "2026-11-18",
+  "desc": "Every book caitlyn has recommended on video, 8 so far, each linked to the exact moment.",
+  "title": "Books caitlyn recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/chantal/": {
+  "added": "2026-11-18",
+  "desc": "Every book Chantal has recommended on video, 7 so far, each linked to the exact moment.",
+  "title": "Books Chantal recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/chris-krajewski/": {
+  "added": "2026-11-29",
+  "desc": "Every book Chris Krajewski has recommended on video, 5 so far, each linked to the exact moment.",
+  "title": "Books Chris Krajewski recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/chris-reads-books/": {
+  "added": "2026-11-18",
+  "desc": "Every book Chris Reads Books has recommended on video, 8 so far, each linked to the exact moment.",
+  "title": "Books Chris Reads Books recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/chris-williamson/": {
+  "added": "2026-11-18",
+  "desc": "Every book Chris Williamson has recommended on video, 8 so far, each linked to the exact moment.",
+  "title": "Books Chris Williamson recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/clark-kegley/": {
+  "added": "2026-11-25",
+  "desc": "Every book Clark Kegley has recommended on video, 7 so far, each linked to the exact moment.",
+  "title": "Books Clark Kegley recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/daniel-pink/": {
+  "added": "2026-11-18",
+  "desc": "Every book Daniel Pink has recommended on video, 11 so far, each linked to the exact moment.",
+  "title": "Books Daniel Pink recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/dia-jin/": {
+  "added": "2026-12-03",
+  "desc": "Every book Dia Jin has recommended on video, 4 so far, each linked to the exact moment.",
+  "title": "Books Dia Jin recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/eckhart-tolle/": {
+  "added": "2026-11-25",
+  "desc": "Every book Eckhart Tolle has recommended on video, 3 so far, each linked to the exact moment.",
+  "title": "Books Eckhart Tolle recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/eric-karl-anderson/": {
+  "added": "2026-12-01",
+  "desc": "Every book Eric Karl Anderson has recommended on video, 11 so far, each linked to the exact moment.",
+  "title": "Books Eric Karl Anderson recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/haley-pham/": {
+  "added": "2026-12-03",
+  "desc": "Every book Haley Pham has recommended on video, 16 so far, each linked to the exact moment.",
+  "title": "Books Haley Pham recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/hannah-elise/": {
+  "added": "2026-11-18",
+  "desc": "Every book Hannah Elise has recommended on video, 6 so far, each linked to the exact moment.",
+  "title": "Books Hannah Elise recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/harry-hamlin/": {
+  "added": "2026-11-18",
+  "desc": "Every book Harry Hamlin has recommended on video, 4 so far, each linked to the exact moment.",
+  "title": "Books Harry Hamlin recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/henry-shukman/": {
+  "added": "2026-11-28",
+  "desc": "Every book Henry Shukman has recommended on video, 5 so far, each linked to the exact moment.",
+  "title": "Books Henry Shukman recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/iman-gadzhi/": {
+  "added": "2026-11-18",
+  "desc": "Every book Iman Gadzhi has recommended on video, 19 so far, each linked to the exact moment.",
+  "title": "Books Iman Gadzhi recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/isa-s-corner/": {
+  "added": "2026-11-18",
+  "desc": "Every book isa's corner has recommended on video, 9 so far, each linked to the exact moment.",
+  "title": "Books isa's corner recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/jack-edwards/": {
+  "added": "2026-11-18",
+  "desc": "Every book Jack Edwards has recommended on video, 16 so far, each linked to the exact moment.",
+  "title": "Books Jack Edwards recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/jared-henderson/": {
+  "added": "2026-11-18",
+  "desc": "Every book Jared Henderson has recommended on video, 9 so far, each linked to the exact moment.",
+  "title": "Books Jared Henderson recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/jay-shetty/": {
+  "added": "2026-11-18",
+  "desc": "Every book Jay Shetty has recommended on video, 10 so far, each linked to the exact moment.",
+  "title": "Books Jay Shetty recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/jeffrey-reads-history/": {
+  "added": "2026-11-18",
+  "desc": "Every book Jeffrey Reads History has recommended on video, 8 so far, each linked to the exact moment.",
+  "title": "Books Jeffrey Reads History recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/jen-padalecki/": {
+  "added": "2026-11-28",
+  "desc": "Every book Jen Padalecki has recommended on video, 5 so far, each linked to the exact moment.",
+  "title": "Books Jen Padalecki recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/jenn-im/": {
+  "added": "2026-12-03",
+  "desc": "Every book Jenn Im has recommended on video, 8 so far, each linked to the exact moment.",
+  "title": "Books Jenn Im recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/jillz-guerin/": {
+  "added": "2026-12-05",
+  "desc": "Every book Jillz Guerin has recommended on video, 11 so far, each linked to the exact moment.",
+  "title": "Books Jillz Guerin recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/joe-rohde/": {
+  "added": "2026-11-18",
+  "desc": "Every book Joe Rohde has recommended on video, 3 so far, each linked to the exact moment.",
+  "title": "Books Joe Rohde recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/john-fish/": {
+  "added": "2026-12-01",
+  "desc": "Every book John Fish has recommended on video, 3 so far, each linked to the exact moment.",
+  "title": "Books John Fish recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/josh-johnson/": {
+  "added": "2026-11-18",
+  "desc": "Every book Josh Johnson has recommended on video, 3 so far, each linked to the exact moment.",
+  "title": "Books Josh Johnson recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/kate-lee/": {
+  "added": "2026-11-18",
+  "desc": "Every book Kate Lee has recommended on video, 16 so far, each linked to the exact moment.",
+  "title": "Books Kate Lee recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/kevan-shah/": {
+  "added": "2026-11-18",
+  "desc": "Every book Kevan Shah has recommended on video, 11 so far, each linked to the exact moment.",
+  "title": "Books Kevan Shah recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/kitaabi-cabins/": {
+  "added": "2026-12-01",
+  "desc": "Every book Kitaabi Cabins has recommended on video, 11 so far, each linked to the exact moment.",
+  "title": "Books Kitaabi Cabins recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/kritika/": {
+  "added": "2026-11-25",
+  "desc": "Every book Kritika has recommended on video, 7 so far, each linked to the exact moment.",
+  "title": "Books Kritika recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/lea-crumpton/": {
+  "added": "2026-11-27",
+  "desc": "Every book Léa Crumpton has recommended on video, 10 so far, each linked to the exact moment.",
+  "title": "Books Léa Crumpton recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/lena/": {
+  "added": "2026-11-18",
+  "desc": "Every book Lena has recommended on video, 12 so far, each linked to the exact moment.",
+  "title": "Books Lena recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/life-on-books/": {
+  "added": "2026-11-18",
+  "desc": "Every book Life on Books has recommended on video, 7 so far, each linked to the exact moment.",
+  "title": "Books Life on Books recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/makayla-lucero/": {
+  "added": "2026-11-18",
+  "desc": "Every book Makayla Lucero has recommended on video, 3 so far, each linked to the exact moment.",
+  "title": "Books Makayla Lucero recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/mark-manson/": {
+  "added": "2026-11-18",
+  "desc": "Every book Mark Manson has recommended on video, 27 so far, each linked to the exact moment.",
+  "title": "Books Mark Manson recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/michael-kist/": {
+  "added": "2026-11-18",
+  "desc": "Every book Michael Kist has recommended on video, 14 so far, each linked to the exact moment.",
+  "title": "Books Michael Kist recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/mihika/": {
+  "added": "2026-11-18",
+  "desc": "Every book Mihika has recommended on video, 13 so far, each linked to the exact moment.",
+  "title": "Books Mihika recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/muskaan/": {
+  "added": "2026-12-03",
+  "desc": "Every book Muskaan has recommended on video, 12 so far, each linked to the exact moment.",
+  "title": "Books Muskaan recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/my-first-million/": {
+  "added": "2026-11-15",
+  "desc": "Every book My First Million has recommended on video, 6 so far, each linked to the exact moment.",
+  "title": "Books My First Million recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/olive/": {
+  "added": "2026-12-01",
+  "desc": "Every book Olive has recommended on video, 11 so far, each linked to the exact moment.",
+  "title": "Books Olive recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/orpheus/": {
+  "added": "2026-11-18",
+  "desc": "Every book Orpheus has recommended on video, 7 so far, each linked to the exact moment.",
+  "title": "Books Orpheus recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/patton-oswalt/": {
+  "added": "2026-11-18",
+  "desc": "Every book Patton Oswalt has recommended on video, 7 so far, each linked to the exact moment.",
+  "title": "Books Patton Oswalt recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/paul-stamets/": {
+  "added": "2026-11-18",
+  "desc": "Every book Paul Stamets has recommended on video, 3 so far, each linked to the exact moment.",
+  "title": "Books Paul Stamets recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/phil/": {
+  "added": "2026-11-18",
+  "desc": "Every book Phil has recommended on video, 11 so far, each linked to the exact moment.",
+  "title": "Books Phil recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/please-read-your-book/": {
+  "added": "2026-11-18",
+  "desc": "Every book Please Read Your Book has recommended on video, 5 so far, each linked to the exact moment.",
+  "title": "Books Please Read Your Book recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/rick-rubin/": {
+  "added": "2026-11-18",
+  "desc": "Every book Rick Rubin has recommended on video, 3 so far, each linked to the exact moment.",
+  "title": "Books Rick Rubin recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/ridhi-sharma/": {
+  "added": "2026-12-03",
+  "desc": "Every book Ridhi Sharma has recommended on video, 7 so far, each linked to the exact moment.",
+  "title": "Books Ridhi Sharma recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/robert-greene/": {
+  "added": "2026-11-18",
+  "desc": "Every book Robert Greene has recommended on video, 7 so far, each linked to the exact moment.",
+  "title": "Books Robert Greene recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/ryan-holiday/": {
+  "added": "2026-11-18",
+  "desc": "Every book Ryan Holiday has recommended on video, 3 so far, each linked to the exact moment.",
+  "title": "Books Ryan Holiday recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/sam-parr/": {
+  "added": "2026-11-26",
+  "desc": "Every book Sam Parr has recommended on video, 3 so far, each linked to the exact moment.",
+  "title": "Books Sam Parr recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/sandeep-swadia/": {
+  "added": "2026-11-18",
+  "desc": "Every book Sandeep Swadia has recommended on video, 10 so far, each linked to the exact moment.",
+  "title": "Books Sandeep Swadia recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/sarah-freshly/": {
+  "added": "2026-11-18",
+  "desc": "Every book Sarah Freshly has recommended on video, 3 so far, each linked to the exact moment.",
+  "title": "Books Sarah Freshly recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/sarah-gelman/": {
+  "added": "2026-11-18",
+  "desc": "Every book Sarah Gelman has recommended on video, 6 so far, each linked to the exact moment.",
+  "title": "Books Sarah Gelman recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/shelly-swearingen/": {
+  "added": "2026-11-26",
+  "desc": "Every book Shelly Swearingen has recommended on video, 7 so far, each linked to the exact moment.",
+  "title": "Books Shelly Swearingen recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/spencer-baum/": {
+  "added": "2026-11-29",
+  "desc": "Every book Spencer Baum has recommended on video, 8 so far, each linked to the exact moment.",
+  "title": "Books Spencer Baum recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/steve-harvey/": {
+  "added": "2026-11-18",
+  "desc": "Every book Steve Harvey has recommended on video, 4 so far, each linked to the exact moment.",
+  "title": "Books Steve Harvey recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/steven-bartlett/": {
+  "added": "2026-11-17",
+  "desc": "Every book Steven Bartlett has recommended on video, 10 so far, each linked to the exact moment.",
+  "title": "Books Steven Bartlett recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/swami-tadatmananda/": {
+  "added": "2026-11-18",
+  "desc": "Every book Swami Tadatmananda has recommended on video, 8 so far, each linked to the exact moment.",
+  "title": "Books Swami Tadatmananda recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/tam-kaur/": {
+  "added": "2026-11-18",
+  "desc": "Every book Tam Kaur has recommended on video, 10 so far, each linked to the exact moment.",
+  "title": "Books Tam Kaur recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/the-active-mind/": {
+  "added": "2026-11-18",
+  "desc": "Every book The Active Mind has recommended on video, 7 so far, each linked to the exact moment.",
+  "title": "Books The Active Mind recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/thecottagefairy/": {
+  "added": "2026-11-18",
+  "desc": "Every book TheCottageFairy has recommended on video, 12 so far, each linked to the exact moment.",
+  "title": "Books TheCottageFairy recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/tiffani-thiessen/": {
+  "added": "2026-11-18",
+  "desc": "Every book Tiffani Thiessen has recommended on video, 4 so far, each linked to the exact moment.",
+  "title": "Books Tiffani Thiessen recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/tim-ferriss/": {
+  "added": "2026-11-17",
+  "desc": "Every book Tim Ferriss has recommended on video, 27 so far, each linked to the exact moment.",
+  "title": "Books Tim Ferriss recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/tim-olukanni/": {
+  "added": "2026-11-18",
+  "desc": "Every book Tim Olukanni has recommended on video, 12 so far, each linked to the exact moment.",
+  "title": "Books Tim Olukanni recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/todd-friel/": {
+  "added": "2026-11-18",
+  "desc": "Every book Todd Friel has recommended on video, 8 so far, each linked to the exact moment.",
+  "title": "Books Todd Friel recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/topher-s-library/": {
+  "added": "2026-11-18",
+  "desc": "Every book Topher's Library has recommended on video, 16 so far, each linked to the exact moment.",
+  "title": "Books Topher's Library recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/trevor-warenfelt/": {
+  "added": "2026-12-05",
+  "desc": "Every book Trevor Warenfelt has recommended on video, 3 so far, each linked to the exact moment.",
+  "title": "Books Trevor Warenfelt recommends",
+  "type": "Bookshelf"
+ },
+ "/library/people/unjaded-jade/": {
+  "added": "2026-11-18",
+  "desc": "Every book UnJaded Jade has recommended on video, 9 so far, each linked to the exact moment.",
+  "title": "Books UnJaded Jade recommends",
+  "type": "Bookshelf"
+ },
+ "/library/privacy/": {
+  "added": "2026-11-12",
+  "desc": "What The Useful Library stores, why, where it goes, and how to delete it.",
+  "title": "Privacy: The Useful Library",
+  "type": "Library"
+ },
+ "/library/problems/": {
+  "added": "2026-11-12",
+  "desc": "Pick a problem you want to fix. Each page gives you 3 fixes from 3 nonfiction books and 1 thing to try today.",
+  "title": "Problems: 3 fixes from 3 nonfiction books",
+  "type": "Library"
+ },
+ "/library/problems/busy-but-not-productive/": {
+  "added": "2026-11-14",
+  "desc": "3 nonfiction books, 3 reasons a full day still leaves your real work untouched, and 1 thing to try today from each: The ONE Thing, The 7 Habits of Highly Effective People and Essentialism.",
+  "title": "Busy all day but nothing important gets done? 3 fixes from 3 books: The Useful Library",
+  "type": "Problem fix"
+ },
+ "/library/problems/cant-break-bad-habit/": {
+  "added": "2026-11-17",
+  "desc": "3 nonfiction books, 3 ways a bad habit keeps winning, and 1 thing to try today from each: Atomic Habits, The Craving Mind and The Willpower Instinct.",
+  "title": "Can't break a bad habit? 3 fixes from 3 books: The Useful Library",
+  "type": "Problem fix"
+ },
+ "/library/problems/cant-focus/": {
+  "added": "2026-11-12",
+  "desc": "3 nonfiction books, 3 different reasons your focus breaks, and 1 thing to try today from each: Deep Work, Indistractable and Digital Minimalism.",
+  "title": "Can't focus for long? 3 fixes from 3 books: The Useful Library",
+  "type": "Problem fix"
+ },
+ "/library/problems/cant-get-out-of-debt/": {
+  "added": "2026-11-15",
+  "desc": "3 money books, 3 reasons debt never shrinks, and 1 thing to try today from each: The Total Money Makeover, I Will Teach You to Be Rich and The Millionaire Next Door.",
+  "title": "Can't get out of debt? 3 fixes from 3 books: The Useful Library",
+  "type": "Problem fix"
+ },
+ "/library/problems/cant-stick-to-a-routine/": {
+  "added": "2026-11-27",
+  "desc": "3 nonfiction books, 3 reasons a routine falls apart, and 1 thing to try today from each: Atomic Habits, Tiny Habits and The Power of Habit.",
+  "title": "Can't stick to a daily routine? 3 fixes from 3 books: The Useful Library",
+  "type": "Problem fix"
+ },
+ "/library/problems/cant-switch-off/": {
+  "added": "2026-11-18",
+  "desc": "3 nonfiction books, 3 reasons work follows you home, and 1 thing to try today from each: Deep Work, Rest and Make Time.",
+  "title": "Can't switch off after work? 3 fixes from 3 books: The Useful Library",
+  "type": "Problem fix"
+ },
+ "/library/problems/care-what-people-think/": {
+  "added": "2026-11-16",
+  "desc": "3 nonfiction books, 3 ways other people's opinions take over, and 1 thing to try today from each: The Courage to Be Disliked, The Subtle Art of Not Giving a F*ck and Meditations.",
+  "title": "Care too much what people think? 3 fixes from 3 books: The Useful Library",
+  "type": "Problem fix"
+ },
+ "/library/problems/i-feel-behind-on-money/": {
+  "added": "2026-11-27",
+  "desc": "3 nonfiction books, 3 ways to stop feeling behind on money, and 1 thing to try today from each: The Psychology of Money, The Millionaire Next Door and I Will Teach You to Be Rich.",
+  "title": "Feel behind on money? 3 fixes from 3 books: The Useful Library",
+  "type": "Problem fix"
+ },
+ "/library/problems/impulse-buying/": {
+  "added": "2026-11-27",
+  "desc": "3 nonfiction books, 3 ways to stop impulse buying, and 1 thing to try today from each: The Willpower Instinct, Your Money or Your Life and Atomic Habits.",
+  "title": "Impulse buying? 3 fixes from 3 books: The Useful Library",
+  "type": "Problem fix"
+ },
+ "/library/problems/overspending/": {
+  "added": "2026-11-12",
+  "desc": "3 money books, 3 ways to stop overspending, and 1 thing to try today from each: I Will Teach You to Be Rich, The Psychology of Money and Your Money or Your Life.",
+  "title": "Overspend every month? 3 fixes from 3 books: The Useful Library",
+  "type": "Problem fix"
+ },
+ "/library/problems/overthinking/": {
+  "added": "2026-11-12",
+  "desc": "3 ways nonfiction books tackle overthinking, and 1 thing to try today from each: Meditations, The Obstacle Is the Way and Four Thousand Weeks.",
+  "title": "Overthink everything? 3 fixes from 3 books: The Useful Library",
+  "type": "Problem fix"
+ },
+ "/library/problems/paycheck-to-paycheck/": {
+  "added": "2026-11-19",
+  "desc": "3 nonfiction books, 3 reasons the money runs out before payday, and 1 thing to try today from each: The Total Money Makeover, Broke Millennial and The Psychology of Money.",
+  "title": "Living paycheck to paycheck? 3 fixes from 3 books: The Useful Library",
+  "type": "Problem fix"
+ },
+ "/library/problems/scrolling-my-phone-for-hours/": {
+  "added": "2026-11-25",
+  "desc": "3 nonfiction books, 3 ways to break the scroll, and 1 thing to try today from each: The Craving Mind, The Willpower Instinct and Digital Minimalism.",
+  "title": "Scrolling your phone for hours? 3 fixes from 3 books: The Useful Library",
+  "type": "Problem fix"
+ },
+ "/library/problems/small-setbacks/": {
+  "added": "2026-11-13",
+  "desc": "3 nonfiction books, 3 reasons a small setback spreads into your whole week, and 1 thing to try today from each: Mindset, The Obstacle Is the Way and Man's Search for Meaning.",
+  "title": "Small setbacks ruin your week? 3 fixes from 3 books: The Useful Library",
+  "type": "Problem fix"
+ },
+ "/library/problems/start-investing/": {
+  "added": "2026-11-12",
+  "desc": "3 investing books, 3 reasons people never start, and 1 thing to try today from each: The Little Book of Common Sense Investing, I Will Teach You to Be Rich and The Psychology of Money.",
+  "title": "Don't know how to start investing? 3 fixes from 3 books: The Useful Library",
+  "type": "Problem fix"
+ },
+ "/library/problems/start-strong-then-quit/": {
+  "added": "2026-11-12",
+  "desc": "3 habit books, 3 reasons a strong start fades, and 1 thing to try today from each: Tiny Habits, Atomic Habits and The Power of Habit.",
+  "title": "Start strong, then quit? 3 fixes from 3 books: The Useful Library",
+  "type": "Problem fix"
+ },
+ "/library/problems/where-does-my-money-go/": {
+  "added": "2026-11-25",
+  "desc": "3 nonfiction books, 3 ways to see where the money leaks, and 1 thing to try today from each: Your Money or Your Life, I Will Teach You to Be Rich and The Psychology of Money.",
+  "title": "Don't know where your money goes? 3 fixes from 3 books: The Useful Library",
+  "type": "Problem fix"
+ },
+ "/library/reading-speed-test/": {
+  "added": "2026-12-09",
+  "desc": "Read a short nonfiction passage, answer 3 questions, and get your real reading speed in words a minute. Then see how many books you can read in 2027 and how long each one takes you.",
+  "title": "Reading speed test: how fast do you read? Free, 60 seconds",
+  "type": "Library"
+ },
+ "/library/recommended/": {
+  "added": "2026-11-18",
+  "desc": "The 50 nonfiction books most often recommended by 79 founders, scientists and authors, counted by how many different people named them.",
+  "title": "The most-recommended nonfiction books (2026)",
+  "type": "Most recommended"
+ },
+ "/library/recommended/business/": {
+  "added": "2026-11-20",
+  "desc": "The 14 business books most often recommended by 9 founders, scientists and authors, ranked by how many named each one. #1: The 4-Hour Workweek.",
+  "title": "The 14 most-recommended business books, by 9 people",
+  "type": "Most recommended"
+ },
+ "/library/recommended/focus/": {
+  "added": "2026-11-20",
+  "desc": "The 14 productivity books most often recommended by 10 founders, scientists and authors, ranked by how many named each one. #1: The 4-Hour Workweek.",
+  "title": "The 14 most-recommended productivity books, by 10 people",
+  "type": "Most recommended"
+ },
+ "/library/recommended/habits/": {
+  "added": "2026-11-20",
+  "desc": "The 9 habit books most often recommended by 16 founders, scientists and authors, ranked by how many named each one. #1: Atomic Habits.",
+  "title": "The 9 most-recommended habit books, by 16 people",
+  "type": "Most recommended"
+ },
+ "/library/recommended/health/": {
+  "added": "2026-11-20",
+  "desc": "The 8 health books most often recommended by 7 founders, scientists and authors, ranked by how many named each one. #1: Outlive.",
+  "title": "The 8 most-recommended health books, by 7 people",
+  "type": "Most recommended"
+ },
+ "/library/recommended/mindset/": {
+  "added": "2026-11-20",
+  "desc": "The 24 mindset books most often recommended by 26 founders, scientists and authors, ranked by how many named each one. #1: Thinking, Fast and Slow.",
+  "title": "The 24 most-recommended mindset books, by 26 people",
+  "type": "Most recommended"
+ },
+ "/library/recommended/money/": {
+  "added": "2026-11-20",
+  "desc": "The 11 money books most often recommended by 8 founders, scientists and authors, ranked by how many named each one. #1: The Psychology of Money.",
+  "title": "The 11 most-recommended money books, by 8 people",
+  "type": "Most recommended"
+ },
+ "/library/recommended/relationships/": {
+  "added": "2026-11-20",
+  "desc": "The 11 relationship books most often recommended by 10 founders, scientists and authors, ranked by how many named each one. #1: How to Win Friends and Influence People.",
+  "title": "The 11 most-recommended relationship books, by 10 people",
+  "type": "Most recommended"
+ },
+ "/library/today/": {
+  "added": "2026-12-10",
+  "desc": "Today's idea: Habit stacking means tying a new habit to one you already do, with the formula: After [current habit], I will [new habit]. 3 steps to try it today.",
+  "title": "Idea of the Day: Habit stacking",
+  "type": "Idea of the Day"
+ },
+ "/library/wrapped/": {
+  "added": "2026-11-18",
+  "desc": "Add the books you read in 2026, or import Goodreads or StoryGraph, and get a story of your reading year: pages, best month, reader type, book of the year. Free, no sign-up.",
+  "title": "Your 2026 in Books: a free Reading Wrapped for book lovers",
+  "type": "Library"
+ }
+}

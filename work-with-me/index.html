@@ -797,7 +797,8 @@ var ICONS = {"sponsors": [{"n": "MacPaw", "d": "Mac AI assistant Eney", "i": "/w
     var start = new Date(); start.setHours(0, 0, 0, 0); start.setDate(start.getDate() + 7);
     var lead = (start.getDay() + 6) % 7, html = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(function (d) { return '<span class="dow">' + d + '</span>'; }).join('');
     for (var g = 0; g < lead; g++) html += '<span></span>';
-    for (var i = 0; i < 21; i++) {
+    var stop = new Date(start.getFullYear(), start.getMonth() + 2, 0), span = Math.min(46, Math.max(21, Math.round((stop - start) / 864e5) + 1));
+    for (var i = 0; i < span; i++) {
       var d = new Date(start); d.setDate(start.getDate() + i);
       var key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
       var lbl = DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MS[d.getMonth()];

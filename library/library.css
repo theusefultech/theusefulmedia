@@ -31,7 +31,7 @@ p{margin:0}
 /* header */
 .lib-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 0}
 .lib-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
-.lib-brand span{font-family:var(--serif);font-size:24px}
+.lib-brand span{font-family:var(--serif);font-size:24px;white-space:nowrap}
 .lib-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-weight:600;font-size:15px}
 .lib-links a{color:var(--text);text-decoration:none}
 .lib-links a.btn,.lib-links a.btn:hover{color:#fff;text-decoration:none}
@@ -783,3 +783,5 @@ html.dk .ap-line{border-color:#4A4128;color:#D9CCA6}
 html.dk .ap-score{background:#332D1C;border-color:#6B5C32}html.dk .ap-score p,html.dk .ap-pending{color:#D9CCA6}
 html.dk .ap-big,html.dk .ap-stamp.keep{color:#6FC199}html.dk .ap-stamp.drop{color:#E08A7C}
 html.dk .ap-dots u{background:#4A4128}html.dk .ap-dots u.f{background:#6FC199}
+
+@media (max-width:420px){.lib-brand span{font-size:19px}.lib-brand svg{width:32px;height:32px}}

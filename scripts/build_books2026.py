@@ -228,7 +228,7 @@ def page():
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/library/">Library</a></li><li aria-current="page">Books that defined 2026</li></ol></nav>
 <section class="b26-hero">
 <div><p class="mono rise d1">The year in books · 3 minute read</p>
-<h1 class="rise d1">Books that defined <em>2026</em></h1>
+<h1 class="rise d1">Books that defined 2026</h1>
 <p class="lede rise d2" style="margin-top:14px">The 20 nonfiction books people talked about most this year, sorted by what they help with. 1 idea to keep from each, so you know which ones are worth your time.</p>
 <div class="b26-stats rise d2"><div><b>20</b><span>books</span></div><div><b>5</b><span>life areas</span></div><div><b>1</b><span>idea each</span></div></div></div>
 <div class="b26-art rise d2">{shelf}<div class="b26-key" aria-hidden="true">{key}</div></div>

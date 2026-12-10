@@ -138,8 +138,7 @@ for key, name, sub, picks in PEOPLE:
 main = f'''<main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/library/">Library</a></li><li aria-current="page">Gift a book</li></ol></nav>
 <section class="gb-hero">
-<div><p class="mono rise d1">Free · 1 minute</p>
-<h1 class="rise d1">Gift a <em>book</em></h1>
+<div><h1 class="rise d1">Gift a book</h1>
 <p class="lede rise d2" style="margin-top:14px">Pick who you're buying for. Get 3 nonfiction books that fit them, why each one fits, and a short note to write inside the cover.</p></div>
 <div class="gb-art rise d2">{art}</div>
 </section>

@@ -248,7 +248,7 @@ home=head("The Useful Library: fix real problems with ideas from nonfiction book
 <section class="hero">
 <div class="grow-main" style="display:flex;flex-direction:column;gap:20px">
 <p class="mono rise">Nonfiction books, sorted by the problem they solve</p>
-<h1 class="rise d1">What do you want to <em>fix</em> this week?</h1>
+<h1 class="rise d1">What do you want to fix this week?</h1>
 <form class="search rise d2" data-search role="search">
 <label for="q" style="font-size:15px;color:var(--muted)">Describe it in your own words</label>
 <div class="search-bar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="color:var(--text)"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>

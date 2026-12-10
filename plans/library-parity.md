@@ -22,7 +22,7 @@ Skipped by Raja (9 Dec): deals page, subscription tool, author side (Apps: Submi
 | 12 | Site check, self-heal, accuracy lint (site-check.yml, accuracy.py, lint.py) | scripts/library_qa/accuracy.py in library-checks.yml daily and on every Library push: 1 truth per book (author, year) across game, book pages and cards; verdicts match parts lists; game clues match the answer year; new-book dates match the radar. Tested by planting 4 errors: all 4 caught. A failure fails the run (GitHub emails, qa-status for the next Claude run to fix) | done (this commit) |
 | 13 | Rabbit holes (pRabbitHoles) | Idea chains across books (1 idea, 3 books, what each adds) | |
 | 14 | Changes page (pChanges) | /library/changes/ (every page, newest first, by week, chart of pages per week) + library/feed.xml now 60 newest pages with real dates (was 47 fixed entries dated 12 Nov). scripts/library_changes.py in seo.yml on every push; footer link on every Library page | done (this commit) |
-| 15 | Badges, Wrapped, Gifts, Planner | exist (badges, wrapped, gift, 2027); check they match the Apps quality floor | |
+| 15 | Badges, Wrapped, Gifts, Planner | Checked at 375 and 430 px in WebKit, light and dark: no overflow, no JS errors, tap targets ok. Fixed: eyebrow labels removed (gift, wrapped, 2027), accent words removed from 4 headings, Library name no longer wraps to 2 lines on phones (every page). Builders fixed too | done (this commit) |
 | 16 | Newsletter funnels on every page | scripts/library_leads.py: verdicts PDF + lessons form on every ask, best, books-like, compare, ideas, today, awards, episodes, people, recommended page (142 pages); every builder calls it | done c28ecff |
 
 Queue item 4 (more idea pages): 12 added 10 Dec (f9c7b8c), 24 in Idea of the Day rotation.

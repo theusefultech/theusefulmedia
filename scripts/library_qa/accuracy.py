@@ -31,8 +31,8 @@ for t, by, clues in re.findall(r'a: "([^"]+)", by: "([^"]+)".*?clues: \[(.*?)\] 
     if first and first.group(1) != m.group(2):
         bad.append(f"game.js {t}: clue says {first.group(1)}, answer says {m.group(2)}")
 
-spec = importlib.util.spec_from_file_location("lb", os.path.join(ROOT, "scripts/library_books.py"))
-lb = importlib.util.module_from_spec(spec); spec.loader.exec_module(lb)
+import types  # read the source itself, never a cached .pyc
+lb = types.ModuleType("lb"); exec(compile(open(os.path.join(ROOT, "scripts/library_books.py"), encoding="utf-8").read(), "library_books.py", "exec"), lb.__dict__)
 for b in lb.BOOKS:
     k = key(b["t"])
     if k in canon:

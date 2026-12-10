@@ -62,8 +62,7 @@ main = f'''<main id="main" class="wrap" data-wrap>
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/library/">Library</a></li><li aria-current="page">Your {YEAR} in books</li></ol></nav>
 <div class="wr-friend" data-wr-friend hidden><b>A friend's {YEAR} in books</b><button type="button" class="btn btn-ink pill">Play it again</button></div>
 <section class="wr-hero-sec">
-<div><p class="mono rise d1">Free · {YEAR} reading recap</p>
-<h1 class="rise d1">Your {YEAR} <em>in books</em></h1>
+<div><h1 class="rise d1">Your {YEAR} in books</h1>
 <p class="lede rise d2" style="margin-top:14px">Add the books you finished this year and get a story of your reading year: pages turned, your best month, your reader type and your book of the year. Then save it for Instagram Stories or send a friend your link.</p>
 <div class="wr-ph rise d3"><a class="btn btn-green pill" href="#add">Add my books</a><a class="btn btn-line pill" href="#add" data-wr-goimport>Import from Goodreads</a></div>
 <p class="wr-trust rise d3"><span>No sign-up</span><span>Stays on your device</span><span>Goodreads and StoryGraph</span></p></div>

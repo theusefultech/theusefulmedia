@@ -111,8 +111,7 @@ plan_html = "".join(f'<div class="p27-books" data-p27-plan="{k}" hidden>{c}</div
 main = f'''<main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/library/">Library</a></li><li aria-current="page">Your 2027 reading plan</li></ol></nav>
 <section class="p27-hero">
-<div><p class="mono rise d1">Free · 2 minutes</p>
-<h1 class="rise d1">Your 2027 <em>reading plan</em></h1>
+<div><h1 class="rise d1">Your 2027 reading plan</h1>
 <p class="lede rise d2" style="margin-top:14px">Pick the 1 thing you want to change in 2027. Get the 3 books to read in January, February and March, in the order that works, with only the chapters that matter.</p></div>
 <div class="p27-art rise d2">{art}</div>
 </section>

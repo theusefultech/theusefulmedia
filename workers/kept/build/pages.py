@@ -124,20 +124,20 @@ write("settings", head("Settings | Kept", "Change your Kept email time, device a
 # guides: (device, slug, title, desc, steps[(title, sub, shot)], extra)
 G = {
  ("iphone", ""): ("Find last week's daily phone time on iPhone", "4 taps in Screen Time on iPhone (iOS 26 and 27) show last week's daily average. Your Kept day 1 and day 30 number.", [
-   ("Open Settings, then tap Screen Time", "If Screen Time is off, turn it on today and use this week's number on day 7 instead.", "iphone-avg-1"),
-   ("Tap See All App & Website Activity", "It sits under the chart at the top.", "iphone-avg-2"),
-   ("Tap Week at the top", "The chart switches from hours to days.", "iphone-avg-3"),
-   ("Swipe the chart right to Last Week, then read Daily Average", "That number is your day 1 number. Type it on the Today page.", "iphone-avg-4")], ""),
+   ("Open Settings, then tap Screen Time", "No chart on the next screen? Tap Passcode & Management, then Turn On App & Website Activity. Use this week's number on day 7 instead.", "iphone-avg-1"),
+   ("Tap the Daily Average chart", "On iOS 26 it's See All App & Website Activity, under the chart.", "iphone-avg-2"),
+   ("Tap Week at the top", "The chart shows days, not hours. If Week is already picked, go on.", "iphone-avg-3"),
+   ("Swipe the chart right to last week, then read Daily Average", "Show This Week at the top right means you're on a past week. That number is your day 1 number. Type it on the Today page.", "iphone-avg-4")], ""),
  ("iphone", "focus"): ("Set up 1 Focus mode for your work block on iPhone", "Kept day 15: a Focus mode on iPhone that silences everything except the people and apps you choose, on a schedule that matches your work block.", [
    ("Open Settings, then tap Focus", "", "iphone-focus-1"),
    ("Tap Work, or + to make your own", "Any name works. Kept calls it your work block.", "iphone-focus-2"),
    ("Choose who and which apps can still reach you", "Keep the list short: the people who need you in an emergency.", "iphone-focus-3"),
    ("Tap Add Schedule, then set your work block's time", "It now turns on by itself every day.", "iphone-focus-4")], ""),
- ("iphone", "limit"): ("Set 1 app limit on iPhone", "Kept day 22: 1 App Limit in Screen Time on iPhone, on the app that takes the most of your day.", [
-   ("Open Settings, tap Screen Time, then App Limits", "", "iphone-limit-1"),
-   ("Tap Add Limit and pick your top app", "Your top app is at the top of See All App & Website Activity.", "iphone-limit-2"),
-   ("Tap Next and set the time", "Start at about 30 minutes under your current daily use.", "iphone-limit-3"),
-   ("Tap Add", "When the limit hits, close the app. Don't tap Ignore Limit.", "iphone-limit-4")], ""),
+ ("iphone", "limit"): ("Set 1 app limit on iPhone", "Kept day 22: 1 daily time limit in Screen Time on iPhone, on the app that takes the most of your day.", [
+   ("Open Settings, tap Screen Time, then Time Allowances", "On iOS 26 it's App Limits, then Add Limit.", "iphone-limit-1"),
+   ("Tap Manage Categories, then + and Custom", "Give it any name, tap Continue and tick your top app: the one you use most.", "iphone-limit-2"),
+   ("Tap Continue, pick All Day, then set the time with - and +", "Start at about 30 minutes under your current daily use.", "iphone-limit-3"),
+   ("Tap Done", "Your limit now shows under Time Allowances. When it runs out, close the app.", "iphone-limit-4")], ""),
  ("android", ""): ("Find last week's daily phone time on Android", "Digital Wellbeing on Android shows your phone time for each day. Add up last week's days here and get your Kept day 1 number.", [
    ("Open Settings, then tap Digital Wellbeing & parental controls", "On Samsung it's Digital Wellbeing and parental controls.", "android-avg-1"),
    ("Tap the chart or Dashboard", "You now see your screen time for each day.", "android-avg-2"),
@@ -160,7 +160,7 @@ for (dev, slug), (title, desc, steps, extra) in G.items():
     st = []
     for i, (t, sub, shot) in enumerate(steps):
         img = OUT / "img" / "guide" / f"{shot}.webp"
-        shot_html = f'<div class="shot"><img src="/kept/img/guide/{shot}.webp" alt="{html.escape(t)}" loading="lazy" width="390" height="844"></div>' if img.exists() else ""
+        shot_html = f'<div class="shot"><img src="/kept/img/guide/{shot}.webp" alt="{html.escape(t)}" loading="lazy" width="390" height="848"></div>' if img.exists() else ""
         sub_html = f"<span>{html.escape(sub)}</span>" if sub else ""
         st.append(f'''<div class="step"><div class="hd"><span class="tick"><span>{i+1}</span><svg><use href="#check"/></svg></span><p><b>{html.escape(t)}</b>{sub_html}</p></div>{shot_html}<button class="done-btn" type="button">Done</button></div>''')
     ld = '{"@context":"https://schema.org","@type":"HowTo","name":' + __import__("json").dumps(title) + ',"step":[' + ",".join('{"@type":"HowToStep","position":%d,"text":%s}' % (i+1, __import__("json").dumps(t + (". " + s if s else ""))) for i, (t, s, _) in enumerate(steps)) + "]}"

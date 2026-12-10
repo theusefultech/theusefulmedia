@@ -1301,6 +1301,60 @@
   "title": "Don't know where your money goes? 3 fixes from 3 books: The Useful Library",
   "type": "Problem fix"
  },
+ "/library/rabbit-holes/": {
+  "added": "2026-12-10",
+  "desc": "8 ideas traced through 3 nonfiction books each, in the order to read them: the habit loop, time blocking, pay yourself first, saying no and more.",
+  "title": "Rabbit holes: 1 idea, 3 books, what each adds",
+  "type": "Library"
+ },
+ "/library/rabbit-holes/10-minute-rule/": {
+  "added": "2026-12-10",
+  "desc": "The 10-minute rule in 3 books: Indistractable, The Willpower Instinct and The Craving Mind. What each one adds, the order to read them, and 1 thing to try today.",
+  "title": "10 minute rule books: 3 books on waiting out an urge",
+  "type": "Library"
+ },
+ "/library/rabbit-holes/dichotomy-of-control/": {
+  "added": "2026-12-10",
+  "desc": "Control what you can in 3 books: Meditations, The Obstacle Is the Way and The 7 Habits of Highly Effective People. What each one adds, the order to read them, and 1 thing to try today.",
+  "title": "Dichotomy of control books: 3 books on what is up to you",
+  "type": "Library"
+ },
+ "/library/rabbit-holes/growth-mindset/": {
+  "added": "2026-12-10",
+  "desc": "Growth mindset in 3 books: Mindset, The Willpower Instinct and The Subtle Art of Not Giving a F*ck. What each one adds, the order to read them, and 1 thing to try today.",
+  "title": "Growth mindset books: 3 books on bouncing back from a setback",
+  "type": "Library"
+ },
+ "/library/rabbit-holes/habit-loop/": {
+  "added": "2026-12-10",
+  "desc": "The habit loop in 3 books: The Power of Habit, The Craving Mind and Tiny Habits. What each one adds, the order to read them, and 1 thing to try today.",
+  "title": "Habit loop books: 3 books on the same loop, and what each adds",
+  "type": "Library"
+ },
+ "/library/rabbit-holes/living-below-your-means/": {
+  "added": "2026-12-10",
+  "desc": "Living below your means in 3 books: The Millionaire Next Door, The Psychology of Money and Your Money or Your Life. What each one adds, the order to read them, and 1 thing to try today.",
+  "title": "Books on living below your means: 3 books, what each adds",
+  "type": "Library"
+ },
+ "/library/rabbit-holes/pay-yourself-first/": {
+  "added": "2026-12-10",
+  "desc": "Pay yourself first in 3 books: I Will Teach You to Be Rich, Broke Millennial and The Psychology of Money. What each one adds, the order to read them, and 1 thing to try today.",
+  "title": "Pay yourself first books: 3 books on saving before you spend",
+  "type": "Library"
+ },
+ "/library/rabbit-holes/saying-no/": {
+  "added": "2026-12-10",
+  "desc": "Saying no in 3 books: Essentialism, Four Thousand Weeks and The Courage to Be Disliked. What each one adds, the order to read them, and 1 thing to try today.",
+  "title": "Saying no books: 3 books on turning things down without guilt",
+  "type": "Library"
+ },
+ "/library/rabbit-holes/time-blocking/": {
+  "added": "2026-12-10",
+  "desc": "Time blocking in 3 books: The ONE Thing, Make Time and Rest. What each one adds, the order to read them, and 1 thing to try today.",
+  "title": "Time blocking books: 3 books on protecting your best hours",
+  "type": "Library"
+ },
  "/library/reading-speed-test/": {
   "added": "2026-12-09",
   "desc": "Read a short nonfiction passage, answer 3 questions, and get your real reading speed in words a minute. Then see how many books you can read in 2027 and how long each one takes you.",

@@ -516,7 +516,8 @@ print("book, idea ok")
 off=head("You're offline: The Useful Library","You're offline.","/library/offline/").replace('<meta name="description"','<meta name="robots" content="noindex">\n<meta name="description"')+'</head>\n<body>\n'+nav("home")+f'''
 <main id="main" class="wrap"><section class="card" style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin-top:20px">
 {A.scene("sleep").replace('<svg class="art"','<svg class="art" width="160" height="160"')}<p class="mono">No connection</p><h1 style="font-size:44px">You're offline</h1><p class="lede">Pages you opened before still work. Today's game needs a connection to load.</p>
-<a class="btn btn-green" href="/library/">Try again</a></section></main>
+<a class="btn btn-green" href="/library/" data-retry>Try again</a></section></main>
+<script>(function(){var b=document.querySelector("[data-retry]");function go(){location.reload()}if(location.pathname.indexOf("/library/offline")!==0&&b){b.addEventListener("click",function(e){e.preventDefault();go()})}else{return}window.addEventListener("online",go);var n=0,t=setInterval(function(){if(++n>60){clearInterval(t);return}fetch("/library/sw.js",{cache:"no-store"}).then(function(r){if(r.ok){clearInterval(t);go()}}).catch(function(){})},4000)})();</script>
 '''+FOOT
 write(f'{R}/offline/index.html',off)
 print("offline ok")

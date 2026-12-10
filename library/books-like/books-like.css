@@ -36,6 +36,7 @@
 .bl-out-act{display:flex;flex-direction:column;gap:6px;flex:none;align-items:stretch}
 @media (max-width:560px){.bl-out{flex-direction:column;align-items:stretch}.bl-out-act{flex-direction:row}}
 .bl-want{border:0;border-radius:12px;background:var(--card);color:var(--text);font-weight:700;font-size:15px;padding:10px 14px;min-height:44px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;box-shadow:0 1px 0 var(--line);transition:background-color .2s,color .2s,transform .12s}
+a.bl-want{text-decoration:none}
 .bl-want:active{transform:scale(.97)}
 .bl-want[aria-pressed="true"]{background:var(--green);color:#fff}
 .bl-want em{font-style:normal;font-variant-numeric:tabular-nums;opacity:.8}

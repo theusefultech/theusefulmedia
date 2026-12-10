@@ -29,4 +29,7 @@ TAKES = {
  "make-time": "Don't try all 87 tactics. Pick 2. The Highlight is the part that matters: 1 thing a day you protect. Every other tactic in the book is there to protect it.",
  "broke-millennial": "Don't read it in order. Jump to the chapter that answers the question you have right now. If your money runs out before payday, start with Pay Yourself First, then the budgeting chapter.",
  "thinking-fast-and-slow": "Don't try to finish it in a week. It's dense. Read Part 1, then 1 chapter a day. Anchors is the chapter I'd keep: once you know it, you see it on every price tag.",
+ "slow-productivity": "Read chapter 3 and count your active projects tonight. If the number is above 3, start cutting there. The other 2 principles only work once that number comes down.",
+ "stolen-focus": "Read it to stop blaming yourself, then do the small things anyway. Cause Two is the one to keep: 1 goal, 1 block of time and nothing else open.",
+ "cant-hurt-me": "Do the challenges, not just the reading. Put the mirror notes from chapter 2 up and start a Cookie Jar list from chapter 6 the same night. The stories are the fuel. The challenges are the book.",
 }

@@ -8,7 +8,7 @@ Usage: python3 scripts/build_books_like.py   (re-run after the Library chrome or
 import re, os, json, html, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-from library_kit import C, B, E, BASE, L, cov, ver, slugify, go, plural
+from library_kit import C, B, E, BASE, L, cov, ver, slugify, go, plural, outact
 from books_like_data import T
 TODAY = "2026-12-10"
 
@@ -44,7 +44,7 @@ def pick(i, t, p):
 def outrow(t, o):
     title, by, line = o; k = slugify(title + " " + by)
     return f'''<div class="bl-out reveal"><div><b>{E(title)}</b><small>{E(by)}</small><p>{E(line)}</p></div>
-<div class="bl-out-act"><button type="button" class="bl-want" data-want="{k}" aria-pressed="false"><span>Break this one down</span><em data-wn></em></button><a class="bl-buy" href="{go(title, by)}" rel="sponsored nofollow">Get it</a></div></div>'''
+{outact(title, by)}</div>'''
 
 def card(t):
     picks = T[t]["picks"]

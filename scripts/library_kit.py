@@ -12,6 +12,13 @@ def slugify(s): return re.sub(r"[^a-z0-9]+", "-", s.lower().replace("'", "")).st
 def go(title, by): return "/go/" + slugify(title + " " + by.split(",")[0].split(" and ")[0])
 def plural(b, n): u = b["unit"].lower(); return u + ("s" if n != 1 else "")
 def reads(b): return sum(x[0] == "READ" for x in b["units"])
+def outact(title, by):
+    """Action buttons for a book the Library may not cover yet (L-108 row 9, 11 Dec 2026). Once a book gets its own
+    breakdown page, the row links to it instead of asking readers to vote for a breakdown."""
+    for b in B.values():
+        if b["t"].lower() == title.lower():
+            return f'<div class="bl-out-act"><a class="bl-want" href="/library/books/{b["slug"]}/"><span>Read the breakdown</span></a><a class="bl-buy" href="{go(title, by)}" rel="sponsored nofollow">Get it</a></div>'
+    return f'<div class="bl-out-act"><button type="button" class="bl-want" data-want="{slugify(title + " " + by)}" aria-pressed="false"><span>Break this one down</span><em data-wn></em></button><a class="bl-buy" href="{go(title, by)}" rel="sponsored nofollow">Get it</a></div>'
 
 def lead(campaign, h="Every chapter verdict, in 1 PDF"):
     """Library lessons signup for every page type (parity row 16, 10 Dec 2026). Same form and Worker as the book pages:

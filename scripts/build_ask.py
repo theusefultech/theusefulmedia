@@ -5,7 +5,7 @@ Usage: python3 scripts/build_ask.py"""
 import os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-from library_kit import C, B, E, BASE, L, cov, ver, slugify, go, plural, reads
+from library_kit import C, B, E, BASE, L, cov, ver, slugify, go, plural, reads, outact
 from ask_data import Q
 TODAY = "2026-12-10"
 HUB = "/library/ask/"
@@ -43,7 +43,7 @@ def page(q):
     cards = "".join(f'''<div class="ak-card" style="--d:{i}"><a href="/library/books/{b["slug"]}/?utm_source=ask"><img src="{cov(b["slug"])}" alt="{E(b["t"])} cover" width="64" height="97" loading="lazy"></a>
 <div><a class="ak-t" href="/library/books/{b["slug"]}/?utm_source=ask"><b>{E(b["t"])}</b><small>{E(b["by"])}</small></a><p>{E(n)}</p>
 <p class="ak-meta">Read {reads(b)} of {len(b["units"])} {plural(b, len(b["units"]))} · <a href="{go(b["t"], b["by"])}" rel="sponsored nofollow">Get the book</a></p></div></div>''' for i, (b, n) in enumerate(A))
-    outs = "".join(f'''<div class="bl-out"><div><b>{E(t)}</b><small>{E(by)}</small><p>{E(n)}</p></div><div class="bl-out-act"><button type="button" class="bl-want" data-want="{slugify(t + " " + by)}" aria-pressed="false"><span>Break this one down</span><em data-wn></em></button><a class="bl-buy" href="{go(t, by)}" rel="sponsored nofollow">Get it</a></div></div>''' for t, by, n in q["out"])
+    outs = "".join(f'''<div class="bl-out"><div><b>{E(t)}</b><small>{E(by)}</small><p>{E(n)}</p></div>{outact(t, by)}</div>''' for t, by, n in q["out"])
     tool = {"reading-speed-test": ('<a class="btn btn-line" href="/library/reading-speed-test/?utm_source=ask">How long will each take you? Test your reading speed</a>'),
             "challenge": ('<a class="btn btn-line" href="/library/challenge/?utm_source=ask">Want a book a month with a plan? The Reading Challenge 2027</a>'),
             "gift": ('<a class="btn btn-line" href="/library/gift/?utm_source=ask">Pick by who it is for: the Library gift finder</a>')}.get(q.get("tool"), "")

@@ -10,7 +10,7 @@ on:
     paths: [scripts/library_radar.py, .github/workflows/library-radar.yml]
   workflow_dispatch:
 permissions: { contents: write }
-concurrency: { group: library-radar-2, cancel-in-progress: false }
+concurrency: { group: library-radar-3, cancel-in-progress: false }
 jobs:
   radar:
     runs-on: ubuntu-latest

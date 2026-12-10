@@ -4,7 +4,8 @@
    No names, emails or IPs stored: the device id is hashed.
    Routes on theusefulmedia.com/library/api/want/*  (served by the kept Worker)
      POST want/add     {book, dev}    book = title-author slug, like nudge-richard-thaler-and-cass-sunstein
-     POST want/counts  {books: [..]}  up to 12 slugs */
+     POST want/counts  {books: [..]}  up to 12 slugs
+     POST want/ask     {q, dev, page}  a reader's own "Is there a book for that?" question (10 Dec 2026) */
 
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
 const sha = async (s) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
@@ -13,6 +14,7 @@ const OK_BOOK = /^[a-z0-9][a-z0-9-]{2,90}$/;
 const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS lib_want (book TEXT NOT NULL, dev TEXT NOT NULL, page TEXT, country TEXT, at INTEGER NOT NULL, PRIMARY KEY (book, dev))",
   "CREATE INDEX IF NOT EXISTS lib_want_book ON lib_want(book)",
+  "CREATE TABLE IF NOT EXISTS lib_asks (id INTEGER PRIMARY KEY AUTOINCREMENT, q TEXT NOT NULL, dev TEXT NOT NULL, page TEXT, country TEXT, status TEXT DEFAULT 'new', at INTEGER NOT NULL)",
   "CREATE TABLE IF NOT EXISTS lib_rate (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp INTEGER NOT NULL)",
 ];
 let ready = false;
@@ -63,6 +65,17 @@ export async function wantApi(req, env, p, J, bad) {
     await env.DB.prepare("INSERT OR IGNORE INTO lib_want (book, dev, page, country, at) VALUES (?1, ?2, ?3, ?4, ?5)")
       .bind(book, await sha(dev), page, country, Date.now()).run();
     return J(req, { ok: true, counts: await counts(env, [book]) });
+  }
+  if (p === "want/ask") {
+    const q = String(b.q || "").replace(/\s+/g, " ").trim().slice(0, 300), dev = String(b.dev || ""), page = String(b.page || "").slice(0, 120);
+    if (q.length < 8 || !/^[a-f0-9]{16,64}$/.test(dev)) return bad(req, "Write a little more so we can find the right book.");
+    const ua = (req.headers.get("user-agent") || "").toLowerCase();
+    if (!ua || /bot|crawl|spider|headless|curl|wget|python|preview|scan/.test(ua)) return J(req, { ok: true, skipped: true });
+    if (/https?:\/\/|www\./i.test(q)) return bad(req, "No links, please. Just the question.");
+    const ip = req.headers.get("cf-connecting-ip") || "x";
+    if (await limited(env, "a:" + (await sha(ip)), 5, 3600e3)) return bad(req, "That's a lot of questions. Try again in an hour.", 429);
+    await env.DB.prepare("INSERT INTO lib_asks (q, dev, page, country, at) VALUES (?1, ?2, ?3, ?4, ?5)").bind(q, await sha(dev), page, (req.cf && req.cf.country) || "", Date.now()).run();
+    return J(req, { ok: true });
   }
   return bad(req, "Not found.", 404);
 }

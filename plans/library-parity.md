@@ -12,7 +12,7 @@ Skipped by Raja (9 Dec): deals page, subscription tool, author side (Apps: Submi
 | 2 | /apps/compare (pVs) | /library/compare/ (4 pairs) | done 5969e2a |
 | 3 | Tools (subscription calculator) | /library/reading-speed-test/ | done d7ed91e |
 | 4 | Best-of and topic pages (pBestOf, pTopic) | /library/best/ 12 ranked lists, linked from 17 problem pages | done (this commit) |
-| 5 | Is there an app for that? (pAsk, pAskHub) | "Is there a book for that?": real reader questions from Reddit, answered only with Library books | |
+| 5 | Is there an app for that? (pAsk, pAskHub) | /library/ask/: 8 real Reddit questions + ask-your-own box (D1 lib_asks) | done (this commit) |
 | 6 | App of the Day (pToday, aotd.yml, aotd_social.py) | Idea of the Day page + archive + daily social card, automated | |
 | 7 | The Usefuls awards, vote (pUsefuls, pVote, pAwards) | Library awards 2026, reader-voted (queue item 5) | |
 | 8 | Podcast and YouTube stacks (pPerson, yt-extract) | Episode shelves the day an episode airs (queue item 5) | |

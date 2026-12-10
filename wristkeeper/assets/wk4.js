@@ -115,7 +115,7 @@
       if (loaded) return;
       loaded = true;
       var s1 = doc.createElement("script");
-      s1.src = "/tech/tech.js";
+      s1.src = "/tech/tech.js?v=20261210";
       s1.onload = function () {
         ready = true;
         if (pending && form.requestSubmit) form.requestSubmit();

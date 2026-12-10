@@ -162,7 +162,7 @@ def page(p, items):
         tool_html = open(os.path.join("free", "tools", p["tool"] + "-section.html")).read() + "\n"
         tool_head = '<link rel="stylesheet" href="/free/tools/fix.css">\n<script src="/free/tools/fix.js" defer></script>\n'
     title = f'{p["name"]}: free download from The Useful Tech'
-    return head(title, p["sub"], url, img, ld_tag) + f'''<script src="/tech/tech.js" defer></script>
+    return head(title, p["sub"], url, img, ld_tag) + f'''<script src="/tech/tech.js?v=20261210" defer></script>
 <script src="/free/free.js" defer></script>
 {tool_head}</head>
 <body class="fr">
@@ -241,7 +241,7 @@ def index(items):
         f'<button class="chip-f" type="button" data-f="{t}" aria-pressed="false">{TAGS[t]}</button>' for t in order)
     total = sum(p["downloads"] for p in items)
     return head("Free downloads from The Useful Tech", "Free guides, checklists and cheat sheets for your iPhone, iPad and Mac.",
-                f"{SITE}/free/", og_img(items[0]['slug'])) + f'''<script src="/tech/tech.js" defer></script>
+                f"{SITE}/free/", og_img(items[0]['slug'])) + f'''<script src="/tech/tech.js?v=20261210" defer></script>
 <script src="/free/free.js" defer></script>
 </head>
 <body class="fr">

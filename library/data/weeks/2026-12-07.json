@@ -1,0 +1,259 @@
+{
+ "start": "2026-12-04",
+ "end": "2026-12-10",
+ "updated": "2026-12-10",
+ "new": [
+  {
+   "title": "Anti-Fascist Economics",
+   "author": "Isabella Weber",
+   "new": true,
+   "slug": "anti-fascist-economics",
+   "published": "2026-10-20",
+   "who": [
+    {
+     "name": "Intelligence Squared",
+     "kind": "podcast",
+     "date": "2026-12-07",
+     "url": "https://shows.acast.com/intelligence-squared/episodes/how-economic-insecurity-fuels-the-far-right",
+     "episode": "How Economic Insecurity Fuels the Far Right"
+    }
+   ],
+   "n": 1
+  },
+  {
+   "title": "The Law of the Sublime",
+   "author": "Robert Greene",
+   "new": true,
+   "slug": "the-law-of-the-sublime",
+   "published": "2026-11-10",
+   "who": [
+    {
+     "name": "Intelligence Squared",
+     "kind": "podcast",
+     "date": "2026-12-09",
+     "url": "https://shows.acast.com/intelligence-squared/episodes/have-we-forgotten-how-to-feel-truly-alive-with-robert-greene",
+     "episode": "Have We Forgotten How to Feel Truly Alive? with Robert Greene"
+    }
+   ],
+   "n": 1
+  }
+ ],
+ "still": [
+  {
+   "title": "A Guide to the Good Life",
+   "author": "",
+   "new": false,
+   "slug": null,
+   "published": "",
+   "who": [
+    {
+     "name": "Tim Ferriss",
+     "kind": "creator",
+     "date": "2026-12-04",
+     "url": "https://rss.art19.com/tim-ferriss-show",
+     "note": "Modern take on Stoic philosophy; chapter on connoisseurism"
+    },
+    {
+     "name": "Jason Fried",
+     "kind": "creator",
+     "date": "2026-12-04",
+     "url": "https://rss.art19.com/tim-ferriss-show",
+     "note": "Called it a wonderful book, owns a copy"
+    }
+   ],
+   "n": 2
+  },
+  {
+   "title": "Atomic Habits",
+   "author": "",
+   "new": false,
+   "slug": null,
+   "published": "",
+   "who": [
+    {
+     "name": "Iman Gadzhi",
+     "kind": "creator",
+     "date": "2026-12-05",
+     "url": "https://www.youtube.com/watch?v=ST6UteJtjz0&t=258s",
+     "note": "James Clear; build good habits incrementally, changed his approach to work"
+    }
+   ],
+   "n": 1
+  },
+  {
+   "title": "Breaking the Habit of Being Yourself",
+   "author": "",
+   "new": false,
+   "slug": null,
+   "published": "",
+   "who": [
+    {
+     "name": "Jillz Guerin",
+     "kind": "creator",
+     "date": "2026-12-04",
+     "url": "https://www.youtube.com/watch?v=RzQfafvPuL0&t=914s",
+     "note": "Dr. Joe Dispenza; scientific take on manifestation and the power of thoughts"
+    }
+   ],
+   "n": 1
+  },
+  {
+   "title": "Confessions of an Advertising Man",
+   "author": "",
+   "new": false,
+   "slug": null,
+   "published": "",
+   "who": [
+    {
+     "name": "Iman Gadzhi",
+     "kind": "creator",
+     "date": "2026-12-05",
+     "url": "https://www.youtube.com/watch?v=ST6UteJtjz0&t=607s",
+     "note": "David Ogilvy; marketing and persuasion fundamentals"
+    }
+   ],
+   "n": 1
+  },
+  {
+   "title": "How to Win Friends and Influence People",
+   "author": "",
+   "new": false,
+   "slug": null,
+   "published": "",
+   "who": [
+    {
+     "name": "Iman Gadzhi",
+     "kind": "creator",
+     "date": "2026-12-05",
+     "url": "https://www.youtube.com/watch?v=ST6UteJtjz0&t=752s",
+     "note": "Best book for understanding human nature"
+    }
+   ],
+   "n": 1
+  },
+  {
+   "title": "In the Flow",
+   "author": "",
+   "new": false,
+   "slug": null,
+   "published": "",
+   "who": [
+    {
+     "name": "Jillz Guerin",
+     "kind": "creator",
+     "date": "2026-12-04",
+     "url": "https://www.youtube.com/watch?v=RzQfafvPuL0&t=666s",
+     "note": "Alyssa Vitti; cycle syncing guide, she calls the author the expert"
+    }
+   ],
+   "n": 1
+  },
+  {
+   "title": "Influence: The Psychology of Persuasion",
+   "author": "",
+   "new": false,
+   "slug": null,
+   "published": "",
+   "who": [
+    {
+     "name": "Iman Gadzhi",
+     "kind": "creator",
+     "date": "2026-12-05",
+     "url": "https://www.youtube.com/watch?v=ST6UteJtjz0&t=586s",
+     "note": "Persuading masses of people; read before Confessions of an Advertising Man"
+    }
+   ],
+   "n": 1
+  },
+  {
+   "title": "Misbehaving",
+   "author": "",
+   "new": false,
+   "slug": null,
+   "published": "",
+   "who": [
+    {
+     "name": "Iman Gadzhi",
+     "kind": "creator",
+     "date": "2026-12-05",
+     "url": "https://www.youtube.com/watch?v=ST6UteJtjz0&t=994s",
+     "note": "Introduction to behavioral economics for investors"
+    }
+   ],
+   "n": 1
+  },
+  {
+   "title": "Never Split the Difference",
+   "author": "",
+   "new": false,
+   "slug": null,
+   "published": "",
+   "who": [
+    {
+     "name": "Iman Gadzhi",
+     "kind": "creator",
+     "date": "2026-12-05",
+     "url": "https://www.youtube.com/watch?v=ST6UteJtjz0&t=676s",
+     "note": "Negotiation baseline knowledge"
+    }
+   ],
+   "n": 1
+  },
+  {
+   "title": "Reality Transurfing",
+   "author": "",
+   "new": false,
+   "slug": null,
+   "published": "",
+   "who": [
+    {
+     "name": "Iman Gadzhi",
+     "kind": "creator",
+     "date": "2026-12-05",
+     "url": "https://www.youtube.com/watch?v=ST6UteJtjz0&t=927s",
+     "note": "Read at 14, reread over a dozen times; managing your reality"
+    }
+   ],
+   "n": 1
+  },
+  {
+   "title": "The 4-Hour Workweek",
+   "author": "",
+   "new": false,
+   "slug": null,
+   "published": "",
+   "who": [
+    {
+     "name": "Iman Gadzhi",
+     "kind": "creator",
+     "date": "2026-12-05",
+     "url": "https://www.youtube.com/watch?v=ST6UteJtjz0&t=548s",
+     "note": "Illustrates the Pareto principle for going from $10K to $100K/month"
+    }
+   ],
+   "n": 1
+  },
+  {
+   "title": "The 48 Laws of Power",
+   "author": "",
+   "new": false,
+   "slug": null,
+   "published": "",
+   "who": [
+    {
+     "name": "Iman Gadzhi",
+     "kind": "creator",
+     "date": "2026-12-05",
+     "url": "https://www.youtube.com/watch?v=ST6UteJtjz0&t=761s",
+     "note": "Laws of human nature rooted in history"
+    }
+   ],
+   "n": 1
+  }
+ ],
+ "totals": {
+  "books": 33,
+  "new": 2,
+  "mentions": 34
+ }
+}

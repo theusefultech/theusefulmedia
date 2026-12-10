@@ -172,11 +172,11 @@ def author_ok(guest, authors):
 
 
 def openlibrary(title, guest):
-    q = {"title": title, "limit": 5, "fields": "title,subtitle,author_name,first_publish_year,publish_date,subject,key,cover_i,isbn,number_of_pages_median,publisher"}
+    q = {"title": title, "limit": 5, "fields": "title,subtitle,author_name,first_publish_year,publish_date,subject,key,cover_i,isbn,number_of_pages_median,publisher,language"}
     if guest: q["author"] = guest.split()[-1]
     d = json.loads(get("https://openlibrary.org/search.json?" + urllib.parse.urlencode(q), timeout=40))
     for doc in d.get("docs", []):
-        if same_title(title, doc.get("title", "")) and author_ok(guest, doc.get("author_name", [])):
+        if same_title(title, doc.get("title", "")) and author_ok(guest, doc.get("author_name", [])) and (not doc.get("language") or "eng" in doc["language"]):
             return doc
     return None
 
@@ -215,11 +215,11 @@ def guest_book(guest, cache):
     if k in cache: return cache[k]
     if out_of_time(): return None
     try:
-        q = {"q": 'author:"%s" first_publish_year:[2025 TO 2026]' % guest, "limit": 5, "fields": "title,author_name,first_publish_year"}
+        q = {"q": 'author:"%s" first_publish_year:[2025 TO 2026]' % guest, "limit": 5, "fields": "title,author_name,first_publish_year,language"}
         d = json.loads(get("https://openlibrary.org/search.json?" + urllib.parse.urlencode(q), timeout=40)); time.sleep(1)
     except Exception as e:
         print("guest lookup error:", guest, e); return None
-    docs = [x for x in d.get("docs", []) if author_ok(guest, x.get("author_name", [])) and str(x.get("first_publish_year")) in YEARS]
+    docs = [x for x in d.get("docs", []) if author_ok(guest, x.get("author_name", [])) and str(x.get("first_publish_year")) in YEARS and (not x.get("language") or "eng" in x["language"]) and x.get("title", "").isascii()]
     res = verify(docs[0]["title"], guest, cache) if len(docs) == 1 else False  # 2+ new books = unsure, left out
     cache[k] = res or False
     return cache[k]
@@ -341,6 +341,7 @@ def save(books, cache, since, n_eps, n_cand, skipped, shows, done=None):
     if done is None:
         try: done = json.load(open(OUT)).get("backfill_done", False)
         except Exception: done = False
+    for k in [k for k, b in books.items() if not b["title"].replace("’", "'").replace("é", "e").isascii()]: books.pop(k)
     for b in books.values():
         b["mentions"].sort(key=lambda m: m["date"])
         b["first_seen"] = b["mentions"][0]["date"] if b["mentions"] else ""

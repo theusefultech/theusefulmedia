@@ -10,19 +10,20 @@ on:
     paths: [scripts/library_radar.py, .github/workflows/library-radar.yml]
   workflow_dispatch:
 permissions: { contents: write }
-concurrency: { group: library-radar, cancel-in-progress: false }
+concurrency: { group: library-radar-2, cancel-in-progress: false }
 jobs:
   radar:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Read feeds and verify books
         env: { GOOGLE_BOOKS_KEY: "${{ secrets.GOOGLE_BOOKS_KEY }}" }
-        run: python3 scripts/library_radar.py
-      - name: Save
+        run: timeout 225m python3 scripts/library_radar.py
+      - name: Save (also after a timeout, so progress is kept)
+        if: always()
         run: |
           git config user.name "useful-library-bot"
           git config user.email "bot@theusefulmedia.com"

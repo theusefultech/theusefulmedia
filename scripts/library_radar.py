@@ -182,12 +182,27 @@ def openlibrary(title, guest):
 
 
 GKEY = os.environ.get("GOOGLE_BOOKS_KEY", "")
+START = time.time()
+BUDGET = float(os.environ.get("RADAR_MINUTES", "200")) * 60   # stop new lookups after this, save, finish next run
+STATE = {"gb_refused": 0, "lookups": 0, "stopped": ""}
+
+
+def out_of_time():
+    if STATE["stopped"]: return True
+    if time.time() - START > BUDGET: STATE["stopped"] = "time budget"
+    elif STATE["gb_refused"] >= 3: STATE["stopped"] = "Google Books refused 3 lookups in a row"
+    return bool(STATE["stopped"])
 
 
 def googlebooks(title, guest):
     q = 'intitle:"%s"' % title + (" inauthor:%s" % guest.split()[-1] if guest else "")
     url = "https://www.googleapis.com/books/v1/volumes?" + urllib.parse.urlencode({"q": q, "maxResults": 5, "printType": "books", **({"key": GKEY} if GKEY else {})})
-    d = json.loads(get(url, timeout=40, tries=3))
+    try:
+        d = json.loads(get(url, timeout=40, tries=2))
+        STATE["gb_refused"] = 0
+    except Exception as e:
+        if "429" in str(e) or "403" in str(e): STATE["gb_refused"] += 1
+        raise
     for v in d.get("items", []):
         vi = v.get("volumeInfo", {})
         if same_title(title, vi.get("title", "")) and author_ok(guest, vi.get("authors", [])):
@@ -199,6 +214,7 @@ def guest_book(guest, cache):
     """Guest is introduced as an author but the notes don't name the book: take their 2025-26 book if both sources agree."""
     k = "guest|" + norm(guest)
     if k in cache: return cache[k]
+    if out_of_time(): return None
     try:
         q = {"q": 'author:"%s" first_publish_year:[2025 TO 2026]' % guest, "limit": 5, "fields": "title,author_name,first_publish_year"}
         d = json.loads(get("https://openlibrary.org/search.json?" + urllib.parse.urlencode(q), timeout=40)); time.sleep(1)
@@ -213,6 +229,8 @@ def guest_book(guest, cache):
 def verify(title, guest, cache):
     k = norm(title) + "|" + norm(guest)
     if k in cache: return cache[k]
+    if out_of_time(): return None
+    STATE["lookups"] += 1
     res = None
     try:
         ol = openlibrary(title, guest); time.sleep(1)
@@ -243,7 +261,8 @@ def main():
     try: prev = json.load(open(OUT))
     except Exception: prev = {"books": {}, "lookups": {}, "skipped_shows": []}
     books, cache = prev.get("books", {}), prev.get("lookups", {})
-    if not books and "--since" not in sys.argv: since = datetime.date(2025, 11, 12)  # first run: backfill for the Awards year
+    backfill = not prev.get("backfill_done") and "--since" not in sys.argv
+    if backfill: since = datetime.date(2025, 11, 12)  # until 1 full pass finishes: backfill the Awards year
     shows, skipped, n_eps, n_cand = feeds(), [], 0, 0
     for name, show in sorted(shows.items()):
         eps, err = episodes(show, since)
@@ -262,6 +281,7 @@ def main():
                 if dry:
                     print(f"{show['title'][:28]:28} | {ep['date']} | {guest[:22]:22} | {t}"); continue
                 v = verify(t, guest, cache)
+                if STATE["lookups"] and STATE["lookups"] % 40 == 0 and not dry: save(books, cache, since, n_eps, n_cand, skipped, shows)
                 if not v: continue
                 bslug = slug(v["title"])
                 b = books.setdefault(bslug, {**v, "slug": bslug, "mentions": []})
@@ -272,14 +292,21 @@ def main():
                                       "is_author": bool(guest and author_ok(guest, v["authors"])), "via": via, "context": sent[:400]})
     if dry:
         print(f"\n{n_eps} episodes, {n_cand} candidates"); return
+    save(books, cache, since, n_eps, n_cand, skipped, shows, done=backfill and not STATE["stopped"] or prev.get("backfill_done", False))
+
+
+def save(books, cache, since, n_eps, n_cand, skipped, shows, done=None):
+    if done is None:
+        try: done = json.load(open(OUT)).get("backfill_done", False)
+        except Exception: done = False
     for b in books.values():
         b["mentions"].sort(key=lambda m: m["date"])
         b["first_seen"] = b["mentions"][0]["date"] if b["mentions"] else ""
     data = {"updated": datetime.date.today().isoformat(), "since": since.isoformat(), "episodes_read": n_eps,
             "candidates": n_cand, "books": books, "lookups": cache, "skipped_shows": skipped,
-            "shows": sorted(s["title"] for s in shows.values())}
+            "shows": sorted(s["title"] for s in shows.values()), "stopped_early": STATE["stopped"], "backfill_done": bool(done), "lookups_this_run": STATE["lookups"]}
     json.dump(data, open(OUT, "w"), indent=1, ensure_ascii=False, sort_keys=True)
-    print(f"{n_eps} episodes, {n_cand} candidates, {len(books)} verified 2025-26 nonfiction books, {len(skipped)} feeds skipped")
+    print(f"{n_eps} episodes, {n_cand} candidates, {len(books)} verified 2025-26 nonfiction books, {len(skipped)} feeds skipped" + (f", stopped early: {STATE['stopped']} (resumes next run)" if STATE["stopped"] else ""))
 
 
 if __name__ == "__main__":

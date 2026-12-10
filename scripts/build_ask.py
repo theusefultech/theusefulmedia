@@ -45,7 +45,8 @@ def page(q):
 <p class="ak-meta">Read {reads(b)} of {len(b["units"])} {plural(b, len(b["units"]))} · <a href="{go(b["t"], b["by"])}" rel="sponsored nofollow">Get the book</a></p></div></div>''' for i, (b, n) in enumerate(A))
     outs = "".join(f'''<div class="bl-out"><div><b>{E(t)}</b><small>{E(by)}</small><p>{E(n)}</p></div><div class="bl-out-act"><button type="button" class="bl-want" data-want="{slugify(t + " " + by)}" aria-pressed="false"><span>Break this one down</span><em data-wn></em></button><a class="bl-buy" href="{go(t, by)}" rel="sponsored nofollow">Get it</a></div></div>''' for t, by, n in q["out"])
     tool = {"reading-speed-test": ('<a class="btn btn-line" href="/library/reading-speed-test/?utm_source=ask">How long will each take you? Test your reading speed</a>'),
-            "challenge": ('<a class="btn btn-line" href="/library/challenge/?utm_source=ask">Want a book a month with a plan? The Reading Challenge 2027</a>')}.get(q.get("tool"), "")
+            "challenge": ('<a class="btn btn-line" href="/library/challenge/?utm_source=ask">Want a book a month with a plan? The Reading Challenge 2027</a>'),
+            "gift": ('<a class="btn btn-line" href="/library/gift/?utm_source=ask">Pick by who it is for: the Library gift finder</a>')}.get(q.get("tool"), "")
     best = q.get("best")
     main = f'''<main id="main" class="wrap ak-q" data-bl>
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/library/">Library</a></li><li><a href="{HUB}">Is there a book for that?</a></li><li aria-current="page">{E(q["h"])}</li></ol></nav>

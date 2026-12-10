@@ -601,9 +601,9 @@
   window.LibAsk = function (anchor, moment) {
     if (!anchor || asked()) return;
     var copy = {
-      win: { install: ["Make tomorrow's book 1 tap away", "Add the Library to your home screen. It opens like an app."], cal: ["Keep your streak alive", "Add a 2-minute daily reminder for Mystery Book."], email: ["Get a new book idea 3 times a week", "The Useful Life newsletter. Free."] },
-      test: { cal: ["Day 7 is where most tests die", "Add a daily 2-minute reminder so you don't miss twice."], install: ["Track your test from your home screen", "Add the Library. Tick each day in 1 tap."], email: ["Get 1 more idea to test, 3 times a week", "The Useful Life newsletter. Free."] },
-      done: { email: ["Liked that? Get 3 more a week", "Lessons from real books, by email. Free."], install: ["Come back to it anytime", "Add the Library to your home screen."], cal: ["Make it a habit", "Add a daily 2-minute reminder."] }
+      win: { install: ["Make tomorrow's book 1 tap away", "Add the Library to your home screen. It opens like an app."], cal: ["Keep your streak alive", "Add a 2-minute daily reminder for Mystery Book."], email: ["Get 2 book lists a week", "The Useful Life newsletter. Free."] },
+      test: { cal: ["Day 7 is where most tests die", "Add a daily 2-minute reminder so you don't miss twice."], install: ["Track your test from your home screen", "Add the Library. Tick each day in 1 tap."], email: ["Get 2 book lists a week", "The Useful Life newsletter. Free."] },
+      done: { email: ["Liked that? Get 2 book lists a week", "Every Monday and Thursday, by email. Free."], install: ["Come back to it anytime", "Add the Library to your home screen."], cal: ["Make it a habit", "Add a daily 2-minute reminder."] }
     }[moment] || {};
     var order = moment === "test" ? ["cal", "install", "email"] : (moment === "done" ? ["email", "install", "cal"] : (isIOS || isAndroid ? ["install", "email", "cal"] : ["email", "cal", "install"]));
     var pick = null;
@@ -621,7 +621,7 @@
     var go = pick === "install" ? '<button type="button" class="btn btn-green" data-a="install">' + (isIOS ? "Show me how" : "Add it") + '</button>'
       : pick === "cal" ? '<a class="btn btn-green" data-a="cal" href="/library/mystery-book.ics">Add reminder</a>' : '';
     c.innerHTML = '<div class="ask-ic">' + ICONS[pick] + '</div><div class="ask-t"><b></b><span></span></div><div class="ask-go">' + go + '<button type="button" class="later">Not now</button></div>' +
-      (pick === "email" ? '<form data-life-signup data-campaign="ask-' + moment + '" novalidate><label class="vh" for="ask-em">Email address</label><input id="ask-em" type="email" autocomplete="email" placeholder="you@email.com" required><button class="btn btn-green" type="submit">Send me the lessons</button></form><div class="signup-msg" aria-live="polite"></div>' : '');
+      (pick === "email" ? '<form data-life-signup data-campaign="ask-' + moment + '" novalidate><label class="vh" for="ask-em">Email address</label><input id="ask-em" type="email" autocomplete="email" placeholder="you@email.com" required><button class="btn btn-green" type="submit">Send me the lists</button></form><div class="signup-msg" aria-live="polite"></div>' : '');
     $(".ask-t b", c).textContent = copy[pick][0]; $(".ask-t span", c).textContent = copy[pick][1];
     anchor.parentNode.insertBefore(c, anchor.nextSibling);
     var b = $("[data-a=install]", c); if (b) b.addEventListener("click", function () { install(); c.remove(); });

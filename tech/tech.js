@@ -276,7 +276,7 @@ var FALLBACK_URL = "https://newsletter.theusefultech.com/subscribe";
     '@media (prefers-reduced-motion:no-preference){.tum-sub:not([hidden]) .tum-sub-p{animation:tumsub .22s cubic-bezier(.2,.8,.2,1)}@keyframes tumsub{from{opacity:0;transform:translateY(10px) scale(.98)}}}';
   var COPY = {
     tech: ["Get The Useful Tech", "3 short emails a week: the apps worth installing, the settings worth changing and the AI features worth turning on. Free.", "Monday, Wednesday and Friday. Unsubscribe in 1 click."],
-    life: ["Get The Useful Life", "1 book lesson and 1 action step, 3 times a week. Free.", "Unsubscribe in 1 click."]
+    life: ["Get The Useful Life", "2 book lists a week, every Monday and Thursday. Free.", "Unsubscribe in 1 click."]
   };
   var sheet = null, form = null, last = null;
   function build() {

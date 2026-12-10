@@ -1,0 +1,30 @@
+name: Library book tour radar
+# Free script (no Claude): reads ~40 interview podcast feeds, keeps 2025-26 nonfiction books that Open Library AND
+# Google Books both confirm. Feeds library/data/radar.json for new-book pages, This Week, December and Awards 2026.
+# Raja "A", 10 Dec 2026 (plans/library-now.md).
+on:
+  schedule:
+    - cron: "17 22 * * *"   # 03:47 in Chennai, before the Monday 06:00 This Week build
+  push:
+    branches: [main]
+    paths: [scripts/library_radar.py, .github/workflows/library-radar.yml]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: library-radar, cancel-in-progress: false }
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Read feeds and verify books
+        env: { GOOGLE_BOOKS_KEY: "${{ secrets.GOOGLE_BOOKS_KEY }}" }
+        run: python3 scripts/library_radar.py
+      - name: Save
+        run: |
+          git config user.name "useful-library-bot"
+          git config user.email "bot@theusefulmedia.com"
+          git add library/data/radar.json library/data/radar_shows.json
+          git diff --cached --quiet || (git commit -m "Library radar: new books update" && (git push || (git pull --rebase && git push)))

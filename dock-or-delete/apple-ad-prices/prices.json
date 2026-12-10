@@ -1,0 +1,166 @@
+{
+  "checked": "2026-12-10",
+  "checked_label": "10 Dec 2026",
+  "eur_usd": 1.0855,
+  "eur_usd_note": "ECB reference rate of 10 Dec 2026",
+  "no_price": [
+    {
+      "name": "Relay",
+      "url": "https://relay.fm/sponsor"
+    }
+  ],
+  "outlets": [
+    {
+      "id": "df",
+      "name": "Daring Fireball",
+      "icon": "df.png",
+      "reach": "apple",
+      "sponsor_url": "https://daringfireball.net/feeds/sponsors/",
+      "price": 12500,
+      "currency": "USD",
+      "unit": "week",
+      "format": "1 week: a sidebar ad on every page, your post in the RSS feed and a thank-you post. 1 sponsor a week.",
+      "audience": "150,000 visitors on a typical weekday and 200,000+ RSS subscribers, per its sponsor page.",
+      "per1k_base": 200000,
+      "per1k_label": "RSS subscribers",
+      "note": "Listed as the 2027 price. Sold through 28 Mar 2027. The next open week starts 29 Mar.",
+      "buyers": [
+        {
+          "name": "Copilot Money",
+          "date": "7 Dec",
+          "url": "https://daringfireball.net/feeds/sponsors/2026/12/copilot_money_2"
+        },
+        {
+          "name": "Finalist",
+          "date": "23 Nov",
+          "url": "https://daringfireball.net/feeds/sponsors/2026/11/finalist_daily_planner_meets_i"
+        },
+        {
+          "name": "Ivy",
+          "date": "16 Nov",
+          "url": "https://daringfireball.net/feeds/sponsors/2026/11/ivy_the_to-do_list_that_ends"
+        }
+      ]
+    },
+    {
+      "id": "6c",
+      "name": "Six Colors",
+      "icon": "6c.png",
+      "reach": "apple",
+      "sponsor_url": "https://sixcolors.com/sponsorship/",
+      "price": 750,
+      "currency": "USD",
+      "unit": "week",
+      "format": "1 week: a 1-line text ad on every page, your post in the RSS feed and a Friday thank-you post.",
+      "audience": "An RSS feed read by about 20,000 people, per its sponsor page.",
+      "per1k_base": 20000,
+      "per1k_label": "RSS readers",
+      "note": "The page shows no open dates.",
+      "buyers": [
+        {
+          "name": "SoundSource",
+          "date": "30 Nov",
+          "url": "https://sixcolors.com/feed-only/2026/11/rogue-amoebas-soundsource-superior-sound-control-for-your-mac/"
+        }
+      ]
+    },
+    {
+      "id": "512",
+      "name": "512 Pixels",
+      "icon": "512.png",
+      "reach": "apple",
+      "sponsor_url": "https://512pixels.net/sponsorship/",
+      "price": 400,
+      "currency": "USD",
+      "unit": "week",
+      "format": "1 week: a Monday post about you, a sidebar blurb and a thank-you post.",
+      "audience": "About 20,000 RSS subscribers and 70,000 to 100,000 page views a month, per its sponsor page.",
+      "per1k_base": 20000,
+      "per1k_label": "RSS subscribers",
+      "note": "No December week open: 7, 14 and 21 Dec are sold and 28 Dec is unavailable.",
+      "buyers": [
+        {
+          "name": "Black Ink 3",
+          "date": "7 Dec",
+          "url": "https://512pixels.net/2026/12/sponsor-black-ink-3/"
+        },
+        {
+          "name": "Kapell",
+          "date": "30 Nov",
+          "url": "https://512pixels.net/2026/11/sponsor-kapell-a-deeper-way-to-play-apple-music/"
+        },
+        {
+          "name": "Nodes",
+          "date": "23 Nov",
+          "url": "https://512pixels.net/2026/11/sponsor-nodes-markdown/"
+        }
+      ]
+    },
+    {
+      "id": "idw",
+      "name": "iOS Dev Weekly",
+      "icon": "idw.png",
+      "reach": "dev",
+      "sponsor_url": "https://iosdevweekly.com/sponsorship",
+      "price": 2500,
+      "currency": "EUR",
+      "unit": "issue",
+      "format": "1 issue: 1 sponsored link under the opening note. 1 sponsor an issue.",
+      "audience": "More than 40,000 Swift and Apple platform developers, per its sponsor page.",
+      "per1k_base": 40000,
+      "per1k_label": "developers",
+      "note": "",
+      "buyers": [],
+      "buyers_text": "The last 2 issues went to a developer tool, Datadog (27 Nov and 4 Dec), not an app.",
+      "buyers_url": "https://iosdevweekly.com/issues/779"
+    },
+    {
+      "id": "swl",
+      "name": "SwiftLee Weekly",
+      "icon": "swl.png",
+      "reach": "dev",
+      "sponsor_url": "https://www.avanderlee.com/sponsor/",
+      "price": 1999,
+      "currency": "USD",
+      "unit": "issue",
+      "format": "1 issue as the main sponsor, plus 1 week on avanderlee.com. A 1-line Quick Link costs $299.",
+      "audience": "30,000+ subscribers with a 55% average open rate, per its sponsor page.",
+      "per1k_base": 30000,
+      "per1k_label": "subscribers",
+      "note": "",
+      "buyers": []
+    },
+    {
+      "id": "fbm",
+      "name": "Fatbobman's Swift Weekly",
+      "icon": "fbm.svg",
+      "reach": "dev",
+      "sponsor_url": "https://fatbobman.com/en/sponsorship/",
+      "price": 1200,
+      "currency": "USD",
+      "unit": "week",
+      "format": "1 week: 1 newsletter issue, the blog sidebar and posts on its social accounts.",
+      "audience": "5,000+ subscribers with a 50% open rate and 120,000+ page views, per its sponsor page.",
+      "per1k_base": 5000,
+      "per1k_label": "subscribers",
+      "note": "",
+      "buyers": []
+    },
+    {
+      "id": "icr",
+      "name": "iOS Code Review",
+      "icon": "icr.png",
+      "reach": "dev",
+      "sponsor_url": "https://ioscodereview.com/sponsor",
+      "price": 300,
+      "currency": "USD",
+      "unit": "issue",
+      "format": "1 issue: text, a banner and a button, plus posts on its social accounts. A classified line costs $30.",
+      "audience": "3,200+ email subscribers with a 60% open rate, per its sponsor page.",
+      "per1k_base": 3200,
+      "per1k_label": "subscribers",
+      "note": "",
+      "buyers": []
+    }
+  ]
+}

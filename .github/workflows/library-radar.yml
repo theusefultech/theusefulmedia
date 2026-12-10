@@ -23,15 +23,26 @@ jobs:
       - name: Read feeds and verify books
         env: { GOOGLE_BOOKS_KEY: "${{ secrets.GOOGLE_BOOKS_KEY }}" }
         run: timeout 225m python3 scripts/library_radar.py
+      - name: Build new-book pages, This Week, the month page, changes and sitemap
+        if: always()
+        run: |
+          pip install -q pillow
+          python3 scripts/library_week.py || true
+          python3 scripts/build_new_books.py
+          python3 scripts/library_quality.py
+          python3 scripts/library_changes.py
+          python3 scripts/build_sitemap.py
+          python3 scripts/library_qa/check_static.py
       - name: Save (also after a timeout, so progress is kept)
         if: always()
         run: |
           git config user.name "useful-library-bot"
           git config user.email "bot@theusefulmedia.com"
           ls -la library/data/radar.json || exit 0
-          MSG=$(python3 -c "import json;d=json.load(open('library/data/radar.json'));print(f\"Library radar: {len(d['books'])} books, {d['episodes_read']} episodes, {d['candidates']} candidates, {len(d['skipped_shows'])} feeds skipped, stopped: {d.get('stopped_early') or 'no'}, backfill done: {d.get('backfill_done')}\")")
+          MSG=$(python3 -c "import json;d=json.load(open('library/data/radar.json'));n=json.load(open('library/data/new_books.json'));print(f\"Library radar: {n['books']} new-book pages, {n['this_week']} this week, {len(d['books'])} books, {d['episodes_read']} episodes, {d['candidates']} candidates, {len(d['skipped_shows'])} feeds skipped, stopped: {d.get('stopped_early') or 'no'}, backfill done: {d.get('backfill_done')}\")")
           echo "$MSG"
-          git add library/data/radar.json library/data/radar_shows.json
+          git add library/data library/new library/this-week library/img/new library/changes library/feed.xml sitemap.xml
+          git add -u library
           git diff --cached --quiet && exit 0
           git commit -q -m "$MSG"
           for i in 1 2 3 4; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && exit 0; sleep $((i*7)); done

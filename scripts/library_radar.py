@@ -341,7 +341,9 @@ def save(books, cache, since, n_eps, n_cand, skipped, shows, done=None):
     if done is None:
         try: done = json.load(open(OUT)).get("backfill_done", False)
         except Exception: done = False
-    for k in [k for k, b in books.items() if not b["title"].replace("’", "'").replace("é", "e").isascii()]: books.pop(k)
+    try: blocked = json.load(open(os.path.join(ROOT, "library", "data", "radar_blocked.json"))).get("blocked", {})
+    except Exception: blocked = {}
+    for k in [k for k, b in books.items() if k in blocked or not b["title"].replace("’", "'").replace("é", "e").isascii()]: books.pop(k)
     for b in books.values():
         b["mentions"].sort(key=lambda m: m["date"])
         b["first_seen"] = b["mentions"][0]["date"] if b["mentions"] else ""

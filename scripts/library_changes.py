@@ -128,7 +128,7 @@ def main():
 <section class="chg-hero"><h1 class="rise">New in the Library</h1>
 <p class="lede rise d1">{len(items)} pages so far. {this_week} added this week. Every new book breakdown, list, idea and bookshelf lands here first, with the day it went live.</p>
 <div class="card rise d2">{chart}<p class="mono" style="margin-top:6px">Pages added per week{", last 8 weeks" if len(last8) == 8 else ", since the Library opened"}.</p></div>
-<p><a class="btn btn-line chg-rss" href="/library/feed.xml"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="13" r="2" fill="currentColor"/><path d="M1 7a8 8 0 0 1 8 8M1 2a13 13 0 0 1 13 13" stroke="currentColor" stroke-width="2" fill="none"/></svg>Follow with RSS</a></p></section>
+<p><a class="btn btn-line chg-rss" href="/library/feed.xml"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="13" r="2" fill="currentColor"/><path d="M1 7a8 8 0 0 1 8 8M1 2a13 13 0 0 1 13 13" stroke="currentColor" stroke-width="2" fill="none"/></svg>Follow with RSS</a> <a class="btn btn-line" href="/library/new/">New books</a></p></section>
 {groups}
 {lead("library-changes", "Get the new pages every Monday")}
 '''

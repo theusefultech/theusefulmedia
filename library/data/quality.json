@@ -1,8 +1,138 @@
 {
- "pages": 237,
- "pass": 237,
- "fail": 0,
- "failing": {},
+ "pages": 283,
+ "pass": 240,
+ "fail": 43,
+ "failing": {
+  "/library/new/2026-12/": [
+   "87 words (needs 250)"
+  ],
+  "/library/new/a-little-more-social/": [
+   "224 words (needs 250)"
+  ],
+  "/library/new/a-world-appears/": [
+   "194 words (needs 250)"
+  ],
+  "/library/new/are-you-mad-at-me/": [
+   "180 words (needs 250)"
+  ],
+  "/library/new/bitcoin-is-for-everyone/": [
+   "183 words (needs 250)"
+  ],
+  "/library/new/careless-people/": [
+   "179 words (needs 250)"
+  ],
+  "/library/new/dealing-with-feeling/": [
+   "176 words (needs 250)"
+  ],
+  "/library/new/f-ck-failure/": [
+   "181 words (needs 250)"
+  ],
+  "/library/new/flourish/": [
+   "176 words (needs 250)"
+  ],
+  "/library/new/hacking-the-human-mind/": [
+   "180 words (needs 250)"
+  ],
+  "/library/new/hidden-investment-treasures/": [
+   "182 words (needs 250)"
+  ],
+  "/library/new/how-to-hero/": [
+   "224 words (needs 250)"
+  ],
+  "/library/new/how-to-live-a-meaningful-life/": [
+   "211 words (needs 250)"
+  ],
+  "/library/new/how-to-make-a-few-more-billion-dollars/": [
+   "181 words (needs 250)"
+  ],
+  "/library/new/how-to-not-know/": [
+   "188 words (needs 250)"
+  ],
+  "/library/new/it-all-starts-when-you-do/": [
+   "181 words (needs 250)"
+  ],
+  "/library/new/joyful-anyway/": [
+   "214 words (needs 250)"
+  ],
+  "/library/new/junglekeeper/": [
+   "192 words (needs 250)"
+  ],
+  "/library/new/make-money-easy/": [
+   "195 words (needs 250)"
+  ],
+  "/library/new/notes-on-being-a-man/": [
+   "183 words (needs 250)"
+  ],
+  "/library/new/organ-speak/": [
+   "182 words (needs 250)"
+  ],
+  "/library/new/our-brains-our-selves/": [
+   "175 words (needs 250)"
+  ],
+  "/library/new/plant-powered-plus/": [
+   "227 words (needs 250)"
+  ],
+  "/library/new/protocols/": [
+   "218 words (needs 250)"
+  ],
+  "/library/new/raising-conscious-daughters/": [
+   "176 words (needs 250)"
+  ],
+  "/library/new/runnin-down-a-dream/": [
+   "191 words (needs 250)"
+  ],
+  "/library/new/safe/": [
+   "174 words (needs 250)"
+  ],
+  "/library/new/shaolin-spirit/": [
+   "177 words (needs 250)"
+  ],
+  "/library/new/six-math-essentials/": [
+   "172 words (needs 250)"
+  ],
+  "/library/new/steve-jobs-in-exile/": [
+   "199 words (needs 250)"
+  ],
+  "/library/new/strong-ground/": [
+   "195 words (needs 250)"
+  ],
+  "/library/new/the-5-types-of-wealth/": [
+   "177 words (needs 250)"
+  ],
+  "/library/new/the-age-of-diagnosis/": [
+   "179 words (needs 250)"
+  ],
+  "/library/new/the-agi-chronicles/": [
+   "226 words (needs 250)"
+  ],
+  "/library/new/the-infinity-machine/": [
+   "194 words (needs 250)"
+  ],
+  "/library/new/the-mattering-instinct/": [
+   "171 words (needs 250)"
+  ],
+  "/library/new/the-savage-landscape/": [
+   "165 words (needs 250)"
+  ],
+  "/library/new/the-science-of-scaling/": [
+   "187 words (needs 250)"
+  ],
+  "/library/new/what-i-wish-i-knew-about-luck/": [
+   "181 words (needs 250)"
+  ],
+  "/library/new/what-s-going-right/": [
+   "174 words (needs 250)"
+  ],
+  "/library/new/you-don-t-need-a-smartphone/": [
+   "185 words (needs 250)"
+  ],
+  "/library/new/you-re-not-dead-yet/": [
+   "171 words (needs 250)"
+  ],
+  "/library/new/you-ve-been-pooping-all-wrong/": [
+   "184 words (needs 250)"
+  ]
+ },
  "warnings": {
   "/library/2026/": [
    "title 85 chars",
@@ -326,6 +456,154 @@
   "/library/money/": [
    "title 72 chars"
   ],
+  "/library/new/": [
+   "title 89 chars"
+  ],
+  "/library/new/2026-12/": [
+   "title 94 chars",
+   "1 Library links (wants 3)"
+  ],
+  "/library/new/a-little-more-social/": [
+   "title 84 chars",
+   "description 198 chars"
+  ],
+  "/library/new/a-world-appears/": [
+   "title 79 chars"
+  ],
+  "/library/new/are-you-mad-at-me/": [
+   "title 81 chars"
+  ],
+  "/library/new/bitcoin-is-for-everyone/": [
+   "title 88 chars",
+   "description 223 chars"
+  ],
+  "/library/new/careless-people/": [
+   "title 84 chars"
+  ],
+  "/library/new/dealing-with-feeling/": [
+   "title 89 chars"
+  ],
+  "/library/new/f-ck-failure/": [
+   "title 74 chars"
+  ],
+  "/library/new/hacking-the-human-mind/": [
+   "title 110 chars",
+   "description 178 chars"
+  ],
+  "/library/new/hidden-investment-treasures/": [
+   "title 90 chars",
+   "description 225 chars"
+  ],
+  "/library/new/how-to-hero/": [
+   "title 72 chars",
+   "description 178 chars"
+  ],
+  "/library/new/how-to-live-a-meaningful-life/": [
+   "title 104 chars",
+   "description 192 chars"
+  ],
+  "/library/new/how-to-make-a-few-more-billion-dollars/": [
+   "title 99 chars"
+  ],
+  "/library/new/how-to-not-know/": [
+   "title 80 chars"
+  ],
+  "/library/new/it-all-starts-when-you-do/": [
+   "title 86 chars"
+  ],
+  "/library/new/joyful-anyway/": [
+   "title 75 chars",
+   "description 186 chars"
+  ],
+  "/library/new/junglekeeper/": [
+   "title 74 chars"
+  ],
+  "/library/new/make-money-easy/": [
+   "title 76 chars"
+  ],
+  "/library/new/notes-on-being-a-man/": [
+   "title 84 chars",
+   "description 172 chars"
+  ],
+  "/library/new/organ-speak/": [
+   "title 90 chars"
+  ],
+  "/library/new/our-brains-our-selves/": [
+   "title 84 chars"
+  ],
+  "/library/new/plant-powered-plus/": [
+   "title 87 chars",
+   "description 213 chars"
+  ],
+  "/library/new/protocols/": [
+   "title 77 chars",
+   "description 222 chars"
+  ],
+  "/library/new/raising-conscious-daughters/": [
+   "title 95 chars",
+   "description 173 chars"
+  ],
+  "/library/new/runnin-down-a-dream/": [
+   "title 81 chars"
+  ],
+  "/library/new/safe/": [
+   "title 72 chars"
+  ],
+  "/library/new/shaolin-spirit/": [
+   "title 75 chars"
+  ],
+  "/library/new/six-math-essentials/": [
+   "title 80 chars"
+  ],
+  "/library/new/steve-jobs-in-exile/": [
+   "title 95 chars"
+  ],
+  "/library/new/strong-ground/": [
+   "title 74 chars"
+  ],
+  "/library/new/the-5-types-of-wealth/": [
+   "title 82 chars"
+  ],
+  "/library/new/the-age-of-diagnosis/": [
+   "title 88 chars"
+  ],
+  "/library/new/the-agi-chronicles/": [
+   "title 79 chars",
+   "description 183 chars"
+  ],
+  "/library/new/the-infinity-machine/": [
+   "title 87 chars"
+  ],
+  "/library/new/the-law-of-the-sublime/": [
+   "title 85 chars",
+   "description 214 chars"
+  ],
+  "/library/new/the-mattering-instinct/": [
+   "title 99 chars"
+  ],
+  "/library/new/the-savage-landscape/": [
+   "title 78 chars"
+  ],
+  "/library/new/the-science-of-scaling/": [
+   "title 107 chars"
+  ],
+  "/library/new/what-i-wish-i-knew-about-luck/": [
+   "title 90 chars"
+  ],
+  "/library/new/what-s-going-right/": [
+   "title 78 chars"
+  ],
+  "/library/new/you-don-t-need-a-smartphone/": [
+   "title 88 chars"
+  ],
+  "/library/new/you-re-not-dead-yet/": [
+   "title 83 chars",
+   "2 Library links (wants 3)"
+  ],
+  "/library/new/you-ve-been-pooping-all-wrong/": [
+   "title 103 chars",
+   "description 180 chars"
+  ],
   "/library/people/accepting-the-universe/": [
    "1 Library links (wants 3)"
   ],
@@ -620,6 +898,9 @@
    "title 79 chars",
    "description 181 chars",
    "1 Library links (wants 3)"
+  ],
+  "/library/this-week/": [
+   "title 96 chars"
   ],
   "/library/today/": [
    "2 Library links (wants 3)"

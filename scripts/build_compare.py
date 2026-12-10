@@ -75,11 +75,12 @@ PAIRS = [
 def slugpair(p): return f'{p["a"]}-vs-{p["b"]}'
 def head_for(title, desc, path, ld, og="/library/og.png"):
     h, _ = src.split("</head>", 1)
-    h = re.sub(r"<title>.*?</title>", f"<title>{E(title)}</title>", h, flags=re.S)
+    h = re.sub(r"<title>.*?</title>", lambda m: f"<title>{E(title)}</title>", h, flags=re.S)
     for attr, key, val in [("name", "description", desc), ("property", "og:title", title), ("property", "og:description", desc), ("property", "og:url", BASE + path), ("property", "og:image", BASE + og)]:
-        h = re.sub(rf'<meta {attr}="{re.escape(key)}" content="[^"]*">', f'<meta {attr}="{key}" content="{E(val, quote=True)}">', h)
+        h = re.sub(rf'<meta {attr}="{re.escape(key)}" content="[^"]*">', lambda m, a=attr, k=key, v=val: f'<meta {a}="{k}" content="{E(v, quote=True)}">', h)
     h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{BASE}{path}">', h)
-    h = re.sub(r'<script type="application/ld\+json">.*?</script>', '<script type="application/ld+json">' + json.dumps(ld) + "</script>", h, count=1, flags=re.S)
+    _ld = '<script type="application/ld+json">' + json.dumps(ld) + "</script>"
+    h = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: _ld, h, count=1, flags=re.S)
     return h + (f'<link rel="stylesheet" href="/library/compare/compare.css?v={ver("library/compare/compare.css")}">\n'
                 f'<script src="/library/compare/compare.js?v={ver("library/compare/compare.js")}" defer></script>\n')
 _, rest = src.split("</head>", 1)

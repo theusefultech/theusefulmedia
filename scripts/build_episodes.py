@@ -26,6 +26,11 @@ SHOWS = [  # slug, full name, short name, channel names in the engine
 ]
 MIN_BOOKS = 3
 DATA = json.load(open(os.path.join(L, "data", "recs.json")))
+# no em dashes in page text (check_static.py): "#892: Jason Fried — The Case..." becomes "#892: Jason Fried: The Case..."
+_dash = lambda t: re.sub(r"\s*[—–]\s*", ": ", t) if isinstance(t, str) else t
+for _e in DATA.get("episodes", []):
+    _e["title"] = _dash(_e.get("title"))
+    for _b in _e.get("books", []): _b["note"] = _dash(_b.get("note"))
 CV = os.path.join(L, "data", "covers.json")
 covers = json.load(open(CV)) if os.path.exists(CV) else {}
 norm = lambda s: re.sub(r"[^a-z0-9]+", " ", str(s).lower()).strip()

@@ -517,7 +517,7 @@ off=head("You're offline: The Useful Library","You're offline.","/library/offlin
 <main id="main" class="wrap"><section class="card" style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin-top:20px">
 {A.scene("sleep").replace('<svg class="art"','<svg class="art" width="160" height="160"')}<p class="mono">No connection</p><h1 style="font-size:44px">You're offline</h1><p class="lede">Pages you opened before still work. Today's game needs a connection to load.</p>
 <a class="btn btn-green" href="/library/" data-retry>Try again</a></section></main>
-<script>(function(){var b=document.querySelector("[data-retry]");function go(){location.reload()}if(location.pathname.indexOf("/library/offline")!==0&&b){b.addEventListener("click",function(e){e.preventDefault();go()})}else{return}window.addEventListener("online",go);var n=0,t=setInterval(function(){if(++n>60){clearInterval(t);return}fetch("/library/sw.js",{cache:"no-store"}).then(function(r){if(r.ok){clearInterval(t);go()}}).catch(function(){})},4000)})();</script>
+<script>(function(){{var b=document.querySelector("[data-retry]");function go(){{location.reload()}}if(location.pathname.indexOf("/library/offline")!==0&&b){{b.addEventListener("click",function(e){{e.preventDefault();go()}})}}else{{return}}window.addEventListener("online",go);var n=0,t=setInterval(function(){{if(++n>60){{clearInterval(t);return}}fetch("/library/sw.js",{{cache:"no-store"}}).then(function(r){{if(r.ok){{clearInterval(t);go()}}}}).catch(function(){{}})}},4000)}})();</script>
 '''+FOOT
 write(f'{R}/offline/index.html',off)
 print("offline ok")
@@ -1035,3 +1035,29 @@ print("sitemap +",_add.count("<url>"),"| llms +",_new.count("\n"))
 
 # 24 Nov 2026 (visual check): Library visual pass after every build
 import library_visuals; library_visuals.run()
+
+# 10 Dec 2026 (L-099 item 3): re-run every Library post-builder, so a full rebuild never drops
+# what they add (awards vote blocks, episode shelves, ideas, asks, best lists, signup forms).
+# Each runs on its own; one failure does not stop the others, but the build exits non-zero at the end.
+import subprocess
+_POST = [["build_books_like.py"], ["build_compare.py"], ["build_best_books.py"], ["build_ask.py"], ["build_ideas.py"],
+         ["build_episodes.py", "--no-covers"], ["build_awards.py"], ["build_reading_clock.py"], ["build_wrapped.py"],
+         ["build_giftbooks.py"], ["build_plan2027.py"], ["build_books2026.py"], ["library_leads.py"]]
+_HERE = os.path.dirname(os.path.abspath(__file__)); _bad = []
+for _cmd in _POST:
+    if not os.path.exists(os.path.join(_HERE, _cmd[0])): continue
+    _r = subprocess.run([sys.executable, os.path.join(_HERE, _cmd[0])] + _cmd[1:], cwd=_ROOT, capture_output=True, text=True)
+    print(("ok   " if _r.returncode == 0 else "FAIL ") + _cmd[0] + ("" if _r.returncode == 0 else "\n" + _r.stderr[-800:]))
+    if _r.returncode: _bad.append(_cmd[0])
+# post-builders rewrite some pages, so redo the visual pass and the site-wide passes seo.yml runs (all idempotent)
+library_visuals.run()
+for _cmd in ("site_wiring.py", "seo_pass.py"):
+    _r = subprocess.run([sys.executable, os.path.join(_HERE, _cmd)], cwd=_ROOT, capture_output=True, text=True)
+    print(("ok   " if _r.returncode == 0 else "FAIL ") + _cmd + ("" if _r.returncode == 0 else "\n" + _r.stderr[-800:]))
+    if _r.returncode: _bad.append(_cmd)
+# last pass: the slop ban (deslop.py) on every Library page, as build-library.yml does after this script
+_html = [os.path.join(d, f) for d, _, fs in os.walk(R) for f in fs if f.endswith(".html")]
+_r = subprocess.run([sys.executable, os.path.join(_HERE, "deslop.py")] + _html, cwd=_ROOT, capture_output=True, text=True)
+print("ok   deslop.py" if _r.returncode == 0 else "FAIL deslop.py\n" + _r.stderr[-800:])
+if _r.returncode: _bad.append("deslop.py")
+if _bad: sys.exit("post-builders failed: " + ", ".join(_bad))

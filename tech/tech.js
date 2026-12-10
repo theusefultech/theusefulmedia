@@ -202,15 +202,20 @@ var FALLBACK_URL = "https://newsletter.theusefultech.com/subscribe";
             var life = form.getAttribute("data-list") === "life";
             show(res.existing ? "You're already on the list. Thanks for reading." : "You're in. Your first email from " + (life ? "The Useful Life" : "The Useful Tech") + " is on its way to <b>" + email.replace(/</g, "&lt;") + "</b>.", "ok");
             form.dispatchEvent(new CustomEvent("signup:done", { bubbles: true, detail: { email: email, existing: !!res.existing } }));
+            upscribe(form.getAttribute("data-list") || "tech", email, res.existing);
             return;
           }
           if (next === "stay") {
             form.dispatchEvent(new CustomEvent("signup:done", { bubbles: true, detail: { email: email, existing: !!res.existing } }));
+            upscribe(form.getAttribute("data-list") || "tech", email, res.existing);
             return;
           }
           // 24 Nov 2026 (Raja, Daily growth report): signups on /tech/ count too (hit.js beacons survive the redirect)
           form.dispatchEvent(new CustomEvent("signup:done", { bubbles: true, detail: { email: email, existing: !!res.existing } }));
-          setTimeout(function () { location.href = next || "/tech/welcome/"; }, 450);
+          // 10 Dec 2026 (Raja "A"): newsletter picks open first on this page; the welcome page follows when the reader closes them.
+          upscribe(form.getAttribute("data-list") || "tech", email, res.existing).then(function () {
+            setTimeout(function () { location.href = next || "/tech/welcome/"; }, 450);
+          });
           return;
         }
         busy(false);
@@ -222,6 +227,23 @@ var FALLBACK_URL = "https://newsletter.theusefultech.com/subscribe";
       });
     });
   }
+
+  // SparkLoop picks after a new signup (assets/upscribe.js). Always resolves; never blocks the signup.
+  function upscribe(list, email, existing) {
+    return new Promise(function (resolve) {
+      if (existing) return resolve(false);
+      function go() { window.TUMUpscribe.run(list, email, existing).then(resolve, function () { resolve(false); }); }
+      if (window.TUMUpscribe) return go();
+      var late = false;
+      var t = setTimeout(function () { late = true; resolve(false); }, 4000); // only covers loading upscribe.js itself
+      var sc = document.createElement("script");
+      sc.src = "/assets/upscribe.js?v=1";
+      sc.onload = function () { clearTimeout(t); if (!late && window.TUMUpscribe) go(); else resolve(false); };
+      sc.onerror = function () { clearTimeout(t); resolve(false); };
+      document.head.appendChild(sc);
+    });
+  }
+  window.TUMUpscribeOpen = upscribe;
   forms.forEach(bind);
 
   // Add a form built later (the subscribe sheet) to the same flow.

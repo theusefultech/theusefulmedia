@@ -428,6 +428,8 @@
           var rw = f.getAttribute("data-reward");
           if (rw) { setTimeout(function () { var dl = document.createElement("a"); dl.className = "btn btn-brass"; dl.href = rw; dl.setAttribute("download", ""); dl.textContent = "Download the PDF"; msg.appendChild(document.createElement("br")); msg.appendChild(dl); }, 50); }
           msg.innerHTML = '<span class="stamp-box stamp">CARD ISSUED</span> ' + (res.existing ? "You were already on the list. Next lesson soon." : "You&#39;re in. Your first lesson lands with the next issue.");
+          // 10 Dec 2026 (Raja "A"): newsletter picks for new readers (assets/upscribe.js); never blocks the signup
+          if (!res.existing) { try { var us = document.createElement("script"); us.src = "/assets/upscribe.js?v=1"; us.onload = function () { if (window.TUMUpscribe) window.TUMUpscribe.run("life", email, false); }; document.head.appendChild(us); } catch (er) {} }
           return;
         }
         if (res && res.code === "typo" && res.suggestion) { input.value = res.suggestion; say("Did you mean " + res.suggestion + "? We fixed it. Press the button again."); return; }

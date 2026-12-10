@@ -7,7 +7,7 @@ name: Layout check
 on:
   push:
     branches: [main]
-    paths: ["**.html", "**.css", "**.js", "scripts/layout_check.py", "scripts/menu_check.py"]
+    paths: ["**.html", "**.css", "**.js", "scripts/layout_check.py", "scripts/menu_check.py", ".github/workflows/layout-check.yml"]
   workflow_dispatch:
 concurrency: { group: layout-check, cancel-in-progress: true }
 permissions: { contents: write }

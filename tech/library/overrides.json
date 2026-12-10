@@ -1,0 +1,114 @@
+{
+ "_note": "10 Dec 2026 (Raja \"A\", L-105): hand-set title, description and an answer block for issue pages Google sends search traffic to. scripts/build_library.py applies these on every hourly rebuild, so they survive. Keys are issue slugs. top = list of [feature, what it does, where to find it].",
+ "the-deep-dive-004-what-actually-changes-when-you-install-macos-27": {
+  "title": "What's new in macOS 27 Golden Gate: 12 features to try",
+  "h1": "What's new in macOS 27 (Golden Gate)",
+  "desc": "What's new in macOS 27 Golden Gate: Siri AI, Visual Intelligence, Safari Notify Me and 9 more features to try, with where to find each. All 208 free.",
+  "sub": "The 12 features to try first, which Macs run it, and the free list of all 208 changes.",
+  "lead": "macOS 27 Golden Gate came out on 14 Sep 2026 with 208 new features in 18 categories. It runs on every Apple silicon Mac and the MacBook Neo. Intel Macs can't install it.",
+  "listH": "The 12 new features to try first",
+  "list": [
+   [
+    "Siri AI",
+    "Answers questions, remembers conversations and finds things in your mail, messages and photos.",
+    "Command-Space, then type a question"
+   ],
+   [
+    "Visual Intelligence",
+    "Select part of your screen and ask about it, search for it or turn it into an event or contact.",
+    "Shift-Command-Space, then drag"
+   ],
+   [
+    "Safari Notify Me",
+    "Safari checks a page on your schedule and alerts you when the price drops or an item returns.",
+    "Safari > More Options > Notify Me"
+   ],
+   [
+    "Describe an Extension",
+    "Build your own Safari extension by typing what it should do.",
+    "Safari > More Options > Describe an Extension"
+   ],
+   [
+    "Describe a Shortcut",
+    "Shortcuts builds a working automation from 1 sentence.",
+    "Shortcuts > New Shortcut"
+   ],
+   [
+    "Spatial Reframing",
+    "Change the camera angle of a photo you already took.",
+    "Photos > Edit > Tools > Reframe"
+   ],
+   [
+    "Extend",
+    "Add more picture around a photo, like turning a wide shot into a tall one.",
+    "Photos > Edit > Tools > Extend"
+   ],
+   [
+    "Suggested file names",
+    "Finder reads a file and suggests a name from what's in it.",
+    "Finder > Settings > General"
+   ],
+   [
+    "Touch in Sidecar",
+    "Use your iPad as a touchscreen for your Mac.",
+    "Control Center > Screen Mirroring"
+   ],
+   [
+    "Liquid Glass slider",
+    "Make the interface as clear or as solid as you like.",
+    "System Settings > Appearance"
+   ],
+   [
+    "Menu bar overflow",
+    "Icons that don't fit hide behind an arrow instead of under the notch.",
+    "Automatic"
+   ],
+   [
+    "Automatic tab topics",
+    "Safari sorts your open tabs into topics.",
+    "Safari > Settings > Tabs"
+   ]
+  ],
+  "cta": [
+   "Get all 208 features, free (PDF)",
+   "/free/files/everything-new-in-macos-27-the-complete-feature-list/Everything-New-in-macOS-27.pdf"
+  ],
+  "more": [
+   "Or get it by email with the newsletter",
+   "/free/everything-new-in-macos-27-the-complete-feature-list/"
+  ],
+  "src": "From The Useful Tech's free guide, checked against Apple's release notes, updated Sept 2026."
+ },
+ "the-deep-dive-007-every-message-you-have-ever-sent": {
+  "related": [
+   [
+    "3 iPhone settings that stop your iMessages from quietly turning into plain texts",
+    "/tech/library/the-useful-find-014-3-iphone-settings-that-stop-your-imessages-from-quietly-turning-into-plain-texts/"
+   ]
+  ]
+ },
+ "5-the-useful-five-010-five-ios-27-settings-worth-changing-after-a-week": {
+  "related": [
+   [
+    "3 iPhone settings that stop your iMessages from quietly turning into plain texts",
+    "/tech/library/the-useful-find-014-3-iphone-settings-that-stop-your-imessages-from-quietly-turning-into-plain-texts/"
+   ]
+  ]
+ },
+ "the-useful-find-004-two-iphone-annoyances-that-are-actually-just-settings": {
+  "related": [
+   [
+    "3 iPhone settings that stop your iMessages from quietly turning into plain texts",
+    "/tech/library/the-useful-find-014-3-iphone-settings-that-stop-your-imessages-from-quietly-turning-into-plain-texts/"
+   ]
+  ]
+ },
+ "the-deep-dive-020-set-up-a-parents-iphone-in-20-minutes": {
+  "related": [
+   [
+    "3 iPhone settings that stop your iMessages from quietly turning into plain texts",
+    "/tech/library/the-useful-find-014-3-iphone-settings-that-stop-your-imessages-from-quietly-turning-into-plain-texts/"
+   ]
+  ]
+ }
+}

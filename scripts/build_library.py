@@ -567,8 +567,41 @@ def build_tech_page(issues):
         open("index.html", "w", encoding="utf-8").write(home)
 
 
+# 10 Dec 2026 (Raja "A", L-105): hand-set title, description and an answer block for issues Google sends search traffic to
+OVR_PATH = os.path.join(OUT, "overrides.json")
+OVR = json.load(open(OVR_PATH, encoding="utf-8")) if os.path.exists(OVR_PATH) else {}
+
+
+def override_block(o):
+    """The answer block at the top of an issue page: lead line, numbered feature list, the free download."""
+    if not o.get("list"):
+        return ""
+    items = "".join(f'<li><b>{esc(n)}</b><span>{esc(t)}</span>{f"<small>{esc(w)}</small>" if w else ""}</li>' for n, t, w in o["list"])
+    more = ""
+    if o.get("more"):
+        more = ' <a class="ov-more" href="%s">%s</a>' % (esc(o["more"][1]), esc(o["more"][0]))
+    cta = '<p class="ov-cta"><a class="btn" href="%s">%s</a>%s</p>' % (esc(o["cta"][1]), esc(o["cta"][0]), more) if o.get("cta") else ""
+    src = '<p class="ov-src">%s</p>' % esc(o["src"]) if o.get("src") else ""
+    return f"""<section class="ov-ans" aria-labelledby="ov-h" data-visual>
+    <p class="ov-lead">{esc(o.get("lead", ""))}</p>
+    <h2 id="ov-h">{esc(o.get("listH", ""))}</h2>
+    <ol class="ov-list">{items}</ol>
+    {cta}
+    {src}
+  </section>"""
+
+
+def related_block(o):
+    """10 Dec 2026 (L-105): "Read next" links from an issue to related issues (internal links for pages Google crawled but skipped)."""
+    if not o.get("related"):
+        return ""
+    items = "".join('<li><a href="%s">%s</a></li>' % (esc(u), esc(t)) for t, u in o["related"])
+    return '<aside class="ov-rel" aria-label="Read next"><h2>Read next</h2><ul>%s</ul></aside>' % items
+
+
 def build_issue(issue, content, prev_i, next_i):
-    desc = page_desc(issue, content)
+    ovr = OVR.get(issue["slug"], {})
+    desc = ovr.get("desc") or page_desc(issue, content)
     img = og_image(issue, content)
     ld = {
         "@context": "https://schema.org", "@type": "Article", "headline": issue["title"], "description": desc,
@@ -577,7 +610,10 @@ def build_issue(issue, content, prev_i, next_i):
         "mainEntityOfPage": f"{SITE}/tech/library/{issue['slug']}/",
     }
     extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>'
-    head = HEAD.format(title=esc(page_title(issue['title'])), desc=esc(desc), canonical=f"{SITE}/tech/library/{issue['slug']}/",
+    if ovr.get("h1"):
+        ld["headline"] = ovr["h1"]
+        extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>'
+    head = HEAD.format(title=esc(ovr.get("title") or page_title(issue['title'])), desc=esc(desc), canonical=f"{SITE}/tech/library/{issue['slug']}/",
                        ogtype="article", image=esc(img), extra_head=extra, bodyclass="issue")
     # 19 Nov 2026 (visual rule): issues without a Beehiiv thumbnail show their made cover (scripts/make_issue_covers.py)
     hero_img = f'<figure class="is-hero-img">{thumb(issue)}</figure>' if issue["image"] else (f'<figure class="is-hero-img"><img src="/tech/library/{esc(issue["slug"])}/og.jpg" alt="{esc(issue["title"])}" width="1200" height="630" fetchpriority="high"></figure>' if os.path.exists(os.path.join(OUT, issue["slug"], "og.jpg")) else "")
@@ -591,13 +627,15 @@ def build_issue(issue, content, prev_i, next_i):
 <article class="is-article wrap">
   <header class="is-head">
     <p class="is-meta">{label(issue)}<span class="ic-date">{esc(issue['date_label'])}</span></p>
-    <h1>{esc(issue['title'])}</h1>
-    {f'<p class="is-sub">{esc(issue["subtitle"])}</p>' if issue['subtitle'] else ''}
+    <h1>{esc(ovr.get("h1") or issue['title'])}</h1>
+    {f'<p class="is-sub">{esc(ovr.get("sub") or issue["subtitle"])}</p>' if (ovr.get("sub") or issue['subtitle']) else ''}
   </header>
+  {override_block(ovr)}
   {hero_img}
   <div class="is-body">
 {content}
   </div>
+  {related_block(ovr)}
 </article>
 
 <section class="wrap is-cta" aria-labelledby="is-cta-title">

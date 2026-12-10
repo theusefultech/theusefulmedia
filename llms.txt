@@ -116,6 +116,7 @@ Last updated: 2026-12-10
 
 - [The Useful Tech newsletter](https://theusefulmedia.com/tech/): Free Apple and AI newsletter, Monday, Wednesday and Friday.
 - [Library](https://theusefulmedia.com/tech/library/): Every past issue.
+- [What's new in macOS 27 (Golden Gate)](https://theusefulmedia.com/tech/library/the-deep-dive-004-what-actually-changes-when-you-install-macos-27/): The 12 new features to try first, with where to find each, which Macs run it (every Apple silicon Mac and the MacBook Neo), and the free PDF of all 208 features.
 
 ## Optional
 
@@ -128,9 +129,9 @@ Last updated: 2026-12-10
 
 - [Useful Studio](https://theusefulmedia.com/studio/): Product page with pricing, 11 example videos, requirements and FAQ.
 - [Done-For-You Launch Video Sprint](https://theusefulmedia.com/launch-video/): Prefer us to produce your 30-second launch film, 9:16 reel, and voiceover in 72 hours? $599 for video + Featured Launch on The Useful Apps, or $999 with App Store preview, Medium roundup, and newsletter distribution.
-- [Useful Studio vs lemo-opuscar](https://theusefulmedia.com/studio/vs-lemo-opuscar/): Comparison with the free Claude Code skill that has 59 film styles.
+- [Useful Studio vs lemo-opuscar](https://theusefulmedia.com/studio/vs-lemo-opuscar/): Comparison with the free Claude Code skill that has 99 film styles.
 - [Useful Studio vs Remotion](https://theusefulmedia.com/studio/vs-remotion/): Comparison with the React video framework.
-- [Useful Studio vs HyperFrames](https://theusefulmedia.com/studio/vs-hyperframes/): Comparison with HeyGen's HTML to video framework.
+- [Useful Studio vs HyperFrames](https://theusefulmedia.com/studio/vs-hyperframes/): Comparison with HeyGen's HTML to video framework and its free AI video editor.
 - [Useful Studio vs Claude Motion](https://theusefulmedia.com/studio/vs-claude-motion/): Comparison with Anthropic's beta animation tool.
 - [Explainer videos with Claude Code](https://theusefulmedia.com/studio/explainer-videos-with-claude-code/): How to make a 60 to 90 second explainer.
 - [Launch video for your app](https://theusefulmedia.com/studio/launch-video-for-your-app/): How to make a 25 to 35 second app launch film.

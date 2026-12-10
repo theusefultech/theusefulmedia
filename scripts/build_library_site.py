@@ -8,6 +8,7 @@ from library_problems import PROBLEMS
 from library_books import BOOKS as BOOKPAGES
 from library_summaries import SUMMARIES
 from library_takes import TAKES
+from library_facts import FACTS
 R=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'library')
 BASE='https://theusefulmedia.com'
 BLINKIST=""  # Blinkist affiliate link (Impact). Empty = summary tile hidden.
@@ -354,6 +355,29 @@ write(f'{R}/game/index.html',game)
 print("home, game ok")
 
 # ---------------- BOOK: Atomic Habits
+def facts_block(slug, title, units, unit):
+    """10 Dec 2026 (Raja "A", L-105): fact strip (chapters, parts, pages, reading time) and how to read it, plus 2 answers
+    for the FAQ. Numbers come from scripts/library_facts.py (checked sources). Returns ("", []) for books without facts."""
+    F = FACTS.get(slug)
+    andlist = lambda xs: xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+    if not F: return "", []
+    reads = [u[1] for u in units if u[0] == "READ"]; skims = [u[1] for u in units if u[0] == "SKIM"]; skips = [u[1] for u in units if u[0] == "SKIP"]
+    full = F["pages"] / 40; part = full * (len(reads) + 0.3 * len(skims)) / len(units)
+    r = lambda x: max(0.5, round(x * 2) / 2); fmt = lambda x: (str(int(x)) if x == int(x) else str(x))
+    cells = [("Chapters", str(F["chapters"]))] + ([("Parts", str(F["parts"]))] if F.get("parts") else []) + [("Pages", str(F["pages"])), ("Whole book", f"About {fmt(r(full))} hours"), ("Just what matters", f"About {fmt(r(part))} hours")]
+    steps = [f"Start with {reads[0]}."]
+    if len(reads) > 1: steps.append(f"Then read the other {len(reads) - 1}: {andlist(reads[1:])}.")
+    if skims: steps.append(f"Skim the {len(skims)} marked skim for their 1 idea each. Read the first and last pages of each.")
+    if skips: steps.append(f"Skip {andlist(skips)} on a first read.")
+    steps.append("Try 1 idea for a week before you read on. The ideas below are the best place to start.")
+    parts = f' in {F["parts"]} parts ({F["partsNote"]})' if F.get("parts") else ""
+    src = ", ".join(f'<a href="{html.escape(u)}" rel="noopener" target="_blank">{html.escape(n)}</a>' for n, u in F["src"])
+    block = f'''<section class="bfacts card reveal" id="facts" aria-labelledby="bf-h"><h2 id="bf-h" class="vh">{html.escape(title)} in numbers</h2><dl class="bf-strip" data-visual>{"".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in cells)}</dl>
+<p class="fine">{F["chapters"]} chapters{html.escape(parts)}, {F["pages"]} pages in the {html.escape(F["ed"])}. {html.escape(F["extra"])} Reading time at 40 pages an hour. Sources: {src}.</p>
+<div class="bf-how"><h3>How to read it</h3><ol>{"".join(f"<li>{html.escape(x)}</li>" for x in steps)}</ol></div></section>'''
+    qa = [(f"How many chapters are in {title}?", f"{title} has {F['chapters']} chapters{parts}, across {F['pages']} pages in the {F['ed']}. {F['extra']}"),
+          (f"How should I read {title}?", " ".join(steps) + f" That takes about {fmt(r(part))} hours instead of about {fmt(r(full))} for the whole book.")]
+    return block, qa
 R_,S_,X_='READ','SKIM','SKIP'
 ch=[[R_,'The Surprising Power of Atomic Habits','The 1% better math, and why results lag behind effort. Sets up everything.'],
 [R_,'How Your Habits Shape Your Identity (and Vice Versa)','The best idea in the book: change who you are, and habits follow.'],
@@ -382,11 +406,12 @@ ideas=[("Ch. 13","The 2 minute rule","Shrink a new habit until it takes 2 minute
        ("Ch. 2","Identity-based habits","Decide who you want to be, then prove it with small wins.",None),
        ("Ch. 16","Never miss twice","Missing once is an accident. Missing twice is the start of a new habit.",None)]
 icards="".join((f'<a href="{u}" class="card lift reveal" style="text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:10px;padding:24px">' if u else '<div class="card reveal" style="display:flex;flex-direction:column;gap:10px;padding:24px">')+f'<p class="mono">{c}</p><h3>{t}</h3><p style="font-size:15px;color:var(--soft)">{d}</p>'+(f'<span class="go" style="font-weight:700;font-size:14px;color:var(--green)">Open idea</span></a>' if u else '<span style="font-size:14px;color:var(--muted)">Full idea page soon</span></div>') for c,t,d,u in ideas)
+AH_FB,AH_QA=facts_block("atomic-habits","Atomic Habits",[(c[0],f"chapter {i+1}",c[2]) for i,c in enumerate(ch)],"Chapter")
 bookld=[{"@type":"Book","name":"Atomic Habits","author":{"@type":"Person","name":"James Clear"},"datePublished":"2018","image":BASE+cov('atomic-habits')},
         {"@type":"Review","itemReviewed":{"@type":"Book","name":"Atomic Habits","author":{"@type":"Person","name":"James Clear"}},"author":{"@type":"Organization","name":"The Useful Library"},"reviewBody":f"Worth it, but not cover to cover. Read chapters {reads}; skim or skip the rest."},
-        {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a.format(reads=reads)}} for q,a in BQ]}]
+        {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a.format(reads=reads)}} for q,a in BQ]+[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in AH_QA]}]
 bc_h,bc_ld=crumbs([("Books","/library/books/"),("Atomic Habits",None)])
-book=head("Atomic Habits: which chapters to read (and which to skip)",f"Atomic Habits by James Clear, chapter by chapter: read {len([c for c in ch if c[0]==R_])} of 20 chapters ({reads}), skim or skip the rest, and why. Plus the 4 ideas worth using.","/library/books/atomic-habits/",bookld+[bc_ld])+'</head>\n<body data-area="habits">\n'+nav("book")+f'''
+book=head("Atomic Habits: 20 chapters, which to read and skip",f"Atomic Habits has 20 chapters in 6 parts and 320 pages. Read {len([c for c in ch if c[0]==R_])} of them ({reads}), skim or skip the rest, and how to read it fast.","/library/books/atomic-habits/",bookld+[bc_ld])+'</head>\n<body data-area="habits">\n'+nav("book")+f'''
 <main id="main" class="wrap">
 {bc_h}
 <section class="book-hero" style="--cover:url({cov('atomic-habits')})">
@@ -402,7 +427,7 @@ book=head("Atomic Habits: which chapters to read (and which to skip)",f"Atomic H
 <div class="rise d3" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-green" href="https://jamesclear.com/atomic-habits" rel="noopener" data-buy="Atomic Habits James Clear">Get the book</a><button type="button" class="btn btn-line" data-shelf="atomic-habits">Add to my shelf</button><button type="button" class="btn btn-line" data-read="atomic-habits">I've read this</button></div>
 </div>
 </section>
-
+{AH_FB}
 {toc([("verdicts","Which chapters"),("ideas","4 ideas"),("faq","Quick answers")])}
 <section class="card reveal" id="verdicts" style="display:flex;flex-direction:column;gap:18px;border-radius:28px;padding:34px">
 <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px"><h2>Read only these chapters</h2>
@@ -415,7 +440,7 @@ book=head("Atomic Habits: which chapters to read (and which to skip)",f"Atomic H
 </section>
 
 <a class="plug lift reveal" href="https://theusefultech.gumroad.com/l/read-to-transform?utm_source=theusefulmedia.com&utm_medium=library&utm_campaign=book-atomic-habits" rel="noopener"><span class="plug-art">{A.scene("read").replace('<svg class="art"','<svg class="art" width="96" height="96"')}</span><span style="display:flex;flex-direction:column;gap:4px;flex:1 1 240px"><span class="mono">From The Useful Life</span><span class="serif" style="font-size:24px;line-height:1.15">Read to Transform</span><span style="font-size:15px;color:var(--soft)">Pick 1 book, turn 1 idea into a 30-day pact, and change 1 real habit. A journal built for exactly what this page is about.</span></span><span class="go" style="font-weight:800;color:var(--green)">See the journal</span></a>
-{faq([(q,a.format(reads=reads)) for q,a in BQ])}
+{faq([(q,a.format(reads=reads)) for q,a in BQ]+AH_QA)}
 {ways_html("Atomic Habits","James Clear",len([c for c in ch if c[0]==R_]),"chapters")}
 <section id="ideas" style="display:flex;flex-direction:column;gap:18px"><h2>4 ideas from this book</h2><div class="grid">{icards}</div></section>
 
@@ -868,15 +893,23 @@ def book_page(B):
     summary_block+=f'<section class="take card reveal" id="take"><span class="take-av" aria-hidden="true">R</span><div><p class="mono">Raja&#39;s take</p><p class="take-t">{html.escape(tk)}</p></div></section>'
     nt=B.get("note")
     note_block=f'<section class="card lift reveal" style="display:flex;flex-direction:column;gap:10px;border-radius:28px"><p class="mono">{html.escape(nt[0])}</p><p class="serif" style="font-size:26px;line-height:1.2">{html.escape(nt[1])}</p><a class="more" href="{nt[2]}">{html.escape(nt[3])}</a></section>' if nt else ""
+    fblock,fqa=facts_block(B["slug"],B["t"],units,B["unit"])
     q=[(f"Is {B['t']} worth reading?",f"Yes, but not all of it. Read {nread} of its {len(units)} {unit}: {reads}. {B['verdict'].split('. ',1)[-1] if '. ' in B['verdict'] else ''}".strip()),
        (f"Which parts of {B['t']} should I read?",f"Read {reads}. Skim the parts marked skim for their 1 idea, and skip the rest on a first read."),
-       (f"Who is {B['t']} for?",B["for"]+" Skip it if: "+B["skip"])]
+       (f"Who is {B['t']} for?",B["for"]+" Skip it if: "+B["skip"])]+fqa
     bc_h2,bc_ld2=crumbs([("Books","/library/books/"),(B["t"],None)])
     ld=[{"@type":"Book","name":B["t"],"author":{"@type":"Person","name":B["by"]},"image":BASE+cov(B["slug"])},
         {"@type":"Review","itemReviewed":{"@type":"Book","name":B["t"],"author":{"@type":"Person","name":B["by"]}},"author":{"@id":BASE+"/library/about/#raja"},"reviewBody":B["verdict"]},
         {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":a,"acceptedAnswer":{"@type":"Answer","text":b}} for a,b in q]},bc_ld2]
     title=f"{B['t']}: which {unit} to read (and which to skip)"
     desc=f"{B['t']} by {B['by']}, part by part: read {nread} of {len(units)} {unit}, skim or skip the rest, and why. Plus the 4 ideas worth using."
+    F=FACTS.get(B["slug"])
+    if F:  # 10 Dec 2026 (L-105): people search "how many chapters in <book>", so the count leads when it fits
+        t2=f"{B['t']}: {F['chapters']} chapters, which to read and skip"
+        t3=f"{B['t']}: {F['chapters']} chapters, {nread} to read"
+        if len(t2)<=60: title=t2
+        elif len(t3)<=60: title=t3
+        desc=f"{B['t']} has {F['chapters']} chapters and {F['pages']} pages. Read {nread} of {len(units)} {unit}, skim or skip the rest, and how to read it in less time."
     page=head(title,desc,path,ld)+f'</head>\n<body data-area="{B["area"]}">\n'+nav("book")+f'''
 <main id="main" class="wrap">
 {bc_h2}
@@ -893,6 +926,7 @@ def book_page(B):
 <div class="rise d3" style="display:flex;gap:10px;flex-wrap:wrap" data-hero-actions><a class="btn btn-green" href="#" data-buy="{html.escape(B["t"]+" "+B["by"].split(" and ")[0])}">Get the book</a><button type="button" class="btn btn-line" data-shelf="{B["slug"]}">Add to my shelf</button><button type="button" class="btn btn-line" data-read="{B["slug"]}">I've read this</button><button type="button" class="btn btn-line" data-share-card="/library/og/card-{B["slug"]}.png" data-share-title="{html.escape(B["t"])}: read {nread} of {len(units)}">Share the verdict</button></div>
 </div>
 </section>
+{fblock}
 {summary_block}
 {toc([("summary","In 60 seconds"),("verdicts","Which "+unit),("ideas","4 ideas"),("fit","Is it for you?"),("faq","Quick answers")])}
 <section class="card reveal" id="verdicts" style="display:flex;flex-direction:column;gap:18px;border-radius:28px;padding:34px">

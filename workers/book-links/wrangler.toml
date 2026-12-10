@@ -3,5 +3,7 @@ main = "index.js"
 compatibility_date = "2026-11-01"
 workers_dev = true
 routes = [
-  { pattern = "theusefulmedia.com/go/*", zone_name = "theusefulmedia.com" }
+  { pattern = "theusefulmedia.com/go/*", zone_name = "theusefulmedia.com" },
+  # 10 Dec 2026 (L-105): the Library feed is not a search result; add X-Robots-Tag noindex on the way out
+  { pattern = "theusefulmedia.com/library/feed.xml", zone_name = "theusefulmedia.com" }
 ]

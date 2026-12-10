@@ -9,6 +9,14 @@ const STORES = {
 export default {
   async fetch(request) {
     const url = new URL(request.url);
+    // 10 Dec 2026 (L-105): Google listed /library/feed.xml as "Crawled, currently not indexed". The feed stays for readers,
+    // the origin (GitHub Pages) serves it, and this adds the noindex header GitHub Pages can't set.
+    if (url.pathname === "/library/feed.xml") {
+      const res = await fetch(request);
+      const h = new Headers(res.headers);
+      h.set("X-Robots-Tag", "noindex");
+      return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+    }
     const path = url.pathname.replace(/^\/go\/?/, "").replace(/\/+$/, "");
     const country = (request.cf && request.cf.country) || "";
     const store = STORES[country] || STORES.DEFAULT;

@@ -172,3 +172,22 @@
 @media (max-width: 480px) { .site-header:has(.is-head-cta) .theme-toggle { display: none; } }
 @media (max-width: 400px) { .site-header:has(.is-head-cta) .brand-name { display: none; } }
 @media (max-width: 430px) { .is-head-cta .cta-x { display: none; } }
+
+/* 10 Dec 2026 (Raja "A", L-105): answer block at the top of an issue Google sends search traffic to (tech/library/overrides.json) */
+.ov-ans { max-width: 720px; margin: 1.6rem auto 1.8rem; padding: 1.2rem 1.25rem 1.1rem; border: 1px solid var(--rule); border-radius: 18px; }
+.ov-lead { margin: 0 0 0.9rem; font-size: 1.05rem; line-height: 1.5; color: var(--text); }
+.ov-ans h2 { margin: 0 0 0.7rem; font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.015em; font-weight: 600; }
+.ov-list { margin: 0; padding: 0; list-style: none; counter-reset: ov; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0.2rem 1.4rem; }
+.ov-list li { counter-increment: ov; display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); column-gap: 0.3rem; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); }
+.ov-list li::before { content: counter(ov); grid-row: 1 / span 3; font-weight: 600; color: var(--purple-strong); font-variant-numeric: tabular-nums; }
+.ov-list b { font-weight: 600; color: var(--text); }
+.ov-list span { color: var(--graphite); font-size: 0.95rem; line-height: 1.4; }
+.ov-list small { color: var(--graphite); font-size: 0.82rem; margin-top: 0.15rem; }
+.ov-cta { margin: 1rem 0 0.2rem; display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; }
+.ov-more { color: var(--purple-strong); font-size: 0.95rem; }
+.ov-src { margin: 0.5rem 0 0; font-size: 0.82rem; color: var(--graphite); }
+.ov-rel { max-width: 720px; margin: 2rem auto 0; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+.ov-rel h2 { margin: 0 0 0.5rem; font-size: 1.1rem; font-weight: 600; }
+.ov-rel ul { margin: 0; padding-left: 1.1rem; }
+.ov-rel li { margin: 0.3rem 0; line-height: 1.4; }
+.ov-rel a { color: var(--purple-strong); }

@@ -785,3 +785,15 @@ html.dk .ap-big,html.dk .ap-stamp.keep{color:#6FC199}html.dk .ap-stamp.drop{colo
 html.dk .ap-dots u{background:#4A4128}html.dk .ap-dots u.f{background:#6FC199}
 
 @media (max-width:420px){.lib-brand span{font-size:19px}.lib-brand svg{width:32px;height:32px}}
+/* 10 Dec 2026 (Raja "A", L-105): book fact strip and how to read it (scripts/library_facts.py) */
+.bfacts{display:flex;flex-direction:column;gap:14px;border-radius:28px;padding:24px 26px}
+.bf-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px;margin:0}
+.bf-strip>div{padding:12px 14px;border-radius:16px;background:var(--mint)}
+.bf-strip dt{font-size:13px;color:var(--muted)}
+.bf-strip dd{margin:4px 0 0;font-size:22px;font-weight:700;color:var(--text);line-height:1.15}
+.bfacts .fine{font-size:13px;color:var(--muted);margin:0}
+.bfacts .fine a{color:inherit}
+.bf-how h3{font-size:20px;margin:4px 0 8px}
+.bf-how ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.45;color:var(--ink2)}
+.bf-how li::marker{color:var(--green);font-weight:700}
+html.dk .bf-strip>div{background:#16211B}

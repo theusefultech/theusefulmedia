@@ -8,20 +8,11 @@ Usage: python3 scripts/build_books_like.py   (re-run after the Library chrome or
 import re, os, json, html, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-import types
-C = types.SimpleNamespace()  # reuses build_compare.py's chrome, covers and book data without rebuilding the compare pages
-_src = open(os.path.join(ROOT, "scripts", "build_compare.py")).read()
-_ns = {"__file__": os.path.join(ROOT, "scripts", "build_compare.py"), "__name__": "build_compare_lib"}
-exec(_src[:_src.index("paths = [page(p) for p in PAIRS]")], _ns)
-C.__dict__.update(_ns)
+from library_kit import C, B, E, BASE, L, cov, ver, slugify, go, plural
 from books_like_data import T
-B, E, BASE, L, cov, ver = C.B, html.escape, C.BASE, C.L, C.cov, C.ver
 TODAY = "2026-12-10"
 
 def name(slug): return T[slug].get("name") or B[slug]["t"]
-def slugify(s): return re.sub(r"[^a-z0-9]+", "-", s.lower().replace("'", "")).strip("-")
-def go(title, by): return "/go/" + slugify(title + " " + by.split(",")[0].split(" and ")[0])
-def plural(b, n): u = b["unit"].lower(); return u + ("s" if n != 1 else "")
 
 def head(title, desc, path, ld, og="/library/og.png"):
     h = C.head_for(title, desc, path, ld, og)

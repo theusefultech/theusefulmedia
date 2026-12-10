@@ -16,7 +16,18 @@
       p.innerHTML = "<b>" + (i > 0 ? t.slice(0, i) : t) + "</b>" + (i > 0 ? t.slice(i) : "");
     });
   }
-  sw.addEventListener("click", function () { setRead(sw.getAttribute("aria-pressed") !== "true"); });
+  if (sw) sw.addEventListener("click", function () { setRead(sw.getAttribute("aria-pressed") !== "true"); });
+
+  // Best-of pages: situation chips jump to the matching pick and light it up
+  $$("[data-go]").forEach(function (c) {
+    c.addEventListener("click", function () {
+      var el = document.getElementById(c.getAttribute("data-go")); if (!el) return;
+      $$("[data-go]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === c)); });
+      $$(".bb-pick.hit").forEach(function (x) { x.classList.remove("hit"); });
+      el.classList.add("in"); el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      void el.offsetWidth; el.classList.add("hit");
+    });
+  });
 
   // Device id for votes (random, stays in this browser)
   function dev() {

@@ -232,6 +232,8 @@ var FALLBACK_URL = "https://newsletter.theusefultech.com/subscribe";
   function upscribe(list, email, existing) {
     return new Promise(function (resolve) {
       if (existing) return resolve(false);
+      // 10 Dec 2026 (L-100): SparkLoop picks only exist for Tech and Life. Dock or Delete (list "dockside") gets none.
+      if (list !== "tech" && list !== "life") return resolve(false);
       function go() { window.TUMUpscribe.run(list, email, existing).then(resolve, function () { resolve(false); }); }
       if (window.TUMUpscribe) return go();
       var late = false;

@@ -626,6 +626,7 @@ CSS = """
 .share-bar { margin-top: 1.6rem; background: var(--panel); border-radius: 18px; padding: 1.1rem 1.35rem; display: flex; flex-wrap: wrap; gap: .9rem 1.4rem; align-items: center; justify-content: space-between; }
 .share-bar p { margin: 0; color: var(--graphite); font-size: .96rem; }
 .share-bar b { color: var(--text); display: block; }
+.share-bar .btn { max-width: 100%; white-space: normal; text-align: center; }  /* 10 Dec 2026: the Media Kit button stuck out by 15px at 390px on wider fonts */
 /* calc */
 .calc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.8rem; align-items: center; margin-top: 1.4rem; }
 @media (min-width: 900px) { .calc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }

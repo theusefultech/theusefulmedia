@@ -29,6 +29,10 @@ jobs:
         id: builder
         continue-on-error: true
         run: python3 scripts/build_library_site.py && python3 scripts/library_qa/check_static.py && git checkout -- . && git clean -fdq library
+      - name: Accuracy lint (1 truth per book, verdicts match parts lists, new-book dates match the radar)
+        id: accuracy
+        continue-on-error: true
+        run: python3 scripts/library_qa/accuracy.py
       - name: Game puzzles stay at least 14 days ahead
         id: game_ahead
         continue-on-error: true
@@ -74,7 +78,7 @@ jobs:
           python3 - <<'PY'
           import json, datetime
           steps = {"static": "${{ steps.static.outcome }}", "builder": "${{ steps.builder.outcome }}",
-                   "game_14_days_ahead": "${{ steps.game_ahead.outcome }}", "browser_tests": "${{ steps.browser.outcome }}",
+                   "game_14_days_ahead": "${{ steps.game_ahead.outcome }}", "accuracy": "${{ steps.accuracy.outcome }}", "browser_tests": "${{ steps.browser.outcome }}",
                    "live_200": "${{ steps.live.outcome }}"}
           failed = [k for k, v in steps.items() if v != "success"]
           json.dump({"at": datetime.datetime.utcnow().isoformat() + "Z", "sha": "${{ github.sha }}", "ok": not failed,
@@ -89,5 +93,5 @@ jobs:
           cp /tmp/library.json . && git add library.json && git commit -qm "Library QA status"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" qa-status
       - name: Fail the run if any check failed (GitHub emails the owner)
-        if: steps.static.outcome != 'success' || steps.builder.outcome != 'success' || steps.game_ahead.outcome != 'success' || steps.browser.outcome != 'success' || steps.live.outcome != 'success'
+        if: steps.static.outcome != 'success' || steps.builder.outcome != 'success' || steps.game_ahead.outcome != 'success' || steps.accuracy.outcome != 'success' || steps.browser.outcome != 'success' || steps.live.outcome != 'success'
         run: exit 1

@@ -3,6 +3,7 @@
 set -u
 cd "$(dirname "$0")/../.."
 python3 scripts/library_qa/check_static.py || exit 1
+python3 scripts/library_qa/accuracy.py || exit 1
 (pgrep -f "http.server 8765" >/dev/null) || (python3 -m http.server 8765 >/dev/null 2>&1 &)
 sleep 1
 fail=0

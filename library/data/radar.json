@@ -65,6 +65,60 @@
    "year_gb": "",
    "year_ol": "2026"
   },
+  "a-world-appears": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/7e/48/7b/7e487b56-a71e-a0cd-6dac-ed6bae2b6d7e/9781984882004.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/a-world-appears/id6752367965",
+   "authors": [
+    "Michael Pollan"
+   ],
+   "categories": [
+    "Science & Nature",
+    "Biographies & Memoirs",
+    "Nonfiction",
+    "Philosophy"
+   ],
+   "first_seen": "2026-02-19",
+   "gb_link": "",
+   "isbn13": "9781984881991",
+   "mentions": [
+    {
+     "context": "urney to understand consciousness   Science journalist Michael Pollan has written extensively about the therapeutic benefits of mind-altering psychedelics. His new book, ‘A World Appears,’ asks, what is consciousness? “Consciousness has kind of become the secular substitute for the soul,” he tells Terry Gro",
+     "date": "2026-02-19",
+     "episode": "Michael Pollan’s journey to understand consciousness",
+     "guest": "",
+     "is_author": false,
+     "key": "Fresh Air|2026-02-19|Michael Pollan’s journey to understand consciousness",
+     "show": "Fresh Air",
+     "show_apple": "https://podcasts.apple.com/us/podcast/fresh-air/id214089682?uo=4",
+     "url": "https://www.npr.org/2026/02/19/nx-s1-5719479/michael-pollans-journey-to-understand-consciousness",
+     "via": "notes"
+    },
+    {
+     "context": "Michael Pollan's new book; calls it fantastic and the one to read",
+     "creator": "Andrew Huberman",
+     "date": "2026-11-17",
+     "episode": "",
+     "guest": "Michael Pollan",
+     "is_author": false,
+     "key": "Andrew Huberman|2026-11-17|Gk2ArbsrZwE",
+     "show": "Huberman Lab",
+     "ts": 3093,
+     "url": "https://www.youtube.com/watch?v=Gk2ArbsrZwE&t=3093s",
+     "via": "transcript"
+    }
+   ],
+   "ol_cover": 15182394,
+   "ol_key": "/works/OL45011996W",
+   "pages": 320,
+   "published": "2026-02-24",
+   "publisher": "Penguin Press",
+   "slug": "a-world-appears",
+   "subtitle": "A Journey Into Consciousness",
+   "title": "A World Appears",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "american-canto": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/e7/02/35/e70235b9-ab07-ad97-74df-e4d981736546/9781668209875.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/american-canto/id6751052835",
@@ -145,6 +199,49 @@
    "year_gb": "",
    "year_ol": "2025"
   },
+  "anti-fascist-economics": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/ca/cc/d1/caccd103-e77c-b142-de1f-e04d6305eba0/9798217154456.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/anti-fascist-economics/id6757776650",
+   "authors": [
+    "Isabella Weber"
+   ],
+   "categories": [
+    "Public Administration",
+    "Politics & Current Events",
+    "Nonfiction",
+    "Social Science",
+    "Business & Personal Finance",
+    "Economics"
+   ],
+   "first_seen": "2026-12-07",
+   "gb_link": "",
+   "isbn13": "024179675X",
+   "mentions": [
+    {
+     "context": "mic Insecurity Fuels the Far Right  What happens when people lose faith in an economy that no longer works for them? In this episode, economist Isabella Weber, author of «Anti-Fascist Economics», joins Intelligence Squared’s Conor Boyle to explore the relationship between economic insecurity and the rise of the f",
+     "date": "2026-12-07",
+     "episode": "How Economic Insecurity Fuels the Far Right",
+     "guest": "",
+     "is_author": false,
+     "key": "Intelligence Squared|2026-12-07|How Economic Insecurity Fuels the Far Right",
+     "show": "Intelligence Squared",
+     "show_apple": "https://podcasts.apple.com/us/podcast/intelligence-squared/id708371900?uo=4",
+     "url": "https://shows.acast.com/intelligence-squared/episodes/how-economic-insecurity-fuels-the-far-right",
+     "via": "notes"
+    }
+   ],
+   "ol_cover": 15288085,
+   "ol_key": "/works/OL45929499W",
+   "pages": 400,
+   "published": "2026-10-20",
+   "publisher": "Penguin Books",
+   "slug": "anti-fascist-economics",
+   "subtitle": "In Defence of Affordability, Dignity and Democracy",
+   "title": "Anti-Fascist Economics",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "are-you-mad-at-me": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/f8/b8/c7/f8b8c733-21cc-cb75-9a64-33e4d765b31e/9781668082485.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/are-you-mad-at-me/id6739501398",
@@ -183,6 +280,45 @@
    "subtitle": "",
    "title": "Are You Mad at Me?",
    "year_apple": "2025",
+   "year_gb": "",
+   "year_ol": "2025"
+  },
+  "bekentenissen-van-een-economische-huurmoordenaar": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/fb/d4/20/fbd4202c-d595-773b-23df-4cb4b36a6b1b/1069980108.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/bekentenissen-van-een-economische-huurmoordenaar/id6837502343",
+   "authors": [
+    "John Perkins"
+   ],
+   "categories": [
+    "Social Science",
+    "Nonfiction"
+   ],
+   "first_seen": "2026-12-03",
+   "gb_link": "",
+   "isbn13": "90 295 6359 1",
+   "mentions": [
+    {
+     "context": "",
+     "date": "2026-12-03",
+     "episode": "Confessions of an Economic Hitman: How China Is Winning the Game | John Perkins",
+     "guest": "John Perkins",
+     "is_author": true,
+     "key": "Tom Bilyeu's Impact Theory|2026-12-03|Confessions of an Economic Hitman: How China Is Winning the Game | John Perkins",
+     "show": "Tom Bilyeu's Impact Theory",
+     "show_apple": "https://podcasts.apple.com/us/podcast/tom-bilyeus-impact-theory/id1191775648?uo=4",
+     "url": "https://podcasts.apple.com/us/podcast/tom-bilyeus-impact-theory/id1191775648?uo=4",
+     "via": "guest"
+    }
+   ],
+   "ol_cover": 13772887,
+   "ol_key": "/works/OL34947621W",
+   "pages": 325,
+   "published": "2026-11-20",
+   "publisher": "Obelisk Boeken",
+   "slug": "bekentenissen-van-een-economische-huurmoordenaar",
+   "subtitle": "",
+   "title": "Bekentenissen van een Economische Huurmoordenaar",
+   "year_apple": "2026",
    "year_gb": "",
    "year_ol": "2025"
   },
@@ -324,6 +460,49 @@
    "year_gb": "",
    "year_ol": "2025"
   },
+  "careless-people": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/0b/5c/23/0b5c2378-1951-412b-3d92-7cb59bedc704/9781250391247.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/careless-people/id6742420318",
+   "authors": [
+    "Sarah Wynn-Williams"
+   ],
+   "categories": [
+    "Social Science",
+    "Nonfiction",
+    "Business & Personal Finance",
+    "Industries & Professions",
+    "Biographies & Memoirs"
+   ],
+   "first_seen": "2026-11-18",
+   "gb_link": "",
+   "isbn13": "9781250391247",
+   "mentions": [
+    {
+     "context": "Sarah Wynn-Williams' Facebook whistleblower memoir; Meta is trying to suppress it",
+     "creator": "Lena",
+     "date": "2026-11-18",
+     "episode": "",
+     "guest": "",
+     "is_author": false,
+     "key": "Lena|2026-11-18|2As5pBFUfhs",
+     "show": "NA",
+     "ts": 1860,
+     "url": "https://www.youtube.com/watch?v=2As5pBFUfhs&t=1860s",
+     "via": "transcript"
+    }
+   ],
+   "ol_cover": 14852090,
+   "ol_key": "/works/OL42735465W",
+   "pages": 390,
+   "published": "2025-03-11",
+   "publisher": "Macmillan Audio",
+   "slug": "careless-people",
+   "subtitle": "",
+   "title": "Careless People",
+   "year_apple": "2025",
+   "year_gb": "",
+   "year_ol": "2025"
+  },
   "cross-purposes": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/e4/9d/a8/e49da8ea-3bc1-7623-7ec4-aedcfab0eebe/9780300281545.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/cross-purposes/id6739811286",
@@ -363,6 +542,49 @@
    "year_gb": "",
    "year_ol": "2025"
   },
+  "darkology": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/d1/41/10/d14110e9-0a76-73ec-459d-02ce83586b2a/9781631496356.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/darkology/id6749278206",
+   "authors": [
+    "Rhae Lynn Barnes"
+   ],
+   "categories": [
+    "History",
+    "U.S. History",
+    "Nonfiction",
+    "Social Science",
+    "Arts & Entertainment",
+    "Theater"
+   ],
+   "first_seen": "2026-03-09",
+   "gb_link": "",
+   "isbn13": "1631496344",
+   "mentions": [
+    {
+     "context": "sted as \"missing on shelf.\" It turns out that a librarian had purposely hid the materials to keep it from the KKK, which had a resurgence in the ‘80s. Barnes’s new book, ‘Darkology,’ looks at the proliferation of racist minstrel shows, and how amateur blackface   became one of the most popular forms o",
+     "date": "2026-03-09",
+     "episode": "The hidden history of blackface in America",
+     "guest": "",
+     "is_author": false,
+     "key": "Fresh Air|2026-03-09|The hidden history of blackface in America",
+     "show": "Fresh Air",
+     "show_apple": "https://podcasts.apple.com/us/podcast/fresh-air/id214089682?uo=4",
+     "url": "https://www.npr.org/2026/03/09/nx-s1-5742569/the-hidden-history-of-blackface-in-america",
+     "via": "notes"
+    }
+   ],
+   "ol_cover": 15179312,
+   "ol_key": "/works/OL44998437W",
+   "pages": 576,
+   "published": "2026-03-24",
+   "publisher": "WW Norton & Co",
+   "slug": "darkology",
+   "subtitle": "Blackface and the American Way of Entertainment",
+   "title": "Darkology",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "dealing-with-feeling": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/41/2b/28/412b2870-4351-17ed-7e33-16118ea1c796/9781250329608.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/dealing-with-feeling/id6742110844",
@@ -399,6 +621,50 @@
    "slug": "dealing-with-feeling",
    "subtitle": "",
    "title": "Dealing with Feeling",
+   "year_apple": "2025",
+   "year_gb": "",
+   "year_ol": "2025"
+  },
+  "dictating-reality": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/f8/b7/07/f8b707bf-e528-81b5-0e88-1939f050bac7/9780231559621.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/dictating-reality/id6744778005",
+   "authors": [
+    "Martin Moore & Thomas Colley"
+   ],
+   "categories": [
+    "Social Science",
+    "Nonfiction",
+    "Professional & Technical",
+    "Education",
+    "Language Arts & Disciplines",
+    "Politics & Current Events",
+    "Political Science"
+   ],
+   "first_seen": "2025-11-28",
+   "gb_link": "",
+   "isbn13": "0231212909",
+   "mentions": [
+    {
+     "context": "s? With Martin Moore  In this episode academic and author Martin Moore speaks to host Carl Miller about the global battle to control the news. Drawing from his new book 'Dictating Reality' co-authored with Thomas Colley, they discuss how from the United States to China and from Brazil to India, an authorita",
+     "date": "2025-11-28",
+     "episode": "Why Do Authoritarians Want To Control The News? With Martin Moore",
+     "guest": "",
+     "is_author": false,
+     "key": "Intelligence Squared|2025-11-28|Why Do Authoritarians Want To Control The News? With Martin Moore",
+     "show": "Intelligence Squared",
+     "show_apple": "https://podcasts.apple.com/us/podcast/intelligence-squared/id708371900?uo=4",
+     "url": "https://shows.acast.com/intelligence-squared/episodes/6ae4781b39c71ad17474e9a7",
+     "via": "notes"
+    }
+   ],
+   "ol_cover": 0,
+   "ol_key": "/works/OL44549930W",
+   "pages": 320,
+   "published": "2025-10-28",
+   "publisher": "Columbia University Press",
+   "slug": "dictating-reality",
+   "subtitle": "",
+   "title": "Dictating Reality",
    "year_apple": "2025",
    "year_gb": "",
    "year_ol": "2025"
@@ -532,6 +798,103 @@
    "slug": "famesick",
    "subtitle": "A Memoir",
    "title": "Famesick",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
+  "fight-oligarchy": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/65/ff/18/65ff1802-0991-183d-6e2d-7aede447b512/9798217089178.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/fight-oligarchy/id6749786637",
+   "authors": [
+    "Senator Bernie Sanders"
+   ],
+   "categories": [
+    "Political Science",
+    "Politics & Current Events",
+    "Nonfiction",
+    "Social Science",
+    "Public Administration"
+   ],
+   "first_seen": "2026-11-20",
+   "gb_link": "",
+   "isbn13": "9798217089161",
+   "mentions": [
+    {
+     "context": "Host references Bernie Sanders' book while asking about his views",
+     "creator": "Steven Bartlett",
+     "date": "2026-11-20",
+     "episode": "",
+     "guest": "",
+     "is_author": false,
+     "key": "Steven Bartlett|2026-11-20|eocM1C3HfQg",
+     "show": "@TheDiaryOfACEO",
+     "ts": 3754,
+     "url": "https://www.youtube.com/watch?v=eocM1C3HfQg&t=3754s",
+     "via": "transcript"
+    },
+    {
+     "context": "Book describing Donald Trump's America; linked to his Fight Oligarchy tour",
+     "creator": "Bernie Sanders",
+     "date": "2026-11-20",
+     "episode": "",
+     "guest": "",
+     "is_author": false,
+     "key": "Bernie Sanders|2026-11-20|pod-71551ca49051",
+     "show": "The Diary Of A CEO with Steven Bartlett",
+     "ts": 3760,
+     "url": "https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn",
+     "via": "transcript"
+    }
+   ],
+   "ol_cover": 15135284,
+   "ol_key": "/works/OL44276654W",
+   "pages": 160,
+   "published": "2025-09-30",
+   "publisher": "Crown Publishing Group",
+   "slug": "fight-oligarchy",
+   "subtitle": "",
+   "title": "Fight Oligarchy",
+   "year_apple": "2025",
+   "year_gb": "",
+   "year_ol": "2025"
+  },
+  "finding-albion": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/8b/64/78/8b6478d6-4c1a-7e5a-f71d-d1f892191af4/9781399735926.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/finding-albion/id6757518970",
+   "authors": [
+    "Zakia Sewell"
+   ],
+   "categories": [
+    "Biographies & Memoirs",
+    "Nonfiction",
+    "Social Science"
+   ],
+   "first_seen": "2026-11-18",
+   "gb_link": "",
+   "isbn13": "9781399735902",
+   "mentions": [
+    {
+     "context": "Read as a proof copy; folk customs and Afro-Caribbean and British ancestry",
+     "creator": "Lena",
+     "date": "2026-11-18",
+     "episode": "",
+     "guest": "",
+     "is_author": false,
+     "key": "Lena|2026-11-18|2As5pBFUfhs",
+     "show": "NA",
+     "ts": 906,
+     "url": "https://www.youtube.com/watch?v=2As5pBFUfhs&t=906s",
+     "via": "transcript"
+    }
+   ],
+   "ol_cover": 15231546,
+   "ol_key": "/works/OL45395897W",
+   "pages": 288,
+   "published": "2026-03-19",
+   "publisher": "Gardners Books Ltd",
+   "slug": "finding-albion",
+   "subtitle": "Myth, Folklore and the Quest for a Hidden Britain",
+   "title": "Finding Albion",
    "year_apple": "2026",
    "year_gb": "",
    "year_ol": "2026"
@@ -972,6 +1335,64 @@
    "slug": "i-wrote-this-for-attention",
    "subtitle": "",
    "title": "I Wrote This for Attention",
+   "year_apple": "2025",
+   "year_gb": "",
+   "year_ol": "2025"
+  },
+  "if-anyone-builds-it-everyone-dies": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/31/8d/a4/318da4d0-0c6e-38d9-f3de-0643359cb490/9780316595667.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/if-anyone-builds-it-everyone-dies/id6742734232",
+   "authors": [
+    "Eliezer Yudkowsky & Nate Soares"
+   ],
+   "categories": [
+    "Computers & Internet",
+    "Nonfiction",
+    "Social Science",
+    "Professional & Technical",
+    "Engineering",
+    "Politics & Current Events",
+    "Public Administration"
+   ],
+   "first_seen": "2026-12-01",
+   "gb_link": "",
+   "isbn13": "1529964660",
+   "mentions": [
+    {
+     "context": "Nate's co-authored book on AI extinction risk; the episode centers on it",
+     "creator": "Nate Soares",
+     "date": "2026-12-01",
+     "episode": "",
+     "guest": "",
+     "is_author": false,
+     "key": "Nate Soares|2026-12-01|pod-15b30c3bf61d",
+     "show": "The Diary Of A CEO with Steven Bartlett",
+     "ts": 809,
+     "url": "https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn",
+     "via": "transcript"
+    },
+    {
+     "context": "Calls it an iconic book in the AI risk debate and links it below",
+     "creator": "Steven Bartlett",
+     "date": "2026-12-01",
+     "episode": "",
+     "guest": "",
+     "is_author": false,
+     "key": "Steven Bartlett|2026-12-01|RYn8d5hmKgw",
+     "show": "@TheDiaryOfACEO",
+     "ts": 7165,
+     "url": "https://www.youtube.com/watch?v=RYn8d5hmKgw&t=7165s",
+     "via": "transcript"
+    }
+   ],
+   "ol_cover": 15149102,
+   "ol_key": "/works/OL42542608W",
+   "pages": 272,
+   "published": "2025-09-16",
+   "publisher": "Bodley Head",
+   "slug": "if-anyone-builds-it-everyone-dies",
+   "subtitle": "",
+   "title": "If Anyone Builds It, Everyone Dies",
    "year_apple": "2025",
    "year_gb": "",
    "year_ol": "2025"
@@ -1448,6 +1869,48 @@
    "year_gb": "",
    "year_ol": "2026"
   },
+  "plastic-inc": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/cc/de/4c/ccde4c23-7cac-5af0-7df5-45a43e02805e/9780593717110.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/plastic-inc/id6746371568",
+   "authors": [
+    "Beth Gardiner"
+   ],
+   "categories": [
+    "Industries & Professions",
+    "Business & Personal Finance",
+    "Science & Nature",
+    "Nonfiction",
+    "True Crime"
+   ],
+   "first_seen": "2026-04-01",
+   "gb_link": "",
+   "isbn13": "9780593717103",
+   "mentions": [
+    {
+     "context": "An exposé of the plastic industry In award-winning journalist Beth Gardiner’s new book, ‘Plastic Inc.,’ she traces how plastic went from a wartime miracle to the survival strategy of the fossil fuel industry. What Gardiner ",
+     "date": "2026-04-01",
+     "episode": "An exposé of the plastic industry",
+     "guest": "",
+     "is_author": false,
+     "key": "Fresh Air|2026-04-01|An exposé of the plastic industry",
+     "show": "Fresh Air",
+     "show_apple": "https://podcasts.apple.com/us/podcast/fresh-air/id214089682?uo=4",
+     "url": "https://www.npr.org/2026/04/01/nx-s1-5770396/an-expose-of-the-plastic-industry",
+     "via": "notes"
+    }
+   ],
+   "ol_cover": 15238389,
+   "ol_key": "/works/OL45777092W",
+   "pages": 352,
+   "published": "2026-02-24",
+   "publisher": "Avery",
+   "slug": "plastic-inc",
+   "subtitle": "",
+   "title": "Plastic Inc.",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "protocols": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/b7/c4/b3/b7c4b39e-caff-31c9-9f46-c023fe908927/9781668032152.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/protocols/id6503704496",
@@ -1513,6 +1976,52 @@
    "year_gb": "",
    "year_ol": "2025"
   },
+  "raising-conscious-daughters": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/4d/dc/e6/4ddce625-539b-f78b-bed9-1bcb8e4b9b38/9780063499577.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/raising-conscious-daughters/id6756781479",
+   "authors": [
+    "Dr Shefali Tsabary"
+   ],
+   "categories": [
+    "Parenting",
+    "Science & Nature",
+    "Nonfiction",
+    "Social Science",
+    "Society",
+    "Family & Relationships",
+    "Health, Mind & Body",
+    "Psychology",
+    "Family & Childcare"
+   ],
+   "first_seen": "2026-06-24",
+   "gb_link": "",
+   "isbn13": "0063499568",
+   "mentions": [
+    {
+     "context": "a human doing?   If you have young kids, parts of this will rattle you. It is also the map you didn't know you were looking for.    Dr. Shefali's books:     Preorder Raising Conscious Daughters / Raising Conscious Sons      The Parenting Map: Step-by-Step Solutions to Consciously Create the Ultimate Parent-Child",
+     "date": "2026-06-24",
+     "episode": "Dr. Shefali: Protecting Your Kids in the Algorithm Age",
+     "guest": "Shefali",
+     "is_author": true,
+     "key": "The School of Greatness|2026-06-24|Dr. Shefali: Protecting Your Kids in the Algorithm Age",
+     "show": "The School of Greatness",
+     "show_apple": "https://podcasts.apple.com/us/podcast/the-school-of-greatness/id596047499?uo=4",
+     "url": "https://lewishowes.com/1945",
+     "via": "notes"
+    }
+   ],
+   "ol_cover": 0,
+   "ol_key": "/works/OL45034202W",
+   "pages": 336,
+   "published": "2026-09-15",
+   "publisher": "HarperCollins Publishers",
+   "slug": "raising-conscious-daughters",
+   "subtitle": "",
+   "title": "Raising Conscious Daughters",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "runnin-down-a-dream": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/c1/69/46/c1694656-35e3-7c32-e1c7-4b12668802a0/9780593799673.d.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/runnin-down-a-dream/id6747733718",
@@ -1553,6 +2062,48 @@
    "year_apple": "2026",
    "year_gb": "",
    "year_ol": "2026"
+  },
+  "safe": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/15/cf/a2/15cfa217-a1ec-39c1-f6d9-848d81fadc89/9780593850831.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/safe/id6741136568",
+   "authors": [
+    "Jessica Baum, LMHC"
+   ],
+   "categories": [
+    "Family & Relationships",
+    "Nonfiction",
+    "Health, Mind & Body",
+    "Psychology",
+    "Self-Improvement"
+   ],
+   "first_seen": "2025-11-15",
+   "gb_link": "",
+   "isbn13": "1529976278",
+   "mentions": [
+    {
+     "context": "",
+     "date": "2025-11-15",
+     "episode": "Why We Fall for the Wrong People - Jessica Baum - #1020",
+     "guest": "Jessica Baum",
+     "is_author": true,
+     "key": "Modern Wisdom|2025-11-15|Why We Fall for the Wrong People - Jessica Baum - #1020",
+     "show": "Modern Wisdom",
+     "show_apple": "https://podcasts.apple.com/us/podcast/modern-wisdom/id1347973549?uo=4",
+     "url": "https://podcasts.apple.com/us/podcast/modern-wisdom/id1347973549?uo=4",
+     "via": "guest"
+    }
+   ],
+   "ol_cover": 0,
+   "ol_key": "/works/OL42567017W",
+   "pages": 304,
+   "published": "2025-10-28",
+   "publisher": "Cornerstone Press Chicago",
+   "slug": "safe",
+   "subtitle": "",
+   "title": "Safe",
+   "year_apple": "2025",
+   "year_gb": "",
+   "year_ol": "2025"
   },
   "shaolin-spirit": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/bd/cf/48/bdcf48df-1e90-b88e-1e6a-519c2a41739a/9781250427175.jpg/600x600bb.jpg",
@@ -1816,6 +2367,50 @@
    "year_gb": "",
    "year_ol": "2025"
   },
+  "the-age-of-diagnosis": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/b5/03/13/b50313e7-ce10-3d57-e42f-2c337cad76d9/9780593852927.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/the-age-of-diagnosis/id6504542961",
+   "authors": [
+    "Suzanne O'Sullivan"
+   ],
+   "categories": [
+    "Psychology",
+    "Health, Mind & Body",
+    "Nonfiction",
+    "Social Science",
+    "Anthropology",
+    "Professional & Technical",
+    "Medical"
+   ],
+   "first_seen": "2026-04-12",
+   "gb_link": "",
+   "isbn13": "9781399727662",
+   "mentions": [
+    {
+     "context": "cal disorder. In other words: we are not getting sicker – we are attributing more to sickness.   Dr Suzanne O’Sullivan  is a neurologist and writer. She is the author of «The Age of Diagnosis», as well as previous books including It’s All in Your Head and The Sleeping Beauties.   Dr Güneş Taylor  is a science b",
+     "date": "2026-04-12",
+     "episode": "Is There a Crisis of Overdiagnosis in Modern Medicine? With Dr Suzanne O’Sullivan",
+     "guest": "",
+     "is_author": false,
+     "key": "Intelligence Squared|2026-04-12|Is There a Crisis of Overdiagnosis in Modern Medicine? With Dr Suzanne O’Sullivan",
+     "show": "Intelligence Squared",
+     "show_apple": "https://podcasts.apple.com/us/podcast/intelligence-squared/id708371900?uo=4",
+     "url": "https://shows.acast.com/intelligence-squared/episodes/6ae477f161856eee59ab5264",
+     "via": "notes"
+    }
+   ],
+   "ol_cover": 0,
+   "ol_key": "/works/OL45986357W",
+   "pages": 0,
+   "published": "2025-03-18",
+   "publisher": "Hachette Aotearoa New Zealand",
+   "slug": "the-age-of-diagnosis",
+   "subtitle": "",
+   "title": "The Age of Diagnosis",
+   "year_apple": "2025",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "the-age-of-extraction": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/76/47/79/7647796b-9da4-cce2-cf84-dffc7fc8c2a4/9780593321256.d.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/the-age-of-extraction/id6741516125",
@@ -1933,6 +2528,139 @@
    "slug": "the-agi-chronicles",
    "subtitle": "The Inside Story of the Race to Create an Artificial Superintelligence",
    "title": "The AGI Chronicles",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
+  "the-beginning-comes-after-the-end": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/35/94/e5/3594e525-0104-9eac-214f-ea3b19088ab7/9798888905272.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/the-beginning-comes-after-the-end/id6743459963",
+   "authors": [
+    "Rebecca Solnit"
+   ],
+   "categories": [
+    "Social Science",
+    "Nonfiction",
+    "Politics & Current Events",
+    "Public Administration",
+    "Religion & Spirituality",
+    "Buddhism"
+   ],
+   "first_seen": "2026-06-28",
+   "gb_link": "",
+   "isbn13": "1803513306",
+   "mentions": [
+    {
+     "context": "ingful and necessary.   Rebecca Solnit  is the author of more than 25 books, including «Orwell’s Roses», «Hope in the Dark »and «Men Explain Things to Me», Her latest book, «The Beginning Comes After the End», is available in bookstores and online now.   Mythili Rao  is a journalist, book critic and podcaster.  If you'd like t",
+     "date": "2026-06-28",
+     "episode": "Reasons for Hope in Turbulent Times, with Rebecca Solnit",
+     "guest": "",
+     "is_author": false,
+     "key": "Intelligence Squared|2026-06-28|Reasons for Hope in Turbulent Times, with Rebecca Solnit",
+     "show": "Intelligence Squared",
+     "show_apple": "https://podcasts.apple.com/us/podcast/intelligence-squared/id708371900?uo=4",
+     "url": "https://shows.acast.com/intelligence-squared/episodes/6ae477bb092a0dff19fe6ec9",
+     "via": "notes"
+    }
+   ],
+   "ol_cover": 15227074,
+   "ol_key": "/works/OL44983800W",
+   "pages": 160,
+   "published": "2026-03-03",
+   "publisher": "Haymarket Books",
+   "slug": "the-beginning-comes-after-the-end",
+   "subtitle": "Notes on a World of Change",
+   "title": "The Beginning Comes After the End",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
+  "the-cultural-tutor": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/3f/84/b1/3f84b122-1692-64b0-a5aa-f7015109a81c/9781405975452.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/the-cultural-tutor/id6746826869",
+   "authors": [
+    "Sheehan Quirke"
+   ],
+   "categories": [
+    "Social Science",
+    "Nonfiction",
+    "History",
+    "Arts & Entertainment",
+    "Art History",
+    "Reference",
+    "Politics & Current Events",
+    "Political Science",
+    "Encyclopedias",
+    "Lifestyle & Home",
+    "Society"
+   ],
+   "first_seen": "2025-11-20",
+   "gb_link": "",
+   "isbn13": "0241742854",
+   "mentions": [
+    {
+     "context": "",
+     "date": "2025-11-20",
+     "episode": "How Did The Modern World Get So Ugly? - Sheehan Quirke - #1022",
+     "guest": "Sheehan Quirke",
+     "is_author": true,
+     "key": "Modern Wisdom|2025-11-20|How Did The Modern World Get So Ugly? - Sheehan Quirke - #1022",
+     "show": "Modern Wisdom",
+     "show_apple": "https://podcasts.apple.com/us/podcast/modern-wisdom/id1347973549?uo=4",
+     "url": "https://podcasts.apple.com/us/podcast/modern-wisdom/id1347973549?uo=4",
+     "via": "guest"
+    }
+   ],
+   "ol_cover": 15123184,
+   "ol_key": "/works/OL44034326W",
+   "pages": 480,
+   "published": "2025-09-04",
+   "publisher": "Viking Press",
+   "slug": "the-cultural-tutor",
+   "subtitle": "Forty-Nine Lessons You Wish You’d Learned at School",
+   "title": "The Cultural Tutor",
+   "year_apple": "2025",
+   "year_gb": "",
+   "year_ol": "2025"
+  },
+  "the-death-of-trotsky": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/48/92/51/48925138-55b3-98de-4547-afd399312726/9780593187111.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/the-death-of-trotsky/id6738110625",
+   "authors": [
+    "Josh Ireland"
+   ],
+   "categories": [
+    "History",
+    "Nonfiction",
+    "True Crime",
+    "Politics & Current Events",
+    "Political Science"
+   ],
+   "first_seen": "2026-04-05",
+   "gb_link": "",
+   "isbn13": "1399827308",
+   "mentions": [
+    {
+     "context": "how did the plot unfold — and who was the man who carried it out?  In this episode, historian and author Tim Bouverie speaks with writer Josh Ireland about his new book «The Death of Trotsky». Drawing on archival research and narrative history, Ireland reconstructs the parallel lives of Trotsky, Stalin and Ram",
+     "date": "2026-04-05",
+     "episode": "Stalin vs Trotsky: The Assassination That Changed History, with Josh Ireland",
+     "guest": "",
+     "is_author": false,
+     "key": "Intelligence Squared|2026-04-05|Stalin vs Trotsky: The Assassination That Changed History, with Josh Ireland",
+     "show": "Intelligence Squared",
+     "show_apple": "https://podcasts.apple.com/us/podcast/intelligence-squared/id708371900?uo=4",
+     "url": "https://shows.acast.com/intelligence-squared/episodes/6ae477f261856eee59ab52cd",
+     "via": "notes"
+    }
+   ],
+   "ol_cover": 0,
+   "ol_key": "/works/OL45985346W",
+   "pages": 0,
+   "published": "2026-02-24",
+   "publisher": "Hachette Aotearoa New Zealand",
+   "slug": "the-death-of-trotsky",
+   "subtitle": "",
+   "title": "The Death of Trotsky",
    "year_apple": "2026",
    "year_gb": "",
    "year_ol": "2026"
@@ -2107,6 +2835,49 @@
    "year_gb": "",
    "year_ol": "2026"
   },
+  "the-mattering-instinct": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/2c/ca/ac/2ccaacdc-830b-d466-d335-5a0db44315ff/9781324096863.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/the-mattering-instinct/id6749278393",
+   "authors": [
+    "Rebecca Newberger Goldstein"
+   ],
+   "categories": [
+    "Philosophy",
+    "Nonfiction",
+    "Health, Mind & Body",
+    "Psychology",
+    "Social Science",
+    "Sociology"
+   ],
+   "first_seen": "2026-01-12",
+   "gb_link": "",
+   "isbn13": "1324096853",
+   "mentions": [
+    {
+     "context": "The Mattering Instinct (with Rebecca Newberger Goldstein)  Philosopher and author Rebecca Newberger Goldstein discusses her new book, «The Mattering Instinct», which argues that our lives are a quest to validate our inherent self-centeredness. Tracing this essential longing fro",
+     "date": "2026-01-12",
+     "episode": "The Mattering Instinct (with Rebecca Newberger Goldstein)",
+     "guest": "",
+     "is_author": false,
+     "key": "EconTalk|2026-01-12|The Mattering Instinct (with Rebecca Newberger Goldstein)",
+     "show": "EconTalk",
+     "show_apple": "https://podcasts.apple.com/us/podcast/econtalk/id135066958?uo=4",
+     "url": "https://www.econtalk.org/the-mattering-instinct-with-rebecca-newberger-goldstein/",
+     "via": "notes"
+    }
+   ],
+   "ol_cover": 15275334,
+   "ol_key": "/works/OL46264290W",
+   "pages": 0,
+   "published": "2026-01-13",
+   "publisher": "Liveright",
+   "slug": "the-mattering-instinct",
+   "subtitle": "",
+   "title": "The Mattering Instinct",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "the-perilous-fight": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/c6/3e/9f/c63e9fc0-dd2d-d475-eea5-642d8d8293c2/9781538777893.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/the-perilous-fight/id6760453696",
@@ -2228,6 +2999,47 @@
    "year_apple": "2026",
    "year_gb": "",
    "year_ol": "2026"
+  },
+  "the-savage-landscape": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/11/3f/4f/113f4ffd-b43f-fb36-2769-a1e736065447/9780593833094.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/the-savage-landscape/id6754621171",
+   "authors": [
+    "Cal Flyn"
+   ],
+   "categories": [
+    "Nature",
+    "Science & Nature",
+    "Nonfiction",
+    "Philosophy"
+   ],
+   "first_seen": "2026-07-27",
+   "gb_link": "",
+   "isbn13": "9780008686536",
+   "mentions": [
+    {
+     "context": "es (with Cal Flyn)  What is wilderness when seven billion people share the planet and nowhere remains truly untouched? Author and journalist Cal Flyn discusses her book «The Savage Landscape» with EconTalk host Russ Roberts, weaving together journeys to some of Earth's most remote places, including a live volc",
+     "date": "2026-07-27",
+     "episode": "Savage Landscapes (with Cal Flyn)",
+     "guest": "",
+     "is_author": false,
+     "key": "EconTalk|2026-07-27|Savage Landscapes (with Cal Flyn)",
+     "show": "EconTalk",
+     "show_apple": "https://podcasts.apple.com/us/podcast/econtalk/id135066958?uo=4",
+     "url": "https://www.econtalk.org/savage-landscapes-with-cal-flyn/",
+     "via": "notes"
+    }
+   ],
+   "ol_cover": 0,
+   "ol_key": "/works/OL45342983W",
+   "pages": 0,
+   "published": "2026-07-28",
+   "publisher": "Unknown",
+   "slug": "the-savage-landscape",
+   "subtitle": "",
+   "title": "The Savage Landscape",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2025"
   },
   "the-science-of-scaling": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/ab/f6/29/abf6295a-4b7a-939a-2a78-bd23c18d14be/9781401952280.d.jpg/600x600bb.jpg",
@@ -2484,6 +3296,46 @@
    "year_gb": "",
    "year_ol": "2026"
   },
+  "you-re-not-dead-yet": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/70/19/d5/7019d51f-b008-86ea-c1d3-acf3921f4a8f/9781394358540.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/youre-not-dead-yet/id6805639818",
+   "authors": [
+    "David Ferrugio"
+   ],
+   "categories": [
+    "Family & Relationships",
+    "Nonfiction"
+   ],
+   "first_seen": "2026-11-17",
+   "gb_link": "",
+   "isbn13": "9798999352804",
+   "mentions": [
+    {
+     "context": "Currently reading; on grief and loss after a father died on 9/11",
+     "creator": "Björn",
+     "date": "2026-11-17",
+     "episode": "",
+     "guest": "",
+     "is_author": false,
+     "key": "Björn|2026-11-17|AutuCt7O7ns",
+     "show": "BookLab by Bjorn",
+     "ts": 1039,
+     "url": "https://www.youtube.com/watch?v=AutuCt7O7ns&t=1039s",
+     "via": "transcript"
+    }
+   ],
+   "ol_cover": 0,
+   "ol_key": "/works/OL44581096W",
+   "pages": 0,
+   "published": "2026-08-25",
+   "publisher": "Dempsey, Kathy",
+   "slug": "you-re-not-dead-yet",
+   "subtitle": "",
+   "title": "You're Not Dead Yet",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2025"
+  },
   "you-ve-been-pooping-all-wrong": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/cc/3e/bc/cc3ebcb9-ab8b-4b95-8c5c-41f9fe1651fd/9780593855157.d.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/youve-been-pooping-all-wrong/id6748329625",
@@ -2523,10 +3375,66 @@
    "year_apple": "2026",
    "year_gb": "",
    "year_ol": "2026"
+  },
+  "your-fellow-americans": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/6b/43/51/6b4351a4-a089-7db4-9d1b-285f07366b61/9781668214367.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/your-fellow-americans/id6754248733",
+   "authors": [
+    "Peter Santenello"
+   ],
+   "categories": [
+    "Anthropology",
+    "Nonfiction",
+    "Social Science",
+    "Biographies & Memoirs",
+    "Travel & Adventure",
+    "Travel in the United States"
+   ],
+   "first_seen": "2026-08-03",
+   "gb_link": "",
+   "isbn13": "9798900820644",
+   "mentions": [
+    {
+     "context": "",
+     "date": "2026-08-03",
+     "episode": "Who You Meet Down America’s Forgotten Backroads - Peter Santenello - #1132",
+     "guest": "Peter Santenello",
+     "is_author": true,
+     "key": "Modern Wisdom|2026-08-03|Who You Meet Down America’s Forgotten Backroads - Peter Santenello - #1132",
+     "show": "Modern Wisdom",
+     "show_apple": "https://podcasts.apple.com/us/podcast/modern-wisdom/id1347973549?uo=4",
+     "url": "https://podcasts.apple.com/us/podcast/modern-wisdom/id1347973549?uo=4",
+     "via": "guest"
+    },
+    {
+     "context": "",
+     "date": "2026-08-08",
+     "episode": "Stop Judging People. Go Meet Them. | Peter Santenello",
+     "guest": "Peter Santenello",
+     "is_author": true,
+     "key": "The Daily Stoic|2026-08-08|Stop Judging People. Go Meet Them. | Peter Santenello",
+     "show": "The Daily Stoic",
+     "show_apple": "https://podcasts.apple.com/us/podcast/the-daily-stoic/id1430315931?uo=4",
+     "url": "https://shows.acast.com/the-daily-stoic/episodes/6abace048ec4e79ce6fdd196",
+     "via": "guest"
+    }
+   ],
+   "ol_cover": 0,
+   "ol_key": "/works/OL45628296W",
+   "pages": 500,
+   "published": "2026-08-04",
+   "publisher": "Center Point Large Print",
+   "slug": "your-fellow-americans",
+   "subtitle": "",
+   "title": "Your Fellow Americans",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
   }
  },
- "candidates": 824,
- "episodes_read": 271,
+ "cache_v": 2,
+ "candidates": 1871,
+ "episodes_read": 4635,
  "lookups": {
   "100 million leads|": false,
   "100m offers|": false,
@@ -2584,9 +3492,57 @@
   "a thousand splendid suns|": false,
   "a woman is no man|": false,
   "a world appears a journey into consciousness|": false,
-  "a world appears|": false,
+  "a world appears|": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/7e/48/7b/7e487b56-a71e-a0cd-6dac-ed6bae2b6d7e/9781984882004.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/a-world-appears/id6752367965",
+   "authors": [
+    "Michael Pollan"
+   ],
+   "categories": [
+    "Science & Nature",
+    "Biographies & Memoirs",
+    "Nonfiction",
+    "Philosophy"
+   ],
+   "gb_link": "",
+   "isbn13": "9781984881991",
+   "ol_cover": 15182394,
+   "ol_key": "/works/OL45011996W",
+   "pages": 320,
+   "published": "2026-02-24",
+   "publisher": "Penguin Press",
+   "subtitle": "A Journey Into Consciousness",
+   "title": "A World Appears",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "a world appears|best of": false,
-  "a world appears|michael pollan": false,
+  "a world appears|michael pollan": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/7e/48/7b/7e487b56-a71e-a0cd-6dac-ed6bae2b6d7e/9781984882004.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/a-world-appears/id6752367965",
+   "authors": [
+    "Michael Pollan"
+   ],
+   "categories": [
+    "Science & Nature",
+    "Biographies & Memoirs",
+    "Nonfiction",
+    "Philosophy"
+   ],
+   "gb_link": "",
+   "isbn13": "9781984881991",
+   "ol_cover": 15182394,
+   "ol_key": "/works/OL45011996W",
+   "pages": 320,
+   "published": "2026-02-24",
+   "publisher": "Penguin Press",
+   "subtitle": "A Journey Into Consciousness",
+   "title": "A World Appears",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "agency the psychological history of human progress|": false,
   "agnes lives|": false,
   "agua viva|": false,
@@ -2670,7 +3626,33 @@
   "animate how animals shape the human mind|": false,
   "anne frank the diary of a young girl|": false,
   "another england reclaiming our national story|": false,
-  "antifascist economics|": false,
+  "antifascist economics|": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/ca/cc/d1/caccd103-e77c-b142-de1f-e04d6305eba0/9798217154456.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/anti-fascist-economics/id6757776650",
+   "authors": [
+    "Isabella Weber"
+   ],
+   "categories": [
+    "Public Administration",
+    "Politics & Current Events",
+    "Nonfiction",
+    "Social Science",
+    "Business & Personal Finance",
+    "Economics"
+   ],
+   "gb_link": "",
+   "isbn13": "024179675X",
+   "ol_cover": 15288085,
+   "ol_key": "/works/OL45929499W",
+   "pages": 400,
+   "published": "2026-10-20",
+   "publisher": "Penguin Books",
+   "subtitle": "In Defence of Affordability, Dignity and Democracy",
+   "title": "Anti-Fascist Economics",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "appeasing hitler chamberlain churchill and the road to war|": false,
   "apple in china the capture of the world|china decode": false,
   "aquatru  20|": false,
@@ -2742,7 +3724,29 @@
   "behave|": false,
   "being and nothingness|": false,
   "being and time|": false,
-  "bekentenissen van een economische huurmoordenaar|john perkins": false,
+  "bekentenissen van een economische huurmoordenaar|john perkins": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/fb/d4/20/fbd4202c-d595-773b-23df-4cb4b36a6b1b/1069980108.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/bekentenissen-van-een-economische-huurmoordenaar/id6837502343",
+   "authors": [
+    "John Perkins"
+   ],
+   "categories": [
+    "Social Science",
+    "Nonfiction"
+   ],
+   "gb_link": "",
+   "isbn13": "90 295 6359 1",
+   "ol_cover": 13772887,
+   "ol_key": "/works/OL34947621W",
+   "pages": 325,
+   "published": "2026-11-20",
+   "publisher": "Obelisk Boeken",
+   "subtitle": "",
+   "title": "Bekentenissen van een Economische Huurmoordenaar",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2025"
+  },
   "believe it how to go from underestimated to unstoppable|": false,
   "believe the minds power to create reality|alia crum": false,
   "bens|": false,
@@ -2894,7 +3898,32 @@
    "year_gb": "",
    "year_ol": "2025"
   },
-  "careless people|": false,
+  "careless people|": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/0b/5c/23/0b5c2378-1951-412b-3d92-7cb59bedc704/9781250391247.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/careless-people/id6742420318",
+   "authors": [
+    "Sarah Wynn-Williams"
+   ],
+   "categories": [
+    "Social Science",
+    "Nonfiction",
+    "Business & Personal Finance",
+    "Industries & Professions",
+    "Biographies & Memoirs"
+   ],
+   "gb_link": "",
+   "isbn13": "9781250391247",
+   "ol_cover": 14852090,
+   "ol_key": "/works/OL42735465W",
+   "pages": 390,
+   "published": "2025-03-11",
+   "publisher": "Macmillan Audio",
+   "subtitle": "",
+   "title": "Careless People",
+   "year_apple": "2025",
+   "year_gb": "",
+   "year_ol": "2025"
+  },
   "carl jungs mystical book|": false,
   "castles a fortified history of the world|": false,
   "catch22|": false,
@@ -2965,7 +3994,33 @@
   "daily stoic anxiety coin   to|": false,
   "daily stoic anxiety coin  to|quality over quantity": false,
   "daisy jones and the six|": false,
-  "darkology|": false,
+  "darkology|": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/d1/41/10/d14110e9-0a76-73ec-459d-02ce83586b2a/9781631496356.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/darkology/id6749278206",
+   "authors": [
+    "Rhae Lynn Barnes"
+   ],
+   "categories": [
+    "History",
+    "U.S. History",
+    "Nonfiction",
+    "Social Science",
+    "Arts & Entertainment",
+    "Theater"
+   ],
+   "gb_link": "",
+   "isbn13": "1631496344",
+   "ol_cover": 15179312,
+   "ol_key": "/works/OL44998437W",
+   "pages": 576,
+   "published": "2026-03-24",
+   "publisher": "WW Norton & Co",
+   "subtitle": "Blackface and the American Way of Entertainment",
+   "title": "Darkology",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "darwin day in america|": false,
   "date smarter a strategic guide to navigating modern romance  to|": false,
   "daughter of the other world|": false,
@@ -3007,7 +4062,34 @@
   "determined|": false,
   "devavani praveshika|": false,
   "devil take the hindmost|": false,
-  "dictating reality|": false,
+  "dictating reality|": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/f8/b7/07/f8b707bf-e528-81b5-0e88-1939f050bac7/9780231559621.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/dictating-reality/id6744778005",
+   "authors": [
+    "Martin Moore & Thomas Colley"
+   ],
+   "categories": [
+    "Social Science",
+    "Nonfiction",
+    "Professional & Technical",
+    "Education",
+    "Language Arts & Disciplines",
+    "Politics & Current Events",
+    "Political Science"
+   ],
+   "gb_link": "",
+   "isbn13": "0231212909",
+   "ol_cover": 0,
+   "ol_key": "/works/OL44549930W",
+   "pages": 320,
+   "published": "2025-10-28",
+   "publisher": "Columbia University Press",
+   "subtitle": "",
+   "title": "Dictating Reality",
+   "year_apple": "2025",
+   "year_gb": "",
+   "year_ol": "2025"
+  },
   "die with zero getting all you can from your money and your life|bill perkins": false,
   "die with zero|": false,
   "diogenes the rebellious life and revolutionary philosophy of the original cynic|": false,
@@ -3156,9 +4238,57 @@
   "fibre power|": false,
   "field notes from an extinction|": false,
   "fierce intimacy|": false,
-  "fight oligarchy|": false,
+  "fight oligarchy|": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/65/ff/18/65ff1802-0991-183d-6e2d-7aede447b512/9798217089178.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/fight-oligarchy/id6749786637",
+   "authors": [
+    "Senator Bernie Sanders"
+   ],
+   "categories": [
+    "Political Science",
+    "Politics & Current Events",
+    "Nonfiction",
+    "Social Science",
+    "Public Administration"
+   ],
+   "gb_link": "",
+   "isbn13": "9798217089161",
+   "ol_cover": 15135284,
+   "ol_key": "/works/OL44276654W",
+   "pages": 160,
+   "published": "2025-09-30",
+   "publisher": "Crown Publishing Group",
+   "subtitle": "",
+   "title": "Fight Oligarchy",
+   "year_apple": "2025",
+   "year_gb": "",
+   "year_ol": "2025"
+  },
   "finding albion myth folklore and the quest for a hidden britain|": false,
-  "finding albion|": false,
+  "finding albion|": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/8b/64/78/8b6478d6-4c1a-7e5a-f71d-d1f892191af4/9781399735926.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/finding-albion/id6757518970",
+   "authors": [
+    "Zakia Sewell"
+   ],
+   "categories": [
+    "Biographies & Memoirs",
+    "Nonfiction",
+    "Social Science"
+   ],
+   "gb_link": "",
+   "isbn13": "9781399735902",
+   "ol_cover": 15231546,
+   "ol_key": "/works/OL45395897W",
+   "pages": 288,
+   "published": "2026-03-19",
+   "publisher": "Gardners Books Ltd",
+   "subtitle": "Myth, Folklore and the Quest for a Hidden Britain",
+   "title": "Finding Albion",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "finding your element|": false,
   "firestorm|": false,
   "first lie wins|": false,
@@ -3541,7 +4671,6 @@
   "guest|heico vs transdigm": false,
   "guest|i disagree": false,
   "guest|ido portal": false,
-  "guest|insulin doctor": false,
   "guest|insulin expert": false,
   "guest|is ai already conscious": false,
   "guest|isabel brown": false,
@@ -3582,7 +4711,32 @@
   },
   "guest|jennie garth": false,
   "guest|jesse itzler": false,
-  "guest|jessica baum": false,
+  "guest|jessica baum": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/15/cf/a2/15cfa217-a1ec-39c1-f6d9-848d81fadc89/9780593850831.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/safe/id6741136568",
+   "authors": [
+    "Jessica Baum, LMHC"
+   ],
+   "categories": [
+    "Family & Relationships",
+    "Nonfiction",
+    "Health, Mind & Body",
+    "Psychology",
+    "Self-Improvement"
+   ],
+   "gb_link": "",
+   "isbn13": "1529976278",
+   "ol_cover": 0,
+   "ol_key": "/works/OL42567017W",
+   "pages": 304,
+   "published": "2025-10-28",
+   "publisher": "Cornerstone Press Chicago",
+   "subtitle": "",
+   "title": "Safe",
+   "year_apple": "2025",
+   "year_gb": "",
+   "year_ol": "2025"
+  },
   "guest|jessie inchauspe": false,
   "guest|jiang": false,
   "guest|jillian turecki": false,
@@ -3595,7 +4749,29 @@
   "guest|joel david hamkins": false,
   "guest|john lithgow": false,
   "guest|john mackey": false,
-  "guest|john perkins": false,
+  "guest|john perkins": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/fb/d4/20/fbd4202c-d595-773b-23df-4cb4b36a6b1b/1069980108.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/bekentenissen-van-een-economische-huurmoordenaar/id6837502343",
+   "authors": [
+    "John Perkins"
+   ],
+   "categories": [
+    "Social Science",
+    "Nonfiction"
+   ],
+   "gb_link": "",
+   "isbn13": "90 295 6359 1",
+   "ol_cover": 13772887,
+   "ol_key": "/works/OL34947621W",
+   "pages": 325,
+   "published": "2026-11-20",
+   "publisher": "Obelisk Boeken",
+   "subtitle": "",
+   "title": "Bekentenissen van een Economische Huurmoordenaar",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2025"
+  },
   "guest|jonathan rauch": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/e4/9d/a8/e49da8ea-3bc1-7623-7ec4-aedcfab0eebe/9780300281545.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/cross-purposes/id6739811286",
@@ -3948,7 +5124,33 @@
   "guest|paul rosolie": false,
   "guest|pay attention": false,
   "guest|pete buttigieg": false,
-  "guest|peter santenello": false,
+  "guest|peter santenello": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/6b/43/51/6b4351a4-a089-7db4-9d1b-285f07366b61/9781668214367.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/your-fellow-americans/id6754248733",
+   "authors": [
+    "Peter Santenello"
+   ],
+   "categories": [
+    "Anthropology",
+    "Nonfiction",
+    "Social Science",
+    "Biographies & Memoirs",
+    "Travel & Adventure",
+    "Travel in the United States"
+   ],
+   "gb_link": "",
+   "isbn13": "9798900820644",
+   "ol_cover": 0,
+   "ol_key": "/works/OL45628296W",
+   "pages": 500,
+   "published": "2026-08-04",
+   "publisher": "Center Point Large Print",
+   "subtitle": "",
+   "title": "Your Fellow Americans",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "guest|peter zeihan": false,
   "guest|positive psychology founder": false,
   "guest|president zelenskyy": false,
@@ -4031,7 +5233,38 @@
   "guest|secret service agent": false,
   "guest|seeing before thinking": false,
   "guest|shaun white": false,
-  "guest|sheehan quirke": false,
+  "guest|sheehan quirke": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/3f/84/b1/3f84b122-1692-64b0-a5aa-f7015109a81c/9781405975452.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/the-cultural-tutor/id6746826869",
+   "authors": [
+    "Sheehan Quirke"
+   ],
+   "categories": [
+    "Social Science",
+    "Nonfiction",
+    "History",
+    "Arts & Entertainment",
+    "Art History",
+    "Reference",
+    "Politics & Current Events",
+    "Political Science",
+    "Encyclopedias",
+    "Lifestyle & Home",
+    "Society"
+   ],
+   "gb_link": "",
+   "isbn13": "0241742854",
+   "ol_cover": 15123184,
+   "ol_key": "/works/OL44034326W",
+   "pages": 480,
+   "published": "2025-09-04",
+   "publisher": "Viking Press",
+   "subtitle": "Forty-Nine Lessons You Wish You’d Learned at School",
+   "title": "The Cultural Tutor",
+   "year_apple": "2025",
+   "year_gb": "",
+   "year_ol": "2025"
+  },
   "guest|shi heng yi": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/bd/cf/48/bdcf48df-1e90-b88e-1e6a-519c2a41739a/9781250427175.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/shaolin-spirit/id6744894815",
@@ -4120,6 +5353,7 @@
   "guest|top cia security advisor": false,
   "guest|tortured into greatness": false,
   "guest|trisha paytas": false,
+  "guest|tristan harris": false,
   "guest|twyla tharp": false,
   "guest|uber ceo": false,
   "guest|ufc legend dustin poirier": false,
@@ -4400,7 +5634,7 @@
   "huel  highprotein starter kit 20|million epstein files drop": false,
   "huel  highprotein starter kit 20|toms deepdive": false,
   "human again in the age of ai|": false,
-  "human compatible ai and the problem of control|": false,
+  "human compatible ai and the problem of control|leading ai author": false,
   "human smoke|": false,
   "human touch|will guidara": false,
   "humankind a hopeful history|rutger bregman": false,
@@ -4433,7 +5667,34 @@
   },
   "ideaflow|": false,
   "identity healing edition|katherine woodward thomas": false,
-  "if anyone builds it everyone dies|": false,
+  "if anyone builds it everyone dies|": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/31/8d/a4/318da4d0-0c6e-38d9-f3de-0643359cb490/9780316595667.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/if-anyone-builds-it-everyone-dies/id6742734232",
+   "authors": [
+    "Eliezer Yudkowsky & Nate Soares"
+   ],
+   "categories": [
+    "Computers & Internet",
+    "Nonfiction",
+    "Social Science",
+    "Professional & Technical",
+    "Engineering",
+    "Politics & Current Events",
+    "Public Administration"
+   ],
+   "gb_link": "",
+   "isbn13": "1529964660",
+   "ol_cover": 15149102,
+   "ol_key": "/works/OL42542608W",
+   "pages": 272,
+   "published": "2025-09-16",
+   "publisher": "Bodley Head",
+   "subtitle": "",
+   "title": "If Anyone Builds It, Everyone Dies",
+   "year_apple": "2025",
+   "year_gb": "",
+   "year_ol": "2025"
+  },
   "if not winter fragments of sappho|": false,
   "if this be magic the unlikely art of shakespeare in translation|": false,
   "if this is a man  the truce|": false,
@@ -5066,7 +6327,32 @@
    "year_ol": "2026"
   },
   "plant powered plus|will bulsiewisz": false,
-  "plastic inc|": false,
+  "plastic inc|": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/cc/de/4c/ccde4c23-7cac-5af0-7df5-45a43e02805e/9780593717110.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/plastic-inc/id6746371568",
+   "authors": [
+    "Beth Gardiner"
+   ],
+   "categories": [
+    "Industries & Professions",
+    "Business & Personal Finance",
+    "Science & Nature",
+    "Nonfiction",
+    "True Crime"
+   ],
+   "gb_link": "",
+   "isbn13": "9780593717103",
+   "ol_cover": 15238389,
+   "ol_key": "/works/OL45777092W",
+   "pages": 352,
+   "published": "2026-02-24",
+   "publisher": "Avery",
+   "subtitle": "",
+   "title": "Plastic Inc.",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "plot twist|": false,
   "poems from the book of hours|": false,
   "poems|matthew mcconaughey": false,
@@ -5153,7 +6439,36 @@
   "radical surrender letting go in a world addicted to control|": false,
   "radical surrender letting go in a world addicted to control|anna lembke": false,
   "radical surrender|": false,
-  "raising conscious daughters|shefali": false,
+  "raising conscious daughters|shefali": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/4d/dc/e6/4ddce625-539b-f78b-bed9-1bcb8e4b9b38/9780063499577.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/raising-conscious-daughters/id6756781479",
+   "authors": [
+    "Dr Shefali Tsabary"
+   ],
+   "categories": [
+    "Parenting",
+    "Science & Nature",
+    "Nonfiction",
+    "Social Science",
+    "Society",
+    "Family & Relationships",
+    "Health, Mind & Body",
+    "Psychology",
+    "Family & Childcare"
+   ],
+   "gb_link": "",
+   "isbn13": "0063499568",
+   "ol_cover": 0,
+   "ol_key": "/works/OL45034202W",
+   "pages": 336,
+   "published": "2026-09-15",
+   "publisher": "HarperCollins Publishers",
+   "subtitle": "",
+   "title": "Raising Conscious Daughters",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "raising hare|": false,
   "range a|": false,
   "range|": false,
@@ -5204,7 +6519,32 @@
    "year_gb": "",
    "year_ol": "2026"
   },
-  "safe|jessica baum": false,
+  "safe|jessica baum": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/15/cf/a2/15cfa217-a1ec-39c1-f6d9-848d81fadc89/9780593850831.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/safe/id6741136568",
+   "authors": [
+    "Jessica Baum, LMHC"
+   ],
+   "categories": [
+    "Family & Relationships",
+    "Nonfiction",
+    "Health, Mind & Body",
+    "Psychology",
+    "Self-Improvement"
+   ],
+   "gb_link": "",
+   "isbn13": "1529976278",
+   "ol_cover": 0,
+   "ol_key": "/works/OL42567017W",
+   "pages": 304,
+   "published": "2025-10-28",
+   "publisher": "Cornerstone Press Chicago",
+   "subtitle": "",
+   "title": "Safe",
+   "year_apple": "2025",
+   "year_gb": "",
+   "year_ol": "2025"
+  },
   "same as ever a guide to what never changes|": false,
   "same as ever|morgan housel": false,
   "santo grial de la inversion|tony robbins": false,
@@ -5475,7 +6815,34 @@
   },
   "the 7 habits of highly effective people|": false,
   "the 8020 principle|": false,
-  "the age of diagnosis|": false,
+  "the age of diagnosis|": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/b5/03/13/b50313e7-ce10-3d57-e42f-2c337cad76d9/9780593852927.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/the-age-of-diagnosis/id6504542961",
+   "authors": [
+    "Suzanne O'Sullivan"
+   ],
+   "categories": [
+    "Psychology",
+    "Health, Mind & Body",
+    "Nonfiction",
+    "Social Science",
+    "Anthropology",
+    "Professional & Technical",
+    "Medical"
+   ],
+   "gb_link": "",
+   "isbn13": "9781399727662",
+   "ol_cover": 0,
+   "ol_key": "/works/OL45986357W",
+   "pages": 0,
+   "published": "2025-03-18",
+   "publisher": "Hachette Aotearoa New Zealand",
+   "subtitle": "",
+   "title": "The Age of Diagnosis",
+   "year_apple": "2025",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "the age of extraction|": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/76/47/79/7647796b-9da4-cce2-cf84-dffc7fc8c2a4/9780593321256.d.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/the-age-of-extraction/id6741516125",
@@ -5553,7 +6920,33 @@
   "the awakened brain the new science of spirituality and our quest for an inspired life|lisa miller": false,
   "the balanced brain the science of mental health dr camilla nord|": false,
   "the beast in the jungle|": false,
-  "the beginning comes after the end|": false,
+  "the beginning comes after the end|": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/35/94/e5/3594e525-0104-9eac-214f-ea3b19088ab7/9798888905272.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/the-beginning-comes-after-the-end/id6743459963",
+   "authors": [
+    "Rebecca Solnit"
+   ],
+   "categories": [
+    "Social Science",
+    "Nonfiction",
+    "Politics & Current Events",
+    "Public Administration",
+    "Religion & Spirituality",
+    "Buddhism"
+   ],
+   "gb_link": "",
+   "isbn13": "1803513306",
+   "ol_cover": 15227074,
+   "ol_key": "/works/OL44983800W",
+   "pages": 160,
+   "published": "2026-03-03",
+   "publisher": "Haymarket Books",
+   "subtitle": "Notes on a World of Change",
+   "title": "The Beginning Comes After the End",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "the beginning of infinity|": false,
   "the behavior operations manual neurocognitive intelligence training manual|manipulation expert": false,
   "the belief breakthrough edition|nir eyal": false,
@@ -5600,7 +6993,38 @@
   "the creature from jekyll island|": false,
   "the crowns silence brooke newman|": false,
   "the crown|": false,
-  "the cultural tutor|sheehan quirke": false,
+  "the cultural tutor|sheehan quirke": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/3f/84/b1/3f84b122-1692-64b0-a5aa-f7015109a81c/9781405975452.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/the-cultural-tutor/id6746826869",
+   "authors": [
+    "Sheehan Quirke"
+   ],
+   "categories": [
+    "Social Science",
+    "Nonfiction",
+    "History",
+    "Arts & Entertainment",
+    "Art History",
+    "Reference",
+    "Politics & Current Events",
+    "Political Science",
+    "Encyclopedias",
+    "Lifestyle & Home",
+    "Society"
+   ],
+   "gb_link": "",
+   "isbn13": "0241742854",
+   "ol_cover": 15123184,
+   "ol_key": "/works/OL44034326W",
+   "pages": 480,
+   "published": "2025-09-04",
+   "publisher": "Viking Press",
+   "subtitle": "Forty-Nine Lessons You Wish You’d Learned at School",
+   "title": "The Cultural Tutor",
+   "year_apple": "2025",
+   "year_gb": "",
+   "year_ol": "2025"
+  },
   "the curious mind of elon musk|": false,
   "the daily stoic|": false,
   "the dark side of the earth|": false,
@@ -5608,7 +7032,32 @@
   "the days at the morisaki bookshop|": false,
   "the death of the gods the new global power grab|": false,
   "the death of trotsky the true story of the plot to kill stalin|": false,
-  "the death of trotsky|": false,
+  "the death of trotsky|": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/48/92/51/48925138-55b3-98de-4547-afd399312726/9780593187111.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/the-death-of-trotsky/id6738110625",
+   "authors": [
+    "Josh Ireland"
+   ],
+   "categories": [
+    "History",
+    "Nonfiction",
+    "True Crime",
+    "Politics & Current Events",
+    "Political Science"
+   ],
+   "gb_link": "",
+   "isbn13": "1399827308",
+   "ol_cover": 0,
+   "ol_key": "/works/OL45985346W",
+   "pages": 0,
+   "published": "2026-02-24",
+   "publisher": "Hachette Aotearoa New Zealand",
+   "subtitle": "",
+   "title": "The Death of Trotsky",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "the decoder|": false,
   "the demon in the machine a|paul davies": false,
   "the denial of death|ernest becker": false,
@@ -5824,7 +7273,33 @@
   "the master and margarita|": false,
   "the master and the margarita|": false,
   "the mastery of love|": false,
-  "the mattering instinct|": false,
+  "the mattering instinct|": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/2c/ca/ac/2ccaacdc-830b-d466-d335-5a0db44315ff/9781324096863.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/the-mattering-instinct/id6749278393",
+   "authors": [
+    "Rebecca Newberger Goldstein"
+   ],
+   "categories": [
+    "Philosophy",
+    "Nonfiction",
+    "Health, Mind & Body",
+    "Psychology",
+    "Social Science",
+    "Sociology"
+   ],
+   "gb_link": "",
+   "isbn13": "1324096853",
+   "ol_cover": 15275334,
+   "ol_key": "/works/OL46264290W",
+   "pages": 0,
+   "published": "2026-01-13",
+   "publisher": "Liveright",
+   "subtitle": "",
+   "title": "The Mattering Instinct",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "the meaning of your life finding purpose in an age of emptiness|": false,
   "the meaning of your life finding purpose in a|": false,
   "the meaning of your life|": false,
@@ -5980,7 +7455,31 @@
    "year_ol": "2026"
   },
   "the safekeep|": false,
-  "the savage landscape|": false,
+  "the savage landscape|": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/11/3f/4f/113f4ffd-b43f-fb36-2769-a1e736065447/9780593833094.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/the-savage-landscape/id6754621171",
+   "authors": [
+    "Cal Flyn"
+   ],
+   "categories": [
+    "Nature",
+    "Science & Nature",
+    "Nonfiction",
+    "Philosophy"
+   ],
+   "gb_link": "",
+   "isbn13": "9780008686536",
+   "ol_cover": 0,
+   "ol_key": "/works/OL45342983W",
+   "pages": 0,
+   "published": "2026-07-28",
+   "publisher": "Unknown",
+   "subtitle": "",
+   "title": "The Savage Landscape",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2025"
+  },
   "the savage mind an american legacy|": false,
   "the science of happily ever after|": false,
   "the science of scaling|": {
@@ -6295,7 +7794,7 @@
   },
   "why we ask why|": false,
   "why we click|": false,
-  "why we sleep the new science of sleep and dreams|": false,
+  "why we sleep the new science of sleep and dreams|sleep expert": false,
   "why we sleep|": false,
   "why we sleep|matthew walker": false,
   "will and attention|": false,
@@ -6343,9 +7842,57 @@
   "young money a field guide to wealth and purpose in your twenties|": false,
   "young money|": false,
   "your data will be used against you policing in the age of selfsurveillance|": false,
-  "your fellow americans|peter santenello": false,
+  "your fellow americans|peter santenello": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/6b/43/51/6b4351a4-a089-7db4-9d1b-285f07366b61/9781668214367.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/your-fellow-americans/id6754248733",
+   "authors": [
+    "Peter Santenello"
+   ],
+   "categories": [
+    "Anthropology",
+    "Nonfiction",
+    "Social Science",
+    "Biographies & Memoirs",
+    "Travel & Adventure",
+    "Travel in the United States"
+   ],
+   "gb_link": "",
+   "isbn13": "9798900820644",
+   "ol_cover": 0,
+   "ol_key": "/works/OL45628296W",
+   "pages": 500,
+   "published": "2026-08-04",
+   "publisher": "Center Point Large Print",
+   "subtitle": "",
+   "title": "Your Fellow Americans",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "your mind your rules|most replayed moment": false,
-  "youre not dead yet|": false,
+  "youre not dead yet|": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/70/19/d5/7019d51f-b008-86ea-c1d3-acf3921f4a8f/9781394358540.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/youre-not-dead-yet/id6805639818",
+   "authors": [
+    "David Ferrugio"
+   ],
+   "categories": [
+    "Family & Relationships",
+    "Nonfiction"
+   ],
+   "gb_link": "",
+   "isbn13": "9798999352804",
+   "ol_cover": 0,
+   "ol_key": "/works/OL44581096W",
+   "pages": 0,
+   "published": "2026-08-25",
+   "publisher": "Dempsey, Kathy",
+   "subtitle": "",
+   "title": "You're Not Dead Yet",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2025"
+  },
   "youve been pooping all wrong|": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/cc/3e/bc/cc3ebcb9-ab8b-4b95-8c5c-41f9fe1651fd/9780593855157.d.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/youve-been-pooping-all-wrong/id6748329625",
@@ -6374,7 +7921,7 @@
   "zen mind beginners mind|": false,
   "ziprecruiter    learn|feedback friday": false
  },
- "lookups_this_run": 656,
+ "lookups_this_run": 1477,
  "shows": [
   "Armchair Expert with Dax Shepard",
   "Conversations with Tyler",
@@ -6417,7 +7964,7 @@
   "Your Undivided Attention",
   "ZOE Science & Nutrition"
  ],
- "since": "2026-11-19",
+ "since": "2025-11-12",
  "skipped_shows": [],
  "stopped_early": "",
  "updated": "2026-12-10"

@@ -108,7 +108,7 @@ COVER_JS = r"""() => {
  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.trim().length > 2 ? 1 : 2 });
  const hidUnder = new Set(); let nCov = 0;
  for (let n; (n = tw.nextNode()) && nCov < 4;) {
-   const el = n.parentElement; if (!el || ['SCRIPT', 'STYLE', 'OPTION', 'NOSCRIPT'].includes(el.tagName) || !shown(el) || tilted(el) || deco(el) || hidUnder.has(el)) continue;
+   const el = n.parentElement; if (!el || ['SCRIPT', 'STYLE', 'OPTION', 'NOSCRIPT'].includes(el.tagName) || !shown(el) || tilted(el) || deco(el) || hidUnder.has(el) || el.closest('[role=img]')) continue;  // 10 Dec 2026: text inside a role=img mockup is part of a picture (its aria-label carries the meaning)
    if (!(el.innerText || '').trim()) continue;  // text the browser does not draw (inside a closed or hidden block)
    { let faded = false; for (let p = el; p && p != document.body; p = p.parentElement) if (+css(p).opacity < 0.05 || css(p).visibility == 'hidden') { faded = true; break; } if (faded) continue; }
    { const dd = el.closest('details:not([open])'); if (dd && !el.closest('summary')) continue; const er = el.getBoundingClientRect(); if (er.width <= 2 || er.height <= 2 || /rect\(0/.test(css(el).clip) || css(el).clipPath.includes('inset(50%')) continue; }

@@ -277,8 +277,8 @@
  },
  "/library/books/atomic-habits/": {
   "added": "2026-11-12",
-  "desc": "Atomic Habits by James Clear, part by part: read 6 of 20 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
-  "title": "Atomic Habits: which chapters to read (and which to skip)",
+  "desc": "Atomic Habits has 20 chapters and 320 pages. Read 6 of 20 chapters, skim or skip the rest, and how to read it in less time.",
+  "title": "Atomic Habits: 20 chapters, which to read and skip",
   "type": "Book breakdown"
  },
  "/library/books/broke-millennial/": {
@@ -403,14 +403,14 @@
  },
  "/library/books/the-psychology-of-money/": {
   "added": "2026-11-12",
-  "desc": "The Psychology of Money by Morgan Housel, part by part: read 6 of 20 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
-  "title": "The Psychology of Money: which chapters to read (and which to skip)",
+  "desc": "The Psychology of Money has 20 chapters and 256 pages. Read 6 of 20 chapters, skim or skip the rest, and how to read it in less time.",
+  "title": "The Psychology of Money: 20 chapters, which to read and skip",
   "type": "Book breakdown"
  },
  "/library/books/the-subtle-art-of-not-giving-a-f-ck/": {
   "added": "2026-11-16",
-  "desc": "The Subtle Art of Not Giving a F*ck by Mark Manson, part by part: read 4 of 9 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
-  "title": "The Subtle Art of Not Giving a F*ck: which chapters to read (and which to skip)",
+  "desc": "The Subtle Art of Not Giving a F*ck has 9 chapters and 224 pages. Read 4 of 9 chapters, skim or skip the rest, and how to read it in less time.",
+  "title": "The Subtle Art of Not Giving a F*ck: 9 chapters, 4 to read",
   "type": "Book breakdown"
  },
  "/library/books/the-total-money-makeover/": {
@@ -427,8 +427,8 @@
  },
  "/library/books/thinking-fast-and-slow/": {
   "added": "2026-11-19",
-  "desc": "Thinking, Fast and Slow by Daniel Kahneman, part by part: read 3 of 8 parts, skim or skip the rest, and why. Plus the 4 ideas worth using.",
-  "title": "Thinking, Fast and Slow: which parts to read (and which to skip)",
+  "desc": "Thinking, Fast and Slow has 38 chapters and 512 pages. Read 3 of 8 parts, skim or skip the rest, and how to read it in less time.",
+  "title": "Thinking, Fast and Slow: 38 chapters, which to read and skip",
   "type": "Book breakdown"
  },
  "/library/books/tiny-habits/": {

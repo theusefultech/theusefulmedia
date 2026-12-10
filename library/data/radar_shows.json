@@ -24,6 +24,11 @@
   "feed": "https://apple.dwarkesh-podcast.workers.dev/feed.rss",
   "title": "Dwarkesh Podcast"
  },
+ "EconTalk": {
+  "apple": "https://podcasts.apple.com/us/podcast/econtalk/id135066958?uo=4",
+  "feed": "https://feeds.simplecast.com/wgl4xEgL",
+  "title": "EconTalk"
+ },
  "Feel Better, Live More": {
   "apple": "https://podcasts.apple.com/us/podcast/feel-better-live-more-with-dr-rangan-chatterjee/id1333552422?uo=4",
   "feed": "https://feeds.megaphone.fm/feelbetterlivemore",
@@ -153,6 +158,11 @@
   "apple": "https://podcasts.apple.com/us/podcast/the-prof-g-pod-with-scott-galloway/id1498802610?uo=4",
   "feed": "https://feeds.megaphone.fm/WWO6655869236",
   "title": "The Prof G Pod with Scott Galloway"
+ },
+ "The Psychology Podcast": {
+  "apple": "https://podcasts.apple.com/us/podcast/the-intuitive-psychology-podcast/id1786563461?uo=4",
+  "feed": "https://feeds.megaphone.fm/NSR8023506529",
+  "title": "The Intuitive Psychology Podcast"
  },
  "The Rich Roll Podcast": {
   "apple": "https://podcasts.apple.com/us/podcast/the-rich-roll-podcast/id582272991?uo=4",

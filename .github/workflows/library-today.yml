@@ -1,0 +1,38 @@
+name: Library Idea of the Day
+
+# Library parity item 6 (Raja, 10 Dec 2026): like App of the Day on The Useful Apps.
+# At 00:05 IST the Idea of the Day page turns over to the next idea. Free, no Claude usage.
+on:
+  schedule:
+    - cron: "35 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-issues
+  cancel-in-progress: false
+
+jobs:
+  turn:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/build_ideas.py
+      - name: Check the page turned over
+        run: |
+          D=$(TZ=Asia/Kolkata date +%A)
+          grep -q "Idea of the Day · $D" library/today/index.html || { echo "Idea of the Day did not turn over to $D"; exit 1; }
+      - name: Commit
+        run: |
+          git config user.name "useful-archive-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add library/today library/ideas
+          if git diff --staged --quiet; then echo "Nothing new"; else
+            git commit -m "Library: Idea of the Day $(TZ=Asia/Kolkata date +%F)"
+            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 10; done
+          fi

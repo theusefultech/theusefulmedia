@@ -1,0 +1,37 @@
+/* Idea pages and Idea of the Day, The Useful Library (10 Dec 2026). SF Pro, 2 weights. */
+.id-page{display:flex;flex-direction:column;gap:22px}
+.id-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;padding-top:6px}
+@media (max-width:640px){.id-hero{grid-template-columns:minmax(0,1fr);gap:14px}}
+.id-cover img{width:150px;height:227px;object-fit:cover;border-radius:5px;box-shadow:0 14px 34px rgba(28,43,36,.28);transform:rotate(-3deg);transition:transform .4s var(--ease)}
+.id-cover:hover img{transform:rotate(0) translateY(-4px)}
+@media (max-width:640px){.id-cover img{width:110px;height:166px}}
+.id-hero h1{font-size:clamp(36px,5.5vw,58px);line-height:1.04;margin-top:4px}
+.id-src{font-size:14px;color:var(--muted)}
+.id-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:700px){.id-two{grid-template-columns:minmax(0,1fr)}}
+.id-two p,.id-other p{font-size:17px;line-height:1.5;margin-top:8px}
+.id-ex{background:var(--brassbg)}
+.id-ul{margin:8px 0 0;padding-left:20px;font-size:17px;display:flex;flex-direction:column;gap:6px}
+.id-sub{font-size:14px;color:var(--muted);margin-top:4px}
+.id-steps{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:8px}
+.id-steps button{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;border:0;background:var(--mint);color:var(--text);border-radius:14px;padding:14px;min-height:52px;font:inherit;font-size:17px;cursor:pointer;transition:background-color .25s,transform .12s}
+.id-steps button:active{transform:scale(.985)}
+.id-tick{flex:none;width:24px;height:24px;border-radius:7px;box-shadow:inset 0 0 0 2px var(--green);position:relative;transition:background-color .25s}
+.id-tick::after{content:"";position:absolute;left:8px;top:3px;width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) scale(0);transition:transform .25s var(--ease)}
+.id-steps button[aria-pressed="true"]{background:var(--brassbg)}
+.id-steps button[aria-pressed="true"] .id-tick{background:var(--green)}
+.id-steps button[aria-pressed="true"] .id-tick::after{transform:rotate(45deg) scale(1)}
+.id-steps button[aria-pressed="true"] span:last-child{text-decoration:line-through;text-decoration-color:var(--muted)}
+.id-done{margin-top:12px;font-weight:700;color:var(--green);animation:rise .5s var(--ease) both}
+.id-other .cv-book,.id-book .cv-book{margin-top:10px}
+.td-card{background:var(--text);color:var(--bg);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:14px}
+html.dk .td-card{background:#0B110E;color:#E6ECE8}
+.td-k{font-size:14px;font-weight:700;color:var(--brass)}
+.td-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+@media (max-width:600px){.td-in{grid-template-columns:minmax(0,1fr)}}
+.td-in img{width:140px;height:212px;object-fit:cover;border-radius:5px;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+@media (max-width:600px){.td-in img{width:104px;height:157px}}
+.td-in h1{font-size:clamp(34px,5vw,52px);line-height:1.04;color:inherit}
+.td-in .lede{color:#CFD8D2;margin-top:8px}
+.td-in .id-src{color:#9FB1A8;margin-top:6px}
+@media (prefers-reduced-motion:reduce){.id-cover img,.id-tick,.id-tick::after{transition:none}.id-done{animation:none}}

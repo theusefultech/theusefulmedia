@@ -10,6 +10,7 @@ on:
     paths: ["**.html", "**.css", "**.js", "scripts/layout_check.py", "scripts/menu_check.py"]
   workflow_dispatch:
 concurrency: { group: layout-check, cancel-in-progress: true }
+permissions: { contents: write }
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -24,6 +25,17 @@ jobs:
       - name: Every page, phone and laptop width
         env:
           UPLOAD_KEY: ${{ secrets.UPLOAD_KEY }}
-        run: python3 scripts/layout_check.py --dir . --all --alert
+        run: |
+          set -o pipefail
+          python3 scripts/layout_check.py --dir . --all --alert 2>&1 | tee /tmp/layout.txt
+      - name: Save the result to the qa-layout branch (so a Claude run can read which page failed)
+        if: always()
+        run: |
+          git config --global user.name "useful-archive-bot"
+          git config --global user.email "actions@users.noreply.github.com"
+          cd /tmp && rm -rf ql && mkdir ql && cd ql && git init -q && git checkout -q -b qa-layout
+          (echo "${{ github.sha }}"; grep -E "FAIL|layout check" /tmp/layout.txt || tail -20 /tmp/layout.txt) > layout.txt
+          git add layout.txt && git commit -qm "Layout check result"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" qa-layout
       - name: Top menus stay open on the way to a panel (Nightbar report, 30 Nov 2026)
         run: python3 scripts/menu_check.py .

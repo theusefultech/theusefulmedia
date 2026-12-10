@@ -30,7 +30,9 @@ SYM = {"USD": "$", "EUR": "€"}
 
 
 def get(url, data=None, timeout=30):
-    req = urllib.request.Request(url, data=data, headers={"User-Agent": UA, "content-type": "application/json"} if data else {"User-Agent": UA})
+    # POSTs to our own sign-up service carry our site's Origin, as the real form does (the worker refuses other origins).
+    hdr = {"User-Agent": UA, "content-type": "application/json", "Origin": SITE} if data else {"User-Agent": UA}
+    req = urllib.request.Request(url, data=data, headers=hdr)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.status, r.read().decode("utf-8", "replace")

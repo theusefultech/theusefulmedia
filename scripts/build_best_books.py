@@ -137,3 +137,5 @@ for s, ts in links.items():
     if marker in s2: open(f, "w").write(s2.replace(marker, blk + marker, 1))
     else: print("no marker on problem", s)
 print("best ok:", len(paths), "pages")
+
+import library_leads; library_leads.run()  # parity row 16: lessons signup on every page type

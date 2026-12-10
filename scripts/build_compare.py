@@ -180,3 +180,5 @@ for slug in sorted({x for p in PAIRS for x in (p["a"], p["b"])}):
     else:
         print("no marker on", slug)
 print("compare ok:", paths)
+
+import library_leads; library_leads.run()  # parity row 16: lessons signup on every page type

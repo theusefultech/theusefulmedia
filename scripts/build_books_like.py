@@ -134,3 +134,5 @@ for t in T:
     else:
         print("no marker on", t)
 print("books-like ok:", len(paths), "pages")
+
+import library_leads; library_leads.run()  # parity row 16: lessons signup on every page type

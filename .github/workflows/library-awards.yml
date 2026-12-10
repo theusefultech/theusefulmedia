@@ -1,0 +1,38 @@
+name: Library awards winners
+
+# Library parity row 7 (Raja, 10 Dec 2026): voting for The Useful Library Awards 2026 closes 31 Dec 23:59 IST.
+# At 00:10 IST on 1 Jan this reads the closed tally from the kept Worker and bakes the winners into the page
+# (and removes the "vote for it" blocks from book pages). Free, no Claude usage. Retries for 1 hour if the API is slow.
+on:
+  schedule:
+    - cron: "40 18 31 12 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-issues
+  cancel-in-progress: false
+
+jobs:
+  winners:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bake the winners
+        run: |
+          for i in $(seq 1 12); do python3 scripts/build_awards.py --final && break; sleep 300; done
+          grep -q "Readers&#39; pick" library/awards/2026/index.html || { echo "No winners on the page"; exit 1; }
+      - name: Commit
+        run: |
+          git config user.name "useful-archive-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add library/awards library/books
+          if git diff --staged --quiet; then echo "Nothing new"; else
+            git commit -m "Library: Awards 2026 winners"
+            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 10; done
+          fi

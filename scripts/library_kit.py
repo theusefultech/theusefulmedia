@@ -12,3 +12,12 @@ def slugify(s): return re.sub(r"[^a-z0-9]+", "-", s.lower().replace("'", "")).st
 def go(title, by): return "/go/" + slugify(title + " " + by.split(",")[0].split(" and ")[0])
 def plural(b, n): u = b["unit"].lower(); return u + ("s" if n != 1 else "")
 def reads(b): return sum(x[0] == "READ" for x in b["units"])
+
+def lead(campaign, h="Every chapter verdict, in 1 PDF"):
+    """Library lessons signup for every page type (parity row 16, 10 Dec 2026). Same form and Worker as the book pages:
+    library.js handles [data-life-signup], sends the verdicts PDF and adds the reader to The Useful Life lessons."""
+    c = slugify(campaign)
+    return (f'<section class="lead card reveal" aria-labelledby="ld-{c}"><div class="lead-art" aria-hidden="true"><span class="lead-pdf"><b>READ ONLY THESE CHAPTERS</b><i></i><i></i><i></i><i></i><i></i><small>Every verdict, 1 page per book</small></span></div>'
+            f'<div class="lead-main"><h2 id="ld-{c}" style="font-size:32px">{E(h)}</h2><p style="color:var(--soft)">Which chapters to read, skim or skip for every book in the Library, updated as new books arrive. Plus The Useful Life lessons, 3 a week. Unsubscribe anytime.</p>'
+            f'<form class="signup" data-life-signup data-campaign="{c}" data-reward="/library/verdicts.pdf" novalidate><label class="vh" for="em-{c}">Email address</label><input id="em-{c}" type="email" autocomplete="email" placeholder="you@email.com" required><button class="btn btn-green" type="submit">Send me the PDF</button></form>'
+            '<div class="signup-msg" aria-live="polite"></div></div></section>')

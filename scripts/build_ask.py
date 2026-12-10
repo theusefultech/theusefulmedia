@@ -88,3 +88,5 @@ out = head("Is there a book for that? Real reader questions, answered · The Use
 os.makedirs(os.path.join(L, "ask"), exist_ok=True)
 open(os.path.join(L, "ask", "index.html"), "w").write(out)
 print("ask ok:", len(paths), "pages")
+
+import library_leads; library_leads.run()  # parity row 16: lessons signup on every page type

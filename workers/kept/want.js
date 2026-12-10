@@ -5,7 +5,10 @@
    Routes on theusefulmedia.com/library/api/want/*  (served by the kept Worker)
      POST want/add     {book, dev}    book = title-author slug, like nudge-richard-thaler-and-cass-sunstein
      POST want/counts  {books: [..]}  up to 12 slugs
-     POST want/ask     {q, dev, page}  a reader's own "Is there a book for that?" question (10 Dec 2026) */
+     POST want/ask     {q, dev, page}  a reader's own "Is there a book for that?" question (10 Dec 2026)
+     POST want/vote    {cat, book, dev}  The Useful Library Awards 2026 (parity row 7). 1 vote per device per category,
+                       changeable until voting closes 31 Dec 2026 23:59 IST.
+     POST want/tally   {dev}  per-category counts, only for categories this device voted in (or all, once closed) */
 
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
 const sha = async (s) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
@@ -15,8 +18,18 @@ const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS lib_want (book TEXT NOT NULL, dev TEXT NOT NULL, page TEXT, country TEXT, at INTEGER NOT NULL, PRIMARY KEY (book, dev))",
   "CREATE INDEX IF NOT EXISTS lib_want_book ON lib_want(book)",
   "CREATE TABLE IF NOT EXISTS lib_asks (id INTEGER PRIMARY KEY AUTOINCREMENT, q TEXT NOT NULL, dev TEXT NOT NULL, page TEXT, country TEXT, status TEXT DEFAULT 'new', at INTEGER NOT NULL)",
+  "CREATE TABLE IF NOT EXISTS lib_votes (cat TEXT NOT NULL, dev TEXT NOT NULL, book TEXT NOT NULL, country TEXT, at INTEGER NOT NULL, PRIMARY KEY (cat, dev))",
   "CREATE TABLE IF NOT EXISTS lib_rate (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp INTEGER NOT NULL)",
 ];
+// Awards 2026 nominees: every book the Library has broken down, by area. Kept in step with scripts/build_awards.py.
+const AWARDS = {
+  habits: ["atomic-habits", "tiny-habits", "the-power-of-habit", "the-7-habits-of-highly-effective-people", "the-willpower-instinct", "the-craving-mind"],
+  focus: ["deep-work", "indistractable", "digital-minimalism", "four-thousand-weeks", "essentialism", "the-one-thing", "rest", "make-time"],
+  money: ["the-psychology-of-money", "i-will-teach-you-to-be-rich", "your-money-or-your-life", "the-little-book-of-common-sense-investing", "the-total-money-makeover", "the-millionaire-next-door", "broke-millennial", "thinking-fast-and-slow"],
+  mindset: ["meditations", "the-obstacle-is-the-way", "mindset", "mans-search-for-meaning", "the-courage-to-be-disliked", "the-subtle-art-of-not-giving-a-f-ck"],
+};
+AWARDS.year = [].concat(AWARDS.habits, AWARDS.focus, AWARDS.money, AWARDS.mindset);
+const CLOSE = Date.parse("2026-12-31T18:30:00Z"); // 1 Jan 2027 00:00 IST
 let ready = false;
 async function schema(env) {
   if (ready) return;
@@ -77,5 +90,41 @@ export async function wantApi(req, env, p, J, bad) {
     await env.DB.prepare("INSERT INTO lib_asks (q, dev, page, country, at) VALUES (?1, ?2, ?3, ?4, ?5)").bind(q, await sha(dev), page, (req.cf && req.cf.country) || "", Date.now()).run();
     return J(req, { ok: true });
   }
+  if (p === "want/vote") {
+    const cat = String(b.cat || ""), book = String(b.book || ""), dev = String(b.dev || "");
+    if (!AWARDS[cat] || !AWARDS[cat].includes(book) || !/^[a-f0-9]{16,64}$/.test(dev)) return bad(req, "Bad request.");
+    if (Date.now() >= CLOSE) return bad(req, "Voting closed on 31 Dec. The winners are on this page.", 410);
+    const ua = (req.headers.get("user-agent") || "").toLowerCase();
+    if (!ua || /bot|crawl|spider|headless|curl|wget|python|preview|scan/.test(ua)) return J(req, { ok: true, skipped: true });
+    const ip = req.headers.get("cf-connecting-ip") || "x";
+    if (await limited(env, "v:" + (await sha(ip)), 40, 3600e3)) return bad(req, "Too many votes from here. Try again in an hour.", 429);
+    await env.DB.prepare("INSERT INTO lib_votes (cat, dev, book, country, at) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(cat, dev) DO UPDATE SET book = ?3, at = ?5")
+      .bind(cat, await sha(dev), book, (req.cf && req.cf.country) || "", Date.now()).run();
+    return J(req, { ok: true, ...(await tally(env, await sha(dev))) });
+  }
+  if (p === "want/tally") {
+    const dev = String(b.dev || "");
+    return J(req, { ok: true, ...(await tally(env, /^[a-f0-9]{16,64}$/.test(dev) ? await sha(dev) : "")) });
+  }
   return bad(req, "Not found.", 404);
+}
+
+// Counts are shown only for categories this device has voted in, so early votes don't sway later ones.
+// Once voting closes, everyone sees every count (the build at 00:10 IST on 1 Jan bakes the winners into the page).
+async function tally(env, hdev) {
+  const closed = Date.now() >= CLOSE;
+  const mine = {};
+  if (hdev) {
+    const r = await env.DB.prepare("SELECT cat, book FROM lib_votes WHERE dev = ?1").bind(hdev).all();
+    for (const row of r.results || []) mine[row.cat] = row.book;
+  }
+  const r = await env.DB.prepare("SELECT cat, book, COUNT(*) n FROM lib_votes GROUP BY cat, book").all();
+  const counts = {}, totals = {};
+  for (const row of r.results || []) {
+    totals[row.cat] = (totals[row.cat] || 0) + row.n;
+    if (!closed && !mine[row.cat]) continue;
+    (counts[row.cat] = counts[row.cat] || {})[row.book] = row.n;
+  }
+  const voters = (await env.DB.prepare("SELECT COUNT(DISTINCT dev) n FROM lib_votes").first() || {}).n || 0;
+  return { closed, mine, counts, totals, voters };
 }

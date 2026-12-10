@@ -14,8 +14,8 @@ Skipped by Raja (9 Dec): deals page, subscription tool, author side (Apps: Submi
 | 4 | Best-of and topic pages (pBestOf, pTopic) | /library/best/ 12 ranked lists, linked from 17 problem pages | done (this commit) |
 | 5 | Is there an app for that? (pAsk, pAskHub) | /library/ask/: 8 real Reddit questions + ask-your-own box (D1 lib_asks) | done (this commit) |
 | 6 | App of the Day (pToday, aotd.yml, aotd_social.py) | /library/today/ turns over daily (library-today.yml) + 12 idea pages from autocomplete. Social card: after 22 Dec API credit | done (this commit) |
-| 7 | The Usefuls awards, vote (pUsefuls, pVote, pAwards) | Library awards 2026, reader-voted (queue item 5) | |
-| 8 | Podcast and YouTube stacks (pPerson, yt-extract) | Episode shelves the day an episode airs (queue item 5) | |
+| 7 | The Usefuls awards, vote (pUsefuls, pVote, pAwards) | /library/awards/2026/: 4 areas + Book of the Year, vote API want/vote + want/tally (D1 lib_votes), counts after you vote, winners baked in 1 Jan by library-awards.yml, vote block on 28 book pages | done c28ecff |
+| 8 | Podcast and YouTube stacks (pPerson, yt-extract) | /library/episodes/<show>/ "Books mentioned on <show>" (build_episodes.py in library-recs.yml nightly). Mac engine: Joe Rogan, Shawn Ryan Show, The Rest Is History, Huberman pinned in pods.py LIBRARY_SHOWS (long episodes kept). useful-apps feed gives vtitle (5fab4df). Transcripts wait for extraction, which needs the API credit (22 Dec) | built f9c7b8c, pages go live with the first nightly run after the useful-apps deploy |
 | 9 | Listings grow daily (page-writer.yml) | Book pages 28 to 100 by 31 Dec, 3 each Mon/Wed/Fri, picked from autocomplete + Break this one down votes | |
 | 10 | Weekly index wave (index-waves.yml, waves.py) | Quality bar + noindex until a page passes | |
 | 11 | Weekly traffic summary (traffic.yml) + growth moves | Library traffic in the same Monday email, per page type | |
@@ -23,4 +23,6 @@ Skipped by Raja (9 Dec): deals page, subscription tool, author side (Apps: Submi
 | 13 | Rabbit holes (pRabbitHoles) | Idea chains across books (1 idea, 3 books, what each adds) | |
 | 14 | Changes page (pChanges) | "New in the Library" changelog + RSS | |
 | 15 | Badges, Wrapped, Gifts, Planner | exist (badges, wrapped, gift, 2027); check they match the Apps quality floor | |
-| 16 | Newsletter funnels on every page | Library lessons signup on every new page type | |
+| 16 | Newsletter funnels on every page | scripts/library_leads.py: verdicts PDF + lessons form on every ask, best, books-like, compare, ideas, today, awards, episodes, people, recommended page (142 pages); every builder calls it | done c28ecff |
+
+Queue item 4 (more idea pages): 12 added 10 Dec (f9c7b8c), 24 in Idea of the Day rotation.

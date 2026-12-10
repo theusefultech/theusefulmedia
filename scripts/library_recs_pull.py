@@ -12,7 +12,7 @@ def last_good():
 rows, err = None, None
 for attempt in range(4):  # self-heal: retry blips (403/5xx/timeouts) before giving up
     try:
-        with urllib.request.urlopen(urllib.request.Request(FEED, headers={"user-agent": "useful-library/1"}), timeout=60) as r:
+        with urllib.request.urlopen(urllib.request.Request(FEED + ("&" if "?" in FEED else "?") + "d=" + datetime.date.today().isoformat(), headers={"user-agent": "useful-library/1"}), timeout=60) as r:
             rows = json.load(r)["rows"]
         break
     except Exception as e:

@@ -39,11 +39,13 @@ jobs:
         run: python3 scripts/seo_pass.py
       - name: Slop ban pass (27 Nov 2026, no semicolons or filler)
         run: python3 scripts/deslop.py
+      - name: Library quality bar (noindex until a page passes, parity row 10)
+        run: python3 scripts/library_quality.py
       - name: Commit SEO fixes
         run: |
           git config user.name "useful-archive-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A -- '*.html' '*.webp'
+          git add -A -- '*.html' '*.webp' library/data/quality.json
           if git diff --staged --quiet; then echo "No SEO changes"; else git commit -m "SEO pass" && git push; fi
       - name: Wait for GitHub Pages to deploy
         run: sleep 90

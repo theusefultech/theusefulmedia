@@ -1,0 +1,606 @@
+{
+ "pages": 227,
+ "pass": 227,
+ "fail": 0,
+ "failing": {},
+ "warnings": {
+  "/library/2026/": [
+   "title 85 chars",
+   "description 174 chars",
+   "2 Library links (wants 3)"
+  ],
+  "/library/2027/": [
+   "title 78 chars",
+   "description 174 chars"
+  ],
+  "/library/about/": [
+   "1 Library links (wants 3)"
+  ],
+  "/library/ask/": [
+   "title 78 chars",
+   "description 297 chars"
+  ],
+  "/library/ask/apply-what-you-read-in-self-help-books/": [
+   "title 90 chars",
+   "description 194 chars"
+  ],
+  "/library/ask/book-for-office-book-exchange/": [
+   "title 137 chars",
+   "description 233 chars"
+  ],
+  "/library/ask/book-for-overthinking/": [
+   "title 113 chars"
+  ],
+  "/library/ask/book-to-stay-disciplined/": [
+   "title 106 chars"
+  ],
+  "/library/ask/books-about-being-content-not-productive/": [
+   "title 129 chars",
+   "description 176 chars"
+  ],
+  "/library/ask/books-for-mental-strength-and-discipline/": [
+   "title 123 chars",
+   "description 204 chars"
+  ],
+  "/library/ask/books-for-your-mid-20s/": [
+   "title 194 chars",
+   "description 291 chars"
+  ],
+  "/library/ask/books-that-make-you-question-life/": [
+   "title 138 chars",
+   "description 262 chars"
+  ],
+  "/library/ask/books-to-feel-comfortable-alone/": [
+   "title 123 chars",
+   "description 216 chars"
+  ],
+  "/library/ask/books-to-rebuild-self-worth/": [
+   "title 143 chars",
+   "description 234 chars"
+  ],
+  "/library/ask/how-to-build-a-reading-habit/": [
+   "title 106 chars",
+   "description 171 chars"
+  ],
+  "/library/ask/short-books-that-change-your-life/": [
+   "title 122 chars",
+   "description 225 chars"
+  ],
+  "/library/ask/stuck-on-one-passage-of-meditations/": [
+   "title 122 chars",
+   "description 186 chars"
+  ],
+  "/library/awards/2026/": [
+   "title 74 chars",
+   "description 187 chars"
+  ],
+  "/library/best/": [
+   "title 94 chars",
+   "description 192 chars"
+  ],
+  "/library/best/discipline/": [
+   "title 103 chars"
+  ],
+  "/library/best/dopamine/": [
+   "title 105 chars",
+   "description 174 chars"
+  ],
+  "/library/best/focus/": [
+   "title 100 chars"
+  ],
+  "/library/best/getting-out-of-debt/": [
+   "title 96 chars",
+   "description 171 chars"
+  ],
+  "/library/best/habits/": [
+   "title 83 chars"
+  ],
+  "/library/best/investing-for-beginners/": [
+   "title 100 chars",
+   "description 192 chars"
+  ],
+  "/library/best/overthinking/": [
+   "title 89 chars"
+  ],
+  "/library/best/people-pleasers/": [
+   "title 92 chars"
+  ],
+  "/library/best/personal-finance/": [
+   "title 93 chars",
+   "description 171 chars"
+  ],
+  "/library/best/procrastination/": [
+   "title 92 chars"
+  ],
+  "/library/best/productivity/": [
+   "title 109 chars",
+   "description 179 chars"
+  ],
+  "/library/best/self-improvement/": [
+   "title 93 chars"
+  ],
+  "/library/books-like/": [
+   "title 103 chars"
+  ],
+  "/library/books-like/atomic-habits/": [
+   "title 72 chars",
+   "description 202 chars"
+  ],
+  "/library/books-like/deep-work/": [
+   "description 197 chars"
+  ],
+  "/library/books-like/essentialism/": [
+   "title 71 chars",
+   "description 202 chars"
+  ],
+  "/library/books-like/four-thousand-weeks/": [
+   "title 78 chars",
+   "description 215 chars"
+  ],
+  "/library/books-like/i-will-teach-you-to-be-rich/": [
+   "title 86 chars",
+   "description 242 chars"
+  ],
+  "/library/books-like/mans-search-for-meaning/": [
+   "title 83 chars",
+   "description 224 chars"
+  ],
+  "/library/books-like/meditations/": [
+   "description 210 chars"
+  ],
+  "/library/books-like/mindset/": [
+   "description 192 chars"
+  ],
+  "/library/books-like/the-courage-to-be-disliked/": [
+   "title 85 chars",
+   "description 252 chars"
+  ],
+  "/library/books-like/the-power-of-habit/": [
+   "title 77 chars",
+   "description 214 chars"
+  ],
+  "/library/books-like/the-psychology-of-money/": [
+   "title 82 chars",
+   "description 238 chars"
+  ],
+  "/library/books-like/thinking-fast-and-slow/": [
+   "title 82 chars",
+   "description 234 chars"
+  ],
+  "/library/books/i-will-teach-you-to-be-rich/": [
+   "title 71 chars"
+  ],
+  "/library/books/the-7-habits-of-highly-effective-people/": [
+   "title 83 chars"
+  ],
+  "/library/books/the-little-book-of-common-sense-investing/": [
+   "title 85 chars"
+  ],
+  "/library/books/the-subtle-art-of-not-giving-a-f-ck/": [
+   "title 79 chars"
+  ],
+  "/library/challenge/": [
+   "1 Library links (wants 3)"
+  ],
+  "/library/compare/": [
+   "title 73 chars"
+  ],
+  "/library/compare/atomic-habits-vs-the-power-of-habit/": [
+   "title 84 chars",
+   "description 210 chars"
+  ],
+  "/library/compare/atomic-habits-vs-tiny-habits/": [
+   "title 77 chars",
+   "description 203 chars"
+  ],
+  "/library/compare/deep-work-vs-digital-minimalism/": [
+   "title 80 chars",
+   "description 206 chars"
+  ],
+  "/library/compare/indistractable-vs-deep-work/": [
+   "title 76 chars",
+   "description 202 chars"
+  ],
+  "/library/episodes/": [
+   "title 91 chars"
+  ],
+  "/library/episodes/diary-of-a-ceo/": [
+   "title 84 chars",
+   "description 172 chars"
+  ],
+  "/library/episodes/huberman-lab/": [
+   "title 82 chars"
+  ],
+  "/library/episodes/my-first-million/": [
+   "title 86 chars"
+  ],
+  "/library/episodes/tim-ferriss/": [
+   "title 81 chars",
+   "description 210 chars"
+  ],
+  "/library/gift/": [
+   "title 85 chars"
+  ],
+  "/library/ideas/10-minute-rule/": [
+   "title 88 chars",
+   "description 216 chars"
+  ],
+  "/library/ideas/crossover-point/": [
+   "title 89 chars",
+   "description 244 chars"
+  ],
+  "/library/ideas/debt-snowball/": [
+   "title 87 chars",
+   "description 226 chars"
+  ],
+  "/library/ideas/dichotomy-of-control/": [
+   "title 94 chars",
+   "description 225 chars"
+  ],
+  "/library/ideas/digital-declutter/": [
+   "title 91 chars",
+   "description 244 chars"
+  ],
+  "/library/ideas/efficiency-trap/": [
+   "title 89 chars",
+   "description 237 chars"
+  ],
+  "/library/ideas/eisenhower-matrix/": [
+   "title 91 chars",
+   "description 219 chars"
+  ],
+  "/library/ideas/embrace-boredom/": [
+   "title 85 chars",
+   "description 197 chars"
+  ],
+  "/library/ideas/fixed-vs-growth-mindset/": [
+   "title 93 chars",
+   "description 224 chars"
+  ],
+  "/library/ideas/habit-loop/": [
+   "title 84 chars",
+   "description 227 chars"
+  ],
+  "/library/ideas/habit-stacking/": [
+   "title 84 chars",
+   "description 213 chars"
+  ],
+  "/library/ideas/implementation-intentions/": [
+   "title 95 chars",
+   "description 209 chars"
+  ],
+  "/library/ideas/keystone-habits/": [
+   "title 85 chars",
+   "description 184 chars"
+  ],
+  "/library/ideas/man-in-the-car-paradox/": [
+   "title 96 chars",
+   "description 260 chars"
+  ],
+  "/library/ideas/memento-mori/": [
+   "title 82 chars",
+   "description 223 chars"
+  ],
+  "/library/ideas/moral-licensing/": [
+   "title 85 chars",
+   "description 208 chars"
+  ],
+  "/library/ideas/never-miss-twice/": [
+   "title 86 chars",
+   "description 211 chars"
+  ],
+  "/library/ideas/pay-yourself-first/": [
+   "title 88 chars",
+   "description 231 chars"
+  ],
+  "/library/ideas/productive-meditation/": [
+   "title 91 chars",
+   "description 225 chars"
+  ],
+  "/library/ideas/separation-of-tasks/": [
+   "title 89 chars",
+   "description 276 chars"
+  ],
+  "/library/ideas/shutdown-ritual/": [
+   "title 89 chars",
+   "description 221 chars"
+  ],
+  "/library/ideas/temptation-bundling/": [
+   "title 89 chars",
+   "description 221 chars"
+  ],
+  "/library/ideas/the-2-minute-rule/": [
+   "description 179 chars"
+  ],
+  "/library/ideas/time-blocking/": [
+   "title 83 chars",
+   "description 236 chars"
+  ],
+  "/library/ideas/what-the-hell-effect/": [
+   "title 94 chars",
+   "description 230 chars"
+  ],
+  "/library/kindle-india/": [
+   "2 Library links (wants 3)"
+  ],
+  "/library/money/": [
+   "title 72 chars"
+  ],
+  "/library/people/accepting-the-universe/": [
+   "1 Library links (wants 3)"
+  ],
+  "/library/people/aleks/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/andrew-huberman/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/anna-howard/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/arri/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/arthur-brooks/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/athena/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/aun-abdi/": [
+   "2 Library links (wants 3)"
+  ],
+  "/library/people/bjorn/": [
+   "2 Library links (wants 3)"
+  ],
+  "/library/people/bren-booth-jones/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/caitlyn/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/chantal/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/chris-krajewski/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/chris-reads-books/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/chris-williamson/": [
+   "1 Library links (wants 3)"
+  ],
+  "/library/people/clark-kegley/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/daniel-pink/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/dia-jin/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/eckhart-tolle/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/eric-karl-anderson/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/haley-pham/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/hannah-elise/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/harry-hamlin/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/henry-shukman/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/iman-gadzhi/": [
+   "2 Library links (wants 3)"
+  ],
+  "/library/people/isa-s-corner/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/jack-edwards/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/jared-henderson/": [
+   "1 Library links (wants 3)"
+  ],
+  "/library/people/jay-shetty/": [
+   "2 Library links (wants 3)"
+  ],
+  "/library/people/jeffrey-reads-history/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/jen-padalecki/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/jenn-im/": [
+   "2 Library links (wants 3)"
+  ],
+  "/library/people/jillz-guerin/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/joe-rohde/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/john-fish/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/josh-johnson/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/kate-lee/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/kevan-shah/": [
+   "1 Library links (wants 3)"
+  ],
+  "/library/people/kitaabi-cabins/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/kritika/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/lea-crumpton/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/lena/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/life-on-books/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/makayla-lucero/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/michael-kist/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/mihika/": [
+   "2 Library links (wants 3)"
+  ],
+  "/library/people/muskaan/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/my-first-million/": [
+   "1 Library links (wants 3)"
+  ],
+  "/library/people/olive/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/orpheus/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/patton-oswalt/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/paul-stamets/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/phil/": [
+   "1 Library links (wants 3)"
+  ],
+  "/library/people/please-read-your-book/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/rick-rubin/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/robert-greene/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/ryan-holiday/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/sam-parr/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/sandeep-swadia/": [
+   "2 Library links (wants 3)"
+  ],
+  "/library/people/sarah-freshly/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/sarah-gelman/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/shelly-swearingen/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/spencer-baum/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/steve-harvey/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/steven-bartlett/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/swami-tadatmananda/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/tam-kaur/": [
+   "1 Library links (wants 3)"
+  ],
+  "/library/people/the-active-mind/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/thecottagefairy/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/tiffani-thiessen/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/tim-ferriss/": [
+   "1 Library links (wants 3)"
+  ],
+  "/library/people/tim-olukanni/": [
+   "1 Library links (wants 3)"
+  ],
+  "/library/people/todd-friel/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/topher-s-library/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/trevor-warenfelt/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/people/unjaded-jade/": [
+   "1 Library links (wants 3)"
+  ],
+  "/library/privacy/": [
+   "0 Library links (wants 3)"
+  ],
+  "/library/problems/busy-but-not-productive/": [
+   "title 86 chars",
+   "description 188 chars"
+  ],
+  "/library/problems/cant-stick-to-a-routine/": [
+   "title 72 chars"
+  ],
+  "/library/problems/care-what-people-think/": [
+   "title 73 chars",
+   "description 178 chars"
+  ],
+  "/library/problems/i-feel-behind-on-money/": [
+   "description 179 chars"
+  ],
+  "/library/problems/paycheck-to-paycheck/": [
+   "description 171 chars"
+  ],
+  "/library/problems/scrolling-my-phone-for-hours/": [
+   "title 72 chars"
+  ],
+  "/library/problems/small-setbacks/": [
+   "title 71 chars",
+   "description 174 chars"
+  ],
+  "/library/problems/start-investing/": [
+   "title 75 chars",
+   "description 184 chars"
+  ],
+  "/library/problems/where-does-my-money-go/": [
+   "title 74 chars",
+   "description 174 chars"
+  ],
+  "/library/reading-speed-test/": [
+   "title 79 chars",
+   "description 181 chars",
+   "1 Library links (wants 3)"
+  ],
+  "/library/today/": [
+   "2 Library links (wants 3)"
+  ],
+  "/library/wrapped/": [
+   "title 79 chars",
+   "description 172 chars",
+   "1 Library links (wants 3)"
+  ]
+ }
+}

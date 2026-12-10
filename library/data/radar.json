@@ -283,45 +283,6 @@
    "year_gb": "",
    "year_ol": "2025"
   },
-  "bekentenissen-van-een-economische-huurmoordenaar": {
-   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/fb/d4/20/fbd4202c-d595-773b-23df-4cb4b36a6b1b/1069980108.jpg/600x600bb.jpg",
-   "apple_url": "https://books.apple.com/us/book/bekentenissen-van-een-economische-huurmoordenaar/id6837502343",
-   "authors": [
-    "John Perkins"
-   ],
-   "categories": [
-    "Social Science",
-    "Nonfiction"
-   ],
-   "first_seen": "2026-12-03",
-   "gb_link": "",
-   "isbn13": "90 295 6359 1",
-   "mentions": [
-    {
-     "context": "",
-     "date": "2026-12-03",
-     "episode": "Confessions of an Economic Hitman: How China Is Winning the Game | John Perkins",
-     "guest": "John Perkins",
-     "is_author": true,
-     "key": "Tom Bilyeu's Impact Theory|2026-12-03|Confessions of an Economic Hitman: How China Is Winning the Game | John Perkins",
-     "show": "Tom Bilyeu's Impact Theory",
-     "show_apple": "https://podcasts.apple.com/us/podcast/tom-bilyeus-impact-theory/id1191775648?uo=4",
-     "url": "https://podcasts.apple.com/us/podcast/tom-bilyeus-impact-theory/id1191775648?uo=4",
-     "via": "guest"
-    }
-   ],
-   "ol_cover": 13772887,
-   "ol_key": "/works/OL34947621W",
-   "pages": 325,
-   "published": "2026-11-20",
-   "publisher": "Obelisk Boeken",
-   "slug": "bekentenissen-van-een-economische-huurmoordenaar",
-   "subtitle": "",
-   "title": "Bekentenissen van een Economische Huurmoordenaar",
-   "year_apple": "2026",
-   "year_gb": "",
-   "year_ol": "2025"
-  },
   "biological-war": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/d0/39/ed/d039ed2b-7b52-13f9-4614-a25bf97f1d99/9798217046041.d.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/biological-war/id6754621648",
@@ -3724,29 +3685,7 @@
   "behave|": false,
   "being and nothingness|": false,
   "being and time|": false,
-  "bekentenissen van een economische huurmoordenaar|john perkins": {
-   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/fb/d4/20/fbd4202c-d595-773b-23df-4cb4b36a6b1b/1069980108.jpg/600x600bb.jpg",
-   "apple_url": "https://books.apple.com/us/book/bekentenissen-van-een-economische-huurmoordenaar/id6837502343",
-   "authors": [
-    "John Perkins"
-   ],
-   "categories": [
-    "Social Science",
-    "Nonfiction"
-   ],
-   "gb_link": "",
-   "isbn13": "90 295 6359 1",
-   "ol_cover": 13772887,
-   "ol_key": "/works/OL34947621W",
-   "pages": 325,
-   "published": "2026-11-20",
-   "publisher": "Obelisk Boeken",
-   "subtitle": "",
-   "title": "Bekentenissen van een Economische Huurmoordenaar",
-   "year_apple": "2026",
-   "year_gb": "",
-   "year_ol": "2025"
-  },
+  "bekentenissen van een economische huurmoordenaar|john perkins": false,
   "believe it how to go from underestimated to unstoppable|": false,
   "believe the minds power to create reality|alia crum": false,
   "bens|": false,
@@ -4749,29 +4688,7 @@
   "guest|joel david hamkins": false,
   "guest|john lithgow": false,
   "guest|john mackey": false,
-  "guest|john perkins": {
-   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/fb/d4/20/fbd4202c-d595-773b-23df-4cb4b36a6b1b/1069980108.jpg/600x600bb.jpg",
-   "apple_url": "https://books.apple.com/us/book/bekentenissen-van-een-economische-huurmoordenaar/id6837502343",
-   "authors": [
-    "John Perkins"
-   ],
-   "categories": [
-    "Social Science",
-    "Nonfiction"
-   ],
-   "gb_link": "",
-   "isbn13": "90 295 6359 1",
-   "ol_cover": 13772887,
-   "ol_key": "/works/OL34947621W",
-   "pages": 325,
-   "published": "2026-11-20",
-   "publisher": "Obelisk Boeken",
-   "subtitle": "",
-   "title": "Bekentenissen van een Economische Huurmoordenaar",
-   "year_apple": "2026",
-   "year_gb": "",
-   "year_ol": "2025"
-  },
+  "guest|john perkins": false,
   "guest|jonathan rauch": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/e4/9d/a8/e49da8ea-3bc1-7623-7ec4-aedcfab0eebe/9780300281545.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/cross-purposes/id6739811286",

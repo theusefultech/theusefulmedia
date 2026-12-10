@@ -99,6 +99,7 @@ head += """<style>
 .gb-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .gb-acts{flex-wrap:nowrap}.gb-acts a{font-size:14px;padding:10px 14px;white-space:nowrap}
 @media (max-width:760px){.gb-hero{grid-template-columns:1fr}.gb-art{order:-1}.gb-art svg{max-width:220px}.gb-who{grid-template-columns:1fr 1fr}.gb-books{grid-template-columns:1fr}}
+@media (max-width:420px){.gb-who{gap:10px}.gb-p{padding:12px}.gb-p b{font-size:15px;line-height:1.25}.gb-p span{font-size:13px}}
 </style>
 """
 

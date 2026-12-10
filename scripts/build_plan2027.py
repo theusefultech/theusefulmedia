@@ -77,6 +77,7 @@ head += """<style>
 .p27-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .p27-rh{margin-top:18px}
 @media (max-width:760px){.p27-hero{grid-template-columns:1fr}.p27-art{order:-1}.p27-art svg{max-width:240px}.p27-goals{grid-template-columns:1fr 1fr}.p27-books{grid-template-columns:1fr}}
+@media (max-width:420px){.p27-goals{gap:10px}.p27-goal{padding:12px}.p27-goal b{font-size:15px;line-height:1.25}.p27-goal span{font-size:13px}}
 </style>
 """
 

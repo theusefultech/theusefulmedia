@@ -57,3 +57,4 @@
 .aw-share p{color:var(--ink2)}
 html.dk .aw-st.err{color:#E88B7A}
 @media (prefers-reduced-motion:reduce){.aw-t,.aw-bar i,.aw-ok,.aw-shelf img,.aw-c img{transition:none;animation:none}}
+@media (max-width:420px){.aw-t{padding:10px 4px 12px}.aw-t b{font-size:14px}}

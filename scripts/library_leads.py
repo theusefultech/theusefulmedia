@@ -5,7 +5,7 @@ Called at the end of each Library builder. Usage: python3 scripts/library_leads.
 import os, re, glob, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from library_kit import L, lead
-TYPES = ["ask", "best", "books-like", "compare", "ideas", "today", "awards", "people", "recommended", "reading-speed-test"]
+TYPES = ["ask", "best", "books-like", "compare", "ideas", "today", "awards", "episodes", "people", "recommended", "reading-speed-test"]
 def run():
     n = 0
     for t in TYPES:

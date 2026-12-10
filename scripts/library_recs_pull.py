@@ -2,7 +2,7 @@
 """Pulls book recommendations from the YouTube transcript engine (public feed on theusefulmedia.com/apps/api/yt/books)
 into library/data/recs.json for scripts/library_recs.py. Runs daily in GitHub Actions."""
 import json, os, re, urllib.request, datetime
-FEED = "https://theusefulmedia.com/apps/api/yt/books"  # public read-only feed from the transcript engine
+FEED = os.environ.get("RECS_FEED", "https://theusefulmedia.com/apps/api/yt/books")  # public read-only feed from the transcript engine
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import sys, time
 OUT = os.path.join(ROOT, "library", "data", "recs.json")
@@ -46,7 +46,20 @@ for r in rows:
     x = rank.setdefault(k, {"title": title.strip(), "author": author.strip(), "people": []})
     if p["slug"] not in x["people"]: x["people"].append(p["slug"])
 for p in people.values(): p.pop("_seen")
+# Episode shelves (Library parity row 8, 10 Dec 2026): every podcast episode or video with its books, grouped by video.
+# vtitle comes from the feed (useful-apps yt/books, 10 Dec). scripts/build_episodes.py picks the shows it covers.
+episodes = {}
+for r in rows:
+    if not r.get("channel") or junk(r["channel"]): continue
+    e = episodes.setdefault(r["video_id"], {"id": r["video_id"], "channel": r["channel"], "title": (r.get("vtitle") or "").strip(), "date": r["vdate"], "url": r.get("url"), "books": [], "_seen": set()})
+    if r["ekey"] in e["_seen"]: continue
+    e["_seen"].add(r["ekey"])
+    title, author = r["entity"], ""
+    m = re.match(r"^(.*?)\s+by\s+(.+)$", title)
+    if m: title, author = m.group(1), m.group(2)
+    e["books"].append({"title": title.strip(), "author": author.strip(), "note": r["note"] or "", "person": (r["person"] or "").strip(), "ts": r["ts"] or 0})
+for e in episodes.values(): e.pop("_seen"); e["books"].sort(key=lambda b: b["ts"])
 os.makedirs(os.path.join(ROOT, "library", "data"), exist_ok=True)
-json.dump({"updated": datetime.date.today().isoformat(), "people": list(people.values()), "ranking": list(rank.values())},
+json.dump({"updated": datetime.date.today().isoformat(), "people": list(people.values()), "ranking": list(rank.values()), "episodes": list(episodes.values())},
           open(OUT, "w"), indent=1)
 print(len(people), "people,", len(rank), "books")

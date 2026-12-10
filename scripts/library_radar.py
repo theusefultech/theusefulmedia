@@ -316,7 +316,7 @@ def main():
     except Exception: recs = {"people": []}
     for p in recs.get("people", []):
         for x in p.get("books", []):
-            if x.get("date", "") < since.isoformat() or out_of_time(): continue
+            if out_of_time(): continue  # all dates: the lookup cache keeps repeat runs cheap
             t = re.split(r"\s+(?:series|trilogy)$", x["title"].strip())[0]
             if len(t) < 6 and " " not in t: continue  # 1 short word is too vague to verify by title alone
             m = re.search(r"([A-Z][a-z]+(?: [A-Z][a-z.]+){1,2})['’]s (?:new |latest |upcoming |forthcoming )?book", x.get("note", ""))

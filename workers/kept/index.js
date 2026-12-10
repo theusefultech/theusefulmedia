@@ -8,6 +8,7 @@
 import { KIT } from "./kit.js";
 import { appliedApi, runApplied } from "./applied.js";
 import { clockApi } from "./clock.js";
+import { wantApi } from "./want.js";
 
 const SITE = "https://theusefulmedia.com";
 const ORIGINS = [SITE, "https://www.theusefulmedia.com"];
@@ -349,6 +350,12 @@ export default {
       const o = req.headers.get("origin");
       if (o && !ORIGINS.includes(o)) return bad(req, "Not allowed", 403);
       try { return await clockApi(req, env, url.pathname.replace(/^\/library\/api\//, "").replace(/\/$/, ""), J, bad); } catch (e) { console.log("clock api", e && e.stack); return bad(req, "Something broke on our side. Try again in a minute.", 500); }
+    }
+    if (url.pathname.startsWith("/library/api/want/")) {
+      if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors(req), "access-control-allow-methods": "POST", "access-control-allow-headers": "content-type" } });
+      const o = req.headers.get("origin");
+      if (o && !ORIGINS.includes(o)) return bad(req, "Not allowed", 403);
+      try { return await wantApi(req, env, url.pathname.replace(/^\/library\/api\//, "").replace(/\/$/, ""), J, bad); } catch (e) { console.log("want api", e && e.stack); return bad(req, "Something broke on our side. Try again in a minute.", 500); }
     }
     if (url.pathname.startsWith("/kept/api")) {
       try { return await api(req, env, url, ctx); } catch (e) { console.log("kept api", e && e.stack); return bad(req, "Something broke on our side. Try again in a minute.", 500); }

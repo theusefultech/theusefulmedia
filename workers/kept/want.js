@@ -1,0 +1,68 @@
+/* The Useful Library: "Break this one down" votes (10 Dec 2026, Library queue item 3).
+   Readers ask for a chapter-by-chapter breakdown of a book the Library doesn't cover yet.
+   The counts pick which book pages get built next (queue item 7). 1 vote per device per book.
+   No names, emails or IPs stored: the device id is hashed.
+   Routes on theusefulmedia.com/library/api/want/*  (served by the kept Worker)
+     POST want/add     {book, dev}    book = title-author slug, like nudge-richard-thaler-and-cass-sunstein
+     POST want/counts  {books: [..]}  up to 12 slugs */
+
+const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+const sha = async (s) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
+const OK_BOOK = /^[a-z0-9][a-z0-9-]{2,90}$/;
+
+const SCHEMA = [
+  "CREATE TABLE IF NOT EXISTS lib_want (book TEXT NOT NULL, dev TEXT NOT NULL, page TEXT, country TEXT, at INTEGER NOT NULL, PRIMARY KEY (book, dev))",
+  "CREATE INDEX IF NOT EXISTS lib_want_book ON lib_want(book)",
+  "CREATE TABLE IF NOT EXISTS lib_rate (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp INTEGER NOT NULL)",
+];
+let ready = false;
+async function schema(env) {
+  if (ready) return;
+  await env.DB.batch(SCHEMA.map((s) => env.DB.prepare(s)));
+  ready = true;
+}
+
+async function limited(env, key, max, ttlMs) {
+  const now = Date.now();
+  const row = await env.DB.prepare("SELECT n, exp FROM lib_rate WHERE k = ?1").bind(key).first();
+  if (!row || row.exp < now) { await env.DB.prepare("INSERT INTO lib_rate (k, n, exp) VALUES (?1, 1, ?2) ON CONFLICT(k) DO UPDATE SET n = 1, exp = ?2").bind(key, now + ttlMs).run(); return false; }
+  if (row.n >= max) return true;
+  await env.DB.prepare("UPDATE lib_rate SET n = n + 1 WHERE k = ?1").bind(key).run();
+  return false;
+}
+
+async function counts(env, books) {
+  const out = {};
+  for (const b of books) out[b] = 0;
+  if (!books.length) return out;
+  const q = books.map((_, i) => "?" + (i + 1)).join(",");
+  const r = await env.DB.prepare(`SELECT book, COUNT(*) n FROM lib_want WHERE book IN (${q}) GROUP BY book`).bind(...books).all();
+  for (const row of r.results || []) out[row.book] = row.n;
+  return out;
+}
+
+export async function wantApi(req, env, p, J, bad) {
+  await schema(env);
+  if (req.method !== "POST") return bad(req, "Use POST.", 405);
+  let b = {};
+  try { b = await req.json(); } catch (e) { return bad(req, "Bad request."); }
+
+  if (p === "want/counts") {
+    const books = (Array.isArray(b.books) ? b.books : []).map(String).filter((x) => OK_BOOK.test(x)).slice(0, 12);
+    return J(req, { ok: true, counts: await counts(env, books) });
+  }
+
+  if (p === "want/add") {
+    const book = String(b.book || ""), dev = String(b.dev || ""), page = String(b.page || "").slice(0, 120);
+    if (!OK_BOOK.test(book) || !/^[a-f0-9]{16,64}$/.test(dev)) return bad(req, "Bad request.");
+    const ua = (req.headers.get("user-agent") || "").toLowerCase();
+    if (!ua || /bot|crawl|spider|headless|curl|wget|python|preview|scan/.test(ua)) return J(req, { ok: true, skipped: true });
+    const ip = req.headers.get("cf-connecting-ip") || "x";
+    if (await limited(env, "w:" + (await sha(ip)), 30, 3600e3)) return bad(req, "Too many taps from here. Try again in an hour.", 429);
+    const country = (req.cf && req.cf.country) || "";
+    await env.DB.prepare("INSERT OR IGNORE INTO lib_want (book, dev, page, country, at) VALUES (?1, ?2, ?3, ?4, ?5)")
+      .bind(book, await sha(dev), page, country, Date.now()).run();
+    return J(req, { ok: true, counts: await counts(env, [book]) });
+  }
+  return bad(req, "Not found.", 404);
+}

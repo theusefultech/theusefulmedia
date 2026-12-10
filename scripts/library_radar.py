@@ -311,6 +311,27 @@ def main():
                                       "is_author": bool(guest and author_ok(guest, v["authors"])), "via": via, "context": sent[:400]})
     if dry:
         print(f"\n{n_eps} episodes, {n_cand} candidates"); return
+    # 2nd feed: books creators named in the transcript engine (library/data/recs.json). Same 2-source check.
+    try: recs = json.load(open(os.path.join(ROOT, "library", "data", "recs.json")))
+    except Exception: recs = {"people": []}
+    for p in recs.get("people", []):
+        for x in p.get("books", []):
+            if x.get("date", "") < since.isoformat() or out_of_time(): continue
+            t = re.split(r"\s+(?:series|trilogy)$", x["title"].strip())[0]
+            if len(t) < 6 and " " not in t: continue  # 1 short word is too vague to verify by title alone
+            m = re.search(r"([A-Z][a-z]+(?: [A-Z][a-z.]+){1,2})['’]s (?:new |latest |upcoming |forthcoming )?book", x.get("note", ""))
+            guest = m.group(1) if m else ""
+            n_cand += 1
+            v = verify(t, guest, cache)
+            if not v: continue
+            bslug = slug(v["title"])
+            b = books.setdefault(bslug, {**v, "slug": bslug, "mentions": []})
+            vid = str(x.get("video") or "")
+            url = f"https://www.youtube.com/watch?v={vid}&t={int(x.get('ts') or 0)}s" if vid and not vid.startswith("pod-") else (x.get("url") or "")
+            key = p["name"] + "|" + x["date"] + "|" + vid
+            if any(mm["key"] == key for mm in b["mentions"]): continue
+            b["mentions"].append({"key": key, "show": (p.get("channels") or [p["name"]])[0], "creator": p["name"], "episode": "", "date": x["date"],
+                                  "url": url, "ts": int(x.get("ts") or 0), "guest": guest, "is_author": False, "via": "transcript", "context": x.get("note", "")[:400]})
     save(books, cache, since, n_eps, n_cand, skipped, shows, done=backfill and not STATE["stopped"] or prev.get("backfill_done", False))
 
 

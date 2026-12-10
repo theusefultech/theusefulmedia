@@ -157,7 +157,7 @@ def episodes(show, since):
 
 
 YEARS = ("2025", "2026")
-FICTION = re.compile(r"\bfiction\b|\bnovel\b|juvenile|young adult|poetry|comics|graphic novel", re.I)
+FICTION = re.compile(r"(?<!non)(?<!non-)\bfiction\b|\bnovel\b|juvenile|young adult|poetry|comics|graphic novel", re.I)
 
 
 def same_title(a, b):
@@ -225,7 +225,7 @@ def guest_book(guest, cache):
     return cache[k]
 
 
-APPLE_FICTION = re.compile(r"fiction|mysteries|thrillers|romance|sci-fi|fantasy|comics|graphic novels|kids|young adult|poetry", re.I)
+APPLE_FICTION = re.compile(r"(?<!non)(?<!non-)fiction|mysteries|thrillers|romance|sci-fi|fantasy|comics|graphic novels|kids|young adult|poetry", re.I)
 
 
 def applebooks(title, guest):
@@ -280,7 +280,9 @@ def main():
     try: prev = json.load(open(OUT))
     except Exception: prev = {"books": {}, "lookups": {}, "skipped_shows": []}
     books, cache = prev.get("books", {}), prev.get("lookups", {})
-    backfill = not prev.get("backfill_done") and "--since" not in sys.argv
+    if prev.get("cache_v", 1) < 2:  # 10 Dec: "Nonfiction" was read as fiction; retry every rejected lookup once
+        cache = {k: v for k, v in cache.items() if v}
+    backfill = (not prev.get("backfill_done") or prev.get("cache_v", 1) < 2) and "--since" not in sys.argv
     if backfill: since = datetime.date(2025, 11, 12)  # until 1 full pass finishes: backfill the Awards year
     shows, skipped, n_eps, n_cand = feeds(), [], 0, 0
     for name, show in sorted(shows.items()):
@@ -342,7 +344,7 @@ def save(books, cache, since, n_eps, n_cand, skipped, shows, done=None):
     for b in books.values():
         b["mentions"].sort(key=lambda m: m["date"])
         b["first_seen"] = b["mentions"][0]["date"] if b["mentions"] else ""
-    data = {"updated": datetime.date.today().isoformat(), "since": since.isoformat(), "episodes_read": n_eps,
+    data = {"cache_v": 2, "updated": datetime.date.today().isoformat(), "since": since.isoformat(), "episodes_read": n_eps,
             "candidates": n_cand, "books": books, "lookups": cache, "skipped_shows": skipped,
             "shows": sorted(s["title"] for s in shows.values()), "stopped_early": STATE["stopped"], "backfill_done": bool(done), "lookups_this_run": STATE["lookups"]}
     json.dump(data, open(OUT, "w"), indent=1, ensure_ascii=False, sort_keys=True)

@@ -43,7 +43,7 @@ def ver(rel):
     except Exception: return "1"
 RAJA={"@type":"Person","@id":BASE+"/library/about/#raja","name":"Raja","alternateName":"Rajasekaran Ponnuchamy","url":BASE+"/library/about/","jobTitle":"Founder, The Useful Media Co","worksFor":{"@id":BASE+"/#org"},"knowsAbout":["Nonfiction books","Habits","Productivity","Personal finance","Stoicism"],"sameAs":["https://medium.com/@theusefultech","https://www.instagram.com/theuseful_life_/",BASE+"/about/"]}
 PUBLISHED="2026-11-12"
-UPDATED={}  # path -> ISO date of the last real content change; default PUBLISHED
+UPDATED={"/library/books/slow-productivity/":"2026-12-11","/library/books/stolen-focus/":"2026-12-11","/library/books/cant-hurt-me/":"2026-12-11"}  # path -> ISO date of the last real content change; default PUBLISHED
 def nice(iso):
     import datetime; d=datetime.date.fromisoformat(iso); return f"{d.day} {d.strftime('%b %Y')}"
 def byline(path=""):

@@ -879,7 +879,7 @@ def book_page(B):
     used=[(P,i) for P in PROBLEMS for i,f in enumerate(P["fixes"]) if f["cover"]==B["slug"]]
     usedH="".join(f'<a class="card lift pcard" href="/library/problems/{P["slug"]}/#fix-{i+1}"><span class="mono">Fix {i+1} for</span><h3>{html.escape(P["problem"])}</h3><span class="go">See the fix</span></a>' for P,i in used)
     pairs=[b for b in BOOKPAGES if b["area"]==B["area"] and b["slug"]!=B["slug"]][:3]
-    pairsH="".join(f'<a class="card lift bcard" href="/library/books/{b["slug"]}/"><img src="{cov(b["slug"])}" alt="" width="64" height="97" loading="lazy"><span><span class="mono">{html.escape(b["by"])}</span><b class="serif">{html.escape(b["t"])}</b><small>Read {len([u for u in b["units"] if u[0]=="READ"])} of {len(b["units"])}</small></span></a>' for b in pairs)
+    pairsH="".join(f'<a class="card lift bcard" href="/library/books/{b["slug"]}/"><img src="{cov(b["slug"])}" alt="{html.escape(b["t"])} cover" width="64" height="97" loading="lazy"><span><span class="mono">{html.escape(b["by"])}</span><b class="serif">{html.escape(b["t"])}</b><small>Read {len([u for u in b["units"] if u[0]=="READ"])} of {len(b["units"])}</small></span></a>' for b in pairs)
     ideasH="".join(f'<div class="card reveal icard inum"><span class="inum-n" aria-hidden="true">{n+1}</span><span class="mono">{html.escape(w)}</span><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></div>' for n,(w,t,d) in enumerate(B["ideas"]))
     sm=SUMMARIES.get(B["slug"])
     if not sm: raise SystemExit(f'Missing 60-second summary for {B["slug"]}: add it to scripts/library_summaries.py (see RUNBOOK)')

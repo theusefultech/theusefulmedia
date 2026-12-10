@@ -47,11 +47,11 @@ def head(title, desc, path, og, ld, extra_css=""):
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 {"".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' + chr(10) for x in ld)}<link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/tech/tech.css">
-<link rel="stylesheet" href="/dock-or-delete/dod.css?v=1">
+<link rel="stylesheet" href="/dock-or-delete/dod.css?v=2">
 <script src="/assets/ink.js?v=1" defer></script>
 <script src="/assets/site.js" defer></script>
 <script src="/tech/tech.js?v=20261210b" defer></script>
-<script src="/dock-or-delete/dod.js?v=1" defer></script>
+<script src="/dock-or-delete/dod.js?v=2" defer></script>
 <script src="/apps/hit.js" defer></script>
 <link rel="icon" href="/dock-or-delete/img/icon.svg" type="image/svg+xml">
 </head>
@@ -138,16 +138,20 @@ for o in sorted(D["outlets"], key=lambda o: -o["usd"]):
     conv = f'<span class="ad-conv">about {money(o["usd"])}</span>' if o["currency"] == "EUR" else ""
     who = "Apple users" if o["reach"] == "apple" else "Apple developers"
     rows.append(f'''<li class="ad-row" data-reach="{o["reach"]}" data-usd="{o["usd"]}" data-per1k="{o["per1k"]}">
-  <div class="ad-main">
-    <h3><img src="{icon}" alt="" width="28" height="28" loading="lazy"><a href="{o["sponsor_url"]}" rel="noopener" target="_blank">{E(o["name"])}</a></h3>
-    <p class="ad-fmt">{E(o["format"])}</p>
-    <p class="ad-aud">Reaches {who}. {E(o["audience"])}</p>
-    {buyers}{note}
-  </div>
-  <div class="ad-edge">
-    <span class="ad-price">{listed(o)}</span><span class="ad-unit">{"an" if o["unit"]=="issue" else "a"} {o["unit"]}</span>{conv}
-    <span class="ad-k">{money(o["per1k"])} per 1,000 {o["per1k_label"]}</span>
-  </div>
+  <details>
+    <summary>
+      <img src="{icon}" alt="" width="36" height="36" loading="lazy">
+      <span class="ad-id"><b>{E(o["name"])}</b><span>{E(o["short"])}</span></span>
+      <span class="ad-pr"><b>{listed(o)}</b><span>{"an" if o["unit"]=="issue" else "a"} {o["unit"]}{(" · about " + money(o["usd"])) if o["currency"]=="EUR" else ""}</span><span>{money(o["per1k"])} per 1,000<i class="ad-lab"> {o["per1k_label"]}</i></span></span>
+      <span class="ad-chev" aria-hidden="true"></span>
+    </summary>
+    <div class="ad-more">
+      <p>{E(o["format"])}</p>
+      <p>Reaches {who}. {E(o["audience"])}</p>
+      {buyers}{note}
+      <p><a href="{o["sponsor_url"]}" rel="noopener" target="_blank">{E(o["name"])} sponsor page</a></p>
+    </div>
+  </details>
 </li>''')
 
 lo = min(D["outlets"], key=lambda o: o["usd"])
@@ -219,6 +223,7 @@ sheet = head("Where to advertise your app to Apple users, and what each slot cos
       </div>
     </div>
     <p class="visually-hidden" role="status" id="sort-status">Sorted by price, high to low. 7 shown.</p>
+    <p class="ad-hint">Tap a row for the format, audience and recent buyers.</p>
     <ol class="ad-list" data-proof="measured">
 {chr(10).join(rows)}
     </ol>

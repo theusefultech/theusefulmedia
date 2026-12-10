@@ -40,7 +40,8 @@
           "date": "16 Nov",
           "url": "https://daringfireball.net/feeds/sponsors/2026/11/ivy_the_to-do_list_that_ends"
         }
-      ]
+      ],
+      "short": "1 week on the site and in RSS"
     },
     {
       "id": "6c",
@@ -62,7 +63,8 @@
           "date": "30 Nov",
           "url": "https://sixcolors.com/feed-only/2026/11/rogue-amoebas-soundsource-superior-sound-control-for-your-mac/"
         }
-      ]
+      ],
+      "short": "1 week on the site and in RSS"
     },
     {
       "id": "512",
@@ -94,7 +96,8 @@
           "date": "23 Nov",
           "url": "https://512pixels.net/2026/11/sponsor-nodes-markdown/"
         }
-      ]
+      ],
+      "short": "1 week on the site and in RSS"
     },
     {
       "id": "idw",
@@ -112,7 +115,8 @@
       "note": "",
       "buyers": [],
       "buyers_text": "The last 2 issues went to a developer tool, Datadog (27 Nov and 4 Dec), not an app.",
-      "buyers_url": "https://iosdevweekly.com/issues/779"
+      "buyers_url": "https://iosdevweekly.com/issues/779",
+      "short": "1 newsletter issue"
     },
     {
       "id": "swl",
@@ -128,7 +132,8 @@
       "per1k_base": 30000,
       "per1k_label": "subscribers",
       "note": "",
-      "buyers": []
+      "buyers": [],
+      "short": "1 newsletter issue, plus 1 week on the site"
     },
     {
       "id": "fbm",
@@ -144,7 +149,8 @@
       "per1k_base": 5000,
       "per1k_label": "subscribers",
       "note": "",
-      "buyers": []
+      "buyers": [],
+      "short": "1 week in the newsletter and blog"
     },
     {
       "id": "icr",
@@ -160,7 +166,8 @@
       "per1k_base": 3200,
       "per1k_label": "subscribers",
       "note": "",
-      "buyers": []
+      "buyers": [],
+      "short": "1 newsletter issue"
     }
   ]
 }

@@ -27,7 +27,7 @@ PRICES = {
     "Brand Partner Retainer": "$1,500/mo · $3,600/qtr",
     "Dedicated review": "$500",
     "#1 spot in a roundup": "$400",
-    "Indie Launch Packs (Useful Apps)": "$249 / $449",
+    "Indie paid spots (Useful Apps)": "$29 to $449",
 }
 EXAMPLES = [
     ("Mic Drop", "#1 in 4 Mac Apps That Make Every Video Call a Little Less Awkward", "https://medium.com/the-useful-tech/4-mac-apps-that-make-every-video-call-a-little-less-awkward-8289e20cf309"),
@@ -38,7 +38,7 @@ place = [
     ("Brand Partner Retainer", "For funded Apple brands: Sitewide Sponsor Bar, Home Spotlight & Competitor Alternatives Takeover on The Useful Apps, 4 Friday newsletter features/mo, and 1 Medium roundup feature. Save $900 quarterly."),
     ("Dedicated review", f'A full Medium post about your app alone, a permanent listing on The Useful Apps, plus a newsletter feature to {F["newsletterSubs"]} subscribers ({F["openRate"]} open rate).'),
     ("#1 spot in a roundup", "Your app at the top of a Medium roundup with its own section, screenshots and tracked link, plus a newsletter feature and permanent Useful Apps listing. (Standard featured spot: $200.)"),
-    ("Indie Launch Packs (Useful Apps)", "Self-serve indie launches on theusefulmedia.com/apps: Featured Launch ($249, 14 days featured + newsletter) or Full Launch & Review ($449, 30 days featured + permanent editorial review + newsletter)."),
+    ("Indie paid spots (Useful Apps)", "Self-serve on theusefulmedia.com/apps: Fast Lane ($29, 48-hour review), Featured launch ($50, 7 days first in Just added + Useful Five line), Spotlight ($79/month), Headliner ($199, 30 days above category + home page + Useful Five feature) or Full Launch & Review ($449, 30 days featured + permanent editorial review + newsletter)."),
 ]
 bars = [("Newsletter visitors in the US", F["usShare"]), ("Visit on a Mac", F["macShare"]), ("Visit on an iPhone or iPad", F["iphoneShare"])]
 

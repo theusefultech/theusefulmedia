@@ -4,7 +4,7 @@ name: Visual rule check
 on:
   push:
     branches: [main]
-    paths: ["**.html", "plans/visual-backlog.txt", "scripts/visual_check.py"]
+    paths: ["**.html", "**.txt", "plans/visual-backlog.txt", "scripts/visual_check.py", "scripts/price_check.py"]
   workflow_dispatch:
 jobs:
   check:
@@ -12,3 +12,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/visual_check.py . / plans/visual-backlog.txt
+      # 10 Dec 2026 (Raja "ok"): block the retired $249 launch offer on every push
+      - run: python3 scripts/price_check.py .

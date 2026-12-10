@@ -91,6 +91,18 @@ def card(b, sub):
     return f'<a class="nb-card" href="/library/new/{b["slug"]}/">{img}<span><b>{E(b["title"])}</b><small>{E(", ".join(b["authors"]))}</small><em>{E(sub)}</em></span></a>'
 
 
+AW = load("awards_2026.json", {})
+NAMES = {"mind": "mind and meaning", "health": "health and the body", "work": "work, money and tech", "science": "science and big ideas"}
+
+
+def vote(b):
+    k = next((k for k, v in AW.items() if k != "year" and b["slug"] in v), None)
+    if not k or TODAY.isoformat() > "2026-12-31": return ""
+    return (f'<a class="card lift" style="padding:16px 20px;text-decoration:none;color:var(--text);display:flex;gap:14px;align-items:center;max-width:720px" href="/library/awards/2026/?utm_source=new-book#{k}">'
+            f'<span style="font-size:28px" aria-hidden="true">🏆</span><span><b>{E(b["title"])} is up for Book of the Year 2026</b><br>'
+            f'<small style="color:var(--muted)">And for the best new book on {NAMES[k]}. Vote in the Library Awards until 31 Dec.</small></span></a>')
+
+
 def book_page(b, related):
     ms = sorted(b["mentions"], key=lambda m: m["date"], reverse=True)
     shows = sorted({who(m) for m in ms})
@@ -130,6 +142,7 @@ def book_page(b, related):
 <p class="nb-note">Lines come from the episode title or from what was said on the show. Tap through to hear it from them.</p></section>
 <section class="nb-buy"><h2>Get it</h2><div class="nb-row2"><a class="btn btn-ink" href="{go(b["title"], au)}?s=library-new" rel="sponsored nofollow">Amazon</a>{('<a class="btn btn-line" href="' + b["apple_url"] + '" rel="noopener">Apple Books</a>') if b.get("apple_url") else ""}</div>
 <p class="nb-note">As an Amazon Associate, The Useful Library earns from qualifying purchases.</p></section>
+{vote(b)}
 {('<section><h2 class="nb-h2">More new books like this</h2><div class="nb-grid">' + rel_cards + "</div></section>") if rel_cards else ""}
 {lead("new-" + b["slug"], "New nonfiction, every Monday")}
 '''

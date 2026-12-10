@@ -1,22 +1,19 @@
 {
  "pages": 283,
- "pass": 240,
- "fail": 43,
+ "pass": 244,
+ "fail": 39,
  "failing": {
   "/library/new/2026-12/": [
    "87 words (needs 250)"
   ],
-  "/library/new/a-little-more-social/": [
-   "224 words (needs 250)"
-  ],
   "/library/new/a-world-appears/": [
-   "194 words (needs 250)"
+   "224 words (needs 250)"
   ],
   "/library/new/are-you-mad-at-me/": [
    "180 words (needs 250)"
   ],
   "/library/new/bitcoin-is-for-everyone/": [
-   "183 words (needs 250)"
+   "214 words (needs 250)"
   ],
   "/library/new/careless-people/": [
    "179 words (needs 250)"
@@ -36,14 +33,11 @@
   "/library/new/hidden-investment-treasures/": [
    "182 words (needs 250)"
   ],
-  "/library/new/how-to-hero/": [
-   "224 words (needs 250)"
-  ],
   "/library/new/how-to-live-a-meaningful-life/": [
-   "211 words (needs 250)"
+   "243 words (needs 250)"
   ],
   "/library/new/how-to-make-a-few-more-billion-dollars/": [
-   "181 words (needs 250)"
+   "216 words (needs 250)"
   ],
   "/library/new/how-to-not-know/": [
    "188 words (needs 250)"
@@ -52,10 +46,10 @@
    "181 words (needs 250)"
   ],
   "/library/new/joyful-anyway/": [
-   "214 words (needs 250)"
+   "242 words (needs 250)"
   ],
   "/library/new/junglekeeper/": [
-   "192 words (needs 250)"
+   "220 words (needs 250)"
   ],
   "/library/new/make-money-easy/": [
    "195 words (needs 250)"
@@ -69,26 +63,23 @@
   "/library/new/our-brains-our-selves/": [
    "175 words (needs 250)"
   ],
-  "/library/new/plant-powered-plus/": [
-   "227 words (needs 250)"
-  ],
   "/library/new/protocols/": [
-   "218 words (needs 250)"
+   "246 words (needs 250)"
   ],
   "/library/new/raising-conscious-daughters/": [
-   "176 words (needs 250)"
+   "206 words (needs 250)"
   ],
   "/library/new/runnin-down-a-dream/": [
-   "191 words (needs 250)"
+   "222 words (needs 250)"
   ],
   "/library/new/safe/": [
    "174 words (needs 250)"
   ],
   "/library/new/shaolin-spirit/": [
-   "177 words (needs 250)"
+   "206 words (needs 250)"
   ],
   "/library/new/six-math-essentials/": [
-   "172 words (needs 250)"
+   "202 words (needs 250)"
   ],
   "/library/new/steve-jobs-in-exile/": [
    "199 words (needs 250)"
@@ -102,17 +93,14 @@
   "/library/new/the-age-of-diagnosis/": [
    "179 words (needs 250)"
   ],
-  "/library/new/the-agi-chronicles/": [
-   "226 words (needs 250)"
-  ],
   "/library/new/the-infinity-machine/": [
-   "194 words (needs 250)"
+   "224 words (needs 250)"
   ],
   "/library/new/the-mattering-instinct/": [
-   "171 words (needs 250)"
+   "200 words (needs 250)"
   ],
   "/library/new/the-savage-landscape/": [
-   "165 words (needs 250)"
+   "195 words (needs 250)"
   ],
   "/library/new/the-science-of-scaling/": [
    "187 words (needs 250)"
@@ -130,7 +118,7 @@
    "171 words (needs 250)"
   ],
   "/library/new/you-ve-been-pooping-all-wrong/": [
-   "184 words (needs 250)"
+   "216 words (needs 250)"
   ]
  },
  "warnings": {
@@ -201,8 +189,8 @@
    "description 186 chars"
   ],
   "/library/awards/2026/": [
-   "title 74 chars",
-   "description 187 chars"
+   "title 75 chars",
+   "description 213 chars"
   ],
   "/library/best/": [
    "title 94 chars",

@@ -23,12 +23,12 @@ const SCHEMA = [
 ];
 // Awards 2026 nominees: every book the Library has broken down, by area. Kept in step with scripts/build_awards.py.
 const AWARDS = {
-  habits: ["atomic-habits", "tiny-habits", "the-power-of-habit", "the-7-habits-of-highly-effective-people", "the-willpower-instinct", "the-craving-mind"],
-  focus: ["deep-work", "indistractable", "digital-minimalism", "four-thousand-weeks", "essentialism", "the-one-thing", "rest", "make-time"],
-  money: ["the-psychology-of-money", "i-will-teach-you-to-be-rich", "your-money-or-your-life", "the-little-book-of-common-sense-investing", "the-total-money-makeover", "the-millionaire-next-door", "broke-millennial", "thinking-fast-and-slow"],
-  mindset: ["meditations", "the-obstacle-is-the-way", "mindset", "mans-search-for-meaning", "the-courage-to-be-disliked", "the-subtle-art-of-not-giving-a-f-ck"],
+  mind: ["the-law-of-the-sublime", "joyful-anyway", "a-little-more-social", "how-to-live-a-meaningful-life", "the-mattering-instinct"],
+  health: ["protocols", "how-to-hero", "plant-powered-plus", "shaolin-spirit", "you-ve-been-pooping-all-wrong"],
+  work: ["the-agi-chronicles", "bitcoin-is-for-everyone", "how-to-make-a-few-more-billion-dollars", "runnin-down-a-dream", "the-infinity-machine"],
+  science: ["a-world-appears", "junglekeeper", "the-savage-landscape", "raising-conscious-daughters", "six-math-essentials"],
 };
-AWARDS.year = [].concat(AWARDS.habits, AWARDS.focus, AWARDS.money, AWARDS.mindset);
+AWARDS.year = [].concat(AWARDS.mind, AWARDS.health, AWARDS.work, AWARDS.science);
 const CLOSE = Date.parse("2026-12-31T18:30:00Z"); // 1 Jan 2027 00:00 IST
 let ready = false;
 async function schema(env) {

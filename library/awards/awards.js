@@ -34,7 +34,7 @@
       st.className = "aw-st";
       if (state.closed || final) st.textContent = "Voting closed";
       else if (mine) { st.textContent = "Your vote: " + title(mine) + ". " + tot + " vote" + (tot === 1 ? "" : "s") + " so far. Tap another to change it."; st.classList.add("ok"); }
-      else st.textContent = "Tap the book that helped you most";
+      else st.textContent = "Tap the one you think is best";
     });
     var prog = root.querySelector("[data-prog]");
     if (!state.closed && !final && voted) { prog.hidden = false; prog.textContent = voted === cats.length ? "You've voted in all " + cats.length + ". Thank you." : "You've voted in " + voted + " of " + cats.length + "."; }

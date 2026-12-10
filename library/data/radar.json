@@ -3394,8 +3394,8 @@
   }
  },
  "cache_v": 2,
- "candidates": 1871,
- "episodes_read": 4635,
+ "candidates": 825,
+ "episodes_read": 273,
  "lookups": {
   "100 million leads|": false,
   "100m offers|": false,
@@ -7838,7 +7838,7 @@
   "zen mind beginners mind|": false,
   "ziprecruiter    learn|feedback friday": false
  },
- "lookups_this_run": 1477,
+ "lookups_this_run": 0,
  "shows": [
   "Armchair Expert with Dax Shepard",
   "Conversations with Tyler",
@@ -7881,7 +7881,7 @@
   "Your Undivided Attention",
   "ZOE Science & Nutrition"
  ],
- "since": "2025-11-12",
+ "since": "2026-11-19",
  "skipped_shows": [],
  "stopped_early": "",
  "updated": "2026-12-10"

@@ -1,6 +1,6 @@
 {
- "pages": 228,
- "pass": 228,
+ "pages": 237,
+ "pass": 237,
  "fail": 0,
  "failing": {},
  "warnings": {
@@ -588,6 +588,33 @@
   "/library/problems/where-does-my-money-go/": [
    "title 74 chars",
    "description 174 chars"
+  ],
+  "/library/rabbit-holes/10-minute-rule/": [
+   "title 73 chars"
+  ],
+  "/library/rabbit-holes/dichotomy-of-control/": [
+   "title 77 chars",
+   "description 184 chars"
+  ],
+  "/library/rabbit-holes/growth-mindset/": [
+   "title 82 chars"
+  ],
+  "/library/rabbit-holes/habit-loop/": [
+   "title 83 chars"
+  ],
+  "/library/rabbit-holes/living-below-your-means/": [
+   "title 78 chars",
+   "description 185 chars"
+  ],
+  "/library/rabbit-holes/pay-yourself-first/": [
+   "title 81 chars",
+   "description 175 chars"
+  ],
+  "/library/rabbit-holes/saying-no/": [
+   "title 82 chars"
+  ],
+  "/library/rabbit-holes/time-blocking/": [
+   "title 79 chars"
   ],
   "/library/reading-speed-test/": [
    "title 79 chars",

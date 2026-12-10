@@ -287,6 +287,12 @@
   "title": "Broke Millennial: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
+ "/library/books/cant-hurt-me/": {
+  "added": "2026-12-10",
+  "desc": "Can't Hurt Me by David Goggins, part by part: read 5 of 11 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Can't Hurt Me: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
  "/library/books/deep-work/": {
   "added": "2026-11-12",
   "desc": "Deep Work by Cal Newport, part by part: read 3 of 9 parts, skim or skip the rest, and why. Plus the 4 ideas worth using.",
@@ -351,6 +357,18 @@
   "added": "2026-11-18",
   "desc": "Rest by Alex Soojung-Kim Pang, part by part: read 4 of 13 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
   "title": "Rest: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/slow-productivity/": {
+  "added": "2026-12-10",
+  "desc": "Slow Productivity by Cal Newport, part by part: read 3 of 7 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Slow Productivity: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/stolen-focus/": {
+  "added": "2026-12-10",
+  "desc": "Stolen Focus by Johann Hari, part by part: read 4 of 16 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Stolen Focus: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/books/the-7-habits-of-highly-effective-people/": {
@@ -1687,8 +1705,8 @@
  },
  "/library/today/": {
   "added": "2026-12-10",
-  "desc": "Today's idea: Habit stacking means tying a new habit to one you already do, with the formula: After [current habit], I will [new habit]. 3 steps to try it today.",
-  "title": "Idea of the Day: Habit stacking",
+  "desc": "Today's idea: A shutdown ritual is the same short routine at the end of every workday, finished with a set phrase, so work stops following you home. 3 steps to try it today.",
+  "title": "Idea of the Day: The shutdown ritual",
   "type": "Idea of the Day"
  },
  "/library/wrapped/": {

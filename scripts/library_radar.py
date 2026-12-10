@@ -2,8 +2,8 @@
 """Book tour radar (plans/library-now.md, Raja "A", 10 Dec 2026). Free: no Claude, no API credit.
 
 Reads the RSS feeds of about 40 interview podcasts, finds the books guests are touring ("author of the new book X"),
-and keeps a book only when Open Library AND Google Books both say it came out in 2025 or 2026 and neither calls it
-fiction. Unsure = left out. Writes library/data/radar.json for the new-book pages, This Week, the monthly page and
+and keeps a book only when Open Library AND Apple Books both say it came out in 2025 or 2026 (and Google Books, when it
+answers, agrees) and none of them calls it fiction. Unsure = left out. Writes library/data/radar.json for the new-book pages, This Week, the monthly page and
 the Awards.
 
 Runs in GitHub Actions (library-radar.yml). Open Library and Google Books are not reachable from Claude's sandbox.
@@ -38,7 +38,7 @@ slug = lambda s: re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", str(s)
 norm = lambda s: re.sub(r"[^a-z0-9 ]+", "", unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower().replace("&", "and")).strip()
 
 
-def get(url, timeout=40, tries=2):
+def get(url, timeout=40, tries=3):
     last = None
     for i in range(tries):
         try:
@@ -46,7 +46,7 @@ def get(url, timeout=40, tries=2):
                 return r.read()
         except Exception as e:
             last = e
-            time.sleep((30 if "429" in str(e) else 3) * (i + 1))
+            time.sleep((30 if ("429" in str(e) or "403" in str(e)) else 3) * (i + 1))
     raise last
 
 
@@ -190,7 +190,6 @@ STATE = {"gb_refused": 0, "lookups": 0, "stopped": ""}
 def out_of_time():
     if STATE["stopped"]: return True
     if time.time() - START > BUDGET: STATE["stopped"] = "time budget"
-    elif STATE["gb_refused"] >= 3: STATE["stopped"] = "Google Books refused 3 lookups in a row"
     return bool(STATE["stopped"])
 
 
@@ -226,6 +225,18 @@ def guest_book(guest, cache):
     return cache[k]
 
 
+APPLE_FICTION = re.compile(r"fiction|mysteries|thrillers|romance|sci-fi|fantasy|comics|graphic novels|kids|young adult|poetry", re.I)
+
+
+def applebooks(title, guest):
+    q = urllib.parse.urlencode({"term": title + (" " + guest.split()[-1] if guest else ""), "entity": "ebook", "limit": 8})
+    d = json.loads(get("https://itunes.apple.com/search?" + q, timeout=40, tries=2)); time.sleep(3)  # Apple allows about 20 calls a minute
+    for r in d.get("results", []):
+        if same_title(title, r.get("trackName", "")) and author_ok(guest, [r.get("artistName", "")]) and not re.search(r"summary|study guide|workbook|analysis of", r.get("trackName", ""), re.I):
+            return r
+    return None
+
+
 def verify(title, guest, cache):
     k = norm(title) + "|" + norm(guest)
     if k in cache: return cache[k]
@@ -234,22 +245,30 @@ def verify(title, guest, cache):
     res = None
     try:
         ol = openlibrary(title, guest); time.sleep(1)
-        gb = googlebooks(title, guest) if ol else None; time.sleep(1)
+        ab = applebooks(title, guest) if ol else None
     except Exception as e:
         print("lookup error, not cached:", title, e)
         return None
-    if ol and gb:
+    gb = None
+    if ol and ab and STATE["gb_refused"] < 3:
+        try: gb = googlebooks(title, guest); time.sleep(1)
+        except Exception: gb = None  # Google is a 3rd opinion only; Open Library + Apple Books decide
+    if ol and ab:
         oly = str(ol.get("first_publish_year") or "")
-        gby = (gb.get("publishedDate") or "")[:4]
-        subj = " ".join(ol.get("subject", [])[:40]) + " " + " ".join(gb.get("categories", []))
-        if oly in YEARS and gby in YEARS and not FICTION.search(subj):
-            isbn = next((i["identifier"] for i in gb.get("industryIdentifiers", []) if i.get("type") == "ISBN_13"), "") or (ol.get("isbn") or [""])[0]
-            res = {"title": gb.get("title") or ol["title"], "subtitle": gb.get("subtitle") or ol.get("subtitle", ""),
-                   "authors": gb.get("authors") or ol.get("author_name", []), "published": gb.get("publishedDate", ""),
-                   "year_ol": oly, "year_gb": gby, "publisher": gb.get("publisher") or (ol.get("publisher") or [""])[0],
-                   "pages": gb.get("pageCount") or ol.get("number_of_pages_median") or 0, "isbn13": isbn,
-                   "categories": gb.get("categories", []), "ol_key": ol.get("key", ""), "ol_cover": ol.get("cover_i") or 0,
-                   "gb_link": gb.get("canonicalVolumeLink") or gb.get("infoLink", "")}
+        aby = (ab.get("releaseDate") or "")[:4]
+        gby = ((gb or {}).get("publishedDate") or "")[:4]
+        subj = " ".join(ol.get("subject", [])[:40]) + " " + " ".join((gb or {}).get("categories", []))
+        if oly in YEARS and aby in YEARS and (not gby or gby in YEARS) and not FICTION.search(subj) and not APPLE_FICTION.search(" ".join(ab.get("genres", []))):
+            g = gb or {}
+            isbn = next((i["identifier"] for i in g.get("industryIdentifiers", []) if i.get("type") == "ISBN_13"), "") or (ol.get("isbn") or [""])[0]
+            res = {"title": ab.get("trackName") or ol["title"], "subtitle": g.get("subtitle") or ol.get("subtitle", ""),
+                   "authors": [ab.get("artistName")] if ab.get("artistName") else ol.get("author_name", []),
+                   "published": (ab.get("releaseDate") or "")[:10], "year_ol": oly, "year_apple": aby, "year_gb": gby,
+                   "publisher": g.get("publisher") or (ol.get("publisher") or [""])[0],
+                   "pages": g.get("pageCount") or ol.get("number_of_pages_median") or 0, "isbn13": isbn,
+                   "categories": [x for x in ab.get("genres", []) if x != "Books"], "ol_key": ol.get("key", ""), "ol_cover": ol.get("cover_i") or 0,
+                   "apple_url": ab.get("trackViewUrl", "").split("?")[0], "apple_art": (ab.get("artworkUrl100") or "").replace("100x100", "600x600"),
+                   "gb_link": g.get("canonicalVolumeLink") or g.get("infoLink", "")}
     cache[k] = res or False
     return cache[k]
 

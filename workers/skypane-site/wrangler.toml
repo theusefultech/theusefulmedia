@@ -1,0 +1,8 @@
+name = "skypane-site"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+routes = [
+  { pattern = "skypane.app/*", zone_name = "skypane.app" },
+  { pattern = "www.skypane.app/*", zone_name = "skypane.app" },
+]

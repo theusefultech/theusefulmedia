@@ -16,6 +16,7 @@ const WELCOME_AUTOMATION_ID = "aut_a90a43c7-eb07-487d-a046-d6c68dfd52f3";
 const ALLOWED_ORIGINS = [
   "https://theusefulmedia.com",
   "https://www.theusefulmedia.com",
+  "https://skypane.app", // 11 Dec 2026: the Skypane page's own address
 ];
 const DISPOSABLE_LIST_URL =
   "https://raw.githubusercontent.com/disposable-email-domains/disposable-email-domains/main/disposable_email_blocklist.conf";

@@ -32,4 +32,8 @@ TAKES = {
  "slow-productivity": "Read chapter 3 and count your active projects tonight. If the number is above 3, start cutting there. The other 2 principles only work once that number comes down.",
  "stolen-focus": "Read it to stop blaming yourself, then do the small things anyway. Cause Two is the one to keep: 1 goal, 1 block of time and nothing else open.",
  "cant-hurt-me": "Do the challenges, not just the reading. Put the mirror notes from chapter 2 up and start a Cookie Jar list from chapter 6 the same night. The stories are the fuel. The challenges are the book.",
+ "good-habits-bad-habits": "This is the book that explains why habit advice works. Read chapter 6 first and move 1 temptation out of reach today. Most people try harder. Wood's point is to make it easier.",
+ "hyperfocus": "The scatterfocus half is the part to keep. Most focus books tell you to push harder. This one tells you when to stop and let your mind drift, which is where the good ideas come from.",
+ "the-simple-path-to-wealth": "The best first money book for someone starting out, because it gives you 1 thing to do. Read part 2 once, set up the fund, then stop reading money books for a while.",
+ "think-again": "Chapter 7 alone is worth the book. Stop pushing your case and start asking questions. It works on teams, friends and family, and on yourself.",
 }

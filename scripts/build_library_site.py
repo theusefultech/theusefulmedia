@@ -43,7 +43,7 @@ def ver(rel):
     except Exception: return "1"
 RAJA={"@type":"Person","@id":BASE+"/library/about/#raja","name":"Raja","alternateName":"Rajasekaran Ponnuchamy","url":BASE+"/library/about/","jobTitle":"Founder, The Useful Media Co","worksFor":{"@id":BASE+"/#org"},"knowsAbout":["Nonfiction books","Habits","Productivity","Personal finance","Stoicism"],"sameAs":["https://medium.com/@theusefultech","https://www.instagram.com/theuseful_life_/",BASE+"/about/"]}
 PUBLISHED="2026-11-12"
-UPDATED={"/library/books/slow-productivity/":"2026-12-11","/library/books/stolen-focus/":"2026-12-11","/library/books/cant-hurt-me/":"2026-12-11"}  # path -> ISO date of the last real content change; default PUBLISHED
+UPDATED={"/library/books/slow-productivity/":"2026-12-11","/library/books/stolen-focus/":"2026-12-11","/library/books/cant-hurt-me/":"2026-12-11","/library/books/good-habits-bad-habits/":"2026-12-11","/library/books/hyperfocus/":"2026-12-11","/library/books/the-simple-path-to-wealth/":"2026-12-11","/library/books/think-again/":"2026-12-11"}  # path -> ISO date of the last real content change; default PUBLISHED
 def nice(iso):
     import datetime; d=datetime.date.fromisoformat(iso); return f"{d.day} {d.strftime('%b %Y')}"
 def byline(path=""):
@@ -227,7 +227,7 @@ problems=[
  {"text":"I can't stick to a daily routine","area":"HABITS","keys":"routine daily routine morning routine evening routine schedule consistent consistency stick forget discipline structure","url":"/library/problems/cant-stick-to-a-routine/"},
  {"text":"I feel behind on money","area":"MONEY","keys":"behind on money financially behind late start savings compare comparison net worth never enough catch up money anxiety","url":"/library/problems/i-feel-behind-on-money/"},
 ]
-catalog=[{"slug":"atomic-habits","t":"Atomic Habits","a":"habits"},{"slug":"slow-productivity","t":"Slow Productivity","a":"focus"},{"slug":"stolen-focus","t":"Stolen Focus","a":"focus"},{"slug":"cant-hurt-me","t":"Can't Hurt Me","a":"mindset"},{"slug":"the-power-of-habit","t":"The Power of Habit","a":"habits"},{"slug":"mindset","t":"Mindset","a":"mindset"},
+catalog=[{"slug":"atomic-habits","t":"Atomic Habits","a":"habits"},{"slug":"slow-productivity","t":"Slow Productivity","a":"focus"},{"slug":"stolen-focus","t":"Stolen Focus","a":"focus"},{"slug":"cant-hurt-me","t":"Can't Hurt Me","a":"mindset"},{"slug":"good-habits-bad-habits","t":"Good Habits, Bad Habits","a":"habits"},{"slug":"hyperfocus","t":"Hyperfocus","a":"focus"},{"slug":"the-simple-path-to-wealth","t":"The Simple Path to Wealth","a":"money"},{"slug":"think-again","t":"Think Again","a":"mindset"},{"slug":"the-power-of-habit","t":"The Power of Habit","a":"habits"},{"slug":"mindset","t":"Mindset","a":"mindset"},
  {"slug":"deep-work","t":"Deep Work","a":"focus"},{"slug":"essentialism","t":"Essentialism","a":"focus"},{"slug":"indistractable","t":"Indistractable","a":"focus"},{"slug":"the-7-habits-of-highly-effective-people","t":"The 7 Habits of Highly Effective People","a":"habits"},
  {"slug":"the-psychology-of-money","t":"The Psychology of Money","a":"money"},{"slug":"i-will-teach-you-to-be-rich","t":"I Will Teach You to Be Rich","a":"money"},
  {"slug":"mans-search-for-meaning","t":"Man's Search for Meaning","a":"mindset"},{"slug":"meditations","t":"Meditations","a":"mindset"},{"slug":"thinking-fast-and-slow","t":"Thinking, Fast and Slow","a":"money"},{"slug":"how-to-win-friends-and-influence-people","t":"How to Win Friends and Influence People","a":"mindset"},{"slug":"tiny-habits","t":"Tiny Habits","a":"habits"},{"slug":"the-one-thing","t":"The ONE Thing","a":"focus"},{"slug":"the-little-book-of-common-sense-investing","t":"The Little Book of Common Sense Investing","a":"money"},{"slug":"the-total-money-makeover","t":"The Total Money Makeover","a":"money"},{"slug":"the-millionaire-next-door","t":"The Millionaire Next Door","a":"money"},{"slug":"the-courage-to-be-disliked","t":"The Courage to Be Disliked","a":"mindset"},{"slug":"the-subtle-art-of-not-giving-a-f-ck","t":"The Subtle Art of Not Giving a F*ck","a":"mindset"},{"slug":"the-willpower-instinct","t":"The Willpower Instinct","a":"habits"},{"slug":"the-craving-mind","t":"The Craving Mind","a":"habits"},{"slug":"rest","t":"Rest","a":"focus"},{"slug":"make-time","t":"Make Time","a":"focus"},{"slug":"broke-millennial","t":"Broke Millennial","a":"money"}]
@@ -857,7 +857,7 @@ def ucell(u,i):
     if m: return m.group(1)
     m=_re.match(r"^(Part|Rule|Book|Step) (\d+)",t)
     if m: return {"Part":"P","Rule":"R","Book":"","Step":""}[m.group(1)]+m.group(2)
-    for k,v in (("Intro","In"),("Appendix","Ap"),("Afterword","Af"),("Conclusion","C"),("Final","F")):
+    for k,v in (("Intro","In"),("Appendix","Ap"),("Afterword","Af"),("Conclusion","C"),("Final","F"),("Prologue","Pr"),("Epilogue","Ep"),("Beginnings","B"),("Foreword","Fw"),("Preface","Pf"),("Postscript","Ps")):
         if t.startswith(k): return v
     return str(i+1)
 def uname(u,unit):
@@ -865,7 +865,7 @@ def uname(u,unit):
     if m: return ("ch. " if unit=="Chapter" else "")+m.group(1)
     m=_re.match(r"^(Part|Rule|Book|Step) (\d+)",t)
     if m: return m.group(1)+" "+m.group(2)
-    for k,v in (("Intro","the introduction"),("Appendix","the appendix"),("Afterword","the afterword"),("Conclusion","the conclusion")):
+    for k,v in (("Intro","the introduction"),("Appendix","the appendix"),("Afterword","the afterword"),("Conclusion","the conclusion"),("Prologue","the prologue"),("Epilogue","the epilogue")):
         if t.startswith(k): return v
     return t
 def andlist(xs): return xs[0] if len(xs)==1 else ", ".join(xs[:-1])+" and "+xs[-1]

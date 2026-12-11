@@ -11,7 +11,10 @@
 
 const LISTS = { tech: { publication: "pub_e9c964d1-d07f-4b1f-9905-12be2a906734", automations: ["aut_a90a43c7-eb07-487d-a046-d6c68dfd52f3"], campaign: "tech", page: "https://theusefulmedia.com/tech/" }, life: { publication: "pub_3c3feaa5-eef4-41d5-8a8e-b140479e87bb", automations: [], campaign: "library", page: "https://theusefulmedia.com/library/" },
   // 9 Dec 2026 (Raja): Dockside, the free weekly newsletter for Apple app developers
-  dockside: { publication: "pub_b8351ed3-52ef-44f3-bd46-5c231cb40d5f", automations: ["aut_7815055a-d89c-4bd6-989a-08751993789d"], campaign: "dockside", page: "https://theusefulmedia.com/apps/developers/" } };
+  dockside: { publication: "pub_b8351ed3-52ef-44f3-bd46-5c231cb40d5f", automations: ["aut_7815055a-d89c-4bd6-989a-08751993789d"], campaign: "dockside", page: "https://theusefulmedia.com/apps/developers/" },
+  // 11 Dec 2026 (Raja "A", L-125): "Email me the link" on skypane.app. Same publication as Tech. `journey` is the
+  // 2-email automation (Add by API) that sends the link now and once more 2 days later, to new and current readers.
+  skypane: { publication: "pub_e9c964d1-d07f-4b1f-9905-12be2a906734", automations: ["aut_a90a43c7-eb07-487d-a046-d6c68dfd52f3", "aut_e77100d3-592a-4215-895d-4a6809fb3241"], journey: "aut_e77100d3-592a-4215-895d-4a6809fb3241", campaign: "skypane-link", page: "https://skypane.app/" } };
 const WELCOME_AUTOMATION_ID = "aut_a90a43c7-eb07-487d-a046-d6c68dfd52f3";
 const ALLOWED_ORIGINS = [
   "https://theusefulmedia.com",
@@ -94,7 +97,11 @@ export default {
 
     // Already subscribed?
     const existing = await findSubscriber(env.BEEHIIV_API_KEY, email, list);
-    if (existing && existing.status === "active") return json({ ok: true, existing: true }, 200, cors);
+    if (existing && existing.status === "active") {
+      // A current reader asking for a link still gets it: enroll them in the list's own automation.
+      if (list.journey && !(await startJourney(env.BEEHIIV_API_KEY, list, email))) return json(fail("server"), 502, cors);
+      return json({ ok: true, existing: true }, 200, cors);
+    }
 
     const created = await createSubscriber(env.BEEHIIV_API_KEY, email, body, request, list);
     if (!created) return json(fail("server"), 502, cors);
@@ -278,6 +285,22 @@ async function findSubscriber(apiKey, email, list) {
   } catch {
     return null;
   }
+}
+
+// Puts a current subscriber into an automation that has an "Add by API" trigger. True when Beehiiv took it, or
+// when the reader has been through it before (each person enters once), so a second ask is not shown as an error.
+async function startJourney(apiKey, list, email) {
+  try {
+    const res = await fetch(`https://api.beehiiv.com/v2/publications/${list.publication}/automations/${list.journey}/journeys`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ email, double_opt_override: "off" }),
+    });
+    if (res.ok) return true;
+    const text = await res.text();
+    console.log("journey", res.status, text.slice(0, 300));
+    return res.status === 400 && /already|enrol/i.test(text);
+  } catch (e) { console.log("journey error", String(e)); return false; }
 }
 
 async function createSubscriber(apiKey, email, body, request, list) {

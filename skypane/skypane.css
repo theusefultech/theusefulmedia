@@ -98,6 +98,10 @@ figcaption b{color:var(--text)}
 /* phone block: only on phones */
 .phone{display:none}
 .phone-row{display:flex;flex-wrap:wrap;gap:10px}
+.mail-link{margin-bottom:28px}
+.mail-link p{margin:0 0 12px}
+.mail-link .fine{margin-top:10px}
+.mail-link .signup .btn{flex:1 1 100%}
 .walls{margin-top:40px}
 .walls p{margin:0 0 12px}
 .signup form{display:flex;gap:8px;flex-wrap:wrap}

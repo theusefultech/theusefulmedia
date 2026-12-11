@@ -88,6 +88,7 @@
   function closeGift() { if (!gift) return; gift.hidden = true; if (opener && opener.focus) opener.focus(); }
   d.addEventListener("signup:done", function (e) {
     var f = e.target, m = f.parentNode.querySelector(".signup-msg");
+    if (f.getAttribute("data-list") === "skypane") { track("email_link"); var l = f.querySelector(".btn-label"); if (l) l.textContent = "Sent"; if (m) m.textContent = "Sent. Open the email on your Mac."; return; }
     track("signup_wallpapers");
     if (m) { m.innerHTML = "<button class=\"btn btn-line btn-sm\" type=\"button\">Open the wallpapers</button>"; var b = $("button", m); if (b) b.addEventListener("click", openGift); }
     openGift();

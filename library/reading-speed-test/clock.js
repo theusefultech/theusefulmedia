@@ -92,6 +92,36 @@
     return fetch(API + p, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
 
+  // Friend challenge: a shared link carries the sharer's speed and score (?vs=312&c=3). No name, nothing stored.
+  var VS = (function () {
+    var q = new URLSearchParams(location.search), v = parseInt(q.get("vs"), 10), c = parseInt(q.get("c"), 10);
+    if (!(v >= 80 && v <= 1200)) return null;
+    return { wpm: v, comp: c >= 0 && c <= 3 ? c : null };
+  })();
+  var vsBox = $("[data-rc-vs]");
+  if (VS && vsBox) {
+    $("[data-rc-vs-wpm]", vsBox).textContent = VS.wpm;
+    $("[data-rc-vs-comp]", vsBox).textContent = VS.comp == null ? "" : " and got " + VS.comp + " of 3 questions right";
+    vsBox.hidden = false;
+  }
+  function challengeUrl() {
+    return "https://theusefulmedia.com/library/reading-speed-test/?vs=" + S.wpm + "&c=" + comp() + "&utm_source=share&utm_medium=clock";
+  }
+  function versus() {
+    var box = $("[data-rc-versus]"); if (!box) return;
+    if (!VS || S.demo) { box.hidden = true; return; }
+    var d = S.wpm - VS.wpm, max = Math.max(S.wpm, VS.wpm, 300);
+    var who = Math.abs(d) < 5 ? "A tie. You both read about " + S.wpm + " words a minute."
+      : d > 0 ? "You beat your friend by " + d + " words a minute." : "Your friend wins by " + (-d) + " words a minute.";
+    if (VS.comp != null && comp() !== VS.comp) who += " They got " + VS.comp + " of 3 right, you got " + comp() + ".";
+    $("[data-rc-versus-line]", box).textContent = who;
+    $("[data-rc-bar-you]", box).style.setProperty("--w", (S.wpm / max * 100).toFixed(1) + "%");
+    $("[data-rc-bar-them]", box).style.setProperty("--w", (VS.wpm / max * 100).toFixed(1) + "%");
+    $("[data-rc-bar-you] b", box).textContent = S.wpm;
+    $("[data-rc-bar-them] b", box).textContent = VS.wpm;
+    box.hidden = false;
+  }
+
   // step 1: pick
   $$("[data-rc-pick]").forEach(function (b) {
     var k = b.getAttribute("data-rc-pick");
@@ -151,10 +181,12 @@
   function eff() { return Math.round(S.wpm * comp() / 3); }
   function planWpm() { return Math.max(80, eff() || S.wpm); }
   function fmtH(m) { var h = Math.floor(m / 60), r = Math.round(m % 60); if (r === 60) { h++; r = 0; } return (h ? h + " h " : "") + (r || !h ? r + " min" : "").trim(); }
+  // SB-05: numbers never count up. The final value shows at once and the figure rises into place.
   function countUp(el, to) {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = to; return; }
-    var t0 = performance.now(), d = 900;
-    (function f(t) { var p = Math.min(1, (t - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(t0);
+    var same = el.textContent === String(to);
+    el.textContent = to;
+    if (same) return;
+    el.classList.remove("rc-pop"); void el.offsetWidth; el.classList.add("rc-pop");
   }
   function result(fresh) {
     S.demo = false;
@@ -179,6 +211,7 @@
     $("[data-rc-youlabel]").textContent = "You " + S.wpm;
     show("result");
     plan();
+    versus();
     var data = { wpm: S.wpm, comp: c, pick: S.pick, mins: S.mins, days: S.days, page: S.page, at: Date.now() };
     try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (err) {}
     var peers = $("[data-rc-peers]");
@@ -188,15 +221,21 @@
       else if (r && r.ok && r.n) { peers.textContent = "You're 1 of the first " + r.n + " Library readers to take this test. Once 30 have, you'll see how you compare."; peers.hidden = false; }
     });
   }
+  // The plan year: in December it is next year (52 weeks). From 1 Jan it is the weeks left in this year.
+  var NOW = new Date(), PY = NOW.getMonth() === 11 ? NOW.getFullYear() + 1 : NOW.getFullYear();
+  var WEEKS = PY > NOW.getFullYear() ? 52 : Math.max(1, (new Date(PY, 11, 31) - NOW) / 6048e5);
+  var REST = WEEKS < 51.5;
+  var yearLabel = (REST ? "in the rest of " : "in ") + PY;
+  $$("[data-rc-year]").forEach(function (e) { e.textContent = PY; });
   function plan() {
     var w = planWpm();
-    var perYear = w * S.mins * S.days * 52;
+    var perYear = w * S.mins * S.days * WEEKS;
     var pages = perYear / WPP;
     var books = Math.floor(pages / S.page);
     var pagesDay = (w * S.mins) / WPP;
     var bookMin = S.page * WPP / w;
     countUp($("[data-rc-books]"), books);
-    $("[data-rc-books-sub]").textContent = "books of " + S.page + " pages in 2027, reading " + S.mins + " minutes a day, " + (S.days === 7 ? "every day" : "on weekdays") + (S.demo ? ", at the average speed of " + AVG + ". Take the test for yours." : ".");
+    $("[data-rc-books-sub]").textContent = "books of " + S.page + " pages " + yearLabel + ", reading " + S.mins + " minutes a day, " + (S.days === 7 ? "every day" : "on weekdays") + (S.demo ? ", at the average speed of " + AVG + ". Take the test for yours." : ".");
     $("[data-rc-pday]").textContent = Math.round(pagesDay);
     $("[data-rc-bookh]").textContent = fmtH(bookMin).replace(" min", "m").replace(" h ", "h ").replace(/ h$/, "h");
     $("[data-rc-bookd]").textContent = Math.ceil(bookMin / S.mins);
@@ -243,9 +282,9 @@
     x.fillStyle = "#E3EEE7"; x.font = "600 40px " + F; x.fillText("My reading speed", 90, 150);
     x.fillStyle = "#FBFBF8"; x.font = "700 300px " + F; x.fillText(String(S.wpm), 80, 440);
     x.fillStyle = "#B8913A"; x.font = "700 52px " + F; x.fillText("words a minute · " + comp() + " of 3 understood", 90, 530);
-    var w = planWpm(), books = Math.floor(w * S.mins * S.days * 52 / WPP / S.page);
+    var w = planWpm(), books = Math.floor(w * S.mins * S.days * WEEKS / WPP / S.page);
     x.fillStyle = "#E3EEE7"; x.font = "400 40px " + F;
-    x.fillText("At " + S.mins + " minutes a day, that's " + books + " books in 2027.", 90, 640);
+    x.fillText("At " + S.mins + " minutes a day, that's " + books + " books " + yearLabel + ".", 90, 640);
     var picks = SHELF.slice(1, 6);
     return Promise.all(picks.map(function (b) { return loadImg(COV[b[0]]); })).then(function (imgs) {
       imgs.forEach(function (im, i) {
@@ -255,7 +294,7 @@
         x.fillStyle = "#E3EEE7"; x.font = "600 30px " + F; x.fillText(fmtH(b0(picks[i])), bx, by + 290);
       });
       x.fillStyle = "#9FB0A6"; x.font = "400 34px " + F; x.fillText("How long each book takes me", 90, 1110);
-      x.fillStyle = "#FBFBF8"; x.font = "700 38px " + F; x.fillText("How fast do you read? Take the 60-second test:", 90, 1210);
+      x.fillStyle = "#FBFBF8"; x.font = "700 38px " + F; x.fillText("Can you beat me? Take the 60-second test:", 90, 1210);
       x.fillStyle = "#B8913A"; x.font = "700 36px " + F; x.fillText("theusefulmedia.com/library/reading-speed-test", 90, 1270);
       return new Promise(function (ok) { c.toBlob(ok, "image/png"); });
     });
@@ -267,13 +306,54 @@
     card().then(function (blob) {
       btn.disabled = false;
       var file = new File([blob], "my-reading-speed.png", { type: "image/png" });
-      var text = "I read " + S.wpm + " words a minute. How fast do you read?";
-      var url = "https://theusefulmedia.com/library/reading-speed-test/";
+      var text = "I read " + S.wpm + " words a minute and got " + comp() + " of 3 right. Can you beat me?";
+      var url = challengeUrl();
       if (navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], text: text + " " + url }).catch(function () {});
+      if (navigator.share) return navigator.share({ text: text, url: url }).catch(function () {});
       var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
-      note("Image saved. Post it, or send a friend the link.");
+      copy(text + " " + url, "Image saved and challenge link copied. Paste it to a friend.");
     }).catch(function () { btn.disabled = false; });
   });
+
+  function copy(t, done) {
+    var ok = function () { note(done); }, no = function () { note("Copy this link: " + t.split(" ").pop()); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, no); else no();
+  }
+  var linkBtn = $("[data-rc-link]");
+  if (linkBtn) linkBtn.addEventListener("click", function () {
+    if (S.demo) { show("pick"); note("Take the test first, then challenge a friend."); return; }
+    copy("I read " + S.wpm + " words a minute. Can you beat me? " + challengeUrl(), "Challenge link copied. Send it to a friend.");
+  });
+
+  // Reading Challenge 2027 banner (L-130). Copy lives in /library/data/challenge_banner.json so it can change without a rebuild.
+  // Shows from "from" to "until" (IST dates). Fallback copy: $29 until 31 Dec, $39 from 1 Jan.
+  (function banner() {
+    var box = $("[data-rc-ch]"); if (!box) return;
+    var jan = Date.now() >= Date.parse("2026-12-31T18:30:00Z");
+    var fb = { title: "The Useful Reading Challenge 2027",
+      text: "Your plan says how many books you can read. The challenge picks 12 that fix a real problem, tells you which chapters to read, skim or skip, and gives you a tracker and readers doing the same month. " + (jan ? "$39 for the year." : "$29 until 31 Dec, then $39."),
+      cta: "See the challenge", url: "/library/challenge/?utm_source=reading-speed-test", strip: "", strip_cta: "" };
+    function paint(c) {
+      $("[data-rc-ch-title]", box).textContent = c.title || fb.title;
+      $("[data-rc-ch-text]", box).textContent = c.text || fb.text;
+      var a = $("[data-rc-ch-cta]", box); a.textContent = c.cta || fb.cta;
+      if (c.url && /^\/library\/challenge\//.test(c.url)) a.href = c.url;
+      var st = document.querySelector("[data-ch-strip]");
+      if (st && c.strip) {
+        st.innerHTML = ""; var b = document.createElement("b"); b.textContent = c.strip; st.appendChild(b);
+        if (c.strip_cta) { var sp = document.createElement("span"); sp.textContent = c.strip_cta; st.appendChild(sp); }
+        if (c.url && /^\/library\/challenge\//.test(c.url)) st.href = c.url.replace("reading-speed-test", "reading-speed-test-strip");
+        st.hidden = false;
+      }
+    }
+    paint(fb);
+    fetch("/library/data/challenge_banner.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
+      if (!c) return;
+      var now = Date.now(), from = c.from ? Date.parse(c.from + "T00:00:00+05:30") : 0, until = c.until ? Date.parse(c.until + "T23:59:59+05:30") : Infinity;
+      if (now >= from && now <= until) paint(c);
+      else if (now > until) box.hidden = true;
+    }).catch(function () {});
+  })();
 
   var toast = $("[data-rc-note]"), tt;
   function note(m) { toast.textContent = m; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove("show"); }, 4200); }

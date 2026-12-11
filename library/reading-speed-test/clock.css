@@ -98,3 +98,17 @@ html.dk .rc-out{background:#0B110E}
 .rc-note.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.rc-pick,.rc-pick img,.rc-opt,.rc-you{transition:none}}
 @media (max-width:520px){.rc-hero h1{font-size:40px}.rc-hero .lede{font-size:17px;margin-top:8px!important}.rc-facts{display:none}.rc-hero{gap:14px}}
+/* L-130 (11 Dec 2026): friend challenge, versus bars, number rise (no count-up, SB-05) */
+.rc-pop{animation:rcPop .5s var(--ease) both}
+@keyframes rcPop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rc-pop{animation:none}}
+.rc-vs{display:flex;gap:12px;align-items:center;background:var(--mint);color:var(--green);border-radius:16px;padding:12px 14px;margin-bottom:14px;animation:rcPop .5s var(--ease) both}
+.rc-vs p{margin:0;font-size:16px;color:var(--text)}
+.rc-vs svg{flex:none}
+.rc-versus{margin-top:20px;background:var(--mint);border-radius:16px;padding:14px 16px}
+.rc-versus p{font-weight:700;margin:0 0 10px}
+.rc-bar{display:grid;grid-template-columns:56px minmax(0,1fr) 44px;gap:10px;align-items:center;margin-top:8px;font-size:15px}
+.rc-bar i{display:block;height:12px;border-radius:6px;background:var(--green);width:var(--w,0%);transition:width .8s var(--ease)}
+.rc-bar.them i{background:var(--brass)}
+.rc-bar b{font-variant-numeric:tabular-nums;text-align:right}
+.rc-acts .btn{min-height:44px}

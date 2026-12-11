@@ -60,6 +60,7 @@ main = f'''<main id="main" class="wrap" data-rc>
 <p class="rc-facts rise d2"><span><b>60 seconds</b> to read</span><span><b>3 questions</b> to check</span><span><b>Free</b>, no sign-up</span></p></div>
 <div class="rc-stage rise d2" data-visual data-proof="tool">
 <div class="rc-step" data-rc-step="pick">
+<div class="rc-vs" data-rc-vs hidden><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 10v10l7 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><p>A friend read <b data-rc-vs-wpm></b> words a minute<span data-rc-vs-comp></span>. Your turn. Pick a passage to see who reads faster.</p></div>
 <h2>Pick a passage</h2>
 <p style="font-size:15px;color:var(--muted);margin-top:6px">Read it the way you read a book. The clock starts when you tap.</p>
 <div class="rc-picks">{pick("habits", "Habits", "How long habits take", "tiny-habits")}{pick("money", "Money", "Why starting early wins", "the-psychology-of-money")}{pick("focus", "Focus", "What switching costs you", "deep-work")}</div>
@@ -81,13 +82,14 @@ main = f'''<main id="main" class="wrap" data-rc>
 <p class="rc-line" data-rc-line></p><p class="rc-peers" data-rc-peers data-proof="readers" hidden></p>
 <div class="rc-scale" role="img" aria-label="Your speed on a scale from 100 to 500 words a minute"><div class="rc-track"></div><div class="rc-band"></div><div class="rc-avg"></div>{ticks}<div class="rc-you" data-rc-you><span data-rc-youlabel>You</span></div></div>
 <p class="rc-legend"><span>Most adults, 175 to 300</span><span>Average, 238</span></p>
+<div class="rc-versus" data-rc-versus hidden><p data-rc-versus-line></p><div class="rc-bar" data-rc-bar-you><span>You</span><i></i><b></b></div><div class="rc-bar them" data-rc-bar-them><span>Friend</span><i></i><b></b></div></div>
 <p style="margin-top:10px"><button type="button" class="rc-link" style="padding:0" data-rc-again>Take it again with another passage</button></p>
 </div>
 </div>
 </section>
 
 <section class="card" aria-labelledby="rc-plan-h" data-rc-plan>
-<h2 id="rc-plan-h">Your 2027 reading plan</h2>
+<h2 id="rc-plan-h">Your <span data-rc-year>2027</span> reading plan</h2>
 <p style="color:var(--muted);font-size:15px;margin-top:6px">Take the test above and this plan fills in with your own speed. Change the minutes and it updates.</p>
 <div class="rc-plan">
 <div class="rc-ctrl">
@@ -99,11 +101,11 @@ main = f'''<main id="main" class="wrap" data-rc>
 </div>
 <div><p style="font-weight:700">How long each Library book takes you</p><ul class="rc-shelf" data-rc-shelf></ul></div>
 </div>
-<div class="rc-acts"><button type="button" class="btn btn-green" data-rc-share>Share my result</button><button type="button" class="btn btn-line" data-rc-cal>Add reading time to my calendar</button><label class="rc-time">at <input type="time" value="21:00" step="60" data-rc-time></label></div>
+<div class="rc-acts"><button type="button" class="btn btn-green" data-rc-share>Share my result</button><button type="button" class="btn btn-line" data-rc-link>Copy a challenge link</button><button type="button" class="btn btn-line" data-rc-cal>Add reading time to my calendar</button><label class="rc-time">at <input type="time" value="21:00" data-rc-time></label></div>
 </section>
 
 <section class="rc-next" aria-label="Next steps">
-<div class="dark"><p class="mono">Make the books count</p><h2 style="font-size:30px;color:var(--bg)">The Useful Reading Challenge 2027</h2><p style="color:#CFD8D2;font-size:16px">Your plan says how many books you can read. The challenge picks 12 that fix a real problem, tells you which chapters to read, skim or skip, and gives you a tracker and readers doing the same month. $29 until 31 Dec.</p><a class="btn btn-green" href="/library/challenge/?utm_source=reading-speed-test">See the challenge</a></div>
+<div class="dark" data-rc-ch><p class="mono">Make the books count</p><h2 style="font-size:30px;color:var(--bg)" data-rc-ch-title>The Useful Reading Challenge 2027</h2><p style="color:#CFD8D2;font-size:16px" data-rc-ch-text>Your plan says how many books you can read. The challenge picks 12 that fix a real problem, tells you which chapters to read, skim or skip, and gives you a tracker and readers doing the same month. $29 until 31 Dec, then $39.</p><a class="btn btn-green" href="/library/challenge/?utm_source=reading-speed-test" data-rc-ch-cta>See the challenge</a></div>
 <div class="card"><p class="mono">Find the minutes</p><h2 style="font-size:30px">Kept: take back your phone time</h2><p style="color:var(--soft);font-size:16px">A free 30-day test of 1 idea from Indistractable, set up on your own phone and calendar and measured by your screen time on day 1 and day 30. Starts Mon 4 Jan 2027.</p><a class="btn btn-line" href="/kept/?utm_source=reading-speed-test">Join Kept free</a></div>
 </section>
 

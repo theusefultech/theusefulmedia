@@ -325,33 +325,21 @@
     copy("I read " + S.wpm + " words a minute. Can you beat me? " + challengeUrl(), "Challenge link copied. Send it to a friend.");
   });
 
-  // Reading Challenge 2027 banner (L-130). Copy lives in /library/data/challenge_banner.json so it can change without a rebuild.
-  // Shows from "from" to "until" (IST dates). Fallback copy: $29 until 31 Dec, $39 from 1 Jan.
+  // Reading Challenge 2027 card (L-132): follows the dated phases in /library/data/challenge_banner.json (the top strip is
+  // handled site-wide by library.js). Fallback copy: $29 until 31 Dec, then $39.
   (function banner() {
     var box = $("[data-rc-ch]"); if (!box) return;
     var jan = Date.now() >= Date.parse("2026-12-31T18:30:00Z");
-    var fb = { title: "The Useful Reading Challenge 2027",
-      text: "Your plan says how many books you can read. The challenge picks 12 that fix a real problem, tells you which chapters to read, skim or skip, and gives you a tracker and readers doing the same month. " + (jan ? "$39 for the year." : "$29 until 31 Dec, then $39."),
-      cta: "See the challenge", url: "/library/challenge/?utm_source=reading-speed-test", strip: "", strip_cta: "" };
-    function paint(c) {
-      $("[data-rc-ch-title]", box).textContent = c.title || fb.title;
-      $("[data-rc-ch-text]", box).textContent = c.text || fb.text;
-      var a = $("[data-rc-ch-cta]", box); a.textContent = c.cta || fb.cta;
-      if (c.url && /^\/library\/challenge\//.test(c.url)) a.href = c.url;
-      var st = document.querySelector("[data-ch-strip]");
-      if (st && c.strip) {
-        st.innerHTML = ""; var b = document.createElement("b"); b.textContent = c.strip; st.appendChild(b);
-        if (c.strip_cta) { var sp = document.createElement("span"); sp.textContent = c.strip_cta; st.appendChild(sp); }
-        if (c.url && /^\/library\/challenge\//.test(c.url)) st.href = c.url.replace("reading-speed-test", "reading-speed-test-strip");
-        st.hidden = false;
-      }
-    }
-    paint(fb);
-    fetch("/library/data/challenge_banner.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
-      if (!c) return;
-      var now = Date.now(), from = c.from ? Date.parse(c.from + "T00:00:00+05:30") : 0, until = c.until ? Date.parse(c.until + "T23:59:59+05:30") : Infinity;
-      if (now >= from && now <= until) paint(c);
-      else if (now > until) box.hidden = true;
+    $("[data-rc-ch-text]", box).textContent = "Your plan says how many books you can read. The challenge picks 12 that fix a real problem, tells you which chapters to read, skim or skip, and gives you a tracker and readers doing the same month. " + (jan ? "$39 for the year." : "$29 until 31 Dec, then $39.");
+    var ist = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10);
+    var qd = location.search.match(/[?&]chday=(\d{4}-\d{2}-\d{2})/); if (qd) ist = qd[1];
+    fetch("/library/data/challenge_banner.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      var p = d && (d.phases || []).filter(function (x) { return ist >= x.from && ist <= x.until; })[0];
+      if (!p || !/^\/library\/challenge\//.test(p.url || "")) return;
+      var a = $("[data-rc-ch-cta]", box);
+      if (p.cta) a.textContent = p.cta;
+      a.href = p.url + (p.url.indexOf("?") < 0 ? "?" : "&") + "ref=" + encodeURIComponent((p.ref || "lib") + "-clock");
+      if (p.strip) $("[data-rc-ch-text]", box).textContent = p.strip;
     }).catch(function () {});
   })();
 

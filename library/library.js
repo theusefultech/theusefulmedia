@@ -1132,3 +1132,34 @@
   }
   post("stats", { book: book }).then(paint).catch(function () { paint(null); });
 })();
+// Reading Challenge 2027 dated banners (L-132, 11 Dec 2026): copy and dates live in /library/data/challenge_banner.json
+// (from useful-brain notes/reading-challenge-banners.md). A matching phase replaces the strip text and link on every
+// Library page, and adds the gift card on /library/gift/. No phase: the strip above keeps its built-in text.
+(function () {
+  var s = document.querySelector("[data-ch-strip]"), b = document.body;
+  if (!s || b.hasAttribute("data-challenge-sales") || b.hasAttribute("data-challenge-tracker")) return;
+  var ist = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10);
+  if (/[?&]chday=\d{4}-\d{2}-\d{2}/.test(location.search)) ist = location.search.match(/chday=(\d{4}-\d{2}-\d{2})/)[1];
+  var ok = function (u) { return /^\/library\/challenge\//.test(u || ""); };
+  fetch("/library/data/challenge_banner.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    var p = d && (d.phases || []).filter(function (x) { return ist >= x.from && ist <= x.until; })[0];
+    if (!p || !ok(p.url)) return;
+    var href = p.url + (p.url.indexOf("?") < 0 ? "?" : "&") + "ref=" + encodeURIComponent(p.ref || "lib");
+    s.innerHTML = "";
+    var l = document.createElement("b"); l.className = "chs-long"; l.textContent = p.strip; s.appendChild(l);
+    var sh = document.createElement("b"); sh.className = "chs-short"; sh.textContent = p.strip_short || p.strip; s.appendChild(sh);
+    if (p.cta) { var c = document.createElement("span"); c.textContent = p.cta; s.appendChild(c); }
+    s.href = href; s.hidden = false; s.setAttribute("data-ch-phase", p.ref || "");
+    var g = p.gift_card, pick = document.querySelector("#gb-pick");
+    if (g && ok(g.url) && pick && !document.querySelector("[data-gift-ch]")) {
+      var sec = pick.closest("section"), card = document.createElement("section");
+      card.className = "card dark gift-ch"; card.setAttribute("data-gift-ch", ""); card.style.marginTop = "22px";
+      var h = document.createElement("h2"); h.textContent = g.title; h.style.cssText = "font-size:26px;color:var(--bg)";
+      var t = document.createElement("p"); t.textContent = g.text; t.style.cssText = "color:#CFD8D2;font-size:16px;margin-top:6px";
+      var a = document.createElement("a"); a.className = "btn btn-green"; a.textContent = g.cta; a.style.marginTop = "12px";
+      a.href = g.url + (g.url.indexOf("?") < 0 ? "?" : "&") + "ref=" + encodeURIComponent(g.ref || "lib-gift-page");
+      card.appendChild(h); card.appendChild(t); card.appendChild(a);
+      if (sec && sec.parentNode) sec.parentNode.insertBefore(card, sec.nextSibling);
+    }
+  }).catch(function () {});
+})();

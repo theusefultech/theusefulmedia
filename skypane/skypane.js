@@ -1,4 +1,4 @@
-/* Skypane 1.1 page: hero clip, lazy clips, live rain demo, sticky bar, copy link, wallpapers. */
+/* Skypane 1.1 page v2: Mac and phone clips with sound, countdown, live rain demo with a drawn-rain compare, sticky bar, copy link, wallpapers. */
 (function () {
   var d = document, w = window;
   var $ = function (s, r) { return (r || d).querySelector(s); };
@@ -9,27 +9,52 @@
   if (Date.now() >= Date.UTC(2026, 11, 26, 7, 59)) $$("[data-after]").forEach(function (e) { e.innerHTML = e.getAttribute("data-after"); });
   function track(name) { try { if (w.zaraz && w.zaraz.track) w.zaraz.track(name); } catch (e) {} }
 
-  // ---------- hero: the wide clip on desktops, the vertical wipe on phones ----------
-  var hv = $(".hero-video");
-  if (hv) {
-    if (phone && hv.getAttribute("data-phone-poster")) hv.poster = hv.getAttribute("data-phone-poster");
-    if (!calm) { hv.src = hv.getAttribute(phone ? "data-phone" : "data-wide"); var p = hv.play(); if (p && p.catch) p.catch(function () {}); }
-  }
+  // ---------- countdown to the end of the Christmas price ----------
+  var left = Math.floor((Date.UTC(2026, 11, 26, 7, 59) - Date.now()) / 864e5);
+  if (left >= 0) $$("[data-left]").forEach(function (e) { e.textContent = left >= 2 ? " (" + left + " days left)" : left === 1 ? " (1 day left)" : " (last day)"; });
 
-  // ---------- clips play only while on screen ----------
-  var lazy = $$("video.lazy");
-  if ("IntersectionObserver" in w) {
-    var vio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        var v = e.target;
-        if (e.isIntersecting && !calm) {
-          if (!v.src) v.src = v.getAttribute("data-src");
-          var p = v.play(); if (p && p.catch) p.catch(function () {});
-        } else if (!v.paused) v.pause();
-      });
-    }, { rootMargin: "200px 0px" });
-    lazy.forEach(function (v) { vio.observe(v); });
+  // ---------- clips: Mac-shaped on computers, phone-shaped on phones, with the app's own sound ----------
+  var clips = $$("[data-clip]"), soundOn = false, ratios = new Map();
+  clips.forEach(function (v) {
+    var po = v.getAttribute(phone ? "data-phone-poster" : "data-wide-poster");
+    if (po) v.poster = po;
+  });
+  var sndTpl = $("[data-sound]");
+  if (sndTpl) $$(".scene-media").forEach(function (m) { m.appendChild(sndTpl.cloneNode(true)); });
+  function load(v) { if (!v.getAttribute("src")) v.src = v.getAttribute(phone ? "data-phone" : "data-wide"); }
+  function active() {
+    var best = null, br = 0.35;
+    ratios.forEach(function (r, v) { if (r > br) { br = r; best = v; } });
+    return best;
   }
+  function mix() {
+    var a = active();
+    clips.forEach(function (v) {
+      var r = ratios.get(v) || 0;
+      v.muted = !(soundOn && v === a);
+      if (r >= 0.2 && !calm) { load(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else if (!v.paused) v.pause();
+    });
+  }
+  if (!calm && "IntersectionObserver" in w) {
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { ratios.set(e.target, e.isIntersecting ? e.intersectionRatio : 0); if (e.isIntersecting) load(e.target); });
+      mix();
+    }, { threshold: [0, 0.2, 0.35, 0.5, 0.65, 0.8, 1], rootMargin: "150px 0px" });
+    clips.forEach(function (v) { cio.observe(v); });
+  }
+  $$("[data-sound]").forEach(function (b) {
+    if (calm) { b.hidden = true; return; }
+    b.addEventListener("click", function () {
+      soundOn = !soundOn;
+      $$("[data-sound]").forEach(function (x) { x.setAttribute("aria-pressed", soundOn ? "true" : "false"); });
+      var v = b.parentNode.querySelector("[data-clip]");
+      if (v) ratios.set(v, Math.max(ratios.get(v) || 0, 0.99));
+      mix();
+      track(soundOn ? "sound_on" : "sound_off");
+    });
+  });
+  d.addEventListener("visibilitychange", function () { if (d.hidden) clips.forEach(function (v) { v.pause(); }); else mix(); });
 
   // ---------- buy clicks ----------
   $$("[data-buy]").forEach(function (a) { a.addEventListener("click", function () { track("buy_" + a.getAttribute("data-buy")); }); });
@@ -77,7 +102,7 @@
   if (!frame) return;
   var canvas = $("canvas", frame), win = $("[data-demo-win]", frame), wbar = $("[data-demo-bar]", frame), hint = $("[data-demo-hint]", frame);
   var gl = !calm && canvas.getContext("webgl2", { antialias: false, premultipliedAlpha: false });
-  if (!gl) { var still = $("[data-demo-still]", frame); if (still) still.hidden = false; if (hint) hint.textContent = "Live demo needs WebGL 2. Here is a frame from the app."; return; }
+  if (!gl) { $$(".seg").forEach(function (s) { s.hidden = true; }); var still = $("[data-demo-still]", frame); if (still) still.hidden = false; if (hint) hint.textContent = "Live demo needs WebGL 2. Here is a frame from the app."; return; }
 
   var VS = "#version 300 es\nvoid main(){ vec2 p = vec2(float((gl_VertexID<<1)&2), float(gl_VertexID&2)); gl_Position = vec4(p*2.0-1.0, 0.0, 1.0); }";
   // Rain shader: copied from Skypane look test 4, the source the app's Look.metal was ported from.
@@ -112,7 +137,7 @@ precision highp float;
 uniform sampler2D uPlate; uniform sampler2D uFog;
 uniform vec2 uRes; uniform float uDpr; uniform float uTime;
 uniform vec4 uWin; uniform float uWinR; uniform vec4 uCover; uniform vec2 uPlateTexel;
-uniform float uFlash; uniform float uFogLod;
+uniform float uFlash; uniform float uFogLod; uniform float uDrawn;
 out vec4 o;
 vec2 cssRes;
 float h11(float p){ p = fract(p*0.1031); p *= p+33.33; p *= p+p; return fract(p); }
@@ -248,7 +273,15 @@ void main(){
   cssRes = uRes/uDpr;
   vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y)/uDpr;
   vec3 env = plateBlur(p, 5.5);
-  vec3 scene = rainGlass(p, env);
+  vec3 scene;
+  if(uDrawn > 0.5){
+    scene = plateBlur(p, 0.25);
+    float t = uTime;
+    scene += vec3(0.85)*rainLine(p, t, 9.0, 0.10, 900.0, 70.0, 7.0, 0.45, 1.0)*0.32;
+    scene += vec3(0.85)*rainLine(p, t*1.1, 15.0, 0.10, 700.0, 50.0, 6.0, 0.55, 3.0)*0.22;
+  } else {
+    scene = rainGlass(p, env);
+  }
   float shd = sdRR(p - vec2(0.0, 12.0), uWin, uWinR);
   scene *= 1.0 - 0.42*exp(-max(shd, 0.0)/24.0);
   vec2 uv = p/cssRes;
@@ -267,7 +300,7 @@ void main(){
     return { p: p, u: u };
   }
   var P, F;
-  try { P = prog(FS); F = prog(FOG); } catch (e) { var s2 = $("[data-demo-still]", frame); if (s2) s2.hidden = false; return; }
+  try { P = prog(FS); F = prog(FOG); } catch (e) { $$(".seg").forEach(function (s) { s.hidden = true; }); var s2 = $("[data-demo-still]", frame); if (s2) s2.hidden = false; return; }
   gl.bindVertexArray(gl.createVertexArray());
 
   var DPR = Math.min(w.devicePixelRatio || 1, 1.5), cw = 0, ch = 0, fog = [], fogW = 0, fogH = 0, fogI = 0;
@@ -322,6 +355,14 @@ void main(){
   var end = function () { drag = null; };
   wbar.addEventListener("pointerup", end); wbar.addEventListener("pointercancel", end);
 
+  var drawn = 0;
+  $$("[data-look]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      drawn = +b.getAttribute("data-look");
+      $$("[data-look]").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      firstUse(); track(drawn ? "look_drawn" : "look_glass");
+    });
+  });
   var segs = [], last = null;
   function local(e) { var f = frame.getBoundingClientRect(); return [e.clientX - f.left, e.clientY - f.top]; }
   frame.addEventListener("pointerdown", function (e) { if (e.target.closest("[data-demo-win]")) return; frame.setPointerCapture(e.pointerId); last = local(e); firstUse(); });
@@ -353,7 +394,7 @@ void main(){
       if (va > pa) { sy = pa / va; oy = (1 - sy) * 0.5; } else { sx = va / pa; ox = (1 - sx) * 0.45; }
       gl.uniform4f(P.u.uCover, sx, sy, ox, oy); gl.uniform2f(P.u.uPlateTexel, 1 / plate.w, 1 / plate.h);
       gl.uniform2f(P.u.uRes, canvas.width, canvas.height); gl.uniform1f(P.u.uDpr, DPR); gl.uniform1f(P.u.uTime, sim);
-      gl.uniform1f(P.u.uFlash, flash(sim)); gl.uniform4f(P.u.uWin, wr.x, wr.y, wr.w, wr.h); gl.uniform1f(P.u.uWinR, 10); gl.uniform1f(P.u.uFogLod, 3.5);
+      gl.uniform1f(P.u.uFlash, flash(sim)); gl.uniform4f(P.u.uWin, wr.x, wr.y, wr.w, wr.h); gl.uniform1f(P.u.uWinR, 10); gl.uniform1f(P.u.uFogLod, 3.5); gl.uniform1f(P.u.uDrawn, drawn);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     w.requestAnimationFrame(frameLoop);

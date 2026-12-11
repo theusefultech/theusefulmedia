@@ -22,9 +22,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/skypane/m/rain-window-169.jpg" as="image" media="(min-width: 761px)">
 <link rel="preload" href="/skypane/m/desktop-wipe-45.jpg" as="image" media="(max-width: 760px)">
-<link rel="stylesheet" href="/skypane/skypane.css?v=11">
-<script src="/skypane/skypane.js?v=11" defer></script>
-<script src="/tech/tech.js?v=11" defer></script>
+<link rel="stylesheet" href="/skypane/skypane.css?v=12">
+<script src="/skypane/skypane.js?v=12" defer></script>
+<script src="/tech/tech.js?v=12" defer></script>
 <script src="/apps/hit.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Skypane", "softwareVersion": "1.1", "operatingSystem": "macOS 14 or later", "applicationCategory": "DesktopEnhancementApplication", "description": "Rain on your Mac's glass that you wipe with the pointer or by dragging a window, falling snow, lightning and your real weather, drawn behind your windows.", "offers": [{"@type": "Offer", "name": "1 Mac", "price": "7", "priceCurrency": "USD", "url": "https://theusefultech.gumroad.com/l/dztpx", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Up to 5 Macs", "price": "12", "priceCurrency": "USD", "url": "https://theusefultech.gumroad.com/l/xfwkmh", "availability": "https://schema.org/InStock"}], "author": {"@type": "Organization", "name": "The Useful Media Co", "url": "https://theusefulmedia.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which Macs does Skypane run on?","acceptedAnswer":{"@type":"Answer","text":"macOS 14 Sonoma or later, on Apple silicon and Intel."}},{"@type":"Question","name":"How do I get Skypane?","acceptedAnswer":{"@type":"Answer","text":"Buy a key. Your receipt has the download and the key. Open Skypane and paste the key."}},{"@type":"Question","name":"Can I get a refund?","acceptedAnswer":{"@type":"Answer","text":"If Skypane won't run on your Mac within 3 days of buying and we can't fix it, you get a full refund."}}]}</script>
@@ -35,7 +35,7 @@
 
 <header class="top">
   <a class="logo" href="/skypane/" aria-label="Skypane">
-    <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2.5" y="5.5" width="23" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10v3M13 9v5M18 11v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <img src="/skypane/m/icon-64.png" width="32" height="32" alt="">
     <span>Skypane</span>
   </a>
   <a class="btn btn-buy btn-sm" href="#price" data-after="Buy · $9">Buy · $7</a>
@@ -45,8 +45,9 @@
 
 <section class="hero wrap" data-hero>
   <div class="hero-media">
-    <video class="hero-video" muted loop playsinline autoplay preload="metadata" aria-label="Recording: a Mac window dragged across fogged, rainy glass wipes it clear"
-      poster="/skypane/m/rain-window-169.jpg" data-wide="/skypane/m/rain-window-169.mp4" data-phone="/skypane/m/desktop-wipe-45.mp4" data-phone-poster="/skypane/m/desktop-wipe-45.jpg"></video>
+    <video class="hero-video" data-clip muted loop playsinline preload="metadata" poster="/skypane/m/rain-window-169.jpg" aria-label="Recording: a Mac window dragged across fogged, rainy glass wipes it clear"
+      data-wide="/skypane/m/rain-window-169.mp4" data-wide-poster="/skypane/m/rain-window-169.jpg" data-phone="/skypane/m/desktop-wipe-45.mp4" data-phone-poster="/skypane/m/desktop-wipe-45.jpg"></video>
+    <button class="snd" type="button" data-sound aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span>Sound</span></button>
   </div>
   <div class="hero-copy">
     <h1>Rain on your Mac's glass.</h1>
@@ -56,7 +57,8 @@
       <a class="btn btn-buy" href="https://theusefultech.gumroad.com/l/dztpx?wanted=true" data-buy="hero" data-after="Buy for 1 Mac · $9">Buy for 1 Mac · $7</a>
       <a class="btn btn-line" href="https://theusefultech.gumroad.com/l/xfwkmh?wanted=true" data-buy="hero5" data-after="5 Macs · $15">5 Macs · $12</a>
     </div>
-    <p class="fine" data-after="Pay once. macOS 14 or later.">Christmas price until 25 Dec, then $9 and $15. Pay once. macOS 14 or later.</p>
+    <p class="fine"><span data-after="Pay once. macOS 14 or later.">Christmas price until 25 Dec<span data-left></span>, then $9 and $15. Pay once. macOS 14 or later.</span></p>
+    <p class="fine by">Made by Raja, who writes <a href="https://medium.com/@theusefultech">The Useful Tech</a> for 78K Medium followers.</p>
     </div>
   </div>
 </section>
@@ -72,31 +74,47 @@
     <p class="demo-hint" data-demo-hint>Drag across the glass. Or drag the window.</p>
     <img width="1920" height="1080" class="demo-still" src="/skypane/m/rain-window-169.webp" alt="Rain window" hidden data-demo-still>
   </div>
-  <p class="note">Running live in your browser, with the same rain code as the app.</p>
+  <div class="seg" role="group" aria-label="Compare">
+    <button type="button" data-look="1" aria-pressed="false">Drawn rain</button>
+    <button type="button" data-look="0" aria-pressed="true">Skypane glass</button>
+  </div>
+  <p class="note">Live in your browser, with the app's own rain code. Drawn rain sits on top. Skypane's drops bend the light behind them.</p>
 </section>
 
-<section class="moments wrap">
-  <h2>3 moments you'll stop for.</h2>
-  <div class="grid3">
-    <figure><video class="lazy" muted loop playsinline preload="none" poster="/skypane/m/lightning-169.jpg" data-src="/skypane/m/lightning-169.mp4" aria-label="Recording: lightning lights up the sky behind rainy glass"></video><figcaption><b>Lightning.</b> The sky flashes through the rain every few minutes.</figcaption></figure>
-    <figure><video class="lazy" muted loop playsinline preload="none" poster="/skypane/m/snow-cabin-169.jpg" data-src="/skypane/m/snow-cabin-169.mp4" aria-label="Recording: snow falls over a cabin with lit windows"></video><figcaption><b>Snow.</b> Flakes catch the cabin's light as they fall.</figcaption></figure>
-    <figure><video class="lazy" muted loop playsinline preload="none" poster="/skypane/m/desktop-wipe-169.jpg" data-src="/skypane/m/desktop-wipe-169.mp4" aria-label="Recording: the pointer wipes a clear path across fogged glass"></video><figcaption><b>Wipe.</b> Drag on the desktop to clear the fog. It slowly comes back.</figcaption></figure>
-  </div>
+<section class="scene wrap">
+  <div class="scene-media"><video data-clip muted loop playsinline preload="none" aria-label="Recording: the pointer wipes a clear path across fogged glass"
+    data-wide="/skypane/m/desktop-wipe-169.mp4" data-wide-poster="/skypane/m/desktop-wipe-169.jpg" data-phone="/skypane/m/desktop-wipe-916.mp4" data-phone-poster="/skypane/m/desktop-wipe-916.jpg"></video></div>
+  <h2>Wipe the glass.</h2>
+  <p>Drag the desktop or a window. The glass clears, then fogs up again.</p>
+</section>
+
+<section class="scene wrap">
+  <div class="scene-media"><video data-clip muted loop playsinline preload="none" aria-label="Recording: lightning lights up a village behind rainy glass"
+    data-wide="/skypane/m/lightning-169.mp4" data-wide-poster="/skypane/m/lightning-169.jpg" data-phone="/skypane/m/lightning-916.mp4" data-phone-poster="/skypane/m/lightning-916.jpg"></video></div>
+  <h2>Hear the storm.</h2>
+  <p>Lightning lights up the village. The thunder rolls in after it.</p>
+</section>
+
+<section class="scene wrap">
+  <div class="scene-media"><video data-clip muted loop playsinline preload="none" aria-label="Recording: snow falls over a cabin with lit windows"
+    data-wide="/skypane/m/snow-cabin-169.mp4" data-wide-poster="/skypane/m/snow-cabin-169.jpg" data-phone="/skypane/m/snow-cabin-916.mp4" data-phone-poster="/skypane/m/snow-cabin-916.jpg"></video></div>
+  <h2>Watch it snow.</h2>
+  <p>Flakes catch the cabin's warm light as they fall.</p>
 </section>
 
 <section class="worlds wrap">
   <h2>3 worlds. Your weather.</h2>
   <div class="grid3">
     <figure class="card"><img loading="lazy" src="/skypane/m/card-lake-village.webp" alt="Lake Village: a snowy village with a church on a lake at dusk" width="900" height="506"><figcaption>Lake Village</figcaption></figure>
-    <figure class="card"><img loading="lazy" src="/skypane/m/card-alpine-cabin.webp" alt="Alpine Cabin: a log cabin in deep snow under mountains" width="900" height="502"><figcaption>Alpine Cabin</figcaption></figure>
+    <figure class="card"><img loading="lazy" src="/skypane/m/card-alpine-cabin.webp" alt="Alpine Cabin: a log cabin in deep snow under mountains" width="900" height="506"><figcaption>Alpine Cabin</figcaption></figure>
     <figure class="card"><img loading="lazy" src="/skypane/m/card-kyoto-rooftops.webp" alt="Kyoto Rooftops: tiled roofs and a pagoda at dusk" width="900" height="506"><figcaption>Kyoto Rooftops</figcaption></figure>
   </div>
-  <p class="note">Real Sky follows the weather and the time of day where you live.</p>
+  <p class="note">Real Sky follows your local weather and time of day.</p>
 </section>
 
 <section class="facts wrap">
   <h2>Stays out of your way.</h2>
-  <p class="lede">Skypane draws behind your windows and every click goes straight through. It uses 3.7% of the processor in rain and 3.2% in snow, on an M4 Mac mini with a 5K screen. Notarized by Apple. Apple silicon and Intel.</p>
+  <p class="lede">Skypane draws behind your windows and every click goes straight through. 3.7% of the processor in rain, 3.2% in snow, on an M4 Mac mini with a 5K screen. Notarized by Apple.</p>
 </section>
 
 <section class="price wrap" id="price">
@@ -113,7 +131,7 @@
       <a class="btn btn-line" href="https://theusefultech.gumroad.com/l/xfwkmh?wanted=true" data-buy="card5">Buy for 5 Macs</a>
     </div>
   </div>
-  <p class="fine" data-after="Your receipt has the download and your key. Updates included.">Christmas price until 25 Dec. Your receipt has the download and your key. Updates included.</p>
+  <p class="fine" data-after="Updates included.">Christmas price until 25 Dec<span data-left></span>. Updates included.</p>
 </section>
 
 <section class="phone wrap" aria-label="On your phone">
@@ -125,7 +143,7 @@
   </div>
   <p class="fine">For a gift, turn on "Give as a gift" at checkout.</p>
   <div class="walls">
-    <p><b>6 free iPhone wallpapers</b> of the 3 worlds. Type your email and they open right here.</p>
+    <p><b>6 free iPhone wallpapers</b> of the 3 worlds. They open right here.</p>
     <div class="signup"><form data-signup data-campaign="skypane-wallpapers" data-source="skypane" data-medium="page" data-next="stay" novalidate>
       <label class="vh" for="sp-email">Email address</label>
       <input id="sp-email" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@email.com" required>
@@ -167,7 +185,7 @@
 </div>
 
 <footer class="foot wrap">
-  <p>Made by Raja, who writes <a href="https://medium.com/@theusefultech">The Useful Tech</a> for 78K Medium followers. <a href="/">The Useful Media Co</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></p>
+  <p><a href="/">The Useful Media Co</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></p>
 <p data-tum-nl style="margin:18px 0 0;font-size:14px">Free: <a href="/tech/?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=skypane" data-subscribe>The Useful Tech newsletter</a>, the Mac and iPhone apps and settings worth your time, Monday, Wednesday and Friday.</p>
 <p data-tum-apps style="margin:10px 0 0;font-size:14px">More from The Useful Media Co: <a href="/apps/">The Useful Apps</a>, Mac and iPhone apps worth paying for and where they cost least, with guides to the <a href="/apps/collections/new-mac/">first apps for a new Mac</a> and the <a href="/apps/best/">best app for each job</a>.</p>
 </footer>

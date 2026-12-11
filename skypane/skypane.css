@@ -27,13 +27,34 @@ section{padding:56px 0}
 /* header */
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 max(16px,calc((100% - 1240px)/2));background:#000}
 .logo{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:600}
-.logo svg{width:26px;height:26px}
+.logo img{width:32px;height:32px;display:block}
 
 /* hero: the real clip leads, copy sits below it, never on top of it */
 .hero{padding-top:16px}
 .hero{--hw:min(100%,max(600px,calc((100svh - 300px)*1.7778)))}
 .hero-media{position:relative;border-radius:18px;overflow:hidden;background:#05070b;aspect-ratio:16/9;width:var(--hw);margin-inline:auto}
-.hero-video{display:block;width:100%;height:100%;object-fit:cover}
+.hero-video,.scene-media video{display:block;width:100%;height:100%;object-fit:cover}
+.snd{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 12px;border:0;border-radius:12px;background:rgba(0,0,0,.66);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background-color .15s ease,transform .15s ease}
+.snd:hover{background:rgba(0,0,0,.8)}
+.snd:active{transform:scale(.96)}
+.snd:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.snd svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.snd svg path:first-child{fill:#fff}
+.snd .on{display:none}
+.snd[aria-pressed=true] .on{display:inline}
+.snd[aria-pressed=true] .off{display:none}
+.by{margin-top:6px}
+.by a{color:var(--text)}
+/* scenes */
+.scene-media{position:relative;border-radius:18px;overflow:hidden;background:#05070b;aspect-ratio:16/9}
+.scene h2{margin:22px 0 6px}
+.scene p{margin:0;color:var(--g1);max-width:560px}
+/* drawn rain vs Skypane glass */
+.seg{display:flex;width:max-content;max-width:100%;margin:14px auto 0;padding:3px;border-radius:12px;background:#1C1C1E}
+.seg[hidden]{display:none}
+.seg button{min-height:44px;padding:0 16px;border:0;border-radius:9px;background:transparent;color:var(--g1);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.seg button[aria-pressed=true]{background:#3A3A3C;color:var(--text)}
+.seg button:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
 .hero-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 40px;align-items:start;padding-top:28px;width:var(--hw);margin-inline:auto}
 .hero-copy p{margin:0;color:var(--g1)}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
@@ -119,6 +140,7 @@ figcaption b{color:var(--text)}
   section{padding:40px 0}
   .hero{--hw:100%}
   .hero-media{aspect-ratio:4/5}
+  .scene-media{aspect-ratio:9/16}
   .demo-frame{aspect-ratio:4/5;max-height:none}
   .mini-win{left:6%;top:8%;width:72%;font-size:12px}
   .grid3{grid-template-columns:1fr}

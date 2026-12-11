@@ -6,3 +6,8 @@ routes = [
   { pattern = "skypane.app/*", zone_name = "skypane.app" },
   { pattern = "www.skypane.app/*", zone_name = "skypane.app" },
 ]
+
+# Fog notes written at skypane.app/card (11 Dec 2026)
+[[kv_namespaces]]
+binding = "CARDS"
+id = "106b128377cb4fef962daa96096cfdc0"

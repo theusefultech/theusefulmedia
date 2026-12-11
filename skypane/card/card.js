@@ -1,0 +1,367 @@
+/* Skypane fog notes: write on a rainy window, send the link. Same rain code as the app's look. */
+(function () {
+  var d = document, w = window;
+  var $ = function (s) { return d.querySelector(s); };
+  var canvas = $("canvas"), hint = $("[data-hint]"), bar = $("[data-write]"), read = $("[data-read]"), sent = $("[data-sent]"), msg = $("[data-msg]");
+  var sendBtn = $("[data-send]"), clearBtn = $("[data-clear]");
+  var m = location.pathname.match(/^\/c\/([A-Za-z0-9]{6,16})\/?$/), viewId = m ? m[1] : null;
+  var demo = /[?&]demo=1/.test(location.search);
+  var API = "/api/card";
+  function say(t) { msg.textContent = t; msg.classList.add("on"); clearTimeout(say.t); say.t = setTimeout(function () { msg.classList.remove("on"); }, 2200); }
+  function show(el) { el.hidden = false; requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.remove("wait"); }); }); }
+
+  var gl = canvas.getContext("webgl2", { antialias: false, premultipliedAlpha: false });
+  if (!gl) {
+    var im = d.createElement("img"); im.className = "still"; im.src = "/skypane/card/plate.jpg"; im.alt = ""; d.body.insertBefore(im, canvas); canvas.remove();
+    hint.textContent = "This browser can't draw the glass. Open the link in Safari or Chrome."; return;
+  }
+  var VS = "#version 300 es\nvoid main(){ vec2 p = vec2(float((gl_VertexID<<1)&2), float(gl_VertexID&2)); gl_Position = vec4(p*2.0-1.0, 0.0, 1.0); }";
+  var FOG = `#version 300 es
+precision highp float;
+uniform sampler2D uPrev; uniform vec2 uFogRes; uniform vec2 uCss; uniform float uDt;
+uniform vec4 uSeg[12]; uniform int uSegN; uniform float uBrush; uniform vec4 uWinRect; uniform float uHalo;
+out vec4 o;
+float h21(vec2 p){ vec3 p3 = fract(vec3(p.xyx)*0.1031); p3 += dot(p3, p3.yzx+33.33); return fract((p3.x+p3.y)*p3.z); }
+void main(){
+  vec2 uv = gl_FragCoord.xy/uFogRes;
+  float v = texture(uPrev, uv).r;
+  float n = h21(floor(gl_FragCoord.xy/2.0));
+  v = max(v - uDt/(14.0+12.0*n)*(0.3+0.7*(1.0-v)), 0.0);
+  vec2 pc = vec2(uv.x, 1.0-uv.y)*uCss;
+  for(int i=0;i<12;i++){
+    if(i>=uSegN) break;
+    vec2 a = uSeg[i].xy, b = uSeg[i].zw, pa = pc-a, ba = b-a;
+    float hh = clamp(dot(pa,ba)/max(dot(ba,ba),1e-4),0.0,1.0);
+    float d = length(pa-ba*hh);
+    v = max(v, 1.0 - smoothstep(uBrush*0.55, uBrush, d));
+  }
+  vec2 c = uWinRect.xy + uWinRect.zw*0.5;
+  vec2 qd = abs(pc - c) - uWinRect.zw*0.5;
+  float dw = length(max(qd, 0.0));
+  float inside = 1.0 - smoothstep(-16.0, 2.0, max(qd.x, qd.y) + (n - 0.5)*6.0);
+  v = max(v, max(inside, uHalo*exp(-dw/(12.0 + 8.0*n))));
+  o = vec4(v,0.0,0.0,1.0);
+}`;
+  var FS = `#version 300 es
+precision highp float;
+uniform sampler2D uPlate; uniform sampler2D uFog;
+uniform vec2 uRes; uniform float uDpr; uniform float uTime;
+uniform vec4 uWin; uniform float uWinR; uniform vec4 uCover; uniform vec2 uPlateTexel;
+uniform float uFlash; uniform float uFogLod; uniform float uDrawn;
+out vec4 o;
+vec2 cssRes;
+float h11(float p){ p = fract(p*0.1031); p *= p+33.33; p *= p+p; return fract(p); }
+float h21(vec2 p){ vec3 p3 = fract(vec3(p.xyx)*0.1031); p3 += dot(p3, p3.yzx+33.33); return fract((p3.x+p3.y)*p3.z); }
+vec2 h22(vec2 p){ vec3 p3 = fract(vec3(p.xyx)*vec3(.1031,.1030,.0973)); p3 += dot(p3, p3.yzx+33.33); return fract((p3.xx+p3.yz)*p3.zy); }
+vec3 tap(vec2 pc, float lod){ vec2 uv = pc/cssRes*uCover.xy + uCover.zw; return textureLod(uPlate, uv, lod).rgb; }
+vec3 plateBlur(vec2 pc, float lod){
+  if(lod < 0.35) return tap(pc, lod);
+  float k = uPlateTexel.x*cssRes.x/uCover.x;
+  float r = exp2(lod)*k*0.8;
+  vec3 c = tap(pc,lod)*0.36;
+  c += tap(pc+vec2( r, r*0.35),lod)*0.16;
+  c += tap(pc+vec2(-r*0.35, r),lod)*0.16;
+  c += tap(pc+vec2(-r,-r*0.35),lod)*0.16;
+  c += tap(pc+vec2( r*0.35,-r),lod)*0.16;
+  return c;
+}
+float sdRR(vec2 p, vec4 r, float rad){
+  vec2 c = r.xy + r.zw*0.5; vec2 q = abs(p-c) - r.zw*0.5 + rad;
+  return length(max(q,0.0)) + min(max(q.x,q.y),0.0) - rad;
+}
+
+vec4 lensS(vec2 p, vec2 c, float R, float topS){
+  vec2 v = (p-c)/R;
+  v.y *= v.y < 0.0 ? topS : 1.12;
+  float d = length(v);
+  float m = clamp((1.0-d)*R*uDpr*0.9, 0.0, 1.0);
+  if(m <= 0.0) return vec4(0.0);
+  return vec4(v, m, R);
+}
+vec4 lens(vec2 p, vec2 c, float R){ return lensS(p, c, R, 0.78); }
+
+vec3 dropShade(vec2 p, vec2 v, float R){
+  float d = length(v);
+  vec3 refr = plateBlur(p - v*R*3.0, 1.1)*1.45 + vec3(0.025,0.03,0.04);
+  refr *= 1.0 - 0.62*smoothstep(0.74, 1.0, d);
+  float spec = 1.0 - smoothstep(0.0, 0.17, length(v - vec2(-0.28,-0.42)));
+  float spec2 = 1.0 - smoothstep(0.0, 0.1, length(v - vec2(0.3,-0.2)));
+  float caus = 1.0 - smoothstep(0.0, 0.45, length(v - vec2(0.04, 0.58)));
+  refr += spec*(0.5 + 0.3*clamp(R/14.0,0.0,1.0)) + spec2*0.12 + caus*(plateBlur(p, 3.5)*1.8 + 0.05);
+  return refr;
+}
+
+vec4 moving(vec2 p, float t, float sc, float seed, out float trail){
+  trail = 0.0;
+  vec2 cell = vec2(92.0, 270.0)*sc;
+  float col = floor(p.x/cell.x);
+  float h = h11(col*1.13 + seed);
+  float spd = (50.0 + 90.0*h)*sc;
+  float w = 1.1 + 1.6*h11(col*2.71 + seed + 4.0);
+  float yoff = spd*(t + 0.86*sin(w*t + h*6.283)/w) + h*900.0;
+  float qy = p.y - yoff;
+  float row = floor(qy/cell.y);
+  float hr = h21(vec2(col, row) + seed);
+  if(hr < 0.3) return vec4(0.0);
+  float R = mix(6.5, 14.0, h21(vec2(row, col)*1.7 + seed))*sc;
+  float cx0 = (col + 0.28 + 0.44*h21(vec2(col*2.3, row) + seed))*cell.x;
+  float cx = cx0 + sin(p.y*0.03 + hr*20.0)*3.5*sc;
+  float cy = (row + 0.8)*cell.y + yoff;
+  vec4 L = lens(p, vec2(cx, cy), R);
+  float above = cy - p.y;
+  float tl = cell.y*(0.42 + 0.36*hr);
+  float tw = R*0.6;
+  trail = step(0.0, above)*(1.0 - smoothstep(tl*0.25, tl, above))*(1.0 - smoothstep(tw*0.35, tw, abs(p.x - cx)));
+  vec2 g = vec2(7.0, 10.0)*sc;
+  vec2 gid = floor(p/g);
+  if(h21(gid + seed*3.0) > 0.45){
+    vec2 dc = (gid + 0.3 + 0.4*h22(gid + seed))*g;
+    float dcx = cx0 + sin(dc.y*0.03 + hr*20.0)*3.5*sc;
+    float ab = cy - dc.y;
+    if(ab > R*1.3 && ab < tl*0.92 && abs(dc.x - dcx) < R*0.5){
+      float rr = mix(0.9, 2.3, h21(gid*1.9 + seed))*sc*(1.0 - 0.45*ab/tl);
+      vec4 T = lens(p, dc, rr);
+      if(T.z > L.z) L = T;
+    }
+  }
+  return L;
+}
+
+vec4 stat(vec2 p, float t, float cs, float r0, float r1, float seed){
+  vec2 id = floor(p/cs);
+  float h = h21(id + seed);
+  if(h < 0.22) return vec4(0.0);
+  vec2 c = (id + 0.25 + 0.5*h22(id + seed*1.3))*cs;
+  float life = fract(t*(0.04 + 0.06*h) + h*13.0);
+  float fade = smoothstep(0.0, 0.03, life)*(1.0 - smoothstep(0.82, 1.0, life));
+  float R = mix(r0, r1, pow(h21(id*1.31 + seed), 2.0))*(0.75 + 0.25*smoothstep(0.0, 0.25, life));
+  vec4 L = lens(p, c, R); L.z *= fade;
+  return L;
+}
+
+float rainLine(vec2 p, float t, float cw, float slant, float spdBase, float lenBase, float gap, float keep, float seed){
+  vec2 q = vec2(p.x + p.y*slant, p.y);
+  float col = floor(q.x/cw);
+  float h = h11(col*2.17 + seed);
+  if(h < keep) return 0.0;
+  float spd = spdBase*(0.8 + 0.5*h);
+  float len = lenBase*(0.7 + 0.6*h11(col*3.7 + seed));
+  float y = q.y - t*spd - h*7000.0;
+  float seg = fract(y/(len*gap));
+  float a = (1.0 - smoothstep(0.0, 1.0/gap, seg))*smoothstep(0.0, 0.03, seg);
+  float lx = abs(fract(q.x/cw) - (0.3 + 0.4*h))*cw;
+  return a*(1.0 - smoothstep(0.25, 0.85, lx));
+}
+
+vec3 rainGlass(vec2 p, vec3 env){
+  float t = uTime;
+  vec4 best = vec4(0.0); float trail = 0.0, tr;
+  vec4 L = moving(p, t, 1.0, 0.0, tr); trail = max(trail, tr); if(L.z > best.z) best = L;
+  L = moving(p, t*0.9, 0.7, 31.0, tr); trail = max(trail, tr); if(L.z > best.z) best = L;
+  float wiped = texture(uFog, vec2(p.x/cssRes.x, 1.0 - p.y/cssRes.y)).r;
+  float dry = 1.0 - smoothstep(0.45, 0.9, wiped);
+  L = stat(p, t, 24.0, 1.5, 4.4, 7.0); L.z *= (1.0 - trail)*dry; if(L.z > best.z) best = L;
+  L = stat(p, t*1.3, 11.0, 0.6, 1.5, 3.0); L.z *= (1.0 - trail)*0.55*dry; if(L.z > best.z) best = L;
+  float clear = max(wiped, trail*0.42);
+  float lod = mix(uFogLod, 0.25, clear);
+  vec3 bg = plateBlur(p, lod);
+  float veil = 1.0 - clear;
+  vec3 hal = plateBlur(p, lod + 1.3);
+  bg += max(hal - 0.16, 0.0)*1.1*veil;
+  bg = mix(bg, bg*0.92 + vec3(0.03,0.036,0.046), veil*0.6);
+  if(clear > 0.02) bg += (env*1.8 + 0.05)*rainLine(p, t, 9.0, 0.10, 900.0, 70.0, 7.0, 0.45, 1.0)*0.22*clear;
+  vec3 col = bg;
+  if(best.z > 0.0) col = mix(col, dropShade(p, best.xy, best.w), best.z);
+  float sky = 1.0 - smoothstep(0.0, 0.7, p.y/cssRes.y);
+  float lum = dot(col, vec3(0.299,0.587,0.114));
+  col += (vec3(0.55,0.60,0.78)*(0.25 + 0.55*sky))*uFlash*0.6*(1.0 - smoothstep(0.35, 0.85, lum));
+  return col;
+}
+
+
+void main(){
+  cssRes = uRes/uDpr;
+  vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y)/uDpr;
+  vec3 env = plateBlur(p, 5.5);
+  vec3 scene;
+  if(uDrawn > 0.5){
+    scene = plateBlur(p, 0.25);
+    float t = uTime;
+    scene += vec3(0.85)*rainLine(p, t, 9.0, 0.10, 900.0, 70.0, 7.0, 0.45, 1.0)*0.32;
+    scene += vec3(0.85)*rainLine(p, t*1.1, 15.0, 0.10, 700.0, 50.0, 6.0, 0.55, 3.0)*0.22;
+  } else {
+    scene = rainGlass(p, env);
+  }
+  float shd = sdRR(p - vec2(0.0, 12.0), uWin, uWinR);
+  scene *= 1.0 - 0.42*exp(-max(shd, 0.0)/24.0);
+  vec2 uv = p/cssRes;
+  scene *= 0.8 + 0.2*(1.0 - smoothstep(0.35, 1.15, length((uv - 0.5)*vec2(1.0, 1.15))));
+  scene += (h21(gl_FragCoord.xy + fract(uTime*7.13)*400.0) - 0.5)*0.018;
+  o = vec4(scene, 1.0);
+}
+`;
+  function prog(fs) {
+    var mk = function (type, s) { var sh = gl.createShader(type); gl.shaderSource(sh, s); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh)); return sh; };
+    var p = gl.createProgram(); gl.attachShader(p, mk(gl.VERTEX_SHADER, VS)); gl.attachShader(p, mk(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (var i = 0; i < n; i++) { var info = gl.getActiveUniform(p, i); u[info.name.replace("[0]", "")] = gl.getUniformLocation(p, info.name); }
+    return { p: p, u: u };
+  }
+  var P = prog(FS), F = prog(FOG);
+  gl.bindVertexArray(gl.createVertexArray());
+
+  var DPR = Math.min(w.devicePixelRatio || 1, 1.5), cw = 0, ch = 0, fog = [], fogW = 0, fogH = 0, fogI = 0;
+  var plate = { tex: gl.createTexture(), w: 1, h: 1, ok: false };
+  var img = new Image();
+  img.onload = function () {
+    gl.bindTexture(gl.TEXTURE_2D, plate.tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    plate.w = img.naturalWidth; plate.h = img.naturalHeight; plate.ok = true;
+  };
+  img.src = "/skypane/card/plate.jpg";
+
+  function makeFog() {
+    fog.forEach(function (f) { gl.deleteTexture(f.t); gl.deleteFramebuffer(f.fb); });
+    fogW = Math.max(8, Math.ceil(cw / 2)); fogH = Math.max(8, Math.ceil(ch / 2));
+    fog = [0, 1].map(function () {
+      var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, fogW, fogH, 0, gl.RED, gl.UNSIGNED_BYTE, null);
+      [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (kv) { gl.texParameteri(gl.TEXTURE_2D, kv[0], kv[1]); });
+      var fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+      gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+      return { t: t, fb: fb };
+    });
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  }
+
+  // strokes: [[x, y, t], ...] with x, y in 0..1 of the writer's glass (w x h points), t in seconds
+  var strokes = [], cur = null, t0 = 0, points = 0, MAXPTS = 4000, note = null;
+  var segs = [], replay = null;
+  function brush() { return Math.max(6, Math.min(cw, ch) * 0.02); }
+  // where a note written on a w x h glass sits on this screen (fits inside, centred)
+  function box(nw, nh) { var s = Math.min(cw / nw, ch / nh); return { x: (cw - nw * s) / 2, y: (ch - nh * s) / 2, s: s, w: nw, h: nh }; }
+  function startReplay(n) {
+    var b = box(n.w, n.h), list = [], t = 0, prevEnd = 0;
+    n.strokes.forEach(function (st) {
+      if (!st.length) return;
+      var gap = Math.min(0.45, Math.max(0, st[0][2] - prevEnd)); t += gap; var base = st[0][2];
+      for (var i = 1; i < st.length; i++) {
+        var a = st[i - 1], c = st[i];
+        list.push({ t: t + (c[2] - base), s: [b.x + a[0] * b.w * b.s, b.y + a[1] * b.h * b.s, b.x + c[0] * b.w * b.s, b.y + c[1] * b.h * b.s] });
+      }
+      if (st.length === 1) list.push({ t: t, s: [b.x + st[0][0] * b.w * b.s, b.y + st[0][1] * b.h * b.s, b.x + st[0][0] * b.w * b.s + 0.1, b.y + st[0][1] * b.h * b.s] });
+      t += st[st.length - 1][2] - base; prevEnd = st[st.length - 1][2];
+    });
+    if (t > 8) { var k = 8 / t; list.forEach(function (e) { e.t *= k; }); t = 8; } // a long note still appears within 8 s
+    replay = { list: list, i: 0, t: -0.9, end: t, scale: b.s, brush: Math.max(6, Math.min(n.w, n.h) * 0.02) * b.s };
+  }
+  function resize() {
+    cw = w.innerWidth; ch = w.innerHeight;
+    canvas.width = Math.round(cw * DPR); canvas.height = Math.round(ch * DPR); makeFog();
+    if (viewId || demo) { if (note) startReplay(note); }
+    else if (strokes.length) startReplay({ w: strokes.w || cw, h: strokes.h || ch, strokes: strokes });
+  }
+
+  // ----- writing -----
+  function pt(e) { return [e.clientX / cw, e.clientY / ch, (performance.now() - t0) / 1000]; }
+  function down(e) {
+    if (viewId || bar.hidden) return;
+    canvas.setPointerCapture(e.pointerId);
+    if (!strokes.length) { t0 = performance.now(); strokes.w = cw; strokes.h = ch; }
+    cur = [pt(e)]; strokes.push(cur); points++;
+    hint.classList.add("off"); sendBtn.disabled = false;
+  }
+  function move(e) {
+    if (!cur || points >= MAXPTS) return;
+    var p = pt(e), a = cur[cur.length - 1];
+    var dx = (p[0] - a[0]) * cw, dy = (p[1] - a[1]) * ch;
+    if (dx * dx + dy * dy < 4) return;
+    cur.push(p); points++;
+    segs.push([a[0] * cw, a[1] * ch, p[0] * cw, p[1] * ch]);
+  }
+  function up() { if (cur && cur.length === 1) segs.push([cur[0][0] * cw, cur[0][1] * ch, cur[0][0] * cw + 0.1, cur[0][1] * ch]); cur = null; }
+  canvas.addEventListener("pointerdown", down); canvas.addEventListener("pointermove", move);
+  canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up);
+
+  function clearAll() { strokes = []; points = 0; cur = null; segs = []; replay = null; makeFog(); sendBtn.disabled = true; }
+  clearBtn.addEventListener("click", function () { clearAll(); hint.classList.remove("off"); });
+
+  var link = "";
+  function shareLink() {
+    if (navigator.share) { navigator.share({ title: "A note on a rainy window", url: link }).catch(function () {}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(function () { say("Link copied"); }, function () { say(link); });
+    else say(link);
+  }
+  sendBtn.addEventListener("click", function () {
+    if (!strokes.length || sendBtn.disabled) return;
+    sendBtn.disabled = true; sendBtn.textContent = "Sending";
+    var body = { v: 1, world: "lake-village-painted", w: Math.round(strokes.w), h: Math.round(strokes.h),
+      strokes: strokes.map(function (st) { return st.map(function (p) { return [+p[0].toFixed(4), +p[1].toFixed(4), +p[2].toFixed(2)]; }); }) };
+    fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        sendBtn.textContent = "Send this note";
+        if (!j || !j.ok) { sendBtn.disabled = false; say("That didn't send. Try again."); return; }
+        link = j.url; bar.hidden = true; show(sent);
+        try { if (w.zaraz && w.zaraz.track) w.zaraz.track("card_sent"); } catch (e) {}
+      })
+      .catch(function () { sendBtn.textContent = "Send this note"; sendBtn.disabled = false; say("That didn't send. Check your connection."); });
+  });
+  $("[data-share]").addEventListener("click", shareLink);
+  $("[data-again]").addEventListener("click", function () { sent.hidden = true; sent.classList.add("wait"); clearAll(); bar.hidden = false; hint.classList.remove("off"); });
+
+  // ----- start -----
+  if (viewId || demo) {
+    hint.classList.add("off");
+    var got = function (n) { note = n; startReplay(n); };
+    if (demo) got({ w: 390, h: 844, strokes: (function () { var s = [], t = 0; for (var k = 0; k < 3; k++) { var st = []; for (var i = 0; i <= 40; i++) { st.push([0.2 + 0.6 * i / 40, 0.3 + k * 0.1 + 0.03 * Math.sin(i / 3), t]); t += 0.02; } s.push(st); t += 0.3; } return s; })() });
+    else fetch(API + "/" + viewId).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.ok && j.card) got(j.card); else { hint.textContent = "This note has melted away."; hint.classList.remove("off"); read.querySelector("p").innerHTML = "<b>Write your own note on a rainy window.</b>"; show(read); }
+    }).catch(function () { hint.textContent = "Couldn't load this note. Check your connection."; hint.classList.remove("off"); });
+  } else { bar.hidden = false; }
+
+  resize();
+  w.addEventListener("resize", function () { if (Math.abs(w.innerWidth - cw) > 1 || Math.abs(w.innerHeight - ch) > 60) resize(); });
+
+  var prev = performance.now(), sim = 4, sa = new Float32Array(48), shown = false;
+  function frame(now) {
+    var real = Math.min(0.3, (now - prev) / 1000), dt = Math.min(0.05, real); prev = now; sim += dt;
+    if (replay) {
+      replay.t += real; // wall time, so a slow phone still replays at writing speed
+      while (replay.i < replay.list.length && replay.list[replay.i].t <= replay.t && segs.length < 48) segs.push(replay.list[replay.i++].s);
+      if (replay.i >= replay.list.length && !shown && (viewId || demo) && replay.t > replay.end + 1.2) { shown = true; show(read); }
+    }
+    if (plate.ok && !d.hidden) {
+      var a = fog[fogI], b = fog[1 - fogI];
+      gl.bindFramebuffer(gl.FRAMEBUFFER, b.fb); gl.viewport(0, 0, fogW, fogH); gl.useProgram(F.p);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, a.t); gl.uniform1i(F.u.uPrev, 0);
+      gl.uniform2f(F.u.uFogRes, fogW, fogH); gl.uniform2f(F.u.uCss, cw, ch);
+      gl.uniform1f(F.u.uDt, dt * 0.05); // a note stays readable for minutes
+      var n = Math.min(12, segs.length); sa.fill(0); for (var i = 0; i < n; i++) sa.set(segs[i], i * 4); segs.splice(0, n);
+      gl.uniform4fv(F.u.uSeg, sa); gl.uniform1i(F.u.uSegN, n);
+      gl.uniform1f(F.u.uBrush, replay && !cur ? Math.max(4, replay.brush) : brush()); gl.uniform1f(F.u.uHalo, 0);
+      gl.uniform4f(F.u.uWinRect, -4000, -4000, 1, 1);
+      gl.drawArrays(gl.TRIANGLES, 0, 3); fogI = 1 - fogI;
+
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.useProgram(P.p);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, plate.tex); gl.uniform1i(P.u.uPlate, 0);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, fog[fogI].t); gl.uniform1i(P.u.uFog, 1);
+      var va = cw / ch, pa = plate.w / plate.h, sx = 1, sy = 1, ox = 0, oy = 0;
+      if (va > pa) { sy = pa / va; oy = (1 - sy) * 0.5; } else { sx = va / pa; ox = (1 - sx) * 0.22; }
+      gl.uniform4f(P.u.uCover, sx, sy, ox, oy); gl.uniform2f(P.u.uPlateTexel, 1 / plate.w, 1 / plate.h);
+      gl.uniform2f(P.u.uRes, canvas.width, canvas.height); gl.uniform1f(P.u.uDpr, DPR); gl.uniform1f(P.u.uTime, sim);
+      gl.uniform1f(P.u.uFlash, 0); gl.uniform4f(P.u.uWin, -4000, -4000, 1, 1); gl.uniform1f(P.u.uWinR, 10); gl.uniform1f(P.u.uFogLod, 3.5); gl.uniform1f(P.u.uDrawn, 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    w.requestAnimationFrame(frame);
+  }
+  w.requestAnimationFrame(frame);
+  w.__card = { strokes: function () { return strokes; } };
+})();

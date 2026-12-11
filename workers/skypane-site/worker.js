@@ -20,6 +20,9 @@ export default {
     let body = null;
     if (req.method === "POST" && path.startsWith("/apps/api/")) {
       // Visitor stats: count this page as /skypane/, not as the home page.
+      // The stats API only takes calls from theusefulmedia.com, and both sites are Raja's own.
+      headers.set("origin", ORIGIN);
+      headers.set("referer", ORIGIN + "/skypane/");
       body = await req.text();
       try {
         const j = JSON.parse(body);

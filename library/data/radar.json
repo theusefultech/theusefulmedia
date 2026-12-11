@@ -3115,6 +3115,18 @@
      "show_apple": "https://podcasts.apple.com/us/podcast/the-school-of-greatness/id596047499?uo=4",
      "url": "https://lewishowes.com/1957",
      "via": "notes"
+    },
+    {
+     "context": "anford, including helping launch several renowned programs at Stanford. She is currently the Executive Director of Knight-Hennessy Scholars at Stanford and the author of «What I Wish I Knew About Luck».    In this episode, she explains:  ■  Fortune vs. Luck:  While fortune is the uncontrollable hand you’re dealt, luck i",
+     "date": "2026-12-07",
+     "episode": "Can You Actually Control Your Luck? The Neuroscientist Who Says Yes | Dr. Tina Seelig",
+     "guest": "Tina Seelig",
+     "is_author": true,
+     "key": "The Diary Of A CEO with Steven Bartlett|2026-12-07|Can You Actually Control Your Luck? The Neuroscientist Who Says Yes | Dr. Tina Seelig",
+     "show": "The Diary Of A CEO with Steven Bartlett",
+     "show_apple": "https://podcasts.apple.com/us/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644?uo=4",
+     "url": "https://podcasts.apple.com/us/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644?uo=4",
+     "via": "notes"
     }
    ],
    "ol_cover": 0,
@@ -3394,8 +3406,8 @@
   }
  },
  "cache_v": 2,
- "candidates": 825,
- "episodes_read": 273,
+ "candidates": 826,
+ "episodes_read": 271,
  "lookups": {
   "100 million leads|": false,
   "100m offers|": false,
@@ -4295,6 +4307,7 @@
   "founding partisans|": false,
   "four thousand weeks|": false,
   "fourth wing|": false,
+  "framers|": false,
   "freakonomics|": false,
   "free agents how evolution gave us free will|": false,
   "frog and toad|": false,
@@ -4378,6 +4391,7 @@
   },
   "guest|adam marblestone": false,
   "guest|adam neumann": false,
+  "guest|ai bubble": false,
   "guest|ai debate": false,
   "guest|ai reset": false,
   "guest|ai scientist warns tom": false,
@@ -5021,6 +5035,7 @@
   "guest|most replayed moment": false,
   "guest|my best life advice": false,
   "guest|natalie crawford": false,
+  "guest|nate soares": false,
   "guest|nathaniel philbrick": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/71/02/55/71025537-8140-7cf5-66b7-8a7df00ddb8c/9780525562245.d.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/the-rush/id6757464165",
@@ -5921,6 +5936,7 @@
   "linkedin marketing|daniel priestley": false,
   "linkedin talent solutions|neuroscientist dr sahar yousef": false,
   "little women|": false,
+  "live laugh love|": false,
   "lolita|": false,
   "london falling a mysterious death in a gilded city and a familys search for truth|": false,
   "london falling|": false,
@@ -7882,7 +7898,7 @@
   "zen mind beginners mind|": false,
   "ziprecruiter    learn|feedback friday": false
  },
- "lookups_this_run": 0,
+ "lookups_this_run": 2,
  "shows": [
   "Armchair Expert with Dax Shepard",
   "Conversations with Tyler",
@@ -7925,8 +7941,8 @@
   "Your Undivided Attention",
   "ZOE Science & Nutrition"
  ],
- "since": "2026-11-19",
+ "since": "2026-11-20",
  "skipped_shows": [],
  "stopped_early": "",
- "updated": "2026-12-10"
+ "updated": "2026-12-11"
 }

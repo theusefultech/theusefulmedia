@@ -4,7 +4,7 @@
  "fail": 39,
  "failing": {
   "/library/new/2026-12/": [
-   "87 words (needs 250)"
+   "100 words (needs 250)"
   ],
   "/library/new/a-world-appears/": [
    "224 words (needs 250)"
@@ -28,16 +28,16 @@
    "176 words (needs 250)"
   ],
   "/library/new/hacking-the-human-mind/": [
-   "180 words (needs 250)"
+   "185 words (needs 250)"
   ],
   "/library/new/hidden-investment-treasures/": [
-   "182 words (needs 250)"
+   "187 words (needs 250)"
   ],
   "/library/new/how-to-live-a-meaningful-life/": [
    "243 words (needs 250)"
   ],
   "/library/new/how-to-make-a-few-more-billion-dollars/": [
-   "216 words (needs 250)"
+   "221 words (needs 250)"
   ],
   "/library/new/how-to-not-know/": [
    "188 words (needs 250)"
@@ -103,10 +103,10 @@
    "195 words (needs 250)"
   ],
   "/library/new/the-science-of-scaling/": [
-   "187 words (needs 250)"
+   "192 words (needs 250)"
   ],
   "/library/new/what-i-wish-i-knew-about-luck/": [
-   "181 words (needs 250)"
+   "207 words (needs 250)"
   ],
   "/library/new/what-s-going-right/": [
    "174 words (needs 250)"
@@ -446,7 +446,7 @@
   ],
   "/library/new/2026-12/": [
    "title 94 chars",
-   "1 Library links (wants 3)"
+   "2 Library links (wants 3)"
   ],
   "/library/new/a-little-more-social/": [
    "title 84 chars",
@@ -573,7 +573,8 @@
    "title 107 chars"
   ],
   "/library/new/what-i-wish-i-knew-about-luck/": [
-   "title 90 chars"
+   "title 90 chars",
+   "description 209 chars"
   ],
   "/library/new/what-s-going-right/": [
    "title 78 chars"

@@ -1,7 +1,7 @@
 {
- "start": "2026-12-04",
- "end": "2026-12-10",
- "updated": "2026-12-10",
+ "start": "2026-12-05",
+ "end": "2026-12-11",
+ "updated": "2026-12-11",
  "new": [
   {
    "title": "Anti-Fascist Economics",
@@ -36,33 +36,26 @@
     }
    ],
    "n": 1
+  },
+  {
+   "title": "What I Wish I Knew About Luck",
+   "author": "Tina Seelig",
+   "new": true,
+   "slug": "what-i-wish-i-knew-about-luck",
+   "published": "2026-04-21",
+   "who": [
+    {
+     "name": "The Diary Of A CEO with Steven Bartlett",
+     "kind": "podcast",
+     "date": "2026-12-07",
+     "url": "https://podcasts.apple.com/us/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644?uo=4",
+     "episode": "Can You Actually Control Your Luck? The Neuroscientist Who Says Yes | Dr. Tina Seelig"
+    }
+   ],
+   "n": 1
   }
  ],
  "still": [
-  {
-   "title": "A Guide to the Good Life",
-   "author": "",
-   "new": false,
-   "slug": null,
-   "published": "",
-   "who": [
-    {
-     "name": "Tim Ferriss",
-     "kind": "creator",
-     "date": "2026-12-04",
-     "url": "https://rss.art19.com/tim-ferriss-show",
-     "note": "Modern take on Stoic philosophy; chapter on connoisseurism"
-    },
-    {
-     "name": "Jason Fried",
-     "kind": "creator",
-     "date": "2026-12-04",
-     "url": "https://rss.art19.com/tim-ferriss-show",
-     "note": "Called it a wonderful book, owns a copy"
-    }
-   ],
-   "n": 2
-  },
   {
    "title": "Atomic Habits",
    "author": "",
@@ -76,23 +69,6 @@
      "date": "2026-12-05",
      "url": "https://www.youtube.com/watch?v=ST6UteJtjz0&t=258s",
      "note": "James Clear; build good habits incrementally, changed his approach to work"
-    }
-   ],
-   "n": 1
-  },
-  {
-   "title": "Breaking the Habit of Being Yourself",
-   "author": "",
-   "new": false,
-   "slug": null,
-   "published": "",
-   "who": [
-    {
-     "name": "Jillz Guerin",
-     "kind": "creator",
-     "date": "2026-12-04",
-     "url": "https://www.youtube.com/watch?v=RzQfafvPuL0&t=914s",
-     "note": "Dr. Joe Dispenza; scientific take on manifestation and the power of thoughts"
     }
    ],
    "n": 1
@@ -127,23 +103,6 @@
      "date": "2026-12-05",
      "url": "https://www.youtube.com/watch?v=ST6UteJtjz0&t=752s",
      "note": "Best book for understanding human nature"
-    }
-   ],
-   "n": 1
-  },
-  {
-   "title": "In the Flow",
-   "author": "",
-   "new": false,
-   "slug": null,
-   "published": "",
-   "who": [
-    {
-     "name": "Jillz Guerin",
-     "kind": "creator",
-     "date": "2026-12-04",
-     "url": "https://www.youtube.com/watch?v=RzQfafvPuL0&t=666s",
-     "note": "Alyssa Vitti; cycle syncing guide, she calls the author the expert"
     }
    ],
    "n": 1
@@ -249,11 +208,62 @@
     }
    ],
    "n": 1
+  },
+  {
+   "title": "The Creature from Jekyll Island",
+   "author": "",
+   "new": false,
+   "slug": null,
+   "published": "",
+   "who": [
+    {
+     "name": "Iman Gadzhi",
+     "kind": "creator",
+     "date": "2026-12-05",
+     "url": "https://www.youtube.com/watch?v=ST6UteJtjz0&t=1055s",
+     "note": "Secrets of the Federal Reserve and how money works"
+    }
+   ],
+   "n": 1
+  },
+  {
+   "title": "The House of Morgan",
+   "author": "",
+   "new": false,
+   "slug": null,
+   "published": "",
+   "who": [
+    {
+     "name": "Iman Gadzhi",
+     "kind": "creator",
+     "date": "2026-12-05",
+     "url": "https://www.youtube.com/watch?v=ST6UteJtjz0&t=1093s",
+     "note": "Biography of Morgan family and creation of modern banking"
+    }
+   ],
+   "n": 1
+  },
+  {
+   "title": "The Intelligent Investor",
+   "author": "",
+   "new": false,
+   "slug": null,
+   "published": "",
+   "who": [
+    {
+     "name": "Iman Gadzhi",
+     "kind": "creator",
+     "date": "2026-12-05",
+     "url": "https://www.youtube.com/watch?v=ST6UteJtjz0&t=888s",
+     "note": "Value investing to protect and multiply wealth"
+    }
+   ],
+   "n": 1
   }
  ],
  "totals": {
-  "books": 33,
-  "new": 2,
-  "mentions": 34
+  "books": 22,
+  "new": 3,
+  "mentions": 22
  }
 }

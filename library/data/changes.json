@@ -751,7 +751,7 @@
  },
  "/library/new/": {
   "added": "2026-12-10",
-  "desc": "43 new nonfiction books from 2025 and 2026 that podcasts and creators are naming, most recently named first, each with every mention linked.",
+  "desc": "53 new nonfiction books from 2025 and 2026 that podcasts and creators are naming, most recently named first, each with every mention linked.",
   "title": "New nonfiction books of 2025 and 2026, and who is talking about them",
   "type": "Library"
  },
@@ -773,10 +773,34 @@
   "title": "A World Appears by Michael Pollan: who is talking about it",
   "type": "New book"
  },
+ "/library/new/agency/": {
+  "added": "2026-12-11",
+  "desc": "Agency by Martin E. P. Seligman, out 8 Sep 2026. Every podcast and creator who named it, newest first, with a link to the moment: Björn.",
+  "title": "Agency by Martin E. P. Seligman: who is talking about it",
+  "type": "New book"
+ },
  "/library/new/are-you-mad-at-me/": {
   "added": "2026-12-10",
   "desc": "Are You Mad at Me? by Meg Josephson, out 5 Aug 2025. Every podcast and creator who named it, newest first, with a link to the moment: The School of Greatness.",
   "title": "Are You Mad at Me? by Meg Josephson: who is talking about it",
+  "type": "New book"
+ },
+ "/library/new/artificial-intimacy/": {
+  "added": "2026-12-11",
+  "desc": "Artificial Intimacy by Sherry Turkle, out 29 Sep 2026. Every podcast and creator who named it, newest first, with a link to the moment: Björn.",
+  "title": "Artificial Intimacy by Sherry Turkle: who is talking about it",
+  "type": "New book"
+ },
+ "/library/new/beyond-belief/": {
+  "added": "2026-12-11",
+  "desc": "Beyond Belief by Nir Eyal & Julie Li, out 10 Mar 2026. Every podcast and creator who named it, newest first, with a link to the moment: Daniel Pink.",
+  "title": "Beyond Belief by Nir Eyal & Julie Li: who is talking about it",
+  "type": "New book"
+ },
+ "/library/new/big-math/": {
+  "added": "2026-12-11",
+  "desc": "Big Math by Steven Strogatz & Alex Townsend, out 10 Nov 2026. Every podcast and creator who named it, newest first, with a link to the moment: Björn.",
+  "title": "Big Math by Steven Strogatz & Alex Townsend: who is talking about it",
   "type": "New book"
  },
  "/library/new/bitcoin-is-for-everyone/": {
@@ -899,6 +923,12 @@
   "title": "Protocols by Andrew D. Huberman: who is talking about it",
   "type": "New book"
  },
+ "/library/new/radical-surrender/": {
+  "added": "2026-12-11",
+  "desc": "Radical Surrender by Anna Lembke, MD, out 10 Nov 2026. Every podcast and creator who named it, newest first, with a link to the moment: Björn.",
+  "title": "Radical Surrender by Anna Lembke, MD: who is talking about it",
+  "type": "New book"
+ },
  "/library/new/raising-conscious-daughters/": {
   "added": "2026-12-10",
   "desc": "Raising Conscious Daughters by Dr Shefali Tsabary, out 15 Sep 2026. Every podcast and creator who named it, newest first, with a link to the moment: The School of Greatness.",
@@ -917,10 +947,22 @@
   "title": "Safe by Jessica Baum, LMHC: who is talking about it",
   "type": "New book"
  },
+ "/library/new/secure/": {
+  "added": "2026-12-11",
+  "desc": "Secure by Amir Levine, M.D., out 14 Apr 2026. Every podcast and creator who named it, newest first, with a link to the moment: Björn.",
+  "title": "Secure by Amir Levine, M.D.: who is talking about it",
+  "type": "New book"
+ },
  "/library/new/shaolin-spirit/": {
   "added": "2026-12-10",
   "desc": "Shaolin Spirit by Shi Heng Yi, out 3 Mar 2026. Every podcast and creator who named it, newest first, with a link to the moment: The School of Greatness.",
   "title": "Shaolin Spirit by Shi Heng Yi: who is talking about it",
+  "type": "New book"
+ },
+ "/library/new/situated/": {
+  "added": "2026-12-11",
+  "desc": "Situated by Angela Duckworth, out 1 Sep 2026. Every podcast and creator who named it, newest first, with a link to the moment: Björn.",
+  "title": "Situated by Angela Duckworth: who is talking about it",
   "type": "New book"
  },
  "/library/new/six-math-essentials/": {
@@ -959,6 +1001,12 @@
   "title": "The AGI Chronicles by Kevin Roose: who is talking about it",
   "type": "New book"
  },
+ "/library/new/the-everything-code/": {
+  "added": "2026-12-11",
+  "desc": "The Everything Code by Raoul Pal, out 3 Nov 2026. Every podcast and creator who named it, newest first, with a link to the moment: Björn.",
+  "title": "The Everything Code by Raoul Pal: who is talking about it",
+  "type": "New book"
+ },
  "/library/new/the-infinity-machine/": {
   "added": "2026-12-10",
   "desc": "The Infinity Machine by Sebastian Mallaby, out 31 Mar 2026. Every podcast and creator who named it, newest first, with a link to the moment: Björn.",
@@ -977,6 +1025,18 @@
   "title": "The Mattering Instinct by Rebecca Newberger Goldstein: who is talking about it",
   "type": "New book"
  },
+ "/library/new/the-meaning-of-your-life/": {
+  "added": "2026-12-11",
+  "desc": "The Meaning of Your Life by Arthur C. Brooks, out 31 Mar 2026. Every podcast and creator who named it, newest first, with a link to the moment: Björn.",
+  "title": "The Meaning of Your Life by Arthur C. Brooks: who is talking about it",
+  "type": "New book"
+ },
+ "/library/new/the-new-dark-ages/": {
+  "added": "2026-12-11",
+  "desc": "The New Dark Ages by James Marriott, out 6 Oct 2026. Every podcast and creator who named it, newest first, with a link to the moment: Björn.",
+  "title": "The New Dark Ages by James Marriott: who is talking about it",
+  "type": "New book"
+ },
  "/library/new/the-savage-landscape/": {
   "added": "2026-12-10",
   "desc": "The Savage Landscape by Cal Flyn, out 28 Jul 2026. Every podcast and creator who named it, newest first, with a link to the moment: EconTalk.",
@@ -991,7 +1051,7 @@
  },
  "/library/new/what-i-wish-i-knew-about-luck/": {
   "added": "2026-12-10",
-  "desc": "What I Wish I Knew About Luck by Tina Seelig, out 21 Apr 2026. Every podcast and creator who named it, newest first, with a link to the moment: The School of Greatness.",
+  "desc": "What I Wish I Knew About Luck by Tina Seelig, out 21 Apr 2026. Every podcast and creator who named it, newest first, with a link to the moment: The Diary Of A CEO with Steven Bartlett, The School of Greatness.",
   "title": "What I Wish I Knew About Luck by Tina Seelig: who is talking about it",
   "type": "New book"
  },

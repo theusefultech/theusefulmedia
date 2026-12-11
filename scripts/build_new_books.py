@@ -20,6 +20,8 @@ POL = {"Political Science", "Politics & Current Events", "Public Administration"
 FIT = {"Self-Improvement", "Psychology", "Business & Personal Finance", "Personal Finance", "Investing", "Careers", "Management & Leadership",
        "Small Business & Entrepreneurship", "Science & Nature", "Computers & Internet", "Spirituality", "Philosophy", "Health, Mind & Body",
        "Mathematics", "Family & Relationships", "Parenting", "Finance"}  # The Library = books that help you live and work better
+# Hand-checked exceptions to the category filter, each with the reason (L-131, 11 Dec 2026).
+ALLOW = {"the-new-dark-ages": "about the decline of reading; Apple also files it under politics"}
 DASH = lambda t: re.sub(r"\s*[\u2014\u2013]\s*", ", ", t)
 IMG = os.path.join(L, "img", "new")
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -103,6 +105,32 @@ def vote(b):
             f'<small style="color:var(--muted)">And for the best new book on {NAMES[k]}. Vote in the Library Awards until 31 Dec.</small></span></a>')
 
 
+# Raja's verdict (plan library-now.md item 5, L-131): 5 lettered questions he answers in about 2 minutes for a new book he has read.
+# His answers live in library/data/new_verdicts.json as {"<slug>": {"read": "YYYY-MM-DD", "a": "ABACA", "note": "his own words, optional"}}.
+# Nothing shows for a book until he has answered. Never written for him.
+VQ = [("Worth your time?", ["Read all of it", "Read the parts that fit you", "Skim it", "Skip it"]),
+      ("Who is it for?", ["Anyone", "New to the topic", "Already into the topic", "Fans of the author"]),
+      ("Did it change what you do?", ["I changed a habit", "It changed how I think", "Nice to know", "No"]),
+      ("How does it read?", ["Hard to put down", "Steady", "Slow in places", "A slog"]),
+      ("Could it have been an article?", ["No, it needs the length", "Some chapters repeat", "Yes, mostly 1 idea"])]
+VERDICTS = load("new_verdicts.json", {})
+VSTARS = {"A": 5, "B": 4, "C": 3, "D": 2}
+
+
+def verdict(b):
+    v = VERDICTS.get(b["slug"]) or {}
+    a = str(v.get("a", "")).upper()
+    if len(a) != len(VQ) or any(c not in "ABCD"[:len(VQ[i][1])] for i, c in enumerate(a)): return "", None
+    rows = "".join(f'<li><span>{E(q)}</span><b>{E(opts["ABCD".index(a[i])])}</b></li>' for i, (q, opts) in enumerate(VQ))
+    note = f'<p class="nb-vnote">{E(DASH(v["note"]))}</p>' if v.get("note") else ""
+    html = (f'<section class="nb-verdict card" data-visual aria-labelledby="vd-h"><h2 id="vd-h">Raja read it</h2>'
+            f'<p class="nb-note">Raja runs The Useful Library and reads about 70 books a year. He finished this one on {nice(v["read"]) if v.get("read") else "his own copy"}. His answers, not a summary:</p>'
+            f'<ol class="nb-vq">{rows}</ol>{note}</section>')
+    review = {"@type": "Review", "author": {"@type": "Person", "name": "Raja"}, "reviewRating": {"@type": "Rating", "ratingValue": VSTARS[a[0]], "bestRating": 5, "worstRating": 1},
+              "reviewBody": VQ[0][1]["ABCD".index(a[0])] + ". " + VQ[2][1]["ABCD".index(a[2])] + "."}
+    return html, review
+
+
 def book_page(b, related):
     ms = sorted(b["mentions"], key=lambda m: m["date"], reverse=True)
     shows = sorted({who(m) for m in ms})
@@ -115,8 +143,19 @@ def book_page(b, related):
     book_ld = {"@type": "Book", "name": b["title"], "author": [{"@type": "Person", "name": a} for a in b["authors"]], "datePublished": rd, "url": BASE + path}
     if b.get("isbn13"): book_ld["isbn"] = b["isbn13"]
     if b["cover"]: book_ld["image"] = BASE + b["cover"]
+    vhtml, vreview = verdict(b)
+    if vreview: book_ld["review"] = vreview
     faq = [(f"When did {b['title']} come out?", f"{nice(rd)}."),
-           (f"Who is talking about {b['title']}?", f"{', '.join(shows)}. {len(ms)} mentions since {nice(first)}.")]
+           (f"Who is talking about {b['title']}?", f"{', '.join(shows)}. {len(ms)} {'mention' if len(ms) == 1 else 'mentions'} since {nice(first)}.")]
+    # Reading time from the page count (L-131): average adult nonfiction speed, 275 words a page, as on the Reading Clock.
+    pg = int(b.get("pages") or 0)
+    rmin = round(pg * 275 / 238) if pg >= 60 else 0
+    hm = lambda m: (f"{m // 60} hours" if m % 60 < 8 else f"{m // 60} h {m % 60} min") if m >= 60 else f"{m} min"
+    if rmin:
+        faq.append((f"How long does it take to read {b['title']}?", f"About {hm(rmin)} for the {pg}-page edition, at the adult average of 238 words a minute. At 20 minutes a day that is {-(-rmin // 20)} days."))
+    rt = (f'<section class="nb-rt card" data-visual data-proof="tool" data-pages="{pg}" aria-labelledby="rt-h"><svg class="nb-rt-clock" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="none" stroke="currentColor" stroke-width="3"/><path d="M28 14v14l9 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'
+          f'<div><h2 id="rt-h">How long it takes to read</h2><p>About <b>{hm(rmin)}</b> for the {pg}-page edition at the adult average of 238 words a minute. At 20 minutes a day, that is <b>{-(-rmin // 20)} days</b>.</p>'
+          f'<p class="nb-rt-you" data-rt-you hidden></p><a class="nb-t" href="/library/reading-speed-test/?utm_source=new-book&amp;utm_content={b["slug"]}">Test your own speed in 60 seconds</a></div></section>') if rmin else ""
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": BASE + path, "url": BASE + path, "name": title, "description": desc, "dateModified": TODAY.isoformat(), "isPartOf": {"@type": "WebSite", "name": "The Useful Library", "url": BASE + "/library/"}, "about": book_ld},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Library", "item": BASE + "/library/"}, {"@type": "ListItem", "position": 2, "name": "New books", "item": BASE + "/library/new/"}, {"@type": "ListItem", "position": 3, "name": b["title"], "item": BASE + path}]},
@@ -140,13 +179,19 @@ def book_page(b, related):
 <div class="nb-count"><div class="nb-n">{len(ms)}</div><p>{"time" if len(ms) == 1 else "times"} a podcast or creator we follow named it since {nice(first)}. Newest first below.</p></div>
 <section class="nb-tour"><h2>Who is talking about it</h2><ol class="nb-tl" data-nb-tl>{rows}</ol>{more}
 <p class="nb-note">Lines come from the episode title or from what was said on the show. Tap through to hear it from them.</p></section>
+{vhtml}
+{rt}
 <section class="nb-buy"><h2>Get it</h2><div class="nb-row2"><a class="btn btn-ink" href="{go(b["title"], au)}?s=library-new" rel="sponsored nofollow">Amazon</a>{('<a class="btn btn-line" href="' + b["apple_url"] + '" rel="noopener">Apple Books</a>') if b.get("apple_url") else ""}</div>
 <p class="nb-note">As an Amazon Associate, The Useful Library earns from qualifying purchases.</p></section>
 {vote(b)}
+<section class="nb-faq"><h2 class="nb-h2">Questions</h2>{"".join(f'<details><summary>{E(q)}</summary><p>{E(x)}</p></details>' for q, x in faq)}</section>
 {('<section><h2 class="nb-h2">More new books like this</h2><div class="nb-grid">' + rel_cards + "</div></section>") if rel_cards else ""}
 {lead("new-" + b["slug"], "New nonfiction, every Monday")}
 '''
-    js = '<script>document.querySelectorAll("[data-nb-all]").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".nb-more").forEach(function(l){l.classList.remove("nb-more")});b.remove()})})</script>'
+    js = ('<script>(function(){var e=document.querySelector("[data-rt-you]"),s=document.querySelector("[data-pages]");if(!e||!s)return;var d;try{d=JSON.parse(localStorage.getItem("lib:clock")||"null")}catch(x){}'
+          'if(!d||!d.wpm)return;var w=Math.max(80,Math.round(d.wpm*(d.comp==null?3:d.comp)/3)),m=Math.round(+s.getAttribute("data-pages")*275/w),n=d.mins||20;'
+          'e.textContent="At your Reading Clock speed of "+w+" words a minute: about "+(m>=60?Math.floor(m/60)+" h "+(m%60)+" min":m+" min")+", or "+Math.ceil(m/n)+" days at "+n+" minutes a day.";e.hidden=false})()</script>')
+    js += '<script>document.querySelectorAll("[data-nb-all]").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".nb-more").forEach(function(l){l.classList.remove("nb-more")});b.remove()})})</script>'
     write(path, head(title + " · The Useful Library", desc, path, ld) + "</head>" + C.body_top + main + "</main>" + js + C.foot)
 
 
@@ -176,7 +221,7 @@ def main():
     books = []
     for slug, b in radar.get("books", {}).items():
         cats = set(b.get("categories", []))
-        if slug in blocked or POL & cats or not FIT & cats or not b.get("mentions"): continue
+        if slug in blocked or (POL & cats and slug not in ALLOW) or not (FIT & cats or slug in ALLOW) or not b.get("mentions"): continue
         if not b.get("published") or b["published"][:4] not in ("2025", "2026"): continue
         b = dict(b, slug=slug)
         b["cover"] = cover(b)

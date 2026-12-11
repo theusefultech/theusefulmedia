@@ -119,6 +119,50 @@
    "year_gb": "",
    "year_ol": "2026"
   },
+  "agency": {
+   "added_by": "L-131 (11 Dec 2026): creator recommendation the title-only lookup missed",
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/6c/f6/bd/6cf6bd15-27c2-12a3-6939-57d50b01064e/9781982190668.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/agency/id6759484439",
+   "authors": [
+    "Martin E. P. Seligman"
+   ],
+   "categories": [
+    "Psychology",
+    "Health, Mind & Body",
+    "History"
+   ],
+   "first_seen": "2026-11-17",
+   "gb_link": "",
+   "isbn13": "9781982190668",
+   "mentions": [
+    {
+     "context": "Martin Seligman on agency at civilizational scale; out September 8",
+     "creator": "Björn",
+     "date": "2026-11-17",
+     "episode": "",
+     "guest": "",
+     "is_author": false,
+     "key": "Björn|2026-11-17|bwACF3B8GTA",
+     "show": "BookLab by Bjorn",
+     "ts": 140,
+     "url": "https://www.youtube.com/watch?v=bwACF3B8GTA&t=140s",
+     "via": "transcript"
+    }
+   ],
+   "ol_cover": 15277655,
+   "ol_key": "/works/OL46446645W",
+   "pages": 400,
+   "pages_source": "https://www.simonandschuster.com/books/Agency/Martin-E-P-Seligman/9781982190644",
+   "published": "2026-09-08",
+   "publisher": "Simon Element / Simon Acumen",
+   "second_source": "https://openlibrary.org/works/OL46446645W",
+   "slug": "agency",
+   "subtitle": "The Psychological History of Human Progress by Martin E. P. Seligman",
+   "title": "Agency",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "american-canto": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/e7/02/35/e70235b9-ab07-ad97-74df-e4d981736546/9781668209875.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/american-canto/id6751052835",
@@ -282,6 +326,140 @@
    "year_apple": "2025",
    "year_gb": "",
    "year_ol": "2025"
+  },
+  "artificial-intimacy": {
+   "added_by": "L-131 (11 Dec 2026): creator recommendation the title-only lookup missed",
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/99/51/31/9951316b-3de9-279f-d256-6b5f39e4d6b8/9780316573993.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/artificial-intimacy/id6757379943",
+   "authors": [
+    "Sherry Turkle"
+   ],
+   "categories": [
+    "Psychology",
+    "Health, Mind & Body",
+    "Nonfiction",
+    "Social Science",
+    "Family & Relationships"
+   ],
+   "first_seen": "2026-11-17",
+   "gb_link": "",
+   "isbn13": "9780316573962",
+   "mentions": [
+    {
+     "context": "Sherry Turkle on how people change when talking to machines; out September 29",
+     "creator": "Björn",
+     "date": "2026-11-17",
+     "episode": "",
+     "guest": "",
+     "is_author": false,
+     "key": "Björn|2026-11-17|bwACF3B8GTA",
+     "show": "BookLab by Bjorn",
+     "ts": 614,
+     "url": "https://www.youtube.com/watch?v=bwACF3B8GTA&t=614s",
+     "via": "transcript"
+    }
+   ],
+   "ol_cover": 0,
+   "ol_key": "/works/OL46126289W",
+   "pages": 288,
+   "pages_source": "https://www.hachettebookgroup.com/titles/sherry-turkle/artificial-intimacy/9780316573962/",
+   "published": "2026-09-29",
+   "publisher": "Little, Brown and Company",
+   "second_source": "https://openlibrary.org/works/OL46126289W",
+   "slug": "artificial-intimacy",
+   "subtitle": "Who We Become When We Talk to Machines",
+   "title": "Artificial Intimacy",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
+  "beyond-belief": {
+   "added_by": "L-131 (11 Dec 2026): creator recommendation the title-only lookup missed",
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/62/8e/9e/628e9e47-f157-99fa-90db-3eb46d0298b3/9780593852040.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/beyond-belief/id6754002708",
+   "authors": [
+    "Nir Eyal & Julie Li"
+   ],
+   "categories": [
+    "Self-Improvement",
+    "Health, Mind & Body",
+    "Psychology",
+    "Business & Personal Finance"
+   ],
+   "first_seen": "2026-11-17",
+   "gb_link": "",
+   "isbn13": "9780593852033",
+   "mentions": [
+    {
+     "context": "Nir Eyal; organized around three forces, starting with attention",
+     "creator": "Daniel Pink",
+     "date": "2026-11-17",
+     "episode": "",
+     "guest": "",
+     "is_author": false,
+     "key": "Daniel Pink|2026-11-17|rKizcWW70Ms",
+     "show": "Daniel Pink",
+     "ts": 393,
+     "url": "https://www.youtube.com/watch?v=rKizcWW70Ms&t=393s",
+     "via": "transcript"
+    }
+   ],
+   "ol_cover": 15224261,
+   "ol_key": "/works/OL45571415W",
+   "pages": 304,
+   "published": "2026-03-10",
+   "publisher": "Portfolio",
+   "second_source": "https://openlibrary.org/works/OL45571415W",
+   "slug": "beyond-belief",
+   "subtitle": "The Science-Backed Way to Stop Limiting Yourself and Achieve Breakthrough Results",
+   "title": "Beyond Belief",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
+  "big-math": {
+   "added_by": "L-131 (11 Dec 2026): creator recommendation the title-only lookup missed",
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/4b/1f/82/4b1f8218-7ed6-b16e-2b27-e4eff3b100ba/9780316581608.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/big-math/id6759939077",
+   "authors": [
+    "Steven Strogatz & Alex Townsend"
+   ],
+   "categories": [
+    "Mathematics",
+    "Science & Nature",
+    "Computers & Internet"
+   ],
+   "first_seen": "2026-11-17",
+   "gb_link": "",
+   "isbn13": "",
+   "mentions": [
+    {
+     "context": "Strogatz and Townsend introduce linear algebra to non-technical readers; he wants to read it",
+     "creator": "Björn",
+     "date": "2026-11-17",
+     "episode": "",
+     "guest": "",
+     "is_author": false,
+     "key": "Björn|2026-11-17|AutuCt7O7ns",
+     "show": "BookLab by Bjorn",
+     "ts": 517,
+     "url": "https://www.youtube.com/watch?v=AutuCt7O7ns&t=517s",
+     "via": "transcript"
+    }
+   ],
+   "ol_cover": 0,
+   "ol_key": "",
+   "pages": 304,
+   "pages_source": "https://www.hachettebookgroup.com/titles/steven-strogatz-2/big-math/9780316581585/",
+   "published": "2026-11-10",
+   "publisher": "",
+   "second_source": "https://www.hachettebookgroup.com/titles/steven-strogatz-2/big-math/9780316581585/",
+   "slug": "big-math",
+   "subtitle": "",
+   "title": "Big Math",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": ""
   },
   "biological-war": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/d0/39/ed/d039ed2b-7b52-13f9-4614-a25bf97f1d99/9798217046041.d.jpg/600x600bb.jpg",
@@ -1937,6 +2115,51 @@
    "year_gb": "",
    "year_ol": "2025"
   },
+  "radical-surrender": {
+   "added_by": "L-131 (11 Dec 2026): creator recommendation the title-only lookup missed",
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/b8/c5/93/b8c5930f-9eb2-bb64-6684-36b7736e1ca4/9798217044801.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/radical-surrender/id6759027229",
+   "authors": [
+    "Anna Lembke, MD"
+   ],
+   "categories": [
+    "Spirituality",
+    "Health, Mind & Body",
+    "Psychology",
+    "Self-Improvement"
+   ],
+   "first_seen": "2026-11-17",
+   "gb_link": "",
+   "isbn13": "",
+   "mentions": [
+    {
+     "context": "Anna Lembke on a surrendered life as the antidote to anxiety; Nov 10",
+     "creator": "Björn",
+     "date": "2026-11-17",
+     "episode": "",
+     "guest": "",
+     "is_author": false,
+     "key": "Björn|2026-11-17|AutuCt7O7ns",
+     "show": "BookLab by Bjorn",
+     "ts": 707,
+     "url": "https://www.youtube.com/watch?v=AutuCt7O7ns&t=707s",
+     "via": "transcript"
+    }
+   ],
+   "ol_cover": 0,
+   "ol_key": "",
+   "pages": 272,
+   "pages_source": "https://www.penguinrandomhouse.com/books/777782/radical-surrender-by-anna-lembke-md/9798217044795/",
+   "published": "2026-11-10",
+   "publisher": "",
+   "second_source": "https://www.penguinrandomhouse.com/books/777782/radical-surrender-by-anna-lembke-md/",
+   "slug": "radical-surrender",
+   "subtitle": "",
+   "title": "Radical Surrender",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": ""
+  },
   "raising-conscious-daughters": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/4d/dc/e6/4ddce625-539b-f78b-bed9-1bcb8e4b9b38/9780063499577.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/raising-conscious-daughters/id6756781479",
@@ -2066,6 +2289,52 @@
    "year_gb": "",
    "year_ol": "2025"
   },
+  "secure": {
+   "added_by": "L-131 (11 Dec 2026): creator recommendation the title-only lookup missed",
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/54/44/d8/5444d894-3cbd-0ebb-3a61-cf514b1bb5ae/9798217179824.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/secure/id6751082544",
+   "authors": [
+    "Amir Levine, M.D."
+   ],
+   "categories": [
+    "Psychology",
+    "Health, Mind & Body",
+    "Self-Improvement",
+    "Nonfiction",
+    "Family & Relationships"
+   ],
+   "first_seen": "2026-11-17",
+   "gb_link": "",
+   "isbn13": "9781529976175",
+   "mentions": [
+    {
+     "context": "Amir Levine's follow-up to Attached; creating a secure life; possibly most important psychology book this year",
+     "creator": "Björn",
+     "date": "2026-11-17",
+     "episode": "",
+     "guest": "",
+     "is_author": false,
+     "key": "Björn|2026-11-17|Nu4q8h8G9m4",
+     "show": "BookLab by Bjorn",
+     "ts": 118,
+     "url": "https://www.youtube.com/watch?v=Nu4q8h8G9m4&t=118s",
+     "via": "transcript"
+    }
+   ],
+   "ol_cover": 0,
+   "ol_key": "/works/OL45985577W",
+   "pages": 288,
+   "pages_source": "https://penguinrandomhouse.com/books/806976/secure-by-amir-levine-md",
+   "published": "2026-04-14",
+   "publisher": "Penguin Random House NZ",
+   "second_source": "https://penguinrandomhouse.com/books/806976/secure-by-amir-levine-md",
+   "slug": "secure",
+   "subtitle": "",
+   "title": "Secure",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": ""
+  },
   "shaolin-spirit": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/bd/cf/48/bdcf48df-1e90-b88e-1e6a-519c2a41739a/9781250427175.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/shaolin-spirit/id6744894815",
@@ -2107,6 +2376,50 @@
    "year_apple": "2026",
    "year_gb": "",
    "year_ol": "2025"
+  },
+  "situated": {
+   "added_by": "L-131 (11 Dec 2026): creator recommendation the title-only lookup missed",
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/5d/54/57/5d54575e-bdb0-5efe-3609-334c1eeb75f4/9781668005965.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/situated/id6756924251",
+   "authors": [
+    "Angela Duckworth"
+   ],
+   "categories": [
+    "Self-Improvement",
+    "Health, Mind & Body",
+    "Psychology"
+   ],
+   "first_seen": "2026-11-17",
+   "gb_link": "",
+   "isbn13": "",
+   "mentions": [
+    {
+     "context": "Angela Duckworth on finding the people and places that bring out your best; a closer look at grit",
+     "creator": "Björn",
+     "date": "2026-11-17",
+     "episode": "",
+     "guest": "",
+     "is_author": false,
+     "key": "Björn|2026-11-17|bwACF3B8GTA",
+     "show": "BookLab by Bjorn",
+     "ts": 240,
+     "url": "https://www.youtube.com/watch?v=bwACF3B8GTA&t=240s",
+     "via": "transcript"
+    }
+   ],
+   "ol_cover": 0,
+   "ol_key": "",
+   "pages": 352,
+   "pages_source": "https://books.apple.com/us/book/situated/id6756924251",
+   "published": "2026-09-01",
+   "publisher": "",
+   "second_source": "https://search.worldcat.org/oclc/1611897622",
+   "slug": "situated",
+   "subtitle": "",
+   "title": "Situated",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": ""
   },
   "six-math-essentials": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/07/9a/fc/079afc81-4d7b-edca-df9f-1ffee72fe8eb/9780374621803.jpg/600x600bb.jpg",
@@ -2626,6 +2939,52 @@
    "year_gb": "",
    "year_ol": "2026"
   },
+  "the-everything-code": {
+   "added_by": "L-131 (11 Dec 2026): creator recommendation the title-only lookup missed",
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/57/17/73/571773e7-c86b-5724-dc2e-9e5953737995/9781804094211.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/the-everything-code/id6773030483",
+   "authors": [
+    "Raoul Pal"
+   ],
+   "categories": [
+    "Investing",
+    "Business & Personal Finance",
+    "Economics",
+    "Personal Finance",
+    "Finance"
+   ],
+   "first_seen": "2026-11-17",
+   "gb_link": "",
+   "isbn13": "",
+   "mentions": [
+    {
+     "context": "Raoul Pal's book on the broken economic system, out Nov 3; on his November reading list",
+     "creator": "Björn",
+     "date": "2026-11-17",
+     "episode": "",
+     "guest": "",
+     "is_author": false,
+     "key": "Björn|2026-11-17|AutuCt7O7ns",
+     "show": "BookLab by Bjorn",
+     "ts": 124,
+     "url": "https://www.youtube.com/watch?v=AutuCt7O7ns&t=124s",
+     "via": "transcript"
+    }
+   ],
+   "ol_cover": 0,
+   "ol_key": "",
+   "pages": 256,
+   "pages_source": "https://bulkbookstore.com/the-everything-code-9781804094198",
+   "published": "2026-11-03",
+   "publisher": "",
+   "second_source": "https://openlibrary.org/works/OL45630580W",
+   "slug": "the-everything-code",
+   "subtitle": "",
+   "title": "The Everything Code",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": ""
+  },
   "the-infinity-machine": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/e3/20/97/e3209734-1331-d537-b0d5-9ad2d42896f2/9780593831854.d.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/the-infinity-machine/id6752317741",
@@ -2838,6 +3197,98 @@
    "year_apple": "2026",
    "year_gb": "",
    "year_ol": "2026"
+  },
+  "the-meaning-of-your-life": {
+   "added_by": "L-131 (11 Dec 2026): creator recommendation the title-only lookup missed",
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/c1/78/c3/c178c3cb-3535-377d-6c0a-96bfa0e3f10a/9780593545430.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/the-meaning-of-your-life/id6748626612",
+   "authors": [
+    "Arthur C. Brooks"
+   ],
+   "categories": [
+    "Self-Improvement",
+    "Health, Mind & Body",
+    "Psychology"
+   ],
+   "first_seen": "2026-11-17",
+   "gb_link": "",
+   "isbn13": "9781785046803",
+   "mentions": [
+    {
+     "context": "Arthur C. Brooks on purpose in an age of emptiness; out March 31",
+     "creator": "Björn",
+     "date": "2026-11-17",
+     "episode": "",
+     "guest": "",
+     "is_author": false,
+     "key": "Björn|2026-11-17|Nu4q8h8G9m4",
+     "show": "BookLab by Bjorn",
+     "ts": 305,
+     "url": "https://www.youtube.com/watch?v=Nu4q8h8G9m4&t=305s",
+     "via": "transcript"
+    }
+   ],
+   "ol_cover": 0,
+   "ol_key": "/works/OL45987556W",
+   "pages": 304,
+   "pages_source": "https://www.penguinrandomhouse.com/books/724315/the-meaning-of-your-life-by-arthur-c-brooks/9780593545423/",
+   "published": "2026-03-31",
+   "publisher": "Penguin Random House NZ",
+   "second_source": "https://openlibrary.org/works/OL45901290W",
+   "slug": "the-meaning-of-your-life",
+   "subtitle": "",
+   "title": "The Meaning of Your Life",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": ""
+  },
+  "the-new-dark-ages": {
+   "added_by": "L-131 (11 Dec 2026): creator recommendation the title-only lookup missed",
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/02/c4/da/02c4da93-a96c-a5c7-6d2f-078219106da9/9780385552950.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/the-new-dark-ages/id6755986203",
+   "authors": [
+    "James Marriott"
+   ],
+   "categories": [
+    "Language Arts & Disciplines",
+    "Professional & Technical",
+    "Education",
+    "Nonfiction",
+    "Social Science",
+    "Politics & Current Events",
+    "Political Science"
+   ],
+   "first_seen": "2026-11-17",
+   "gb_link": "",
+   "isbn13": "",
+   "mentions": [
+    {
+     "context": "James Marriott on the collapse of reading and the post-literate society; out Oct 6",
+     "creator": "Björn",
+     "date": "2026-11-17",
+     "episode": "",
+     "guest": "",
+     "is_author": false,
+     "key": "Björn|2026-11-17|qG4UUAOHYFU",
+     "show": "BookLab by Bjorn",
+     "ts": 30,
+     "url": "https://www.youtube.com/watch?v=qG4UUAOHYFU&t=30s",
+     "via": "transcript"
+    }
+   ],
+   "ol_cover": 0,
+   "ol_key": "",
+   "pages": 208,
+   "pages_source": "https://bulkbookstore.com/the-dawn-of-the-post-literate-society-9780385552943",
+   "published": "2026-10-06",
+   "publisher": "",
+   "second_source": "https://www.penguinrandomhouse.com/books/829140/the-new-dark-ages-by-james-marriott/9780385552943/",
+   "slug": "the-new-dark-ages",
+   "subtitle": "",
+   "title": "The New Dark Ages",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": ""
   },
   "the-perilous-fight": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/c6/3e/9f/c63e9fc0-dd2d-d475-eea5-642d8d8293c2/9781538777893.jpg/600x600bb.jpg",

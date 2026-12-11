@@ -1,6 +1,6 @@
 // skypane.app (11 Dec 2026, Raja "A"): the Skypane page's own address.
 // The files stay in 1 place, theusefulmedia.com/skypane/, and this Worker serves them on skypane.app.
-// theusefulmedia.com/skypane/ forwards people here with a Redirect Rule that skips requests carrying x-skypane-proxy.
+// theusefulmedia.com/skypane/ forwards people here with a Redirect Rule; this Worker reads /skypane/index.html, which the rule leaves alone.
 const ORIGIN = "https://theusefulmedia.com";
 const PASS = /^\/(skypane|tech|apps)\//;
 const FILES = new Set(["/favicon.svg", "/apple-touch-icon.png"]);
@@ -10,7 +10,7 @@ export default {
     const u = new URL(req.url);
     if (u.hostname === "www.skypane.app") return Response.redirect("https://skypane.app" + u.pathname + u.search, 301);
     let path = u.pathname;
-    if (path === "/" || path === "/index.html") path = "/skypane/";
+    if (path === "/" || path === "/index.html") path = "/skypane/index.html";
     else if (path === "/skypane/" || path === "/skypane" || path === "/skypane/index.html") return Response.redirect("https://skypane.app/" + u.search, 301);
     else if (path === "/robots.txt") return new Response("User-agent: *\nAllow: /\n", { headers: { "content-type": "text/plain" } });
     else if (!PASS.test(path) && !FILES.has(path)) return Response.redirect("https://skypane.app/", 302);
@@ -35,7 +35,7 @@ export default {
     }
 
     const res = await fetch(ORIGIN + path + u.search, { method: req.method, headers, body, redirect: "manual" });
-    if (path !== "/skypane/") return res;
+    if (path !== "/skypane/index.html") return res;
 
     return new HTMLRewriter()
       .on('link[rel="canonical"]', { element(e) { e.setAttribute("href", "https://skypane.app/"); } })

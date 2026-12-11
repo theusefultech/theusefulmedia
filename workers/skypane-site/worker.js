@@ -2,8 +2,9 @@
 // The files stay in 1 place, theusefulmedia.com/skypane/, and this Worker serves them on skypane.app.
 // theusefulmedia.com/skypane/ forwards people here with a Redirect Rule; this Worker reads /skypane/index.html, which the rule leaves alone.
 const ORIGIN = "https://theusefulmedia.com";
-const PASS = /^\/(skypane|tech|apps)\//;
-const FILES = new Set(["/favicon.svg", "/apple-touch-icon.png"]);
+// Only the Skypane page's own files are served here. Every other theusefulmedia.com path goes back to theusefulmedia.com.
+const FILES = new Set(["/favicon.svg", "/apple-touch-icon.png", "/tech/tech.js", "/apps/hit.js"]);
+const own = (p) => p.startsWith("/skypane/") || p.startsWith("/apps/api/") || FILES.has(p);
 
 export default {
   async fetch(req) {
@@ -13,7 +14,7 @@ export default {
     if (path === "/" || path === "/index.html") path = "/skypane/index.html";
     else if (path === "/skypane/" || path === "/skypane" || path === "/skypane/index.html") return Response.redirect("https://skypane.app/" + u.search, 301);
     else if (path === "/robots.txt") return new Response("User-agent: *\nAllow: /\n", { headers: { "content-type": "text/plain" } });
-    else if (!PASS.test(path) && !FILES.has(path)) return Response.redirect("https://skypane.app/", 302);
+    else if (!own(path)) return path.length > 1 && /^\/[a-z0-9]/.test(path) && !path.startsWith("/skypane") ? Response.redirect(ORIGIN + path + u.search, 301) : Response.redirect("https://skypane.app/", 302);
 
     const headers = new Headers(req.headers);
     headers.set("x-skypane-proxy", "1");
@@ -44,7 +45,7 @@ export default {
         element(e) {
           const v = e.getAttribute("href") || "";
           if (v === "/skypane/") e.setAttribute("href", "/");
-          else if (v.startsWith("/") && !v.startsWith("//") && !PASS.test(v)) e.setAttribute("href", ORIGIN + v);
+          else if (v.startsWith("/") && !v.startsWith("//") && !v.startsWith("/skypane/")) e.setAttribute("href", ORIGIN + v);
         },
       })
       .transform(res);

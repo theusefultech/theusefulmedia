@@ -102,7 +102,7 @@
   if (!frame) return;
   var canvas = $("canvas", frame), win = $("[data-demo-win]", frame), wbar = $("[data-demo-bar]", frame), hint = $("[data-demo-hint]", frame);
   var gl = !calm && canvas.getContext("webgl2", { antialias: false, premultipliedAlpha: false });
-  if (!gl) { $$(".seg").forEach(function (s) { s.hidden = true; }); var still = $("[data-demo-still]", frame); if (still) still.hidden = false; if (hint) hint.textContent = "Live demo needs WebGL 2. Here is a frame from the app."; return; }
+  if (!gl) { $$(".seg").forEach(function (s) { s.hidden = true; }); var still = $("[data-demo-still]", frame); if (still) still.hidden = false; if (hint) { hint.textContent = "Live demo needs WebGL 2. Here is a frame from the app."; hint.style.pointerEvents = "auto"; } return; }
 
   var VS = "#version 300 es\nvoid main(){ vec2 p = vec2(float((gl_VertexID<<1)&2), float(gl_VertexID&2)); gl_Position = vec4(p*2.0-1.0, 0.0, 1.0); }";
   // Rain shader: copied from Skypane look test 4, the source the app's Look.metal was ported from.
@@ -300,7 +300,7 @@ void main(){
     return { p: p, u: u };
   }
   var P, F;
-  try { P = prog(FS); F = prog(FOG); } catch (e) { $$(".seg").forEach(function (s) { s.hidden = true; }); var s2 = $("[data-demo-still]", frame); if (s2) s2.hidden = false; return; }
+  try { P = prog(FS); F = prog(FOG); } catch (e) { $$(".seg").forEach(function (s) { s.hidden = true; }); var s2 = $("[data-demo-still]", frame); if (s2) s2.hidden = false; if (hint) { hint.textContent = "Live demo needs WebGL 2. Here is a frame from the app."; hint.style.pointerEvents = "auto"; } return; }
   gl.bindVertexArray(gl.createVertexArray());
 
   var DPR = Math.min(w.devicePixelRatio || 1, 1.5), cw = 0, ch = 0, fog = [], fogW = 0, fogH = 0, fogI = 0;

@@ -12,48 +12,15 @@
 <meta property="og:description" content="Open it to watch the words appear on the glass.">
 <meta property="og:image" content="https://skypane.app/skypane/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="/skypane/m/icon-64.png">
-<style>
-:root{--text:#F5F5F7;--g1:#A1A1A6;--purple:#7C5CFC;--purple-strong:#6B4AF5}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0;background:#000;color:var(--text);font:400 17px/1.4 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;overscroll-behavior:none}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.top{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;padding:max(14px,env(safe-area-inset-top)) 16px 0;pointer-events:none}
-.top a{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;pointer-events:auto;min-height:44px}
-.top img{width:28px;height:28px;display:block}
-.hint{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);margin:0;padding:10px 14px;border-radius:12px;background:rgba(0,0,0,.6);font-size:15px;text-align:center;max-width:80%;pointer-events:none;transition:opacity .5s}
-.hint.off{opacity:0}
-.bar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;transition:opacity .4s,transform .4s}
-.bar[hidden]{display:none}
-.bar.wait{opacity:0;transform:translateY(12px);pointer-events:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border:0;border-radius:14px;font-family:inherit;font-size:17px;font-weight:600;line-height:1;color:#fff;text-decoration:none;cursor:pointer;transition:transform .15s,background-color .15s}
-.btn:active{transform:scale(.97)}
-.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.btn-main{background:var(--purple);flex:1 1 auto;max-width:340px}
-.btn-main:hover{background:var(--purple-strong)}
-.btn-main[disabled]{opacity:.45}
-.btn-dark{background:rgba(28,28,30,.92)}
-.sheet{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));margin:0 auto;max-width:440px;padding:16px;border-radius:18px;background:rgba(17,17,19,.94);transition:opacity .5s,transform .5s}
-.sheet[hidden]{display:none}
-.sheet.wait{opacity:0;transform:translateY(16px);pointer-events:none}
-.sheet p{margin:0 0 12px;font-size:15px;color:var(--g1)}
-.sheet p b{color:var(--text);font-weight:600}
-.sheet .row{display:flex;gap:10px}
-.sheet .btn{flex:1 1 0;padding:0 12px;font-size:15px}
-.msg{position:fixed;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 64px);transform:translateX(-50%);margin:0;padding:10px 14px;border-radius:12px;background:rgba(0,0,0,.78);font-size:15px;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
-.msg.on{opacity:1}
-.still{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
-</style>
-<script src="/apps/hit.js" defer></script>
-
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "A note on a rainy window · Skypane", "description": "Write a note on a fogged, rainy window and send it to someone. Made with Skypane, the rainy window for your Mac.", "url": "https://theusefulmedia.com/skypane/card/", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "The Useful Media Co", "url": "https://theusefulmedia.com/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://theusefulmedia.com/"}, {"@type": "ListItem", "position": 2, "name": "Skypane", "item": "https://theusefulmedia.com/skypane/"}, {"@type": "ListItem", "position": 3, "name": "A note on a rainy window · Skypane", "item": "https://theusefulmedia.com/skypane/card/"}]}</script>
+<link rel="stylesheet" href="/skypane/card/card.css?v=1">
 </head>
 <body>
 <canvas aria-label="A fogged, rainy window over a lakeside village. Draw on it to write."></canvas>
-<div class="top"><a href="/"><img width="64" height="64" src="/skypane/m/icon-64.webp" alt=""><span>Skypane</span></a></div>
+<div class="top"><a href="/"><img src="/skypane/m/icon-64.png" alt=""><span>Skypane</span></a></div>
 <p class="hint" data-hint>Write on the glass with your finger.</p>
 
 <div class="bar" data-write hidden>
@@ -78,7 +45,6 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 </div>
 <p class="msg" data-msg aria-live="polite"></p>
 <script src="/skypane/card/card.js?v=1" defer></script>
-<p data-tum-nl style="margin:18px 0 0;font-size:14px">Free: <a href="/tech/?utm_source=site&amp;utm_medium=footer&amp;utm_campaign=skypane" data-subscribe>The Useful Tech newsletter</a>, the Mac and iPhone apps and settings worth your time, Monday, Wednesday and Friday.</p>
-<p data-tum-apps style="margin:10px 0 0;font-size:14px">More from The Useful Media Co: <a href="/apps/">The Useful Apps</a>, Mac and iPhone apps worth paying for and where they cost least, with guides to the <a href="/apps/collections/new-mac/">first apps for a new Mac</a> and the <a href="/apps/best/">best app for each job</a>.</p>
+<script src="/apps/hit.js" defer></script>
 </body>
 </html>

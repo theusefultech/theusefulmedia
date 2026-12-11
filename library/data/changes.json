@@ -317,6 +317,18 @@
   "title": "Four Thousand Weeks: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
+ "/library/books/good-habits-bad-habits/": {
+  "added": "2026-12-11",
+  "desc": "Good Habits, Bad Habits by Wendy Wood, part by part: read 6 of 16 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Good Habits, Bad Habits: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/hyperfocus/": {
+  "added": "2026-12-11",
+  "desc": "Hyperfocus by Chris Bailey, part by part: read 4 of 11 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Hyperfocus: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
  "/library/books/i-will-teach-you-to-be-rich/": {
   "added": "2026-11-12",
   "desc": "I Will Teach You to Be Rich by Ramit Sethi, part by part: read 3 of 10 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
@@ -425,6 +437,12 @@
   "title": "The Psychology of Money: 20 chapters, which to read and skip",
   "type": "Book breakdown"
  },
+ "/library/books/the-simple-path-to-wealth/": {
+  "added": "2026-12-11",
+  "desc": "The Simple Path to Wealth by JL Collins, part by part: read 2 of 6 parts, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The Simple Path to Wealth: which parts to read (and which to skip)",
+  "type": "Book breakdown"
+ },
  "/library/books/the-subtle-art-of-not-giving-a-f-ck/": {
   "added": "2026-11-16",
   "desc": "The Subtle Art of Not Giving a F*ck has 9 chapters and 224 pages. Read 4 of 9 chapters, skim or skip the rest, and how to read it in less time.",
@@ -441,6 +459,12 @@
   "added": "2026-11-17",
   "desc": "The Willpower Instinct by Kelly McGonigal, part by part: read 5 of 11 parts, skim or skip the rest, and why. Plus the 4 ideas worth using.",
   "title": "The Willpower Instinct: which parts to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/think-again/": {
+  "added": "2026-12-11",
+  "desc": "Think Again by Adam Grant, part by part: read 6 of 13 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Think Again: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/books/thinking-fast-and-slow/": {

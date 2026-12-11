@@ -6,6 +6,17 @@
     <description>Skypane updates</description>
     <language>en</language>
     <item>
+      <title>Skypane 1.1</title>
+      <pubDate>Fri, 11 Dec 2026 09:27:44 +0000</pubDate>
+      <sparkle:version>8</sparkle:version>
+      <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <p>Rain on the glass you can wipe with the pointer. Drag a window and it wipes the fogged glass behind it. Falling snow lit by the world. Everything stays behind your windows.</p>
+      ]]></description>
+      <enclosure url="https://github.com/theusefultech/theusefulmedia/releases/download/skypane-v1.1-b8/Skypane-1.1.dmg" type="application/octet-stream" sparkle:edSignature="wEg3hR/Tu3+FuZfWPtAWEjXlgRE0x0KrD2/45pcV/mVd0phr/bLsuoPgpKwZv7BbPjlT45ssaWlh9bu+0G9sAA==" length="222640875" />
+    </item>
+    <item>
       <title>Skypane 1.0</title>
       <pubDate>Tue, 08 Dec 2026 10:54:48 +0000</pubDate>
       <sparkle:version>6</sparkle:version>

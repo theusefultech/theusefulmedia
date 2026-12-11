@@ -5,6 +5,8 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
   var phone = w.matchMedia("(max-width: 760px)").matches;
   var calm = w.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Christmas price ends with the Gumroad codes XMAS7 and XMAS12: 25 Dec 23:59 Pacific (26 Dec 07:59 UTC).
+  if (Date.now() >= Date.UTC(2026, 11, 26, 7, 59)) $$("[data-after]").forEach(function (e) { e.innerHTML = e.getAttribute("data-after"); });
   function track(name) { try { if (w.zaraz && w.zaraz.track) w.zaraz.track(name); } catch (e) {} }
 
   // ---------- hero: the wide clip on desktops, the vertical wipe on phones ----------

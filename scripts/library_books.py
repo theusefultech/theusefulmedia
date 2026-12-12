@@ -765,8 +765,7 @@ BOOKS = [
    (S, "Rule 6: Don't Live Your Life on Autopilot", "Weigh money, health and time together, and notice when you keep working just because you always have."),
    (R, "Rule 7: Think of Your Life as Distinct Seasons", "Time buckets: list what you want to do in each stretch of your life, because some things have a window."),
    (S, "Rule 8: Know When to Stop Growing Your Wealth", "Find the point where your savings should stop growing, then start spending them down."),
-   (S, "Rule 9: Take Your Biggest Risks When You Have Little to Lose", "When you're young, the downside of a bold move is small, so take more chances then."),
-   (X, "Conclusion", "A short close on living with the end in mind.")],
+   (S, "Rule 9: Take Your Biggest Risks When You Have Little to Lose", "When you're young, the downside of a bold move is small, so take more chances then.")],
    "ideas": [
             ("Rule 2", "Count the memory dividend", "An experience keeps paying in memories and stories for years, so the earlier you have it, the more it's worth."),
             ("Rule 5", "Give while it helps", "Money given to your children in their late 20s or early 30s does far more than money left to them at 60."),

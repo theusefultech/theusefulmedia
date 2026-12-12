@@ -36,4 +36,8 @@ TAKES = {
  "hyperfocus": "The scatterfocus half is the part to keep. Most focus books tell you to push harder. This one tells you when to stop and let your mind drift, which is where the good ideas come from.",
  "the-simple-path-to-wealth": "The best first money book for someone starting out, because it gives you 1 thing to do. Read part 2 once, set up the fund, then stop reading money books for a while.",
  "think-again": "Chapter 7 alone is worth the book. Stop pushing your case and start asking questions. It works on teams, friends and family, and on yourself.",
+ "better-than-before": "The Four Tendencies chapter alone explains why the same advice works for 1 friend and fails for another. Take the quiz at the back, then read only the strategies that suit your type.",
+ "die-with-zero": "Not the money book to read first. Once you save well, it's the book that tells you when to stop. The time buckets exercise from rule 7 takes 20 minutes and is worth doing tonight.",
+ "the-untethered-soul": "The roommate image in chapter 2 is the most useful thing in it. Once you picture that voice as someone else talking, it gets much easier to ignore. Stop reading when it turns mystical.",
+ "same-as-ever": "Looser than The Psychology of Money, but the short chapters make it easy to pick up. If you read 1 chapter, make it 13: optimistic about the long run, paranoid about the short run.",
 }

@@ -281,6 +281,12 @@
   "title": "Atomic Habits: 20 chapters, which to read and skip",
   "type": "Book breakdown"
  },
+ "/library/books/better-than-before/": {
+  "added": "2026-12-12",
+  "desc": "Better Than Before by Gretchen Rubin, part by part: read 7 of 23 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Better Than Before: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
  "/library/books/broke-millennial/": {
   "added": "2026-11-19",
   "desc": "Broke Millennial by Erin Lowry, part by part: read 6 of 19 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
@@ -297,6 +303,12 @@
   "added": "2026-11-12",
   "desc": "Deep Work by Cal Newport, part by part: read 3 of 9 parts, skim or skip the rest, and why. Plus the 4 ideas worth using.",
   "title": "Deep Work: which parts to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/die-with-zero/": {
+  "added": "2026-12-12",
+  "desc": "Die with Zero by Bill Perkins, part by part: read 5 of 10 rules, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Die with Zero: which rules to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/books/digital-minimalism/": {
@@ -369,6 +381,12 @@
   "added": "2026-11-18",
   "desc": "Rest by Alex Soojung-Kim Pang, part by part: read 4 of 13 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
   "title": "Rest: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/same-as-ever/": {
+  "added": "2026-12-12",
+  "desc": "Same as Ever by Morgan Housel, part by part: read 7 of 25 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Same as Ever: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/books/slow-productivity/": {
@@ -453,6 +471,12 @@
   "added": "2026-11-15",
   "desc": "The Total Money Makeover by Dave Ramsey, part by part: read 4 of 13 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
   "title": "The Total Money Makeover: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/the-untethered-soul/": {
+  "added": "2026-12-12",
+  "desc": "The Untethered Soul by Michael A. Singer, part by part: read 6 of 20 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The Untethered Soul: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/books/the-willpower-instinct/": {
@@ -1789,8 +1813,8 @@
  },
  "/library/today/": {
   "added": "2026-12-10",
-  "desc": "Today's idea: A shutdown ritual is the same short routine at the end of every workday, finished with a set phrase, so work stops following you home. 3 steps to try it today.",
-  "title": "Idea of the Day: The shutdown ritual",
+  "desc": "Today's idea: The 10-minute rule: when the urge to check your phone or switch tasks hits, you may give in, but only after waiting 10 minutes. 3 steps to try it today.",
+  "title": "Idea of the Day: The 10-minute rule",
   "type": "Idea of the Day"
  },
  "/library/wrapped/": {

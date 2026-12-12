@@ -1,6 +1,6 @@
 {
- "pages": 300,
- "pass": 287,
+ "pages": 304,
+ "pass": 291,
  "fail": 13,
  "failing": {
   "/library/new/2026-12/": [
@@ -835,9 +835,6 @@
   ],
   "/library/this-week/": [
    "title 96 chars"
-  ],
-  "/library/today/": [
-   "description 173 chars"
   ],
   "/library/wrapped/": [
    "title 79 chars",

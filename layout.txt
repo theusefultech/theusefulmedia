@@ -1,0 +1,3 @@
+0a0b6d9d2f4a536607c934610651374800c25f28
+FAIL /tech/library/ @1280px  text cut mid-line by 10px: span.ic-sub "Connect Gmail to the Claude app on Mac, "
+layout check: 477 pages x 2 widths, 1 problems

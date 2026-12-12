@@ -46,7 +46,13 @@ async def main():
         await pg.click("[data-sound]"); print("sound:", await pg.get_attribute("[data-sound]","aria-pressed"))
         ans=await pg.evaluate("document.querySelector('[data-r-title]')&&0")
         opts=await pg.eval_on_selector_all(".opt","e=>e.map(x=>x.textContent)")
-        await pg.click(f".opt:has-text('{[o for o in opts if o!='The Psychology of Money'][0]}')"); await pg.wait_for_timeout(500)
+        # a wrong guess: skip any option that turns out to be today's answer (the daily book changes)
+        for i,o in enumerate(opts):
+            if o=='The Psychology of Money': continue
+            await pg.click(f".opt >> nth={i}"); await pg.wait_for_timeout(500)
+            if await pg.evaluate("document.querySelector('[data-done]').hidden"): break
+            await pg.evaluate("Object.keys(localStorage).filter(k=>k.startsWith('lib:game:')).forEach(k=>localStorage.removeItem(k))")
+            await pg.reload(); await pg.wait_for_timeout(700)
         print("after miss blur:", await pg.evaluate("document.querySelector('[data-mcover]').style.getPropertyValue('--blur')"))
         await pg.screenshot(path="/tmp/libqa_p1_game.png")
         await pg.fill("[data-guess]","Psychology"); await pg.wait_for_timeout(200); await pg.click(".opt >> nth=0"); await pg.wait_for_timeout(2200)

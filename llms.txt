@@ -151,4 +151,5 @@ Last updated: 2026-12-10
 - [Explainer videos with Claude Code](https://theusefulmedia.com/studio/explainer-videos-with-claude-code/): How to make a 60 to 90 second explainer.
 - [Launch video for your app](https://theusefulmedia.com/studio/launch-video-for-your-app/): How to make a 25 to 35 second app launch film.
 - [Reel for your app](https://theusefulmedia.com/studio/reel-for-your-app/): How to make a 15 to 30 second vertical reel that loops, with /studio-reel.
+- [Motion graphics for talking-head videos](https://theusefulmedia.com/studio/motion-graphics-for-talking-head-videos/): How to add on-brand graphics timed to your words over a talking-head video, with transparent clips, using /studio-broll.
 - [App Store preview video](https://theusefulmedia.com/studio/app-store-preview-video/): How to make App Store and Google Play previews with Studio Pro's /studio-appstore.

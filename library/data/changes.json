@@ -317,6 +317,12 @@
   "title": "Digital Minimalism: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
+ "/library/books/dopamine-nation/": {
+  "added": "2026-12-13",
+  "desc": "Dopamine Nation by Anna Lembke, part by part: read 5 of 10 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Dopamine Nation: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
  "/library/books/essentialism/": {
   "added": "2026-11-12",
   "desc": "Essentialism by Greg McKeown, part by part: read 5 of 21 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
@@ -333,6 +339,18 @@
   "added": "2026-12-11",
   "desc": "Good Habits, Bad Habits by Wendy Wood, part by part: read 6 of 16 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
   "title": "Good Habits, Bad Habits: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/grit/": {
+  "added": "2026-12-13",
+  "desc": "Grit by Angela Duckworth, part by part: read 6 of 13 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Grit: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/how-to-win-friends-and-influence-people/": {
+  "added": "2026-12-13",
+  "desc": "How to Win Friends and Influence People by Dale Carnegie, part by part: read 8 of 30 principles, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "How to Win Friends and Influence People: which principles to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/books/hyperfocus/": {
@@ -501,6 +519,12 @@
   "added": "2026-11-12",
   "desc": "Tiny Habits by BJ Fogg, part by part: read 4 of 10 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
   "title": "Tiny Habits: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/why-we-sleep/": {
+  "added": "2026-12-13",
+  "desc": "Why We Sleep by Matthew Walker, part by part: read 6 of 18 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Why We Sleep: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/books/your-money-or-your-life/": {
@@ -1813,8 +1837,8 @@
  },
  "/library/today/": {
   "added": "2026-12-10",
-  "desc": "Today's idea: The 10-minute rule: when the urge to check your phone or switch tasks hits, you may give in, but only after waiting 10 minutes. 3 steps to try it today.",
-  "title": "Idea of the Day: The 10-minute rule",
+  "desc": "Today's idea: Temptation bundling pairs something you want to do with something you need to do, so you only get the treat while doing the chore. 3 steps to try it today.",
+  "title": "Idea of the Day: Temptation bundling",
   "type": "Idea of the Day"
  },
  "/library/wrapped/": {

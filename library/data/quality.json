@@ -1,6 +1,6 @@
 {
- "pages": 304,
- "pass": 291,
+ "pages": 308,
+ "pass": 295,
  "fail": 13,
  "failing": {
   "/library/new/2026-12/": [
@@ -206,6 +206,9 @@
   "/library/books-like/thinking-fast-and-slow/": [
    "title 82 chars",
    "description 234 chars"
+  ],
+  "/library/books/how-to-win-friends-and-influence-people/": [
+   "title 85 chars"
   ],
   "/library/books/i-will-teach-you-to-be-rich/": [
    "title 71 chars"

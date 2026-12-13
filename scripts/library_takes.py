@@ -40,4 +40,8 @@ TAKES = {
  "die-with-zero": "Not the money book to read first. Once you save well, it's the book that tells you when to stop. The time buckets exercise from rule 7 takes 20 minutes and is worth doing tonight.",
  "the-untethered-soul": "The roommate image in chapter 2 is the most useful thing in it. Once you picture that voice as someone else talking, it gets much easier to ignore. Stop reading when it turns mystical.",
  "same-as-ever": "Looser than The Psychology of Money, but the short chapters make it easy to pick up. If you read 1 chapter, make it 13: optimistic about the long run, paranoid about the short run.",
+ "how-to-win-friends-and-influence-people": "Old stories, but the advice still works. Principle 1 alone, holding back criticism, changes how people respond to you.",
+ "dopamine-nation": "The pleasure-pain balance in chapter 3 is the idea that sticks. The patient stories run long, but the 30-day break in chapter 4 is worth trying on 1 habit.",
+ "grit": "The message is simple and the research behind it is weaker than the book suggests. Still worth it for chapters 6 to 9 on how to build staying power.",
+ "why-we-sleep": "It will make you take sleep seriously. Some of its scariest numbers have been challenged by other researchers, so lean on the practical chapters and the 12 tips more than the stats.",
 }

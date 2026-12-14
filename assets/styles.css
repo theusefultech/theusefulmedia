@@ -1693,35 +1693,3 @@ h1 em, h2 em, h1 i, h2 i, .display em { font-style: normal; }
   .oa-shots img:nth-child(n):hover, .oa-home .oa-shots img:nth-child(n):hover { position: relative; z-index: 2; opacity: 1; transform: translateY(-14px) scale(1.03); box-shadow: 0 0 0 2px var(--purple), 0 18px 28px -10px rgba(23, 23, 43, .45); }
 }
 
-/* =========================================================
-   Gift strip (L-171, 15 to 25 Dec 2026). Added by site.js, gone after 25 Dec.
-   ========================================================= */
-.gift-strip { --gs-bg: var(--text); --gs-fg: var(--bg); display: grid; grid-template-rows: 1fr; background: var(--gs-bg); color: var(--gs-fg); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gift-strip { --gs-bg: #16161C; --gs-fg: var(--text); box-shadow: inset 0 -1px 0 var(--rule); } }
-:root[data-theme="dark"] .gift-strip { --gs-bg: #16161C; --gs-fg: var(--text); box-shadow: inset 0 -1px 0 var(--rule); }
-.gift-strip-in { overflow: hidden; min-height: 0; }
-.gift-strip .wrap { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; }
-.gift-strip-link { flex: 1; min-width: 0; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 0.6rem; color: inherit; text-decoration: none; font-size: var(--step--1); line-height: 1.25; }
-.gift-strip-msg { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: color-mix(in srgb, var(--gs-fg) 78%, transparent); }
-.gift-strip-msg b { font-weight: 500; color: var(--gs-fg); }
-.gs-short { display: none; }
-.gift-strip-box { width: 20px; height: 20px; flex: none; fill: currentColor; }
-.gift-strip-cta { flex: none; display: inline-flex; align-items: center; gap: 0.25rem; font-weight: 500; color: var(--gs-fg); padding: 0.3rem 0.7rem; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gs-fg) 40%, transparent); border-radius: 10px; }
-.gift-strip-cta svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.gift-strip-x { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: inherit; cursor: pointer; border-radius: 10px; }
-.gift-strip-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; opacity: 0.7; }
-.gift-strip-link:focus-visible, .gift-strip-x:focus-visible { outline: 2px solid var(--purple); outline-offset: -2px; border-radius: 10px; }
-@media (max-width: 560px) { .gs-long { display: none; } .gs-short { display: inline; } .gift-strip .wrap { padding-inline-end: 0.25rem; } }
-@media (prefers-reduced-motion: no-preference) {
-  .gift-strip { transition: grid-template-rows 380ms cubic-bezier(.2, .8, .2, 1); }
-  .gift-strip-link > * { transition: transform 260ms cubic-bezier(.3, 1.4, .4, 1), opacity 260ms ease; }
-  .gift-strip:not(.is-on) .gift-strip-link > * { opacity: 0; transform: translateY(-6px); }
-  .gift-strip.is-on .gift-strip-cta { transition-delay: 90ms; }
-  .gift-strip.is-gone { grid-template-rows: 0fr; }
-  .gift-strip-box, .gift-strip-cta svg, .gift-strip-x svg { transition: transform 260ms cubic-bezier(.3, 1.4, .4, 1), opacity 180ms ease; }
-  .gift-strip-link:hover .gift-strip-box, .gift-strip-link:focus-visible .gift-strip-box { transform: rotate(-10deg) scale(1.08); }
-  .gift-strip-link:hover .gift-strip-cta svg, .gift-strip-link:focus-visible .gift-strip-cta svg { transform: translateX(3px); }
-  .gift-strip-link:active .gift-strip-cta { transform: scale(0.96); }
-  .gift-strip-x:hover svg { transform: rotate(90deg); opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .gift-strip.is-gone { display: none; } }

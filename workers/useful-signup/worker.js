@@ -280,7 +280,6 @@ async function acceptsMail(domain) {
       headers: { Accept: "application/dns-json" },
       signal: AbortSignal.timeout(2500),
     });
-    });
     if (!res.ok) return true; // fail open on DNS trouble
     const data = await res.json();
     if (data.Status === 3) return false; // domain does not exist

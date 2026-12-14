@@ -25,9 +25,17 @@
 .dod-answer { color: var(--text); }
 .dod-proof { margin: 0; font-size: var(--s-small); line-height: 1.5; color: var(--graphite); max-width: 52ch; }
 .dod-signup { margin-top: 0.25rem; }
-.dod-cover { margin: 0; border-radius: 20px; overflow: hidden; background: var(--card); }
+:root[data-theme="dark"] .dod-signup .signup-form { background: #111113; border-color: var(--rule); box-shadow: none; }
+:root[data-theme="dark"] .dod-signup .signup-form input { color: #F2F2F7; }
+:root[data-theme="dark"] .dod-signup .signup-form input::placeholder { color: #9B9BA8; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dod-signup .signup-form { background: #111113; border-color: var(--rule); box-shadow: none; }
+  :root:not([data-theme="light"]) .dod-signup .signup-form input { color: #F2F2F7; }
+  :root:not([data-theme="light"]) .dod-signup .signup-form input::placeholder { color: #9B9BA8; }
+}
+.dod-cover { margin: 0; border-radius: 0; overflow: visible; background: transparent; }
 .dod-cover img { display: block; width: 100%; height: auto; }
-.dod-hero--sheet .dod-cover { max-width: 560px; justify-self: end; width: 100%; }
+.dod-hero--sheet .dod-cover { max-width: 580px; justify-self: end; width: 100%; }
 @media (max-width: 899px) { .dod-hero--sheet .dod-cover { display: none; } }
 
 .dod-sec { padding-block: clamp(1.5rem, 4vw, 2.5rem); }
@@ -100,13 +108,55 @@
 .dod-fine { list-style: none; padding: 0; display: grid; gap: 4px; margin: 14px 0 0; font-size: var(--s-small); line-height: 1.55; color: var(--graphite); }
 .dod-fine a { color: var(--text); }
 
-.dod-side { display: grid; gap: 12px; }
-.dod-card { padding: 18px; border-radius: 16px; background: var(--card); }
-.dod-card p { margin: 0 0 0.75rem; font-size: var(--s-small); line-height: 1.5; color: var(--graphite); }
-.dod-card--test p { margin: 0; color: var(--text); }
-.dod-card--test a { color: var(--text); font-weight: 700; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
-.dod-card .signup-form { flex-direction: column; }
-.dod-card .signup-form button { min-width: 0; }
+.dod-side { display: grid; gap: 14px; }
+.dod-card { padding: 20px; border-radius: 16px; background: var(--card); border: 1px solid var(--rule); }
+.dod-side-k { margin: 0 0 6px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.01em; color: var(--graphite); }
+.dod-card h2 { margin: 0 0 8px; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; }
+.dod-card p { margin: 0 0 14px; font-size: var(--s-small); line-height: 1.5; color: var(--graphite); }
+.dod-card .signup { margin-top: 0; min-height: 0; }
+.dod-card .signup-form {
+  flex-direction: column; gap: 8px; padding: 0;
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+}
+.dod-card .signup-form input {
+  flex: none; width: 100%; height: 44px; padding: 0 14px;
+  border: 1px solid var(--rule); border-radius: 10px;
+  background: var(--bg); color: var(--text); font-size: 15px;
+}
+.dod-card .signup-form input::placeholder { color: var(--graphite); opacity: 0.75; }
+.dod-card .signup-form input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(124, 92, 252, 0.16); }
+.dod-card .signup-form button {
+  width: 100%; min-width: 0; height: 44px; padding: 0 16px;
+  border-radius: 10px; font-size: 15px; font-weight: 700;
+  background: #5A3ED6; color: #FFFFFF;
+}
+.dod-card .signup-form button:hover { background: #4B2FC7; }
+:root[data-theme="dark"] .dod-card .signup-form button { background: #7C5CFC; color: #FFFFFF; }
+:root[data-theme="dark"] .dod-card .signup-form button:hover { background: #6A47F5; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dod-card .signup-form button { background: #7C5CFC; color: #FFFFFF; }
+  :root:not([data-theme="light"]) .dod-card .signup-form button:hover { background: #6A47F5; }
+}
+.dod-card .signup-msg:empty, .dod-card .ts-slot:empty { display: none; margin: 0; }
+.dod-card .signup-msg:not(:empty) { margin-top: 8px; font-size: 0.84rem; }
+.dod-side-fine { margin: 12px 0 0 !important; font-size: 0.78rem !important; color: var(--graphite); opacity: 0.85; }
+
+.dod-card--test { display: grid; gap: 10px; }
+.dod-test-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.dod-test-head .dod-side-k { margin: 0; }
+.dod-test-price { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; color: var(--text); }
+.dod-card--test h3 { margin: 0; font-size: 1rem; line-height: 1.3; letter-spacing: -0.015em; font-weight: 700; color: var(--text); }
+.dod-test-pts { list-style: none; margin: 0; padding: 10px 0 2px; border-top: 1px solid var(--rule); display: grid; gap: 7px; }
+.dod-test-pts li { position: relative; padding-left: 16px; font-size: var(--s-small); line-height: 1.4; color: var(--graphite); }
+.dod-test-pts li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 6px; height: 6px; border-radius: 50%; background: var(--text); opacity: 0.45; }
+.dod-test-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 44px;
+  padding: 0 14px; border-radius: 10px; background: var(--text); color: var(--bg);
+  font-size: 0.9rem; font-weight: 700; text-decoration: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+.dod-test-btn:hover { opacity: 0.88; }
+.dod-test-btn:active { transform: scale(0.98); }
 
 .dod-faq { display: grid; gap: 8px; max-width: 820px; }
 .dod-faq details { background: var(--card); border-radius: 14px; padding: 0 16px; }

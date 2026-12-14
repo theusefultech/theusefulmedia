@@ -47,10 +47,10 @@ def head(title, desc, path, og, ld, extra_css=""):
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 {"".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' + chr(10) for x in ld)}<link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/tech/tech.css">
-<link rel="stylesheet" href="/dock-or-delete/dod.css?v=2">
+<link rel="stylesheet" href="/dock-or-delete/dod.css?v=3">
 <script src="/assets/ink.js?v=1" defer></script>
 <script src="/assets/site.js" defer></script>
-<script src="/tech/tech.js?v=20261210b" defer></script>
+<script src="/tech/tech.js?v=20261214c" defer></script>
 <script src="/dock-or-delete/dod.js?v=2" defer></script>
 <script src="/apps/hit.js" defer></script>
 <link rel="icon" href="/dock-or-delete/img/icon.svg" type="image/svg+xml">
@@ -86,8 +86,8 @@ def form(src, label, fid):
 WORDMARK = ('<span class="dod-wm"><img class="only-light" src="/dock-or-delete/img/wordmark-light.svg" alt="Dock or Delete" width="777" height="210">'
             '<img class="only-dark" src="/dock-or-delete/img/wordmark-dark.svg" alt="Dock or Delete" width="777" height="210"></span>')
 COVER = ('<figure class="dod-cover" data-visual>'
-         '<img class="only-light" src="/dock-or-delete/img/cover.jpg" alt="Illustrated dock of 4 app icons wrapped as Christmas presents, with a 5th plain icon tipping off the end" width="1200" height="550" fetchpriority="high">'
-         '<img class="only-dark" src="/dock-or-delete/img/cover-dark.jpg" alt="Illustrated dock of 4 app icons wrapped as Christmas presents, with a 5th plain icon tipping off the end" width="1200" height="550" loading="lazy"></figure>')
+         '<img class="only-light" src="/dock-or-delete/img/cover.png" alt="Editorial illustration of a floating macOS Dock with minimalist ceramic app tiles, one purple hero tile, a grey tile tipping off the right edge, and Pinch peeking beside the dock" width="1200" height="550" fetchpriority="high">'
+         '<img class="only-dark" src="/dock-or-delete/img/cover-dark.png" alt="Editorial illustration of a floating macOS Dock on pure black with dark slate app tiles, one purple hero tile, a tile tipping off the right edge, and Pinch peeking beside the dock" width="1200" height="550" loading="lazy"></figure>')
 
 TOOLS = [
     ("Rejection Decoder", "/apps/developers/rejections/", "Paste your App Store rejection, get the fix and a reply to App Review."),
@@ -236,13 +236,22 @@ sheet = head("Where to advertise your app to Apple users, and what each slot cos
     </ul>
   </div>
   <aside class="dod-side" aria-label="Dock or Delete newsletter">
-    <div class="dod-card">
+    <div class="dod-card dod-card--sub">
+      <p class="dod-side-k">Free Monday newsletter</p>
       <h2>Get Dock or Delete</h2>
-      <p>1 email every Monday for people who make Apple apps: what to ship, what to charge, how to keep users and where to promote. Free.</p>
-      {form("prices-side", "Subscribe", "dod-e-side")}
+      <p>The money side of Apple apps, measured: what to ship, what to charge, how to keep users and where to promote.</p>
+      {form("prices-side", "Subscribe free", "dod-e-side")}
+      <p class="dod-side-fine">1 email every Monday. Unsubscribe in 1 click.</p>
     </div>
     <div class="dod-card dod-card--test">
-      <p><b>A smaller first test costs $50.</b> A <a href="/apps/submit/?{U("prices-featured")}">Featured launch on The Useful Apps</a>: 14 days featured on the home page and your category, a feature in the Friday Useful Five newsletter and a 48-hour priority review. The 4 Dec Friday issue was opened by 782 readers.</p>
+      <div class="dod-test-head"><span class="dod-side-k">Smaller first test</span><b class="dod-test-price">$50</b></div>
+      <h3>Featured launch on The Useful Apps</h3>
+      <ul class="dod-test-pts">
+        <li>14 days featured on home &amp; category</li>
+        <li>Friday Useful Five spotlight (782 opens on 4 Dec)</li>
+        <li>48-hour priority review</li>
+      </ul>
+      <a class="dod-test-btn" href="/apps/submit/?{U("prices-featured")}">Book a $50 Featured launch</a>
     </div>
   </aside>
 </section>
@@ -299,7 +308,7 @@ home = head("Dock or Delete: the money side of Apple apps, measured",
   <h2 id="i1-h">Issue 1, Monday 14 Dec: your Christmas launch kit</h2>
   <ol class="dod-parts">{parts}</ol>
   <a class="dod-sheet-link" href="/dock-or-delete/apple-ad-prices/">
-    <img src="/dock-or-delete/img/outlets/df.png" alt="" width="40" height="40" loading="lazy"><img src="/dock-or-delete/img/outlets/512.png" alt="" width="40" height="40" loading="lazy"><img src="/dock-or-delete/img/outlets/idw.png" alt="" width="40" height="40" loading="lazy">
+    <img src="/dock-or-delete/img/outlets/df.webp" alt="" width="40" height="40" loading="lazy"><img src="/dock-or-delete/img/outlets/512.webp" alt="" width="40" height="40" loading="lazy"><img src="/dock-or-delete/img/outlets/idw.webp" alt="" width="40" height="40" loading="lazy">
     <span><b>Read the ad price sheet now</b><span>{N} outlets, main slots from {money(lo['usd'])} an issue to {money(hi['usd'])} a week, with formats, audiences and recent app buyers.</span></span>
   </a>
 </section>

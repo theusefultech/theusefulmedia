@@ -27,6 +27,27 @@ var FALLBACK_URL = "https://newsletter.theusefultech.com/subscribe";
     "live.com", "aol.com", "proton.me", "protonmail.com", "yahoo.co.in", "yahoo.co.uk", "rediffmail.com",
     "hey.com", "msn.com", "ymail.com", "googlemail.com", "zoho.com", "gmx.com", "hotmail.co.uk", "outlook.in"];
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var BAD_TLDS = {
+    fcom: "com", cmo: "com", con: "com", ocm: "com", vom: "com", xom: "com",
+    comm: "com", cim: "com", cpm: "com", copm: "com", coim: "com", comn: "com",
+    nte: "net", netr: "net", ogr: "org", orh: "org", orgg: "org"
+  };
+
+  function checkDomainFast(email) {
+    var at = email.lastIndexOf("@");
+    if (at < 1) return { err: "format" };
+    var local = email.slice(0, at), domain = email.slice(at + 1);
+    if (domain.indexOf("..") !== -1 || domain.charAt(0) === "-" || domain.charAt(domain.length - 1) === "-") return { err: "format" };
+    var parts = domain.split(".");
+    var tld = parts[parts.length - 1];
+    if (!/^[a-z]{2,24}$/.test(tld)) return { err: "no_mail" };
+    if (BAD_TLDS[tld]) {
+      var fixedDomain = parts.slice(0, -1).join(".") + "." + BAD_TLDS[tld];
+      if (POPULAR.indexOf(fixedDomain) !== -1) return { fix: local + "@" + fixedDomain };
+      return { err: "no_mail" };
+    }
+    return null;
+  }
 
   var MESSAGES = {
     format: "That doesn't look like an email address. Check for a missing @ or dot.",
@@ -69,19 +90,29 @@ var FALLBACK_URL = "https://newsletter.theusefultech.com/subscribe";
     return out;
   }
 
-  // Turnstile (14 Dec 2026, L-172): NEVER render visible boxes on page load or scroll.
-  // Silently prefetch only the script on focus, render only for the 1 form actually submitted,
-  // match Light/Dark theme, auto-continue if a rare tick is needed, and clean up after submit.
+  // Turnstile (L-172 + L-180): NEVER show visible boxes on page load, scroll, or while typing.
+  // Silently pre-solve in background on focus using appearance:"interaction-only" (0px on Invisible
+  // and 0px on Managed unless Cloudflare genuinely demands a click), so Submit finishes in <0.8s.
   var widgets = new Map();
+  var pendingForms = [];
   function activeTheme() {
     var dt = (document.documentElement.getAttribute("data-theme") || "").toLowerCase();
     if (dt === "dark" || dt === "light") return dt;
     return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
-  function loadTurnstile() {
-    if (window.turnstile || document.querySelector('script[src*="challenges.cloudflare.com/turnstile/v0/api.js"]')) return;
+  function loadTurnstile(form) {
+    if (form && pendingForms.indexOf(form) === -1) pendingForms.push(form);
+    if (window.turnstile) {
+      if (form) renderFor(form);
+      return;
+    }
+    var existingScript = document.querySelector('script[src*="challenges.cloudflare.com/turnstile/v0/api.js"]');
+    if (existingScript) {
+      existingScript.addEventListener("load", window.tutTurnstileReady, { once: true });
+      return;
+    }
     var s = document.createElement("script");
-    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tutTurnstileReady";
     s.async = true;
     document.head.appendChild(s);
   }
@@ -117,17 +148,21 @@ var FALLBACK_URL = "https://newsletter.theusefultech.com/subscribe";
     if (s.slot) s.slot.innerHTML = "";
     widgets.delete(form);
   }
-  window.tutTurnstileReady = function () {};
-  forms.forEach(function (f) { f.addEventListener("focusin", loadTurnstile, { once: true }); });
+  window.tutTurnstileReady = function () {
+    pendingForms.splice(0).forEach(function (f) { renderFor(f); });
+  };
+  forms.forEach(function (f) { f.addEventListener("focusin", function () { loadTurnstile(f); }, { once: true }); });
 
   function waitForToken(form, ms) {
     return new Promise(function (resolve) {
+      var existing = widgets.get(form) || renderFor(form);
+      if (existing && existing.token) return resolve(existing.token);
       var start = Date.now();
       (function poll() {
         var s = widgets.get(form) || renderFor(form);
         if (s && s.token) return resolve(s.token);
         if (Date.now() - start > ms) return resolve("");
-        setTimeout(poll, 150);
+        setTimeout(poll, 80);
       })();
     });
   }
@@ -180,12 +215,16 @@ var FALLBACK_URL = "https://newsletter.theusefultech.com/subscribe";
       if (!email) { show("Type your email first."); input.focus(); return; }
       if (!EMAIL_RE.test(email)) { show(MESSAGES.format); input.focus(); return; }
 
+      var fast = checkDomainFast(email);
+      if (fast && fast.fix && confirmed !== email) { offerFix(fast.fix, false); return; }
+      if (fast && fast.err) { show(MESSAGES[fast.err] || MESSAGES.no_mail); input.focus(); return; }
+
       var fix = suggest(email);
       if (fix && confirmed !== email) { offerFix(fix, false); return; }
 
       busy(true);
-      loadTurnstile();
-      waitForToken(form, 4500).then(function (token) {
+      loadTurnstile(form);
+      waitForToken(form, 3500).then(function (token) {
         var st = widgets.get(form);
         if (!token && st && window.turnstile && st.slot && st.slot.childNodes.length) {
           // Cloudflare wants an interactive tick: keep it clean and auto-submit the instant they tick it
@@ -273,7 +312,7 @@ var FALLBACK_URL = "https://newsletter.theusefultech.com/subscribe";
     add: function (form) {
       if (forms.indexOf(form) !== -1) return;
       forms.push(form); bind(form);
-      form.addEventListener("focusin", loadTurnstile, { once: true });
+      form.addEventListener("focusin", function () { loadTurnstile(form); }, { once: true });
     }
   };
 })();

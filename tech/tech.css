@@ -164,7 +164,8 @@
 .fix-yes { background: #6A47F5; color: #FFFFFF; }
 .fix-no { background: transparent; color: var(--text); }
 .ts-slot:empty { display: none; }
-.ts-slot { margin-top: 0.6rem; }
+.ts-slot { margin-top: 0; }
+.ts-slot iframe { margin-top: 0.6rem; }
 :root[data-theme="dark"] .signup-msg.is-error { color: #FFB4B4; }
 :root[data-theme="dark"] .signup-msg.is-ok { color: #7EE8C4; }
 h1 em, h2 em, h1 i, h2 i { font-style: normal; }

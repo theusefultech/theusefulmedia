@@ -48,6 +48,17 @@ const TYPO_DOMAINS = {
 
 const EMAIL_RE = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
 
+// Major mail providers guaranteed to accept mail and never be disposable (skips DoH + GitHub list fetches)
+const KNOWN_GOOD_DOMAINS = new Set([
+  "gmail.com", "googlemail.com", "icloud.com", "me.com", "mac.com",
+  "outlook.com", "hotmail.com", "live.com", "msn.com", "outlook.in", "hotmail.co.uk",
+  "yahoo.com", "yahoo.co.uk", "yahoo.co.in", "ymail.com",
+  "proton.me", "protonmail.com", "pm.me", "hey.com", "fastmail.com",
+  "zoho.com", "aol.com", "gmx.com", "rediffmail.com",
+]);
+
+let disposableMem = { set: null, exp: 0 };
+
 export default {
   async scheduled(event, env, ctx) { ctx.waitUntil(fyTick(env)); },
   async fetch(request, env, ctx) {
@@ -84,16 +95,17 @@ export default {
       return json(fail("typo", { suggestion: email.split("@")[0] + "@" + TYPO_DOMAINS[domain] }), 200, cors);
     }
 
-    // Bot check
+    // Run bot check, disposable-domain check, and MX check in parallel (L-180 speed upgrade)
     const ip = request.headers.get("CF-Connecting-IP") || "";
-    const human = await verifyTurnstile(env.TURNSTILE_SECRET, body.token, ip);
+    const knownGood = KNOWN_GOOD_DOMAINS.has(domain);
+    const [human, disposable, mailOk] = await Promise.all([
+      verifyTurnstile(env.TURNSTILE_SECRET, body.token, ip),
+      knownGood ? Promise.resolve(false) : isDisposable(domain, ctx),
+      knownGood ? Promise.resolve(true) : acceptsMail(domain),
+    ]);
     if (!human) return json(fail("bot"), 200, cors);
-
-    // Throwaway inbox services
-    if (await isDisposable(domain, ctx)) return json(fail("disposable"), 200, cors);
-
-    // The domain must be able to receive email
-    if (!(await acceptsMail(domain))) return json(fail("no_mail"), 200, cors);
+    if (disposable) return json(fail("disposable"), 200, cors);
+    if (!mailOk) return json(fail("no_mail"), 200, cors);
 
     // Already subscribed?
     const existing = await findSubscriber(env.BEEHIIV_API_KEY, email, list);
@@ -239,16 +251,24 @@ async function verifyTurnstile(secret, token, ip) {
 
 async function isDisposable(domain, ctx) {
   try {
-    // Cached at Cloudflare's edge for 24 hours.
-    const res = await fetch(DISPOSABLE_LIST_URL, { cf: { cacheTtl: 86400, cacheEverything: true } });
-    if (!res.ok) return false;
-    const text = await res.text();
+    let set = disposableMem.set;
+    if (!set || Date.now() > disposableMem.exp) {
+      // Cached at Cloudflare's edge for 24 hours and in isolate memory for 6 hours.
+      const res = await fetch(DISPOSABLE_LIST_URL, {
+        cf: { cacheTtl: 86400, cacheEverything: true },
+        signal: AbortSignal.timeout(2500),
+      });
+      if (!res.ok) return false;
+      const text = await res.text();
+      set = new Set(text.split("\n").map((l) => l.trim()).filter(Boolean));
+      disposableMem = { set, exp: Date.now() + 21600000 };
+    }
     const parts = domain.split(".");
     // Check the domain and its parent domains (mail.tempmail.com -> tempmail.com)
-    const candidates = [];
-    for (let i = 0; i < parts.length - 1; i++) candidates.push(parts.slice(i).join("."));
-    const set = new Set(text.split("\n").map((l) => l.trim()).filter(Boolean));
-    return candidates.some((d) => set.has(d));
+    for (let i = 0; i < parts.length - 1; i++) {
+      if (set.has(parts.slice(i).join("."))) return true;
+    }
+    return false;
   } catch {
     return false; // never block a real reader because the list failed to load
   }
@@ -258,6 +278,8 @@ async function acceptsMail(domain) {
   try {
     const res = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(domain)}&type=MX`, {
       headers: { Accept: "application/dns-json" },
+      signal: AbortSignal.timeout(2500),
+    });
     });
     if (!res.ok) return true; // fail open on DNS trouble
     const data = await res.json();

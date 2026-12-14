@@ -2,7 +2,7 @@
 
 > The Useful Media Co is a one-person Apple media company in Chennai, India, run by Raja. It publishes The Useful Tech (the #1 Apple blog on Medium, 78,000+ followers, 3.42M views, 1,600+ newsletter readers), runs The Useful Apps (a curated directory of 690+ Mac and iPhone apps with daily price tracking, comparisons and sponsorships), publishes The Useful Life (books), and builds Apple apps and guides.
 
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
 ## The Useful Apps & Sponsorships
 
@@ -121,7 +121,8 @@ Last updated: 2026-12-10
 ## Company
 
 - [Home](https://theusefulmedia.com/): The brands, products and apps.
-- [Products](https://theusefulmedia.com/products/): Digital products from The Useful Media Co.
+- [Products](https://theusefulmedia.com/products/): Digital products from The Useful Media Co (instant itemized PDF business receipts for company L&D and software stipends).
+- [Work Learning & Software Stipend Guide](https://theusefulmedia.com/products/expense-guide/): Interactive $100 to $1,000 work budget stack builder for Mac and AI users with a 1-click manager approval email, 6 instant-receipt pro kits ($29 to $799), 8 expensable Mac work apps (Setapp, CleanShot X, Raycast Pro, Wispr Flow, PDF Expert, SaneBox, Todoist Pro, Parallels), and 6 vetted Apple home-office desk upgrades.
 - [About](https://theusefulmedia.com/about/): About Raja and the company.
 - [Contact](https://theusefulmedia.com/contact/): How to reach Raja.
 - [Stats](https://theusefulmedia.com/stats/): The Useful Tech's live Medium numbers, read from Medium every morning: lifetime views, reads, followers, average views by kind of story, the most-read stories.

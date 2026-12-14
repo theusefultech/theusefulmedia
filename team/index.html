@@ -18,8 +18,10 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/expense-kit.css?v=1">
 <script src="/assets/ink.js?v=1" defer></script>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/expense-kit.js?v=1" defer></script>
 <script src="/apps/hit.js" defer></script>
 <style>
 .tk{--tk-line:var(--rule,#E6E3EF)}
@@ -199,6 +201,34 @@
   <p class="tk-note">Founding price for the first 10 teams. More than 50 people? Email <a href="mailto:raja@theusefultech.com?subject=Team%20Kit%20for%2050%2B%20people">raja@theusefultech.com</a> for a quote.</p>
   <p class="pline">Your team gets the guide 54 people bought on their own, updated all year as Claude changes.</p>
  </div>
+</section>
+
+<section class="wrap" style="padding-top:0" aria-label="Manager approval and invoice">
+  <div class="ex-band" style="margin-top:0" data-expense-widget data-ex-key="team-5" data-ex-sync-team>
+    <div class="ex-box">
+      <div class="ex-row">
+        <div class="ex-copy">
+          <div class="ex-head">
+            <span class="ex-mark"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Instant business receipt or PayPal invoice</span>
+          </div>
+          <h3>Need approval from your manager or finance?</h3>
+          <p>Copy a 4-line request matched to the team size selected above, ready for L&amp;D or training budget approval.</p>
+        </div>
+        <div class="ex-controls">
+          <button class="ex-btn ex-btn-primary" type="button" data-ex-copy>Copy manager email</button>
+          <button class="ex-btn ex-btn-ghost" type="button" data-ex-toggle aria-expanded="false">Preview email</button>
+        </div>
+      </div>
+      <div class="ex-preview" data-ex-preview hidden>
+        <div class="ex-preview-sub" data-ex-subject></div>
+        <pre data-ex-body></pre>
+      </div>
+      <div class="ex-meta">
+        <span>Planning a full Q4 or Q1 budget?</span>
+        <a href="/products/expense-guide/">Open the Work Stipend Guide</a>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="wrap" id="questions">

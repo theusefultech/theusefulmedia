@@ -1,0 +1,213 @@
+/* Work stipend / L&D expense strip for product pages (SF Pro, 2 weights, light & true black dark mode) */
+.ex-band {
+  margin-block: 22px 0;
+}
+.ex-box {
+  background: #F2F1F7;
+  color: #17172B;
+  border-radius: 20px;
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  box-shadow: inset 0 0 0 1px rgb(23 23 43 / .08);
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+.ex-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+}
+.ex-copy {
+  display: grid;
+  gap: 5px;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.ex-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.ex-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #5638E6;
+}
+.ex-mark svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.ex-box h2,
+.ex-box h3 {
+  margin: 0;
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: inherit;
+}
+.ex-box p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #525268;
+}
+.ex-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex: 0 1 auto;
+}
+.ex-select {
+  appearance: none;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #17172B;
+  background: #FFFFFF;
+  border: 0;
+  box-shadow: inset 0 0 0 1px rgb(23 23 43 / .14);
+  border-radius: 12px;
+  padding: 11px 14px;
+  min-height: 44px;
+  cursor: pointer;
+  max-width: 100%;
+}
+.ex-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  min-height: 44px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .15s ease, background .15s ease;
+}
+.ex-btn:hover {
+  transform: translateY(-1px);
+}
+.ex-btn-primary {
+  background: #6A47F5;
+  color: #FFFFFF;
+}
+.ex-btn-primary:hover {
+  background: #5638E6;
+}
+.ex-btn-ghost {
+  background: #FFFFFF;
+  color: #17172B;
+  box-shadow: inset 0 0 0 1px rgb(23 23 43 / .12);
+}
+.ex-btn-ghost:hover {
+  background: #EFEAFF;
+  color: #5638E6;
+}
+.ex-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  font-size: 13px;
+  color: #525268;
+}
+.ex-meta a {
+  color: #5638E6;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ex-preview {
+  background: #FFFFFF;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: inset 0 0 0 1px rgb(23 23 43 / .1);
+  display: grid;
+  gap: 8px;
+}
+.ex-preview[hidden] {
+  display: none;
+}
+.ex-preview-sub {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #17172B;
+}
+.ex-preview pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #36364A;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ex-box {
+    background: #141418;
+    color: #F4F4F8;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1);
+  }
+  :root:not([data-theme="light"]) .ex-mark { color: #B8A7FF; }
+  :root:not([data-theme="light"]) .ex-box p,
+  :root:not([data-theme="light"]) .ex-meta { color: #A8A7BD; }
+  :root:not([data-theme="light"]) .ex-meta a { color: #B8A7FF; }
+  :root:not([data-theme="light"]) .ex-select,
+  :root:not([data-theme="light"]) .ex-btn-ghost,
+  :root:not([data-theme="light"]) .ex-preview {
+    background: #1E1E26;
+    color: #F4F4F8;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12);
+  }
+  :root:not([data-theme="light"]) .ex-btn-ghost:hover {
+    background: #282246;
+    color: #FFFFFF;
+  }
+  :root:not([data-theme="light"]) .ex-preview-sub { color: #FFFFFF; }
+  :root:not([data-theme="light"]) .ex-preview pre { color: #D4D3E3; }
+}
+
+:root[data-theme="dark"] .ex-box {
+  background: #141418;
+  color: #F4F4F8;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1);
+}
+:root[data-theme="dark"] .ex-mark { color: #B8A7FF; }
+:root[data-theme="dark"] .ex-box p,
+:root[data-theme="dark"] .ex-meta { color: #A8A7BD; }
+:root[data-theme="dark"] .ex-meta a { color: #B8A7FF; }
+:root[data-theme="dark"] .ex-select,
+:root[data-theme="dark"] .ex-btn-ghost,
+:root[data-theme="dark"] .ex-preview {
+  background: #1E1E26;
+  color: #F4F4F8;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12);
+}
+:root[data-theme="dark"] .ex-btn-ghost:hover {
+  background: #282246;
+  color: #FFFFFF;
+}
+:root[data-theme="dark"] .ex-preview-sub { color: #FFFFFF; }
+:root[data-theme="dark"] .ex-preview pre { color: #D4D3E3; }
+
+@media (max-width: 640px) {
+  .ex-box { padding: 16px; }
+  .ex-controls { width: 100%; }
+  .ex-select, .ex-btn { width: 100%; }
+}

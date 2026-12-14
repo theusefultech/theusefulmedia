@@ -697,7 +697,7 @@
 }
 .gp-faq summary::-webkit-details-marker { display: none; }
 .gp-faq summary::after { content: "+"; font-size: 20px; color: var(--gp-purple-accent); }
-.gp-faq details[open] summary::after { content: "-"; }
+.gp-faq details[open] summary::after { transform: rotate(45deg); }
 .gp-faq p {
   padding-bottom: 10px;
   font-size: 14.5px;
@@ -731,9 +731,39 @@
   }
 }
 
+/* SB-05 micro interactions (L-171, 15 Dec 2026). Transforms and opacity only; no number counting anywhere. */
+@media (prefers-reduced-motion: no-preference) {
+  .gp-btn { transition: background-color .16s ease, color .16s ease, transform .18s cubic-bezier(.3, 1.4, .4, 1); }
+  .gp-btn:active, .gp-dock a:active, .gp-link:active { transform: scale(.97); }
+  .gp-btn.is-done { transform: scale(1.03); }
+  .gp-dock a { transition: background-color .16s ease, transform .22s cubic-bezier(.3, 1.4, .4, 1); }
+  .gp-dock a b { display: inline-block; transition: transform .22s cubic-bezier(.3, 1.4, .4, 1); }
+  .gp-dock a:hover { transform: translateY(-2px); }
+  .gp-dock a:hover b { transform: translateX(2px); }
+  .gp-tile { transition: transform .32s cubic-bezier(.2, .8, .2, 1), box-shadow .2s ease; }
+  .gp-art img, .gp-setapp-stage { transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .gp-tile:target { animation: gp-land .9s cubic-bezier(.2, .8, .2, 1) 1; }
+  .gp-pass { transition: transform .4s cubic-bezier(.2, .8, .2, 1); transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  .gp-pass.is-ink .gp-pass-title, .gp-pass.is-ink .gp-pass-for, .gp-pass.is-ink .gp-pass-note { animation: gp-ink .36s cubic-bezier(.2, .8, .2, 1) 1; }
+  .gp-tabs button { transition: background-color .2s ease, color .2s ease, transform .18s ease; }
+  .gp-tabs button:active { transform: scale(.97); }
+  .gp-faq summary::after { transition: transform .26s cubic-bezier(.3, 1.4, .4, 1); }
+  .gp-faq details[open] > p { animation: gp-ink .3s ease 1; }
+  .gp-controls:not([hidden]) { animation: gp-ink .3s ease 1; }
+  .gp-vs-col.win svg { transition: transform .26s cubic-bezier(.3, 1.4, .4, 1); }
+  .gp-vs-col.win li:hover svg { transform: scale(1.18); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .gp-tile:hover { transform: translateY(-4px); }
+  .gp-tile:hover .gp-art img, .gp-tile:hover .gp-setapp-stage { transform: scale(1.035); }
+}
+@keyframes gp-ink { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes gp-land { 0% { box-shadow: inset 0 0 0 2px var(--gp-purple-accent); } 100% { box-shadow: inset 0 0 0 1px var(--gp-ring); } }
+
 @media (prefers-reduced-motion: reduce) {
   .gp *, .gp *::before, .gp *::after {
     transition-duration: .01ms !important;
+    animation: none !important;
   }
 }
 
@@ -790,3 +820,5 @@
     min-height: 28px;
   }
 }
+.gp-link-inline { color: inherit; text-decoration: underline; text-decoration-color: var(--gp-ring); text-underline-offset: 3px; }
+.gp-link-inline:hover { text-decoration-color: currentColor; }

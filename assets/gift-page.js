@@ -91,26 +91,36 @@
     setStatus._t = setTimeout(function () { studioStatus.textContent = ""; }, 3500);
   }
 
-  function copyText(str, okMsg) {
+  function markDone(btn) {
+    if (!btn || !btn.classList || !btn.classList.contains("gp-btn")) return;
+    var label = btn.getAttribute("data-label") || btn.textContent;
+    btn.setAttribute("data-label", label);
+    btn.textContent = "Copied";
+    btn.classList.add("is-done");
+    clearTimeout(btn._done);
+    btn._done = setTimeout(function () { btn.textContent = label; btn.classList.remove("is-done"); }, 1600);
+  }
+
+  function copyText(str, okMsg, btn) {
+    btn = btn || document.activeElement;
+    var done = function () { setStatus(okMsg); markDone(btn); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(str).then(function () {
-        setStatus(okMsg);
-      }, function () {
-        fallbackCopy(str, okMsg);
+      navigator.clipboard.writeText(str).then(done, function () {
+        fallbackCopy(str, done);
       });
     } else {
-      fallbackCopy(str, okMsg);
+      fallbackCopy(str, done);
     }
   }
 
-  function fallbackCopy(str, okMsg) {
+  function fallbackCopy(str, done) {
     var ta = document.createElement("textarea");
     ta.value = str;
     ta.style.position = "fixed";
     ta.style.opacity = "0";
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand("copy"); setStatus(okMsg); } catch (e) { setStatus("Ready to share."); }
+    try { document.execCommand("copy"); done(); } catch (e) { setStatus("Ready to share."); }
     document.body.removeChild(ta);
   }
 
@@ -155,6 +165,7 @@
       ? noteInput.value.trim()
       : "No shipping boxes this year. Open this today on your Mac or iPhone.";
 
+    inkPass();
     if (previewEdition) previewEdition.textContent = "Instant Gift Pass";
     if (previewForWrap) previewForWrap.innerHTML = "For <b>" + escapeHtml(toVal) + "</b>";
     if (previewGift) previewGift.textContent = g.title;
@@ -166,6 +177,24 @@
     if (printGift) printGift.textContent = g.title + " (" + g.price + ")";
     if (printNote) printNote.textContent = noteVal;
     if (printRedeem) printRedeem.textContent = g.redeem;
+  }
+
+  function inkPass() {
+    var pass = document.querySelector(".gp-pass");
+    if (!pass || !inkPass.ready) return;
+    pass.classList.remove("is-ink"); void pass.offsetWidth; pass.classList.add("is-ink");
+  }
+  setTimeout(function () { inkPass.ready = true; }, 600);
+
+  /* Pass card tilts toward the pointer (mouse only) */
+  var passEl = document.querySelector(".gp-pass");
+  if (passEl && window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+    passEl.addEventListener("pointermove", function (e) {
+      var r = passEl.getBoundingClientRect();
+      passEl.style.setProperty("--ry", (((e.clientX - r.left) / r.width - 0.5) * 6).toFixed(2) + "deg");
+      passEl.style.setProperty("--rx", ((0.5 - (e.clientY - r.top) / r.height) * 6).toFixed(2) + "deg");
+    });
+    passEl.addEventListener("pointerleave", function () { passEl.style.setProperty("--rx", "0deg"); passEl.style.setProperty("--ry", "0deg"); });
   }
 
   function escapeHtml(s) {
@@ -216,7 +245,7 @@
         n: noteInput && noteInput.value.trim() ? noteInput.value.trim().slice(0, 120) : "Open this today on your Apple setup."
       };
       var url = "https://theusefulmedia.com/gift/#unwrap=" + encodePayload(payload);
-      copyText(url, "Copied live Tap-to-Unwrap link. Paste it in iMessage or WhatsApp.");
+      copyText(url, "Copied live Tap-to-Unwrap link. Paste it in iMessage or WhatsApp.", copyUnwrapBtn);
     });
   }
 
@@ -328,7 +357,7 @@
       var who = hintName && hintName.value.trim() ? hintName.value.trim().slice(0, 32) : "";
       var url = "https://theusefulmedia.com/gift/?hint=" + encodeURIComponent(hk) + (who ? "&from=" + encodeURIComponent(who) : "");
       var msg = "Zero shipping needed, just dropping a subtle hint for my Apple setup (" + hg.title + ", " + hg.price + "): " + url;
-      copyText(msg, "Copied hint message + personal link. Paste it in any chat.");
+      copyText(msg, "Copied hint message + personal link. Paste it in any chat.", copyHintBtn);
     });
   }
 

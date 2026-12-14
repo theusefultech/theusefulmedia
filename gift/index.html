@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="/assets/gift-page.css?v=1">
 <script src="/assets/site.js" defer></script>
 <script src="/tech/tech.js?v=20261210" defer></script>
-<script src="/assets/gift-page.js?v=1" defer></script>
+<script src="/assets/gift-page.js?v=2" defer></script>
 <script src="/apps/hit.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://theusefulmedia.com/"},{"@type":"ListItem","position":2,"name":"Shop","item":"https://theusefulmedia.com/products/"},{"@type":"ListItem","position":3,"name":"Instant Digital Gifts","item":"https://theusefulmedia.com/gift/"}]},{"@type":"WebPage","name":"Instant Digital Gifts for Mac and iPhone Users","url":"https://theusefulmedia.com/gift/","dateModified":"2026-12-14","inLanguage":"en","description":"5 instant-delivery digital gifts for Apple users with Gumroad gift checkout, Setapp gift cards, and a printable 1-page gift card PDF.","publisher":{"@type":"Organization","name":"The Useful Media Co","url":"https://theusefulmedia.com/"}},{"@type":"ItemList","name":"5 Instant Digital Gifts for Apple Users","itemListElement":[{"@type":"ListItem","position":1,"name":"Skypane for Mac","url":"https://theusefultech.gumroad.com/l/dztpx"},{"@type":"ListItem","position":2,"name":"The Useful Reading Challenge 2027","url":"https://theusefultech.gumroad.com/l/reading-challenge-2027/EARLYBIRD"},{"@type":"ListItem","position":3,"name":"2027 Craft Life Planner","url":"https://theusefultech.gumroad.com/l/2027-life-planner"},{"@type":"ListItem","position":4,"name":"The Useful Tech Everything Bundle","url":"https://theusefultech.gumroad.com/l/bdezhud"},{"@type":"ListItem","position":5,"name":"Setapp Gift Card (250+ Mac and iOS Apps)","url":"https://setapp.com/gift-cards"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I send a Gumroad product as a gift?","acceptedAnswer":{"@type":"Answer","text":"Click any Gift on Gumroad button on this page. Inside the Gumroad checkout drawer, tap the gift icon to enter the recipient's email address and an optional note. Gumroad emails the download or license key right after payment."}},{"@type":"Question","name":"Can I buy a gift today and hand it over on December 25?","acceptedAnswer":{"@type":"Answer","text":"Yes. For Setapp Gift Cards, choose Schedule on date at checkout to deliver on December 25. For Gumroad products, buy using your own email so nothing spoils the surprise early, then forward the receipt email or write the key inside the printable gift card on this page."}},{"@type":"Question","name":"How does gifting The Useful Reading Challenge 2027 work?","acceptedAnswer":{"@type":"Answer","text":"Buy the $29 early-bird pass (valid through December 31) using Gumroad's gift icon or your own email. When they receive the receipt, they paste the included license key into theusefulmedia.com/library/challenge/tracker/ to open all 12 months."}},{"@type":"Question","name":"Do I need special paper for the printable gift card?","acceptedAnswer":{"@type":"Answer","text":"No. Both the personalized print sheet and the blank PDF fit on 1 standard US Letter or A4 page. Print on normal office paper or cardstock, fold along the dashed center line, and hand it over."}}]}]}</script>
 </head>
@@ -101,7 +101,7 @@
         <div class="gp-field">
           <label for="cardGift">Gift shown on card</label>
           <select id="cardGift">
-            <option value="skypane">Skypane for Mac ($15)</option>
+            <option value="skypane" data-after="Skypane for Mac ($9)">Skypane for Mac ($7)</option>
             <option value="challenge">The Useful Reading Challenge 2027 ($29)</option>
             <option value="planner">2027 Craft Life Planner ($39)</option>
             <option value="everything">The Useful Tech Everything Bundle ($149)</option>
@@ -138,7 +138,7 @@
         <div class="gp-info">
           <div class="gp-top-row">
             <h3>Skypane for Mac</h3>
-            <span class="gp-price">$15 <small>1 Mac · or $25 for 5 Macs</small></span>
+            <span class="gp-price" data-after="$9 &lt;small&gt;1 Mac · or $15 for 5 Macs&lt;/small&gt;">$7 <small>1 Mac · $12 for 5 Macs, Christmas price until 25 Dec</small></span>
           </div>
           <div class="gp-meta">
             <span><b>Best for:</b> Any MacBook or iMac owner</span>
@@ -147,8 +147,8 @@
           <p class="gp-desc">A native macOS app that turns any desktop into a living window with rain on glass, falling snow, and quiet ambient weather you can wipe clear with your cursor.</p>
           <p class="gp-how-line"><b>How to gift:</b> Tap the gift icon at Gumroad checkout to email the download and license key straight to them, or send it to your inbox to reveal later.</p>
           <div class="gp-acts">
-            <a class="gp-btn primary" href="https://theusefultech.gumroad.com/l/dztpx?wanted=true" target="_blank" rel="noopener">Gift 1 Mac ($15)</a>
-            <a class="gp-btn ghost" href="https://theusefultech.gumroad.com/l/xfwkmh?wanted=true" target="_blank" rel="noopener">5-Mac pack ($25)</a>
+            <a class="gp-btn primary" href="https://theusefultech.gumroad.com/l/dztpx?wanted=true" target="_blank" rel="noopener" data-after="Gift 1 Mac ($9)">Gift 1 Mac ($7)</a>
+            <a class="gp-btn ghost" href="https://theusefultech.gumroad.com/l/xfwkmh?wanted=true" target="_blank" rel="noopener" data-after="5-Mac pack ($15)">5-Mac pack ($12)</a>
             <button class="gp-text-link" type="button" data-load-card="skypane">Put on my card</button>
             <a class="gp-text-link" href="/skypane/">See app</a>
           </div>
@@ -358,7 +358,7 @@
     </div>
     <div>
       <div class="gp-print-lbl">Your Gift</div>
-      <div class="gp-print-val" id="printGift">Skypane for Mac ($15)</div>
+      <div class="gp-print-val" id="printGift" data-after="Skypane for Mac ($9)">Skypane for Mac ($7)</div>
     </div>
     <div>
       <div class="gp-print-lbl">Personal Note</div>

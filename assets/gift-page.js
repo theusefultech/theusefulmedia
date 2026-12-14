@@ -1,10 +1,12 @@
+/* Skypane Christmas price ($7/$12) ends 25 Dec; same cutoff as skypane/skypane.js */
+(function(){ if (Date.now() >= Date.UTC(2026, 11, 26, 7, 59)) document.addEventListener('DOMContentLoaded', function(){ document.querySelectorAll('[data-after]').forEach(function(e){ e.innerHTML = e.getAttribute('data-after'); }); }); })();
 (function () {
   "use strict";
 
   var GIFTS = {
     skypane: {
       title: "Skypane for Mac",
-      price: "$15 (1 Mac)",
+      price: (Date.now() >= Date.UTC(2026, 11, 26, 7, 59)) ? "$9 (1 Mac)" : "$7 (1 Mac)",
       redeem: "Check your email from Gumroad for your Skypane download link and license key."
     },
     challenge: {

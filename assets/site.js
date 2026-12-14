@@ -804,7 +804,7 @@
     };
     var choose = function (t) {
       topics.forEach(function (x) { x.setAttribute("aria-checked", String(x === t)); });
-      var isProduct = t.getAttribute("data-topic") === "product";
+      var isProduct = !!alt && t.getAttribute("data-topic") === "product";
       card2.classList.toggle("is-alt", isProduct);
       if (alt) alt.hidden = !isProduct;
       card2.classList.remove("bump"); void card2.offsetWidth; card2.classList.add("bump");
@@ -859,9 +859,9 @@
   // ---------- Theme: system, light, or dark ----------
   var tbtn = $(".theme-toggle");
   if (tbtn) {
-    var KEY = "tumc-theme";
+    var KEY = "tumc-theme", KEY2 = "tua-theme";
     var saved = null;
-    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    try { saved = localStorage.getItem(KEY) || localStorage.getItem(KEY2); } catch (e) {}
     var mode = saved === "light" || saved === "dark" ? saved : "system";
     var labels = { system: "Colour theme: match your device", light: "Colour theme: light", dark: "Colour theme: dark" };
     var msgs = { system: "Matching your device's light or dark setting.", light: "Light mode on.", dark: "Dark mode on." };
@@ -874,7 +874,7 @@
     var applyMode = function () {
       if (mode === "system") root.removeAttribute("data-theme");
       else root.setAttribute("data-theme", mode);
-      try { if (mode === "system") localStorage.removeItem(KEY); else localStorage.setItem(KEY, mode); } catch (e) {}
+      try { if (mode === "system") { localStorage.removeItem(KEY); localStorage.removeItem(KEY2); } else { localStorage.setItem(KEY, mode); localStorage.setItem(KEY2, mode); } } catch (e) {}
       paint();
     };
     paint();

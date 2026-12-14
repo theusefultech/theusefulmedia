@@ -1,0 +1,30 @@
+{
+ "start": "2026-12-08",
+ "end": "2026-12-14",
+ "updated": "2026-12-14",
+ "new": [
+  {
+   "title": "The Law of the Sublime",
+   "author": "Robert Greene",
+   "new": true,
+   "slug": "the-law-of-the-sublime",
+   "published": "2026-11-10",
+   "who": [
+    {
+     "name": "Intelligence Squared",
+     "kind": "podcast",
+     "date": "2026-12-09",
+     "url": "https://shows.acast.com/intelligence-squared/episodes/have-we-forgotten-how-to-feel-truly-alive-with-robert-greene",
+     "episode": "Have We Forgotten How to Feel Truly Alive? with Robert Greene"
+    }
+   ],
+   "n": 1
+  }
+ ],
+ "still": [],
+ "totals": {
+  "books": 1,
+  "new": 1,
+  "mentions": 1
+ }
+}

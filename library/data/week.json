@@ -1,25 +1,8 @@
 {
- "start": "2026-12-07",
- "end": "2026-12-13",
- "updated": "2026-12-13",
+ "start": "2026-12-08",
+ "end": "2026-12-14",
+ "updated": "2026-12-14",
  "new": [
-  {
-   "title": "Anti-Fascist Economics",
-   "author": "Isabella Weber",
-   "new": true,
-   "slug": "anti-fascist-economics",
-   "published": "2026-10-20",
-   "who": [
-    {
-     "name": "Intelligence Squared",
-     "kind": "podcast",
-     "date": "2026-12-07",
-     "url": "https://shows.acast.com/intelligence-squared/episodes/how-economic-insecurity-fuels-the-far-right",
-     "episode": "How Economic Insecurity Fuels the Far Right"
-    }
-   ],
-   "n": 1
-  },
   {
    "title": "The Law of the Sublime",
    "author": "Robert Greene",
@@ -36,29 +19,12 @@
     }
    ],
    "n": 1
-  },
-  {
-   "title": "What I Wish I Knew About Luck",
-   "author": "Tina Seelig",
-   "new": true,
-   "slug": "what-i-wish-i-knew-about-luck",
-   "published": "2026-04-21",
-   "who": [
-    {
-     "name": "The Diary Of A CEO with Steven Bartlett",
-     "kind": "podcast",
-     "date": "2026-12-07",
-     "url": "https://podcasts.apple.com/us/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644?uo=4",
-     "episode": "Can You Actually Control Your Luck? The Neuroscientist Who Says Yes | Dr. Tina Seelig"
-    }
-   ],
-   "n": 1
   }
  ],
  "still": [],
  "totals": {
-  "books": 4,
-  "new": 3,
-  "mentions": 4
+  "books": 1,
+  "new": 1,
+  "mentions": 1
  }
 }

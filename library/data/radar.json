@@ -3857,8 +3857,8 @@
   }
  },
  "cache_v": 2,
- "candidates": 822,
- "episodes_read": 262,
+ "candidates": 824,
+ "episodes_read": 271,
  "lookups": {
   "100 million leads|": false,
   "100m offers|": false,
@@ -5013,6 +5013,7 @@
    "year_ol": "2025"
   },
   "guest|daniel crosby": false,
+  "guest|daniel lieberman": false,
   "guest|danny bate": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/8f/39/56/8f39568c-5801-9469-9cc9-5298b04bd2ce/9781785307447.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/why-q-needs-u/id6744262330",
@@ -6066,6 +6067,7 @@
   "human touch|will guidara": false,
   "humankind a hopeful history|rutger bregman": false,
   "humor me how laughing more can make you present creative connected and happy|": false,
+  "hyperscale|is bigger always better": false,
   "i am not a robot|": false,
   "i ching|": false,
   "i have never known men|": false,
@@ -7604,6 +7606,7 @@
   "the invincible brain  and the|": false,
   "the invisible life of addie larue|": false,
   "the invisible list one passion a year every year|": false,
+  "the jesus discoveries|no1 christianity expert": false,
   "the joy of money|": false,
   "the kite runner|": false,
   "the knot|": false,
@@ -8349,7 +8352,7 @@
   "zen mind beginners mind|": false,
   "ziprecruiter    learn|feedback friday": false
  },
- "lookups_this_run": 0,
+ "lookups_this_run": 2,
  "shows": [
   "Armchair Expert with Dax Shepard",
   "Conversations with Tyler",
@@ -8392,8 +8395,8 @@
   "Your Undivided Attention",
   "ZOE Science & Nutrition"
  ],
- "since": "2026-11-22",
+ "since": "2026-11-23",
  "skipped_shows": [],
  "stopped_early": "",
- "updated": "2026-12-13"
+ "updated": "2026-12-14"
 }

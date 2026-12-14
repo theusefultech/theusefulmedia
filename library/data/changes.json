@@ -1831,14 +1831,14 @@
  },
  "/library/this-week/": {
   "added": "2026-12-10",
-  "desc": "New nonfiction books podcasts and creators named in the last 30 days, ranked by how many of them named each one. Updated every day. Week of 7 Dec 2026.",
+  "desc": "New nonfiction books podcasts and creators named in the last 30 days, ranked by how many of them named each one. Updated every day. Week of 8 Dec 2026.",
   "title": "New nonfiction books this week: what podcasts and creators are recommending",
   "type": "Library"
  },
  "/library/today/": {
   "added": "2026-12-10",
-  "desc": "Today's idea: Temptation bundling pairs something you want to do with something you need to do, so you only get the treat while doing the chore. 3 steps to try it today.",
-  "title": "Idea of the Day: Temptation bundling",
+  "desc": "Today's idea: Never miss twice is James Clear's rule for streaks: missing a habit once is fine, but get back on it the very next time. 3 steps to try it today.",
+  "title": "Idea of the Day: Never miss twice",
   "type": "Idea of the Day"
  },
  "/library/wrapped/": {

@@ -964,3 +964,11 @@
   cards.forEach(function (c) { io.observe(c); });
 })();
 
+
+// ---------- Gift strip (L-171, 15 to 25 Dec 2026): /assets/gift-strip.js draws it; /apps/hit.js loads it too, the strip runs once ----------
+(function () {
+  if (Date.now() >= Date.UTC(2026, 11, 26, 7, 59) || window.__tumGiftStrip) return;
+  var g = document.createElement("script");
+  g.src = "/assets/gift-strip.js?v=2"; g.defer = true;
+  document.head.appendChild(g);
+})();

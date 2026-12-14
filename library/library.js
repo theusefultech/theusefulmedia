@@ -374,32 +374,42 @@
   };
   var forms = $$("form[data-life-signup]");
   var widgets = new Map();
-  function initTS() {
-    if (!window.turnstile) return;
-    forms.forEach(function (f) {
-      if (widgets.has(f)) return;
-      var slot = document.createElement("div"); f.parentNode.appendChild(slot);
-      var st = { token: "", id: null };
-      st.id = window.turnstile.render(slot, { sitekey: SITEKEY, appearance: "interaction-only",
-        callback: function (t) { st.token = t; }, "expired-callback": function () { st.token = ""; }, "error-callback": function () { st.token = ""; } });
-      widgets.set(f, st);
-    });
+  function tsTheme() {
+    var dt = (document.documentElement.getAttribute("data-theme") || "").toLowerCase();
+    if (dt === "dark" || dt === "light") return dt;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
-  window.libTurnstileReady = initTS;
   function loadTS() {
     if (window.turnstile || document.querySelector('script[src*="turnstile/v0/api.js"]')) return;
     var sc = document.createElement("script");
-    sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=libTurnstileReady";
+    sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
     sc.async = true; document.head.appendChild(sc);
   }
-  if (forms.length && "IntersectionObserver" in window) {
-    var tio = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { tio.disconnect(); loadTS(); } }, { rootMargin: "600px 0px" });
-    forms.forEach(function (f) { tio.observe(f); });
-  } else if (forms.length) loadTS();
+  function renderFor(f) {
+    if (!window.turnstile) return null;
+    if (widgets.has(f)) return widgets.get(f);
+    var slot = document.createElement("div"); f.parentNode.appendChild(slot);
+    var st = { token: "", id: null, slot: slot, onToken: null };
+    try {
+      st.id = window.turnstile.render(slot, { sitekey: SITEKEY, appearance: "interaction-only", theme: tsTheme(),
+        callback: function (t) { st.token = t || ""; if (st.token && typeof st.onToken === "function") { var fn = st.onToken; st.onToken = null; fn(st.token); } },
+        "expired-callback": function () { st.token = ""; }, "error-callback": function () { st.token = ""; } });
+      widgets.set(f, st);
+    } catch (e) {}
+    return st;
+  }
+  function clearTS(f) {
+    var w = widgets.get(f); if (!w) return;
+    w.onToken = null; w.token = "";
+    try { if (window.turnstile && w.id !== null) window.turnstile.remove(w.id); } catch (e) {}
+    if (w.slot && w.slot.parentNode) w.slot.parentNode.removeChild(w.slot);
+    widgets.delete(f);
+  }
+  window.libTurnstileReady = function () {};
   function token(f, ms) {
     return new Promise(function (res) {
       var t0 = Date.now();
-      (function poll() { var w = widgets.get(f); if (w && w.token) return res(w.token); if (Date.now() - t0 > ms) return res(""); setTimeout(poll, 150); })();
+      (function poll() { var w = widgets.get(f) || renderFor(f); if (w && w.token) return res(w.token); if (Date.now() - t0 > ms) return res(""); setTimeout(poll, 150); })();
     });
   }
   function bindSignup(f) {
@@ -415,12 +425,20 @@
       if (!WORKER_READY) { msg.innerHTML = '<span class="stamp-box stamp">CARD ISSUED</span> Taking you to confirm on The Useful Life.'; setTimeout(function () { fallback(email); }, 900); return; }
       btn.disabled = true; btn.textContent = "Checking your email"; msg.textContent = "";
       loadTS();
-      token(f, 6000).then(function (tk) {
+      token(f, 4500).then(function (tk) {
+        var w = widgets.get(f);
+        if (!tk && w && window.turnstile && w.slot && w.slot.childNodes.length) {
+          btn.disabled = false; btn.textContent = label;
+          msg.textContent = "One quick tick below to confirm you're human.";
+          w.onToken = function () { if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit", { cancelable: true })); };
+          return null;
+        }
         return fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email: email, token: tk, list: "life", utm_source: "theusefulmedia.com", utm_medium: "library", utm_campaign: f.getAttribute("data-campaign") || "library" }) })
           .then(function (r) { return r.json(); });
       }).then(function (res) {
-        var w = widgets.get(f); try { if (w && window.turnstile) { w.token = ""; window.turnstile.reset(w.id); } } catch (er) {}
+        if (!res) return;
+        clearTS(f);
         btn.disabled = false; btn.textContent = label;
         if (res && res.ok) {
           store.set("subscribed", true);
@@ -438,7 +456,7 @@
     });
   }
   forms.forEach(bindSignup);
-  window.LibBindSignup = function (f) { forms.push(f); bindSignup(f); loadTS(); setTimeout(initTS, 50); };
+  window.LibBindSignup = function (f) { forms.push(f); bindSignup(f); };
   // ---------- Celebrations ----------
   window.LibConfetti = function (el) {
     if (reduce || !el || !el.getBoundingClientRect) return;

@@ -69,51 +69,63 @@ var FALLBACK_URL = "https://newsletter.theusefultech.com/subscribe";
     return out;
   }
 
-  // Turnstile: one invisible widget per form, shown only if Cloudflare needs a check.
+  // Turnstile (14 Dec 2026, L-172): NEVER render visible boxes on page load or scroll.
+  // Silently prefetch only the script on focus, render only for the 1 form actually submitted,
+  // match Light/Dark theme, auto-continue if a rare tick is needed, and clean up after submit.
   var widgets = new Map();
-  function initTurnstile() {
-    if (!window.turnstile || TURNSTILE_SITEKEY.indexOf("__") === 0) return;
-    forms.forEach(function (form) {
-      var slot = form.parentNode.querySelector(".ts-slot");
-      if (!slot || widgets.has(form)) return;
-      var state = { token: "", id: null };
+  function activeTheme() {
+    var dt = (document.documentElement.getAttribute("data-theme") || "").toLowerCase();
+    if (dt === "dark" || dt === "light") return dt;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function loadTurnstile() {
+    if (window.turnstile || document.querySelector('script[src*="challenges.cloudflare.com/turnstile/v0/api.js"]')) return;
+    var s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  function renderFor(form) {
+    if (!window.turnstile || TURNSTILE_SITEKEY.indexOf("__") === 0) return null;
+    if (widgets.has(form)) return widgets.get(form);
+    var slot = form.parentNode && form.parentNode.querySelector(".ts-slot");
+    if (!slot) return null;
+    var state = { token: "", id: null, slot: slot, onToken: null };
+    try {
       state.id = window.turnstile.render(slot, {
         sitekey: TURNSTILE_SITEKEY,
         appearance: "interaction-only",
-        callback: function (t) { state.token = t; },
+        theme: activeTheme(),
+        callback: function (t) {
+          state.token = t || "";
+          if (state.token && typeof state.onToken === "function") {
+            var fn = state.onToken; state.onToken = null; fn(state.token);
+          }
+        },
         "expired-callback": function () { state.token = ""; },
         "error-callback": function () { state.token = ""; }
       });
       widgets.set(form, state);
-    });
+    } catch (e) {}
+    return state;
   }
-  if (window.turnstile) initTurnstile(); else window.tutTurnstileReady = initTurnstile;
-
-  // Load Turnstile only when a form is near the screen or touched, so the bot
-  // check never delays the first paint of the page.
-  function loadTurnstile() {
-    if (window.turnstile || document.querySelector('script[src*="challenges.cloudflare.com/turnstile/v0/api.js"]')) return;
-    var s = document.createElement("script");
-    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tutTurnstileReady";
-    s.async = true;
-    document.head.appendChild(s);
+  function clearWidget(form) {
+    var s = widgets.get(form);
+    if (!s) return;
+    s.onToken = null; s.token = "";
+    try { if (window.turnstile && s.id !== null) window.turnstile.remove(s.id); } catch (e) {}
+    if (s.slot) s.slot.innerHTML = "";
+    widgets.delete(form);
   }
-  if ("IntersectionObserver" in window) {
-    var tsIO = new IntersectionObserver(function (es) {
-      if (es.some(function (e) { return e.isIntersecting; })) { tsIO.disconnect(); loadTurnstile(); }
-    }, { rootMargin: "600px 0px" });
-    forms.forEach(function (f) { tsIO.observe(f); });
-  } else loadTurnstile();
-  forms.forEach(function (f) { f.addEventListener("focusin", loadTurnstile); });
+  window.tutTurnstileReady = function () {};
+  forms.forEach(function (f) { f.addEventListener("focusin", loadTurnstile, { once: true }); });
 
   function waitForToken(form, ms) {
     return new Promise(function (resolve) {
       var start = Date.now();
       (function poll() {
-        var s = widgets.get(form);
-        if (!s && Date.now() - start > ms) return resolve("");
-        if (!s) return setTimeout(poll, 150);
-        if (s.token) return resolve(s.token);
+        var s = widgets.get(form) || renderFor(form);
+        if (s && s.token) return resolve(s.token);
         if (Date.now() - start > ms) return resolve("");
         setTimeout(poll, 150);
       })();
@@ -173,7 +185,15 @@ var FALLBACK_URL = "https://newsletter.theusefultech.com/subscribe";
 
       busy(true);
       loadTurnstile();
-      waitForToken(form, 6000).then(function (token) {
+      waitForToken(form, 4500).then(function (token) {
+        var st = widgets.get(form);
+        if (!token && st && window.turnstile && st.slot && st.slot.childNodes.length) {
+          // Cloudflare wants an interactive tick: keep it clean and auto-submit the instant they tick it
+          busy(false);
+          show("One quick tick below to confirm you're human.", "info");
+          st.onToken = function () { clear(); resubmit(); };
+          return null;
+        }
         var extra = utm();
         if (form.getAttribute("data-campaign") && !extra.utm_campaign) extra.utm_campaign = form.getAttribute("data-campaign");
         // data-source names the form itself (e.g. the Wristkeeper page), so it wins over a link's utm_source.
@@ -186,8 +206,8 @@ var FALLBACK_URL = "https://newsletter.theusefultech.com/subscribe";
           body: JSON.stringify(payload)
         }).then(function (r) { return r.json(); });
       }).then(function (res) {
-        var s = widgets.get(form);
-        if (s && window.turnstile) { s.token = ""; window.turnstile.reset(s.id); }
+        if (!res) return;
+        clearWidget(form);
         if (res && res.ok) {
           try {
             sessionStorage.setItem("tut_email", email);
@@ -253,9 +273,7 @@ var FALLBACK_URL = "https://newsletter.theusefultech.com/subscribe";
     add: function (form) {
       if (forms.indexOf(form) !== -1) return;
       forms.push(form); bind(form);
-      form.addEventListener("focusin", loadTurnstile);
-      loadTurnstile();
-      if (window.turnstile) initTurnstile();
+      form.addEventListener("focusin", loadTurnstile, { once: true });
     }
   };
 })();

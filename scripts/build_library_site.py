@@ -306,7 +306,7 @@ home=head("The Useful Library: fix real problems with ideas from nonfiction book
 <div class="grow-main" style="display:flex;flex-direction:column;gap:10px;flex-basis:420px">
 <p class="mono" style="color:var(--brass)"><span data-pre>Early-bird opens 1 Dec · $29 until 31 Dec, then $39</span><span data-open hidden>Open now · $29 until 31 Dec, then $39</span></p>
 <h2 style="font-size:clamp(30px,4vw,40px)">The Useful Reading Challenge 2027</h2>
-<p style="color:#C6D1CA;max-width:560px">1 year of nonfiction, read to change something. Monthly prompts, a tracker, and a private Discord channel for the readers doing it with you.</p>
+<p style="color:#C6D1CA;max-width:560px">1 year of nonfiction, read to change something. Monthly prompts, a tracker, and a monthly check-in email with the other readers doing it with you.</p>
 </div>
 <a class="btn btn-brass" href="/library/challenge/" style="font-size:17px;padding:16px 26px"><span data-pre>See the challenge</span><span data-open hidden>Join the challenge</span></a>
 </section>
@@ -965,13 +965,13 @@ def _covers(sl,w=54):
 monthsH="".join(f'<li class="chm reveal" data-area="{a}" ><span class="chm-m mono">{m} · {AREA_NAME[a]}</span><b class="serif">{html.escape(t)}</b><p>{html.escape(d)}</p><span class="chm-covers">{_covers(bs,46)}</span></li>' for m,a,t,d,bs in MONTHS)
 ch_faq=[("Do I have to finish 12 books?","No. You read the chapters that matter in 1 book a month, about 3 to 4 hours, and test 1 idea. Most months you won't finish the whole book, and that's the point."),
  ("Which books do I read?","Each month gives you 3 picks from The Useful Library, each with read, skim or skip verdicts for every chapter. Any newer Library book in the same area counts too."),
- ("Can I start late?","Yes. Start on any month. The tracker keeps your place, and the Discord channel stays open all year."),
+ ("Can I start late?","Yes. Start on any month. The tracker keeps your place, and the monthly check-in emails keep coming all year."),
  ("Where do I get the books?","Anywhere: a library, Kindle, a used copy or the book links on each page. You don't need to buy all 12."),
  ("Is it only for one country?","No. The prompts work anywhere, and the money months use your own currency."),
- ("What happens in the Discord channel?","1 thread a month for that month's problem. Share what you tried, what worked and what didn't, with readers doing the same month as you.")]
+ ("What is the monthly check-in email?","1 email a month for that month's problem: what other readers tried, what worked and what didn't. Reply with your own line and it can go in next month's email.")]
 ch_h,ch_ld=crumbs([("Reading Challenge 2027",None)])
-_offer={"@type":"Product","name":"The Useful Reading Challenge 2027","description":"12 months, 12 problems, 1 nonfiction book a month with chapter verdicts, a tracker and a private Discord channel.","brand":{"@type":"Brand","name":"The Useful Life"},"image":"https://theusefulmedia.com/library/og/challenge.png","offers":{"@type":"Offer","price":"29","priceCurrency":"USD","url":GUMROAD,"availability":"https://schema.org/PreOrder","priceValidUntil":"2026-12-31"}}
-chal=head("The Useful Reading Challenge 2027: 12 books, 12 changes","Read 1 nonfiction book a month in 2027, only the chapters that matter, and test 1 idea for 30 days. Monthly prompts, a tracker and a private Discord channel.","/library/challenge/",[_offer,ch_ld,{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in ch_faq]}])+f'<script src="https://gumroad.com/js/gumroad.js" defer></script>\n<script src="/library/challenge/challenge.js?v={ver("challenge/challenge.js")}" defer></script>\n</head>\n<body data-challenge-sales>\n'+nav("challenge")+f'''
+_offer={"@type":"Product","name":"The Useful Reading Challenge 2027","description":"12 months, 12 problems, 1 nonfiction book a month with chapter verdicts, a tracker and a monthly check-in email with the other readers.","brand":{"@type":"Brand","name":"The Useful Life"},"image":"https://theusefulmedia.com/library/og/challenge.png","offers":{"@type":"Offer","price":"29","priceCurrency":"USD","url":GUMROAD,"availability":"https://schema.org/PreOrder","priceValidUntil":"2026-12-31"}}
+chal=head("The Useful Reading Challenge 2027: 12 books, 12 changes","Read 1 nonfiction book a month in 2027, only the chapters that matter, and test 1 idea for 30 days. Monthly prompts, a tracker and a monthly check-in email with the other readers.","/library/challenge/",[_offer,ch_ld,{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in ch_faq]}])+f'<script src="https://gumroad.com/js/gumroad.js" defer></script>\n<script src="/library/challenge/challenge.js?v={ver("challenge/challenge.js")}" defer></script>\n</head>\n<body data-challenge-sales>\n'+nav("challenge")+f'''
 <main id="main" class="wrap">
 {ch_h}
 <section class="ch-hero dark">
@@ -993,7 +993,7 @@ chal=head("The Useful Reading Challenge 2027: 12 books, 12 changes","Read 1 nonf
 <div class="card reveal"><span class="inum-n">1</span><h3>Pick the problem</h3><p>Every month opens with 1 prompt, like &quot;take back 1 hour a day&quot;.</p></div>
 <div class="card reveal"><span class="inum-n">2</span><h3>Read what matters</h3><p>Choose 1 of 3 books. Chapter verdicts cut it to about 3 to 4 hours.</p></div>
 <div class="card reveal"><span class="inum-n">3</span><h3>Test 1 idea</h3><p>Tick off each day you try it. 30 days tells you if it stays.</p></div>
-<div class="card reveal"><span class="inum-n">4</span><h3>Check in</h3><p>Write 1 line on what changed, and share it in the private Discord channel.</p></div>
+<div class="card reveal"><span class="inum-n">4</span><h3>Check in</h3><p>Write 1 line on what changed, and reply to the monthly check-in email with it.</p></div>
 </section>
 
 <section style="display:flex;flex-direction:column;gap:18px">
@@ -1006,7 +1006,7 @@ chal=head("The Useful Reading Challenge 2027: 12 books, 12 changes","Read 1 nonf
 <ul>
 <li><b>12 monthly prompts</b> by email on the 1st, each with 3 book picks and the 1 idea to test.</li>
 <li><b>The tracker</b>: pick your book, tick off test days, keep a 1-line note. Works on your phone and saves across devices.</li>
-<li><b>A private Discord channel</b> with 1 thread a month for readers on the same problem.</li>
+<li><b>A monthly check-in email</b> with what other readers on the same problem tried and what worked.</li>
 <li><b>Your year card</b> in December: 12 books, 12 tests, ready to share.</li>
 </ul>
 </section>

@@ -559,7 +559,7 @@
  },
  "/library/challenge/": {
   "added": "2026-11-12",
-  "desc": "Read 1 nonfiction book a month in 2027, only the chapters that matter, and test 1 idea for 30 days. Monthly prompts, a tracker and a private Discord channel.",
+  "desc": "Read 1 nonfiction book a month in 2027, only the chapters that matter, and test 1 idea for 30 days. Monthly prompts, a tracker and a monthly check-in email with the other readers.",
   "title": "The Useful Reading Challenge 2027: 12 books, 12 changes",
   "type": "Library"
  },

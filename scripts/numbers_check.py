@@ -135,9 +135,10 @@ def main():
     ap.add_argument("--base", default="", help="URL prefix of the files in --dir, e.g. /apps for Useful Apps dist/apps")
     ap.add_argument("--facts", default=str(Path(__file__).resolve().parent.parent / "work-with-me" / "facts.json"))
     ap.add_argument("--live", action="store_true")
+    ap.add_argument("--skip", default="", help="comma list of rules to skip, e.g. 'apps listed' for the Useful Apps build, whose own catalog count is newer than facts.json")
     a = ap.parse_args()
     F = json.loads(Path(a.facts).read_text())
-    R = rules(F)
+    R = [r for r in rules(F) if r[0] not in {x.strip() for x in a.skip.split(",") if x.strip()}]
     bad = from_live(R, F) if a.live else from_dir(a.dir or ".", R, F, a.base)
     seen, uniq = set(), []
     for b in bad:

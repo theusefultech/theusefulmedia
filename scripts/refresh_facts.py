@@ -53,6 +53,11 @@ PAGES = [
     "wristkeeper/press/index.html",
     "skypane/index.html",
     "llms.txt",
+    "dev-partner/index.html",
+    "creator-pulse/index.html",
+    "gift/index.html",
+    "products/expense-guide/index.html",
+    "404.html",
 ]
 
 REACH_BOOKED = []
@@ -230,14 +235,11 @@ def read_apps(facts, status):
 
 
 def read_local_counts(facts, status):
-    # Gumroad guides count from products/index.html non-app product cards
-    prod = ROOT / "products" / "index.html"
-    if prod.exists():
-        pcards = re.findall(r'class="pcard"[^>]*data-cats="([^"]+)"', prod.read_text(errors="ignore"))
-        non_apps = [c for c in pcards if "apps" not in c.split()]
-        if 10 <= len(non_apps) <= 500:
-            facts["guides"] = str(len(non_apps))
-            status["guides"] = "ok"
+    # 15 Dec 2026 (Raja A, L-202 item A): "guides" is the number of single guides and templates, the same
+    # list the $149 Everything Bundle sells (29 on Gumroad, checked 15 Dec 2026). Bundles, apps and tools
+    # (Useful Studio, Creator Pulse, the Cowork audit) never count. Card count was 37 because it added bundles.
+    # Change it here by hand when a guide joins or leaves the bundle: facts["guides"] / facts["guidesSource"].
+    facts.setdefault("guidesSource", "Everything Bundle on Gumroad (theusefultech.gumroad.com/l/bdezhud)")
     # Sponsors counts from work-with-me/sponsors.json
     if SPONSORS.exists():
         doc = json.loads(SPONSORS.read_text())
@@ -350,6 +352,11 @@ def main():
         )
         if s != s0:
             s = re.sub(r'(data-fact="updated">)[^<]*(<)', rf"\g<1>{pretty_day}\2", s)
+        # 15 Dec 2026 (Raja A, L-202 item A): every "<n> Useful Tech readers" on any page is the live Beehiiv count
+        if facts.get("newsletterSubs"):
+            s = re.sub(r"\b\d{1,2},\d{3}\+? Useful Tech readers", f"{facts['newsletterSubs']} Useful Tech readers", s)
+        if facts.get("appsListed"):
+            s = re.sub(r"\b\d{3},?\d{0,3} hand-picked apps", f"{facts['appsListed']} hand-picked apps", s)
         # rounded follower counts
         s = re.sub(r"\b\d{2},000(?=\+?\s+(?:Apple users|readers|followers|Mac users|people|Apple Watch|MacBook|iPhone))", rounded, s)
         s = re.sub(r"\b\d{2},000\+ followers", rounded + "+ followers", s)
@@ -373,13 +380,14 @@ def main():
             )
         elif rel == "products/index.html" and facts.get("guides"):
             g = facts["guides"]
-            s = re.sub(r'content="\d+ guides, templates and bundles', f'content="{g} guides, templates and bundles', s)
+            s = re.sub(r'content="\d+ guides, templates and bundles', f'content="{g} guides and templates, plus bundles', s)
             s = re.sub(r'<p class="lede rise rise-2">\d+ guides and 2 apps', f'<p class="lede rise rise-2">{g} guides and 2 apps', s)
+            s = re.sub(r'content="\d+ guides and templates', f'content="{g} guides and templates', s)
         elif rel == "llms.txt":
             if facts.get("appGuides"):
                 s = re.sub(r"(\[Best-of guides\]\([^)]+\): )\d+ guides", rf"\g<1>{facts['appGuides']} guides", s)
-            if facts.get("newsletterSubsPlus"):
-                s = re.sub(r"[\d,]+\+ newsletter readers", f"{facts['newsletterSubsPlus']} newsletter readers", s)
+            if facts.get("newsletterSubs"):
+                s = re.sub(r"[\d,]+\+? newsletter readers", f"{facts['newsletterSubs']} Useful Tech readers", s)
             if facts.get("sponsors"):
                 s = re.sub(r"\b\d+\+ paid sponsor spots since September", f"{facts['sponsors']}+ paid sponsor spots since September", s)
 
@@ -404,13 +412,11 @@ def main():
             s = re.sub(r"\b7,9\d\d\b", ns, s)
         if facts.get("appsListed"):
             s = re.sub(r"next to [\d,]+ others", f'next to {facts["appsListed"]} others', s)
-        if facts.get("newsletterReadersTotal"):
-            nrt = facts["newsletterReadersTotal"]
-            s = re.sub(r"featured to [\d,]+\+ newsletter subscribers", f"featured to {nrt} newsletter subscribers", s)
-            s = re.sub(r"newsletters reach [\d,]+\+ subscribers", f"newsletters reach {nrt} subscribers", s)
-            s = re.sub(r'(<b class="ink">)[\d,]+\+(</b>\s*subscribers)', rf"\g<1>{nrt}\2", s)
-            if old.get("newsletterReadersTotal") and old["newsletterReadersTotal"] != nrt:
-                s = s.replace(old["newsletterReadersTotal"], nrt)
+        if facts.get("newsletterSubs"):
+            nrt = facts["newsletterSubs"]
+            s = re.sub(r"featured to [\d,]+\+? Useful Tech readers", f"featured to {nrt} Useful Tech readers", s)
+            s = re.sub(r"newsletter reaches [\d,]+\+? Useful Tech readers", f"newsletter reaches {nrt} Useful Tech readers", s)
+            s = re.sub(r'(<b class="ink">)[\d,]+\+?(</b>\s*Useful Tech readers)', rf"\g<1>{nrt}\2", s)
         sp_total = facts.get("sponsorsTotal") or facts.get("sponsors")
         if sp_total:
             s = re.sub(r"\b\d+ apps have booked a spot\.", f"{sp_total} apps have booked a spot.", s)

@@ -54,8 +54,8 @@ per_r = int(round(per, -3))
 imp = A.get('impressions') or 0
 imp_m = round(imp / 1_000_000, 2)
 subs = A['emailSubscribers']
-nl = F['newsletterReadersTotal']
-apps_listed = F.get('appsListed', '692')
+nl = F['newsletterSubs']  # 15 Dec 2026 (Raja A, L-202 item A): sponsors see the live Useful Tech count, never the 2-newsletter total
+apps_listed = F.get('appsListed', '663')
 sponsors_total = F.get('sponsorsTotal', F.get('sponsors', '54'))
 site_visitors = F.get('siteVisitors', '4,486')
 app_clicks = F.get('appClicks', str(P['apps']['clicks']))
@@ -160,8 +160,8 @@ stations = [
     ('mail', 'Medium email subscribers', cu(subs, n(subs)),
      "readers get every new post in their inbox the day it goes live, sponsor and all.",
      inbox),
-    ('news', 'The Useful Tech newsletters', f'<b class="ink">{E(nl)}</b>',
-     "subscribers across my Apple newsletters. Sponsors get a dedicated feature block inside the issue.",
+    ('news', 'The Useful Tech newsletter', f'<b class="ink">{E(nl)}</b>',
+     "Useful Tech readers. Sponsors get a dedicated feature block inside the Friday issue.",
      frame('phone', '/stats/img/newsletter-issue.webp', 'A sponsored app feature in The Useful Tech newsletter', 600, 1191,
            f'<div class="race" aria-label="Open rate {E(F["openRate"])} against a {E(BM["v"])} average"><span><b>Us</b><i style="--w:{pct(F["openRate"])}%"></i><em>{E(F["openRate"])}</em></span><span><b>Avg</b><i class="o" style="--w:{pct(BM["v"])}%"></i><em>{E(BM["v"])}</em></span><small>Open rate vs Beehiiv\u2019s 2025 average</small></div>')),
     ('apps', 'The Useful Apps directory', cu(int(str(app_clicks).replace(',', '')), str(app_clicks)),
@@ -283,13 +283,13 @@ devs = (
 title = "Sponsor The Useful Tech: reach, results and booking"
 desc = (
     f"Put your Mac or iPhone app in front of {n(A['followers'])} Medium followers. "
-    f"Each post is shown about {n(per_r)} times, emailed to {n(subs)} readers and featured to {nl} newsletter subscribers. "
+    f"Each post is shown about {n(per_r)} times, emailed to {n(subs)} readers and featured to {nl} Useful Tech readers. "
     f"Book a spot from $200."
 )
 canon = "https://theusefulmedia.com/stats/"
 faq = [
     ("How many people see a sponsored post on The Useful Tech?",
-     f"Medium shows each post about {n(per_r)} times in feeds and search (the 12-month average), emails it to {n(subs)} readers, and the newsletters reach {nl} subscribers with a {F['openRate']} open rate. Every spot from $200 also includes a Featured launch and permanent listing on The Useful Apps."),
+     f"Medium shows each post about {n(per_r)} times in feeds and search (the 12-month average), emails it to {n(subs)} readers, and the newsletter reaches {nl} Useful Tech readers with a {F['openRate']} open rate. Every spot from $200 also includes a Featured launch and permanent listing on The Useful Apps."),
     ("Can non-Medium subscribers read the article?",
      "By default, posts stay member-only so Medium recommends them to paying readers. If you want anyone outside Medium to read it without a paywall, tick the free Friend Link box when booking and I will make it free for everyone."),
     ("Do I have to create my Useful Apps listing or use 1 link?",
@@ -1493,7 +1493,7 @@ page = f"""<!doctype html>
         <p>Built for funded Apple software teams that want category ownership every month across Medium, the newsletter and The Useful Apps.</p>
         <ul class="ret-ul">
           <li>{ic('check')}<span><b>1 monthly #1 Medium roundup placement</b> with full draft approval before publishing</span></li>
-          <li>{ic('check')}<span><b>4 Friday newsletter features</b> every month to {E(nl)} subscribers ({E(F['openRate'])} open rate)</span></li>
+          <li>{ic('check')}<span><b>4 Friday newsletter features</b> every month to {E(nl)} Useful Tech readers ({E(F['openRate'])} open rate)</span></li>
           <li>{ic('check')}<span><b>Sitewide Sponsor Bar, Home Spotlight and Competitor Alternatives Takeover</b> across rival apps on <a class="tlink" href="/apps/">The Useful Apps</a></span></li>
           <li>{ic('check')}<span><b>Separate UTM links per channel</b> plus a dedicated Featured launch page</span></li>
         </ul>

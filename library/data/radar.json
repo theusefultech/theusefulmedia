@@ -3857,8 +3857,8 @@
   }
  },
  "cache_v": 2,
- "candidates": 824,
- "episodes_read": 271,
+ "candidates": 821,
+ "episodes_read": 266,
  "lookups": {
   "100 million leads|": false,
   "100m offers|": false,
@@ -3975,6 +3975,7 @@
   "ai for good how real people are using artificial intelligence to fix things that matter|": false,
   "ai we|": false,
   "alexander god king man just a man|": false,
+  "ali on the|ali partovi": false,
   "aligned|": false,
   "aligned|most replayed moment": false,
   "alive a human|mo gawdat": false,
@@ -4280,6 +4281,7 @@
   "breathing cure for yoga|james nestor": false,
   "breath|": false,
   "broken money|": false,
+  "buddha|being well": false,
   "build a large language model|": false,
   "build an unorthodox guide to making things worth making|best of": false,
   "building a second brain|tiago forte": false,
@@ -7606,6 +7608,7 @@
   "the invincible brain  and the|": false,
   "the invisible life of addie larue|": false,
   "the invisible list one passion a year every year|": false,
+  "the jesus discoveries|": false,
   "the jesus discoveries|no1 christianity expert": false,
   "the joy of money|": false,
   "the kite runner|": false,
@@ -8352,7 +8355,7 @@
   "zen mind beginners mind|": false,
   "ziprecruiter    learn|feedback friday": false
  },
- "lookups_this_run": 2,
+ "lookups_this_run": 3,
  "shows": [
   "Armchair Expert with Dax Shepard",
   "Conversations with Tyler",
@@ -8395,8 +8398,8 @@
   "Your Undivided Attention",
   "ZOE Science & Nutrition"
  ],
- "since": "2026-11-23",
+ "since": "2026-11-24",
  "skipped_shows": [],
  "stopped_early": "",
- "updated": "2026-12-14"
+ "updated": "2026-12-15"
 }

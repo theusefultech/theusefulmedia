@@ -1,6 +1,6 @@
 {
- "pages": 308,
- "pass": 295,
+ "pages": 312,
+ "pass": 299,
  "fail": 13,
  "failing": {
   "/library/new/2026-12/": [
@@ -215,6 +215,9 @@
   ],
   "/library/books/the-7-habits-of-highly-effective-people/": [
    "title 83 chars"
+  ],
+  "/library/books/the-almanack-of-naval-ravikant/": [
+   "title 74 chars"
   ],
   "/library/books/the-little-book-of-common-sense-investing/": [
    "title 85 chars"

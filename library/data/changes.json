@@ -371,6 +371,12 @@
   "title": "Indistractable: which parts to read (and which to skip)",
   "type": "Book breakdown"
  },
+ "/library/books/influence/": {
+  "added": "2026-12-15",
+  "desc": "Influence by Robert Cialdini, part by part: read 5 of 9 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Influence: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
  "/library/books/make-time/": {
   "added": "2026-11-18",
   "desc": "Make Time by Jake Knapp and John Zeratsky, part by part: read 4 of 10 sections, skim or skip the rest, and why. Plus the 4 ideas worth using.",
@@ -393,6 +399,18 @@
   "added": "2026-11-13",
   "desc": "Mindset by Carol S. Dweck, part by part: read 3 of 8 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
   "title": "Mindset: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/outlive/": {
+  "added": "2026-12-15",
+  "desc": "Outlive by Peter Attia, part by part: read 7 of 17 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Outlive: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/quiet/": {
+  "added": "2026-12-15",
+  "desc": "Quiet by Susan Cain, part by part: read 5 of 13 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Quiet: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/books/rest/": {
@@ -423,6 +441,12 @@
   "added": "2026-11-14",
   "desc": "The 7 Habits of Highly Effective People by Stephen R. Covey, part by part: read 5 of 13 sections, skim or skip the rest, and why. Plus the 4 ideas worth using.",
   "title": "The 7 Habits of Highly Effective People: which sections to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/the-almanack-of-naval-ravikant/": {
+  "added": "2026-12-15",
+  "desc": "The Almanack of Naval Ravikant by Eric Jorgenson, part by part: read 3 of 6 sections, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The Almanack of Naval Ravikant: which sections to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/books/the-courage-to-be-disliked/": {
@@ -1837,8 +1861,8 @@
  },
  "/library/today/": {
   "added": "2026-12-10",
-  "desc": "Today's idea: Never miss twice is James Clear's rule for streaks: missing a habit once is fine, but get back on it the very next time. 3 steps to try it today.",
-  "title": "Idea of the Day: Never miss twice",
+  "desc": "Today's idea: The debt snowball pays off debts from the smallest balance to the largest, rolling each paid-off payment into the next debt. 3 steps to try it today.",
+  "title": "Idea of the Day: The debt snowball",
   "type": "Idea of the Day"
  },
  "/library/wrapped/": {

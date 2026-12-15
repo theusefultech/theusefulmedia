@@ -29,6 +29,11 @@ def is_public(text):
         return False
     if "location.replace(" in text[:3000] or 'http-equiv="refresh"' in head:
         return False
+    # 15 Dec 2026 (L-202 audit M5): a page whose canonical is another site (e.g. /skypane/ -> skypane.app) is served as a redirect, never list it
+    import re as _re
+    m = _re.search(r'<link[^>]+rel="canonical"[^>]+href="https?://([^/"]+)', text[:8000], _re.I)
+    if m and not m.group(1).lower().endswith("theusefulmedia.com"):
+        return False
     return True
 
 

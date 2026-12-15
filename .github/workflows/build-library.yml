@@ -45,7 +45,7 @@ jobs:
         run: |
           git config user.name "useful-archive-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add tech/library tech/issues tech/index.html links sitemap.xml
+          git add tech/library tech/issues tech/index.html index.html links sitemap.xml  # 15 Dec 2026 (L-202 audit C1): the home "Your inbox" box is rewritten here too but was never committed, so it froze on November issues
           if git diff --staged --quiet; then
             echo "No changes"
           else

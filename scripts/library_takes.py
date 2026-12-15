@@ -44,4 +44,8 @@ TAKES = {
  "dopamine-nation": "The pleasure-pain balance in chapter 3 is the idea that sticks. The patient stories run long, but the 30-day break in chapter 4 is worth trying on 1 habit.",
  "grit": "The message is simple and the research behind it is weaker than the book suggests. Still worth it for chapters 6 to 9 on how to build staying power.",
  "why-we-sleep": "It will make you take sleep seriously. Some of its scariest numbers have been challenged by other researchers, so lean on the practical chapters and the 12 tips more than the stats.",
+ "quiet": "A relief to read if you're the quiet one in the room. Chapter 9 on acting out of character, then recovering, is the most useful part.",
+ "outlive": "Long and dense, but the exercise chapters change how most people train. Start with chapters 11 and 12 if you only have an evening.",
+ "influence": "Still the best book on why people say yes. Once you know the 6 levers you'll see them in every sale and ad.",
+ "the-almanack-of-naval-ravikant": "Reads in an evening and most of it is free online. The wealth half is the reason to read it. The happiness half is better in small doses.",
 }

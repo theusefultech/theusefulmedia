@@ -255,7 +255,7 @@ body[data-area="mindset"]{--accent:#7A4A78;--accent-bg:#EFE4EE}
 /* ---------- dark mode ---------- */
 html.dk{--text:#E6ECE8;--ink2:#CFD8D2;--muted:#9FB0A6;--soft:#B5C2BA;--bg:#111814;--card:#1A231E;--line:#2B3832;--line2:#2B3832;--mint:#1E3328;--green:#4E9A74;--green2:#4E8A6C;--brassbg:#3A3020;--brassink:#E2C37A}
 html.dk body{background:var(--bg)}
-html.dk .dark{background:#0B110E}
+html.dk .dark{background:#0B110E;color:#E6ECE8} /* 15 Dec 2026 (L-202 item C): text in dark bands took --bg (#111814) in dark mode and vanished */
 html.dk .btn-ink{background:#E6ECE8;color:#111814}
 html.dk .btn-ink:hover{color:#111814}
 html.dk .lib-links a.btn,html.dk .lib-links a.btn:hover{color:#111814}

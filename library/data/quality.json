@@ -1,6 +1,6 @@
 {
- "pages": 312,
- "pass": 299,
+ "pages": 316,
+ "pass": 303,
  "fail": 13,
  "failing": {
   "/library/new/2026-12/": [
@@ -206,6 +206,9 @@
   "/library/books-like/thinking-fast-and-slow/": [
    "title 82 chars",
    "description 234 chars"
+  ],
+  "/library/books/how-to-think-like-a-roman-emperor/": [
+   "title 77 chars"
   ],
   "/library/books/how-to-win-friends-and-influence-people/": [
    "title 85 chars"
@@ -824,6 +827,9 @@
   ],
   "/library/this-week/": [
    "title 96 chars"
+  ],
+  "/library/today/": [
+   "description 171 chars"
   ],
   "/library/wrapped/": [
    "title 79 chars",

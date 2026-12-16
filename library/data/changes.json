@@ -347,6 +347,12 @@
   "title": "Grit: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
+ "/library/books/how-to-think-like-a-roman-emperor/": {
+  "added": "2026-12-16",
+  "desc": "How to Think Like a Roman Emperor by Donald Robertson, part by part: read 5 of 9 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "How to Think Like a Roman Emperor: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
  "/library/books/how-to-win-friends-and-influence-people/": {
   "added": "2026-12-13",
   "desc": "How to Win Friends and Influence People by Dale Carnegie, part by part: read 8 of 30 principles, skim or skip the rest, and why. Plus the 4 ideas worth using.",
@@ -363,6 +369,12 @@
   "added": "2026-11-12",
   "desc": "I Will Teach You to Be Rich by Ramit Sethi, part by part: read 3 of 10 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
   "title": "I Will Teach You to Be Rich: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/ikigai/": {
+  "added": "2026-12-16",
+  "desc": "Ikigai by Héctor García and Francesc Miralles, part by part: read 5 of 11 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Ikigai: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/books/indistractable/": {
@@ -387,6 +399,12 @@
   "added": "2026-11-13",
   "desc": "Man's Search for Meaning by Viktor E. Frankl, part by part: read 3 of 6 parts, skim or skip the rest, and why. Plus the 4 ideas worth using.",
   "title": "Man's Search for Meaning: which parts to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/mastery/": {
+  "added": "2026-12-16",
+  "desc": "Mastery by Robert Greene, part by part: read 4 of 7 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Mastery: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/books/meditations/": {
@@ -435,6 +453,12 @@
   "added": "2026-12-10",
   "desc": "Stolen Focus by Johann Hari, part by part: read 4 of 16 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
   "title": "Stolen Focus: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/the-48-laws-of-power/": {
+  "added": "2026-12-16",
+  "desc": "The 48 Laws of Power by Robert Greene, part by part: read 12 of 48 laws, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The 48 Laws of Power: which laws to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/books/the-7-habits-of-highly-effective-people/": {
@@ -1861,8 +1885,8 @@
  },
  "/library/today/": {
   "added": "2026-12-10",
-  "desc": "Today's idea: The debt snowball pays off debts from the smallest balance to the largest, rolling each paid-off payment into the next debt. 3 steps to try it today.",
-  "title": "Idea of the Day: The debt snowball",
+  "desc": "Today's idea: The dichotomy of control is the Stoic split between what is up to you (your judgments and actions) and what isn't (everything else). 3 steps to try it today.",
+  "title": "Idea of the Day: The dichotomy of control",
   "type": "Idea of the Day"
  },
  "/library/wrapped/": {

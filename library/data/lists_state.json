@@ -1,0 +1,75 @@
+{
+ "lists": {
+  "fresh-start-2027": {
+   "sig": "c3779909b198",
+   "updated": "2026-12-16",
+   "books": [
+    "atomic-habits",
+    "the-courage-to-be-disliked",
+    "the-mountain-is-you",
+    "the-7-habits-of-highly-effective-people",
+    "outlive",
+    "breaking-the-habit-of-being-yourself",
+    "mindset",
+    "why-we-sleep"
+   ]
+  },
+  "focus": {
+   "sig": "ad10ad75b56c",
+   "updated": "2026-12-16",
+   "books": [
+    "dopamine-nation",
+    "deep-work",
+    "essentialism"
+   ]
+  },
+  "money": {
+   "sig": "89f4d504f8a9",
+   "updated": "2026-12-16",
+   "books": [
+    "the-4-hour-workweek",
+    "think-and-grow-rich",
+    "the-intelligent-investor",
+    "die-with-zero",
+    "rich-dad-poor-dad",
+    "the-psychology-of-money"
+   ]
+  },
+  "overthinking": {
+   "sig": "f17eccf38bba",
+   "updated": "2026-12-16",
+   "books": [
+    "thinking-fast-and-slow",
+    "the-courage-to-be-disliked",
+    "meditations",
+    "thinking-in-bets",
+    "fooled-by-randomness",
+    "the-surrender-experiment"
+   ]
+  },
+  "people-skills": {
+   "sig": "e16ade710075",
+   "updated": "2026-12-16",
+   "books": [
+    "how-to-win-friends-and-influence-people",
+    "the-courage-to-be-disliked",
+    "never-split-the-difference",
+    "the-48-laws-of-power",
+    "attached",
+    "influence"
+   ]
+  },
+  "start-a-business": {
+   "sig": "bf46583969f2",
+   "updated": "2026-12-16",
+   "books": [
+    "the-4-hour-workweek",
+    "the-lean-startup",
+    "steve-jobs",
+    "the-personal-mba",
+    "the-innovators-dilemma"
+   ]
+  }
+ },
+ "changes": []
+}

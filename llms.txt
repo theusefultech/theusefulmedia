@@ -2,7 +2,7 @@
 
 > The Useful Media Co is a one-person Apple media company in Chennai, India, run by Raja. It publishes The Useful Tech (the #1 Apple blog on Medium, 78,000+ followers, 3.42M views, 1,679 Useful Tech readers), runs The Useful Apps (a curated directory of 690+ Mac and iPhone apps with daily price tracking, comparisons and sponsorships), publishes The Useful Life (books), and builds Apple apps and guides.
 
-Last updated: 2026-12-14
+Last updated: 2026-12-16
 
 ## The Useful Apps & Sponsorships
 
@@ -41,6 +41,7 @@ Last updated: 2026-12-14
 
 - [The Useful Library](https://theusefulmedia.com/library/): Search nonfiction books by the problem you want to fix.
 - [The most-recommended nonfiction books, by topic](https://theusefulmedia.com/library/recommended/): Books founders, scientists and authors recommend on video, counted by how many different people named each one. Lists for habits, productivity, money, mindset, health, business and relationships at /library/recommended/{topic}/.
+- [Recommended now: reading lists by problem](https://theusefulmedia.com/library/lists/): Books creators recommend right now (last 120 days) for a fresh start in 2027, focus, money, overthinking and better decisions, people skills and starting a business. A book is listed only when 2 or more different creators recommended it on video; each recommendation shows the creator, the date, what they said (paraphrased) and a player that starts at that moment. Lists at /library/lists/{list}/, dated, updated when new recommendations come in.
 - [Mystery Book, the daily game](https://theusefulmedia.com/library/game/): Guess the day's nonfiction book from 6 clues.
 - [Reading speed test](https://theusefulmedia.com/library/reading-speed-test/): A free 60-second reading speed test with 3 comprehension questions. Gives words a minute, effective speed (speed times share understood), how you compare with the 238 wpm adult nonfiction average (Brysbaert 2019), and a 2027 plan: books a year, pages a day and hours per book for 8 popular nonfiction books.
 - [Ideas from the books](https://theusefulmedia.com/library/ideas/): Habit stacking, The shutdown ritual, The 10-minute rule, Temptation bundling, Never miss twice, The debt snowball, The dichotomy of control, Separation of tasks, The Eisenhower matrix, The what-the-hell effect, The digital declutter, Keystone habits, Time blocking, Pay yourself first, Memento mori, Implementation intentions, The habit loop, Fixed vs growth mindset, The man in the car paradox, Moral licensing, Embrace boredom, Productive meditation, The crossover point, The efficiency trap. Each page: a 1-sentence definition, how it works, an example, why it works, common mistakes, 3 steps to try today, and the chapter of the book it comes from. [Idea of the Day](https://theusefulmedia.com/library/today/) shows a new one every day.

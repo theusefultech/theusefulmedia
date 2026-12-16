@@ -1,0 +1,364 @@
+{
+ "note": "Reading lists by problem (L-218, Raja OK 15 Dec 2026). Curated: which list each book belongs to. Counts, reasons, dates and moments come from recs.json (transcript engine) and lists_playlist.json (Blog playlist). A book shows only with 2+ different creators in the last window_days. exclude = mentions that are not a recommendation (unread, named in passing, the author's own book, show-notes link only).",
+ "window_days": 120,
+ "lists": [
+  {
+   "slug": "fresh-start-2027",
+   "problem": "a fresh start in 2027",
+   "h1": "Books creators recommend for a fresh start in 2027",
+   "short": "Fresh start",
+   "lede": "Habits, health and the way you see yourself. The books creators are naming right now for starting over in January.",
+   "books": [
+    "atomic-habits",
+    "the-courage-to-be-disliked",
+    "the-mountain-is-you",
+    "outlive",
+    "mindset",
+    "the-7-habits-of-highly-effective-people",
+    "breaking-the-habit-of-being-yourself",
+    "why-we-sleep",
+    "grit"
+   ]
+  },
+  {
+   "slug": "focus",
+   "problem": "focus",
+   "h1": "Books creators recommend for focus right now",
+   "short": "Focus",
+   "lede": "Your phone, your attention and the work that matters. What creators say helped them focus, in their own videos.",
+   "books": [
+    "deep-work",
+    "dopamine-nation",
+    "essentialism",
+    "getting-things-done",
+    "stolen-focus",
+    "four-thousand-weeks",
+    "slow-productivity",
+    "indistractable",
+    "digital-minimalism"
+   ]
+  },
+  {
+   "slug": "money",
+   "problem": "money",
+   "h1": "Books creators recommend for money right now",
+   "short": "Money",
+   "lede": "Saving, spending, investing and earning. The money books creators are naming this season, and why.",
+   "books": [
+    "the-4-hour-workweek",
+    "think-and-grow-rich",
+    "the-psychology-of-money",
+    "rich-dad-poor-dad",
+    "die-with-zero",
+    "the-intelligent-investor",
+    "the-simple-path-to-wealth",
+    "i-will-teach-you-to-be-rich"
+   ]
+  },
+  {
+   "slug": "overthinking",
+   "problem": "overthinking and better decisions",
+   "h1": "Books creators recommend for overthinking and better decisions",
+   "short": "Overthinking",
+   "lede": "How your mind tricks you and how to decide anyway. The books creators point to when a choice keeps you up at night.",
+   "books": [
+    "thinking-fast-and-slow",
+    "meditations",
+    "the-courage-to-be-disliked",
+    "thinking-in-bets",
+    "fooled-by-randomness",
+    "the-surrender-experiment"
+   ]
+  },
+  {
+   "slug": "people-skills",
+   "problem": "people skills",
+   "h1": "Books creators recommend for people skills",
+   "short": "People skills",
+   "lede": "Talking to anyone, persuading, negotiating and saying no. The people books creators are naming right now.",
+   "books": [
+    "how-to-win-friends-and-influence-people",
+    "the-courage-to-be-disliked",
+    "never-split-the-difference",
+    "influence",
+    "attached",
+    "the-48-laws-of-power",
+    "the-laws-of-human-nature"
+   ]
+  },
+  {
+   "slug": "start-a-business",
+   "problem": "starting a business",
+   "h1": "Books creators recommend for starting a business",
+   "short": "Start a business",
+   "lede": "From the first test to the first hire. The business books founders and creators are naming this season.",
+   "books": [
+    "the-lean-startup",
+    "the-4-hour-workweek",
+    "steve-jobs",
+    "the-personal-mba",
+    "the-innovators-dilemma",
+    "zero-to-one",
+    "good-to-great",
+    "shoe-dog"
+   ]
+  }
+ ],
+ "books": {
+  "atomic-habits": {
+   "t": "Atomic Habits",
+   "by": "James Clear"
+  },
+  "the-courage-to-be-disliked": {
+   "t": "The Courage to Be Disliked",
+   "by": "Ichiro Kishimi and Fumitake Koga"
+  },
+  "the-mountain-is-you": {
+   "t": "The Mountain Is You",
+   "by": "Brianna Wiest"
+  },
+  "outlive": {
+   "t": "Outlive",
+   "by": "Peter Attia"
+  },
+  "mindset": {
+   "t": "Mindset",
+   "by": "Carol S. Dweck"
+  },
+  "the-7-habits-of-highly-effective-people": {
+   "t": "The 7 Habits of Highly Effective People",
+   "by": "Stephen R. Covey",
+   "aka": [
+    "The Seven Habits of Highly Effective People"
+   ]
+  },
+  "breaking-the-habit-of-being-yourself": {
+   "t": "Breaking the Habit of Being Yourself",
+   "by": "Joe Dispenza"
+  },
+  "why-we-sleep": {
+   "t": "Why We Sleep",
+   "by": "Matthew Walker"
+  },
+  "grit": {
+   "t": "Grit",
+   "by": "Angela Duckworth"
+  },
+  "deep-work": {
+   "t": "Deep Work",
+   "by": "Cal Newport"
+  },
+  "dopamine-nation": {
+   "t": "Dopamine Nation",
+   "by": "Anna Lembke"
+  },
+  "essentialism": {
+   "t": "Essentialism",
+   "by": "Greg McKeown"
+  },
+  "getting-things-done": {
+   "t": "Getting Things Done",
+   "by": "David Allen"
+  },
+  "stolen-focus": {
+   "t": "Stolen Focus",
+   "by": "Johann Hari"
+  },
+  "four-thousand-weeks": {
+   "t": "Four Thousand Weeks",
+   "by": "Oliver Burkeman"
+  },
+  "slow-productivity": {
+   "t": "Slow Productivity",
+   "by": "Cal Newport"
+  },
+  "indistractable": {
+   "t": "Indistractable",
+   "by": "Nir Eyal"
+  },
+  "digital-minimalism": {
+   "t": "Digital Minimalism",
+   "by": "Cal Newport"
+  },
+  "the-4-hour-workweek": {
+   "t": "The 4-Hour Workweek",
+   "by": "Tim Ferriss",
+   "aka": [
+    "The 4-Hour Work Week",
+    "The Four Hour Work Week",
+    "4-Hour Workweek"
+   ]
+  },
+  "think-and-grow-rich": {
+   "t": "Think and Grow Rich",
+   "by": "Napoleon Hill"
+  },
+  "the-psychology-of-money": {
+   "t": "The Psychology of Money",
+   "by": "Morgan Housel"
+  },
+  "rich-dad-poor-dad": {
+   "t": "Rich Dad Poor Dad",
+   "by": "Robert T. Kiyosaki"
+  },
+  "die-with-zero": {
+   "t": "Die with Zero",
+   "by": "Bill Perkins"
+  },
+  "the-intelligent-investor": {
+   "t": "The Intelligent Investor",
+   "by": "Benjamin Graham"
+  },
+  "the-simple-path-to-wealth": {
+   "t": "The Simple Path to Wealth",
+   "by": "JL Collins"
+  },
+  "i-will-teach-you-to-be-rich": {
+   "t": "I Will Teach You to Be Rich",
+   "by": "Ramit Sethi"
+  },
+  "thinking-fast-and-slow": {
+   "t": "Thinking, Fast and Slow",
+   "by": "Daniel Kahneman"
+  },
+  "meditations": {
+   "t": "Meditations",
+   "by": "Marcus Aurelius"
+  },
+  "thinking-in-bets": {
+   "t": "Thinking in Bets",
+   "by": "Annie Duke"
+  },
+  "fooled-by-randomness": {
+   "t": "Fooled by Randomness",
+   "by": "Nassim Nicholas Taleb",
+   "aka": [
+    "Fooled Randomness"
+   ]
+  },
+  "the-surrender-experiment": {
+   "t": "The Surrender Experiment",
+   "by": "Michael A. Singer"
+  },
+  "how-to-win-friends-and-influence-people": {
+   "t": "How to Win Friends and Influence People",
+   "by": "Dale Carnegie"
+  },
+  "never-split-the-difference": {
+   "t": "Never Split the Difference",
+   "by": "Chris Voss"
+  },
+  "influence": {
+   "t": "Influence",
+   "by": "Robert B. Cialdini"
+  },
+  "attached": {
+   "t": "Attached",
+   "by": "Amir Levine and Rachel Heller"
+  },
+  "the-48-laws-of-power": {
+   "t": "The 48 Laws of Power",
+   "by": "Robert Greene"
+  },
+  "the-laws-of-human-nature": {
+   "t": "The Laws of Human Nature",
+   "by": "Robert Greene"
+  },
+  "the-lean-startup": {
+   "t": "The Lean Startup",
+   "by": "Eric Ries"
+  },
+  "steve-jobs": {
+   "t": "Steve Jobs",
+   "by": "Walter Isaacson"
+  },
+  "the-personal-mba": {
+   "t": "The Personal MBA",
+   "by": "Josh Kaufman"
+  },
+  "the-innovators-dilemma": {
+   "t": "The Innovator's Dilemma",
+   "by": "Clayton M. Christensen"
+  },
+  "zero-to-one": {
+   "t": "Zero to One",
+   "by": "Peter Thiel"
+  },
+  "good-to-great": {
+   "t": "Good to Great",
+   "by": "Jim Collins"
+  },
+  "shoe-dog": {
+   "t": "Shoe Dog",
+   "by": "Phil Knight"
+  }
+ },
+ "exclude": [
+  {
+   "video": "2dBS4EGhy9I",
+   "book": "atomic-habits",
+   "why": "bought, not read yet"
+  },
+  {
+   "video": "2dBS4EGhy9I",
+   "book": "the-psychology-of-money",
+   "why": "bought, not read yet"
+  },
+  {
+   "video": "y-fRFiTrrg4",
+   "why": "Robert Greene's books named in the intro of his interview, not recommended"
+  },
+  {
+   "video": "pod-3a933b01accb",
+   "why": "the author's own book"
+  },
+  {
+   "video": "Q0pAWZiV2GU",
+   "book": "grit",
+   "why": "the note is a copy of another book's note"
+  },
+  {
+   "video": "N24X8kK7H4Q",
+   "book": "how-to-win-friends-and-influence-people",
+   "why": "named as a famous book, not recommended"
+  },
+  {
+   "video": "pod-ff6181706940",
+   "why": "show-notes link only"
+  },
+  {
+   "video": "pod-4bc0b759b71b",
+   "why": "show-notes link only"
+  },
+  {
+   "video": "pod-55b9aab11c69",
+   "book": "outlive",
+   "why": "cited for a fact, not recommended"
+  },
+  {
+   "video": "YxbEVUH_4w8",
+   "book": "why-we-sleep",
+   "why": "describes the author, not a recommendation"
+  },
+  {
+   "video": "wmRnm-36Mz8",
+   "book": "the-laws-of-human-nature",
+   "why": "title partly guessed by the transcript engine"
+  },
+  {
+   "video": "DlpZO-x4qT8",
+   "book": "getting-things-done",
+   "why": "explains an app feature, not a recommendation"
+  },
+  {
+   "video": "pod-55b9aab11c69",
+   "book": "atomic-habits",
+   "why": "copies sold, said in passing"
+  },
+  {
+   "video": "fA0LY_YRmas",
+   "book": "atomic-habits",
+   "why": "copies sold, said in passing"
+  }
+ ]
+}

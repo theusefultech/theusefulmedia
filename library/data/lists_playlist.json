@@ -1,0 +1,319 @@
+{
+ "note": "Books recommended in Raja's Blog playlist (group 8, Books and life), read from each video's transcript or chapters on 16 Dec 2026 (L-218). Notes are paraphrases. ts = seconds into the video.",
+ "videos": [
+  {
+   "id": "ZfVwQ1aKiDY",
+   "channel": "Ryan Holiday",
+   "date": "2026-10-02",
+   "title": "Ryan Holiday's $250K Reading List",
+   "books": [
+    {
+     "title": "Trillion Dollar Coach",
+     "author": "Eric Schmidt",
+     "ts": 62,
+     "note": "The story of the coach behind Steve Jobs and Larry Page; one of his top business picks"
+    },
+    {
+     "title": "What I Learned Losing a Million Dollars",
+     "author": "Jim Paul",
+     "ts": 78,
+     "note": "A trader who lost it all in the 80s; says everyone should read it"
+    },
+    {
+     "title": "Billion Dollar Lessons",
+     "author": "Paul B. Carroll",
+     "ts": 94,
+     "note": "Pairs it with Jim Paul: you learn as much from costly failures as from wins"
+    },
+    {
+     "title": "How I Built This",
+     "author": "Guy Raz",
+     "ts": 111,
+     "note": "Founders of the last generation in their own words; calls it incredible"
+    },
+    {
+     "title": "Good to Great",
+     "author": "Jim Collins",
+     "ts": 124,
+     "note": "Calls it very important; home of the Stockdale paradox"
+    },
+    {
+     "title": "Unreasonable Hospitality",
+     "author": "Will Guidara",
+     "ts": 129,
+     "note": "From one of the great restaurant and hospitality minds; pair it with Danny Meyer"
+    },
+    {
+     "title": "Setting the Table",
+     "author": "Danny Meyer",
+     "ts": 133,
+     "note": "The partner read to Unreasonable Hospitality"
+    },
+    {
+     "title": "Zero to One",
+     "author": "Peter Thiel",
+     "ts": 136,
+     "note": "Controversial author, but the thinking on going where there is no competition is the point"
+    },
+    {
+     "title": "The Personal MBA",
+     "author": "Josh Kaufman",
+     "ts": 141,
+     "note": "His pick for anyone weighing a $250K MBA"
+    },
+    {
+     "title": "The 22 Immutable Laws of Marketing",
+     "author": "Al Ries and Jack Trout",
+     "ts": 148,
+     "note": "Marketing that doubles as business and life strategy"
+    },
+    {
+     "title": "Blue Ocean Strategy",
+     "author": "W. Chan Kim and Renee Mauborgne",
+     "ts": 156,
+     "note": "Go where nobody else is; shaped his own career and business strategy"
+    },
+    {
+     "title": "The $100 Startup",
+     "author": "Chris Guillebeau",
+     "ts": 197,
+     "note": "Starting small is cheaper and easier than people think"
+    },
+    {
+     "title": "The Lean Startup",
+     "author": "Eric Ries",
+     "ts": 213,
+     "note": "Shrink the risk by starting small and testing; very good"
+    },
+    {
+     "title": "Thinking in Bets",
+     "author": "Annie Duke",
+     "ts": 218,
+     "note": "Make the risks you take smaller; really important"
+    },
+    {
+     "title": "The Hard Thing About Hard Things",
+     "author": "Ben Horowitz",
+     "ts": 223,
+     "note": "You will face hard calls in life and leadership; very important"
+    },
+    {
+     "title": "Essentialism",
+     "author": "Greg McKeown",
+     "ts": 232,
+     "note": "Cut the inessential and you do the essential things better"
+    },
+    {
+     "title": "The 33 Strategies of War",
+     "author": "Robert Greene",
+     "ts": 242,
+     "note": "For anyone launching a campaign or in the middle of a fight"
+    },
+    {
+     "title": "The 48 Laws of Power",
+     "author": "Robert Greene",
+     "ts": 254,
+     "note": "Read it to protect yourself from people who play by these rules"
+    },
+    {
+     "title": "The Daily Laws",
+     "author": "Robert Greene",
+     "ts": 263,
+     "note": "1 lesson a day from all of Greene's books; belongs on any student's desk"
+    },
+    {
+     "title": "Sailing True North",
+     "author": "James Stavridis",
+     "ts": 296,
+     "note": "Great naval leaders and how character shapes a leader; highly recommends"
+    },
+    {
+     "title": "Supercommunicators",
+     "author": "Charles Duhigg",
+     "ts": 317,
+     "note": "If you can't listen and connect, you will struggle; on his list too"
+    },
+    {
+     "title": "How to Be a Leader",
+     "author": "Plutarch",
+     "ts": 331,
+     "note": "Leadership from a man who led in Greece and Rome"
+    },
+    {
+     "title": "How to Think Like a Roman Emperor",
+     "author": "Donald Robertson",
+     "ts": 358,
+     "note": "Leaders who thought like Marcus Aurelius would do better"
+    },
+    {
+     "title": "Meditations",
+     "author": "Marcus Aurelius",
+     "ts": 368,
+     "note": "Every leader should read it: private notes, not a performative memoir; the book that changed his life"
+    },
+    {
+     "title": "Thoughts of a Philosophical Fighter Pilot",
+     "author": "James Stockdale",
+     "ts": 406,
+     "note": "Some of the best essays on leadership and adversity you will read"
+    },
+    {
+     "title": "Titan",
+     "author": "Ron Chernow",
+     "ts": 460,
+     "note": "Biography is the best way to learn how to lead and how not to"
+    },
+    {
+     "title": "Steve Jobs",
+     "author": "Walter Isaacson",
+     "ts": 495,
+     "note": "Isaacson's biographies are the best way to learn how great founders lead"
+    },
+    {
+     "title": "Team of Rivals",
+     "author": "Doris Kearns Goodwin",
+     "ts": 538,
+     "note": "An absolute must-read on bringing people who disagree together"
+    },
+    {
+     "title": "Shoe Dog",
+     "author": "Phil Knight",
+     "ts": 616,
+     "note": "One of the few business books about the early grind, not just the success"
+    },
+    {
+     "title": "Thinking, Fast and Slow",
+     "author": "Daniel Kahneman",
+     "ts": 654,
+     "note": "You make decisions in business, so you need to know your biases"
+    },
+    {
+     "title": "Mistakes Were Made (But Not by Me)",
+     "author": "Carol Tavris and Elliot Aronson",
+     "ts": 660,
+     "note": "Cognitive dissonance, one of the biggest biases; highly recommends"
+    }
+   ]
+  },
+  {
+   "id": "G5KFUkXnzus",
+   "channel": "Evan Carmichael",
+   "date": "2026-10-02",
+   "title": "10 Books To Become Dangerously Self Educated",
+   "books": [
+    {
+     "title": "Autobiography of a Yogi",
+     "author": "Paramahansa Yogananda",
+     "ts": 51,
+     "note": "The book Steve Jobs reread every year and gave out at his memorial"
+    },
+    {
+     "title": "The Hitchhiker's Guide to the Galaxy",
+     "author": "Douglas Adams",
+     "ts": 141,
+     "note": "Elon Musk's favourite: get the question right before chasing an answer"
+    },
+    {
+     "title": "The Intelligent Investor",
+     "author": "Benjamin Graham",
+     "ts": 220,
+     "note": "Warren Buffett's best investing book ever written, and he says which chapters to read"
+    },
+    {
+     "title": "Business Adventures",
+     "author": "John Brooks",
+     "ts": 307,
+     "note": "Bill Gates' favourite business book, lent to him by Buffett"
+    },
+    {
+     "title": "The Remains of the Day",
+     "author": "Kazuo Ishiguro",
+     "ts": 390,
+     "note": "Jeff Bezos' favourite: live someone else's regrets cheaply; put a novel on your stack"
+    },
+    {
+     "title": "Mindset",
+     "author": "Carol Dweck",
+     "ts": 619,
+     "note": "The growth mindset book Satya Nadella credits for Microsoft's turnaround"
+    },
+    {
+     "title": "My Inventions",
+     "author": "Nikola Tesla",
+     "ts": 702,
+     "note": "Larry Page read it at 12 and learned to ship inventions as a business"
+    },
+    {
+     "title": "The Color Purple",
+     "author": "Alice Walker",
+     "ts": 760,
+     "note": "The novel Oprah finished in a day and kept giving away"
+    },
+    {
+     "title": "The Beginning of Infinity",
+     "author": "David Deutsch",
+     "ts": 843,
+     "note": "Naval Ravikant's first pick: argue with it for a year"
+    }
+   ]
+  },
+  {
+   "id": "A37QEYKNFws",
+   "channel": "Stephen Petro",
+   "date": "2026-08-21",
+   "title": "15 Books So Hard They'll Permanently Change How You See the World",
+   "books": [
+    {
+     "title": "The Upanishads",
+     "author": "",
+     "ts": 30,
+     "note": "Opens his list of hard books that change how you see reality"
+    },
+    {
+     "title": "Tao Te Ching",
+     "author": "Laozi",
+     "ts": 297,
+     "note": "One of the ancient texts he says change how you see the world"
+    },
+    {
+     "title": "Zhuangzi",
+     "author": "Zhuang Zhou",
+     "ts": 348,
+     "note": "Ancient Chinese philosophy on his hard-books list"
+    },
+    {
+     "title": "The Tale of Genji",
+     "author": "Murasaki Shikibu",
+     "ts": 411,
+     "note": "Classic Japanese novel on his hard-books list"
+    },
+    {
+     "title": "The Muqaddimah",
+     "author": "Ibn Khaldun",
+     "ts": 580,
+     "note": "History and society from the 14th century"
+    },
+    {
+     "title": "The Epic of Gilgamesh",
+     "author": "",
+     "ts": 785,
+     "note": "Closes his list of books that change how you see the world"
+    }
+   ]
+  },
+  {
+   "id": "NtBP18iV4cg",
+   "channel": "Stephen Petro",
+   "date": "2026-10-02",
+   "title": "This Book Will Challenge You to Think at a Level Most People Never Reach",
+   "books": [
+    {
+     "title": "Choices, Values, and Frames",
+     "author": "Daniel Kahneman and Amos Tversky",
+     "ts": 0,
+     "note": "How the way facts are framed steers your choices; the whole video is built on it"
+    }
+   ]
+  }
+ ]
+}

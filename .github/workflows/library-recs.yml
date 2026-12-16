@@ -18,6 +18,8 @@ jobs:
         run: python3 scripts/library_recs_pull.py
       - name: Build bookshelf pages
         run: python3 scripts/library_recs.py
+      - name: Reading lists by problem (L-218, Raja OK 15 Dec 2026)
+        run: python3 scripts/build_lists.py
       - name: Episode shelves (books mentioned on each podcast, parity row 8)
         run: |
           pip install -q pillow
@@ -32,5 +34,5 @@ jobs:
         run: |
           git config user.name "useful-library-bot"
           git config user.email "bot@theusefulmedia.com"
-          for f in library/data/recs.json library/data/covers.json library/episodes library/img/ext library/people library/recommended library/habits library/focus library/money library/mindset sitemap.xml; do if [ -e "$f" ]; then git add "$f"; fi; done
+          for f in library/data/recs.json library/data/covers.json library/episodes library/img/ext library/people library/recommended library/habits library/focus library/money library/mindset library/lists library/books library/data/lists_state.json sitemap.xml; do if [ -e "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet || (git commit -m "Library bookshelves: daily update" && (git push || (git pull --rebase && git push)))

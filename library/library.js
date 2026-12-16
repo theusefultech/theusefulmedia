@@ -1181,3 +1181,30 @@
     }
   }).catch(function () {});
 })();
+
+// ----- Reading lists (L-218, 16 Dec 2026): play the creator's moment in place, sideways rows by mouse drag and arrow keys -----
+(function () {
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest("[data-yt]");
+    if (!b) return;
+    var box = b.parentNode.querySelector(".ls-player");
+    if (!box) return;
+    if (!box.hidden) { box.hidden = true; box.innerHTML = ""; b.setAttribute("aria-expanded", "false"); return; }
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(b.getAttribute("data-yt")) + "?start=" + (parseInt(b.getAttribute("data-t"), 10) || 0) + "&autoplay=1&rel=0&playsinline=1";
+    f.title = b.getAttribute("aria-label") || "Video";
+    f.allow = "autoplay; encrypted-media; picture-in-picture";
+    f.setAttribute("allowfullscreen", "");
+    box.appendChild(f); box.hidden = false; b.setAttribute("aria-expanded", "true");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".ls-row"), function (row) {
+    var down = false, x0 = 0, s0 = 0, moved = false;
+    row.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") { ev.preventDefault(); row.scrollBy({ left: (ev.key === "ArrowRight" ? 1 : -1) * 246, behavior: "smooth" }); }
+    });
+    row.addEventListener("pointerdown", function (ev) { if (ev.pointerType !== "mouse") return; down = true; moved = false; x0 = ev.clientX; s0 = row.scrollLeft; });
+    window.addEventListener("pointermove", function (ev) { if (!down) return; var dx = ev.clientX - x0; if (Math.abs(dx) > 4) { moved = true; row.classList.add("drag"); } row.scrollLeft = s0 - dx; });
+    window.addEventListener("pointerup", function () { if (!down) return; down = false; setTimeout(function () { row.classList.remove("drag"); }, 0); });
+    row.addEventListener("click", function (ev) { if (moved) { ev.preventDefault(); ev.stopPropagation(); moved = false; } }, true);
+  });
+})();

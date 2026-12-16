@@ -862,3 +862,4 @@ html.dk .bf-strip>div{background:#16211B}
 .ls-chips .tag,.ls-chips .tag.green{color:var(--text);font-weight:600}
 html.dk .ls-buy .btn-green,html.dk .ls-buy .btn-green:hover,html.dk .ls-signup .btn-green,html.dk .ls-signup .btn-green:hover,html.dk .ls-home .btn-green{background:#2F6B4F}
 html.dk .ls-cover{filter:brightness(.9)}
+.ls-also{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:15px}

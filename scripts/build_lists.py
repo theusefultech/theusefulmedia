@@ -300,7 +300,31 @@ def main():
                 + '<section class="ls-sec"><h2>On these lists</h2><nav class="ls-chips">' + "".join(f'<a class="tag green" href="/library/lists/{l["slug"]}/#{s}">{e(l["short"])}</a>' for l in ls) + "</nav>"
                 + '<p class="ls-fine">No chapter verdict yet: Raja has not read this one. Books he has read show which chapters to read, skim or skip.</p></section>'
                 + simh)
-        ld = [{"@type": "Book", "name": b["t"], "author": {"@type": "Person", "name": b["by"]}, "url": BASE + path, **({"datePublished": str(y)} if y else {}), "image": f"{BASE}/library/img/covers/{s}.webp"}]
+        # What else the same creators recommend right now (any book they named in the window), most-named first
+        names = {r["pslug"] for r in rr}
+        others = {}
+        for ep in RECS.get("episodes", []):
+            if ep["date"][:10] < SINCE.isoformat(): continue
+            for x in ep["books"]:
+                ps = slugify(x.get("person") or ep.get("channel") or "")
+                if ps not in names or ALIAS.get(norm(x["title"])) == s or len(x["title"]) > 60: continue
+                if re.search(r"\b(bible|gita|quran|koran|torah|scripture)\b", x["title"], re.I): continue  # no religious texts (SB-34 spirit)
+                k = ALIAS.get(norm(x["title"])) or norm(x["title"])
+                o = others.setdefault(k, {"t": BOOKS[k]["t"] if k in BOOKS else x["title"], "by": BOOKS[k]["by"] if k in BOOKS else (x.get("author") or ""), "who": set()})
+                o["who"].add(next(r["person"] for r in rr if r["pslug"] == ps))  # 1 spelling per creator (Björn / Bjorn)
+        others = sorted(others.items(), key=lambda kv: (-len(kv[1]["who"]), kv[1]["t"]))[:8]
+        def olink(k, o):
+            u = page_url(k) if k in BOOKS else None
+            t = f'<a href="{u}">{e(o["t"])}</a>' if u else e(o["t"])
+            return f'<li>{t}{(" by " + e(o["by"])) if o["by"] else ""}, named by {e(", ".join(sorted(o["who"])))}</li>'
+        alsoh = (f'<section class="ls-sec"><h2>Other books the same creators named recently</h2><ul class="ls-also">{"".join(olink(k, o) for k, o in others)}</ul></section>') if others else ""
+        who = ", ".join(f'{r["person"]} ({nice(r["date"])})' for r in rr)
+        bfaq = [(f'Who recommended {b["t"]} recently?', [f'{r["person"]}, {nice(r["date"])}' for r in rr]),
+                (f'Is {b["t"]} worth reading in 2027?', f'{len(rr)} creators named it on video in the last {CFG["window_days"]} days. Press play next to each name to hear why in their words, then decide.'),
+                ("Where does this page come from?", "We note the books creators recommend on video, with the moment they say it. Creators are named because of what they said. None of them endorses this page.")]
+        body += alsoh + '<section class="ls-sec"><h2>Questions</h2>' + "".join(f'<details class="card ls-faq"><summary><b>{e(q)}</b></summary>' + (("<ul>" + "".join(f"<li>{e(x)}</li>" for x in a) + "</ul>") if isinstance(a, list) else f"<p>{e(a)}</p>") + "</details>" for q, a in bfaq) + "</section>"
+        ld = [{"@type": "Book", "name": b["t"], "author": {"@type": "Person", "name": b["by"]}, "url": BASE + path, **({"datePublished": str(y)} if y else {}), "image": f"{BASE}/library/img/covers/{s}.webp"},
+              {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ". ".join(a) + "." if isinstance(a, list) else a}} for q, a in bfaq]}]
         write(path, shell(path, f'{b["t"]} by {b["by"]}: why creators recommend it now | The Useful Library',
                           f'{len(rr)} creators recommended {b["t"]} since {nice(SINCE)}. What each one said, with the moment in their video, plus where to get the book and audiobook.',
                           body, [("Library", "/library/"), ("Books", "/library/books/"), (b["t"], path)], ld))

@@ -2377,6 +2377,46 @@
    "year_gb": "",
    "year_ol": "2025"
   },
+  "simply-ina": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/4f/d8/4f/4fd84fa8-b433-d567-5366-b53b624212ba/9780593234181.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/simply-ina/id6760572317",
+   "authors": [
+    "Ina Garten"
+   ],
+   "categories": [
+    "Cooking Methods",
+    "Cookbooks, Food & Wine",
+    "Cookbooks"
+   ],
+   "first_seen": "2026-12-16",
+   "gb_link": "",
+   "isbn13": "0593234170",
+   "mentions": [
+    {
+     "context": "",
+     "date": "2026-12-16",
+     "episode": "Ina Garten",
+     "guest": "Ina Garten",
+     "is_author": true,
+     "key": "Armchair Expert with Dax Shepard|2026-12-16|Ina Garten",
+     "show": "Armchair Expert with Dax Shepard",
+     "show_apple": "https://podcasts.apple.com/us/podcast/armchair-expert-with-dax-shepard/id1345682353?uo=4",
+     "url": "https://podcasts.apple.com/us/podcast/armchair-expert-with-dax-shepard/id1345682353?uo=4",
+     "via": "guest"
+    }
+   ],
+   "ol_cover": 0,
+   "ol_key": "/works/OL45157411W",
+   "pages": 256,
+   "published": "2026-10-20",
+   "publisher": "Potter/Ten Speed/Harmony/Rodale",
+   "slug": "simply-ina",
+   "subtitle": "",
+   "title": "Simply Ina",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "situated": {
    "added_by": "L-131 (11 Dec 2026): creator recommendation the title-only lookup missed",
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/5d/54/57/5d54575e-bdb0-5efe-3609-334c1eeb75f4/9781668005965.jpg/600x600bb.jpg",
@@ -3857,8 +3897,8 @@
   }
  },
  "cache_v": 2,
- "candidates": 821,
- "episodes_read": 266,
+ "candidates": 819,
+ "episodes_read": 261,
  "lookups": {
   "100 million leads|": false,
   "100m offers|": false,
@@ -5100,6 +5140,30 @@
   "guest|heico vs transdigm": false,
   "guest|i disagree": false,
   "guest|ido portal": false,
+  "guest|ina garten": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/4f/d8/4f/4fd84fa8-b433-d567-5366-b53b624212ba/9780593234181.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/simply-ina/id6760572317",
+   "authors": [
+    "Ina Garten"
+   ],
+   "categories": [
+    "Cooking Methods",
+    "Cookbooks, Food & Wine",
+    "Cookbooks"
+   ],
+   "gb_link": "",
+   "isbn13": "0593234170",
+   "ol_cover": 0,
+   "ol_key": "/works/OL45157411W",
+   "pages": 256,
+   "published": "2026-10-20",
+   "publisher": "Potter/Ten Speed/Harmony/Rodale",
+   "subtitle": "",
+   "title": "Simply Ina",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "guest|insulin expert": false,
   "guest|is ai already conscious": false,
   "guest|isabel brown": false,
@@ -6227,6 +6291,7 @@
   "john of john|": false,
   "jonathans|jonathan fields": false,
   "journey to ixtlan|": false,
+  "joy is a risk worth taking|kelly mcgonigal": false,
   "joyful anyway|": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/c2/30/d0/c230d0ad-a5d6-0725-f09a-19f13d0f4b5b/9780593734209.d.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/joyful-anyway/id6748329181",
@@ -7037,6 +7102,30 @@
   "show dont tell|": false,
   "signals the inside story of our hormones|": false,
   "silk roads|": false,
+  "simply ina|ina garten": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/4f/d8/4f/4fd84fa8-b433-d567-5366-b53b624212ba/9780593234181.d.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/simply-ina/id6760572317",
+   "authors": [
+    "Ina Garten"
+   ],
+   "categories": [
+    "Cooking Methods",
+    "Cookbooks, Food & Wine",
+    "Cookbooks"
+   ],
+   "gb_link": "",
+   "isbn13": "0593234170",
+   "ol_cover": 0,
+   "ol_key": "/works/OL45157411W",
+   "pages": 256,
+   "published": "2026-10-20",
+   "publisher": "Potter/Ten Speed/Harmony/Rodale",
+   "subtitle": "",
+   "title": "Simply Ina",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "situated find the people and places that bring out your best|": false,
   "situated|": false,
   "six math essentials|": {
@@ -8355,7 +8444,7 @@
   "zen mind beginners mind|": false,
   "ziprecruiter    learn|feedback friday": false
  },
- "lookups_this_run": 3,
+ "lookups_this_run": 2,
  "shows": [
   "Armchair Expert with Dax Shepard",
   "Conversations with Tyler",
@@ -8398,8 +8487,8 @@
   "Your Undivided Attention",
   "ZOE Science & Nutrition"
  ],
- "since": "2026-11-24",
+ "since": "2026-11-25",
  "skipped_shows": [],
  "stopped_early": "",
- "updated": "2026-12-15"
+ "updated": "2026-12-16"
 }

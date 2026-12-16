@@ -1,21 +1,21 @@
 {
- "start": "2026-12-09",
- "end": "2026-12-15",
- "updated": "2026-12-15",
+ "start": "2026-12-10",
+ "end": "2026-12-16",
+ "updated": "2026-12-16",
  "new": [
   {
-   "title": "The Law of the Sublime",
-   "author": "Robert Greene",
+   "title": "Simply Ina",
+   "author": "Ina Garten",
    "new": true,
-   "slug": "the-law-of-the-sublime",
-   "published": "2026-11-10",
+   "slug": "simply-ina",
+   "published": "2026-10-20",
    "who": [
     {
-     "name": "Intelligence Squared",
+     "name": "Armchair Expert with Dax Shepard",
      "kind": "podcast",
-     "date": "2026-12-09",
-     "url": "https://shows.acast.com/intelligence-squared/episodes/have-we-forgotten-how-to-feel-truly-alive-with-robert-greene",
-     "episode": "Have We Forgotten How to Feel Truly Alive? with Robert Greene"
+     "date": "2026-12-16",
+     "url": "https://podcasts.apple.com/us/podcast/armchair-expert-with-dax-shepard/id1345682353?uo=4",
+     "episode": "Ina Garten"
     }
    ],
    "n": 1

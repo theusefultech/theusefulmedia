@@ -48,4 +48,8 @@ TAKES = {
  "outlive": "Long and dense, but the exercise chapters change how most people train. Start with chapters 11 and 12 if you only have an evening.",
  "influence": "Still the best book on why people say yes. Once you know the 6 levers you'll see them in every sale and ad.",
  "the-almanack-of-naval-ravikant": "Reads in an evening and most of it is free online. The wealth half is the reason to read it. The happiness half is better in small doses.",
+ "mastery": 'Long, but chapter 2 on apprenticeship is the best career advice in any book here. Read it early in a new job.',
+ "the-48-laws-of-power": 'Read it to defend yourself, not to scheme. The laws on saying less and planning to the end are worth the whole book.',
+ "ikigai": 'A quick, calming read for a Sunday. Light on how-to, but the flow chapter and the 10 rules are worth keeping.',
+ "how-to-think-like-a-roman-emperor": 'The most useful book on Stoicism for normal life. The anger chapter alone changes how you reply to a rude email.',
 }

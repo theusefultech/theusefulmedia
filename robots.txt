@@ -32,6 +32,7 @@ Disallow: /cr/
 
 Sitemap: https://theusefulmedia.com/sitemap.xml
 Sitemap: https://theusefulmedia.com/apps/sitemap.xml
+Sitemap: https://theusefulmedia.com/apps/sitemap-ta.xml
 Sitemap: https://theusefulmedia.com/es/sitemap.xml
 Sitemap: https://theusefulmedia.com/de/sitemap.xml
 Sitemap: https://theusefulmedia.com/ja/sitemap.xml

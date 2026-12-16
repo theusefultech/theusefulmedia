@@ -833,6 +833,48 @@
   "title": "Kindle Store closing in India: what to do before 26 Feb 2027",
   "type": "Library"
  },
+ "/library/lists/": {
+  "added": "2026-12-16",
+  "desc": "34 books creators recommend right now for a fresh start, focus, money, overthinking, people skills and starting a business. Each one linked to the moment they said it.",
+  "title": "Recommended now: reading lists by problem",
+  "type": "Library"
+ },
+ "/library/lists/focus/": {
+  "added": "2026-12-16",
+  "desc": "3 books 5 creators recommended for focus since 18 Aug 2026, each with the moment they said it. #1: Dopamine Nation. Updated 16 Dec 2026.",
+  "title": "Books creators recommend for focus right now",
+  "type": "Library"
+ },
+ "/library/lists/fresh-start-2027/": {
+  "added": "2026-12-16",
+  "desc": "8 books 16 creators recommended for a fresh start in 2027 since 18 Aug 2026, each with the moment they said it. #1: Atomic Habits. Updated 16 Dec 2026.",
+  "title": "Books creators recommend for a fresh start in 2027",
+  "type": "Library"
+ },
+ "/library/lists/money/": {
+  "added": "2026-12-16",
+  "desc": "6 books 7 creators recommended for money since 18 Aug 2026, each with the moment they said it. #1: The 4-Hour Workweek. Updated 16 Dec 2026.",
+  "title": "Books creators recommend for money right now",
+  "type": "Library"
+ },
+ "/library/lists/overthinking/": {
+  "added": "2026-12-16",
+  "desc": "6 books 16 creators recommended for overthinking and better decisions since 18 Aug 2026, each with the moment they said it. #1: Thinking, Fast and Slow. Updated 16 Dec 2026.",
+  "title": "Books creators recommend for overthinking and better decisions",
+  "type": "Library"
+ },
+ "/library/lists/people-skills/": {
+  "added": "2026-12-16",
+  "desc": "6 books 13 creators recommended for people skills since 18 Aug 2026, each with the moment they said it. #1: How to Win Friends and Influence People. Updated 16 Dec 2026.",
+  "title": "Books creators recommend for people skills",
+  "type": "Library"
+ },
+ "/library/lists/start-a-business/": {
+  "added": "2026-12-16",
+  "desc": "5 books 10 creators recommended for starting a business since 18 Aug 2026, each with the moment they said it. #1: The 4-Hour Workweek. Updated 16 Dec 2026.",
+  "title": "Books creators recommend for starting a business",
+  "type": "Library"
+ },
  "/library/mindset/": {
   "added": "2026-11-12",
   "desc": "Everything in The Useful Library about mindset and emotions: real problems with 3 fixes each, the books worth reading, and single ideas to try today.",

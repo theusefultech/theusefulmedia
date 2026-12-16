@@ -1,8 +1,53 @@
 {
- "pages": 316,
- "pass": 303,
- "fail": 13,
+ "pages": 338,
+ "pass": 310,
+ "fail": 28,
  "failing": {
+  "/library/books/attached/": [
+   "138 words (needs 250)"
+  ],
+  "/library/books/breaking-the-habit-of-being-yourself/": [
+   "134 words (needs 250)"
+  ],
+  "/library/books/fooled-by-randomness/": [
+   "122 words (needs 250)"
+  ],
+  "/library/books/never-split-the-difference/": [
+   "134 words (needs 250)"
+  ],
+  "/library/books/rich-dad-poor-dad/": [
+   "118 words (needs 250)"
+  ],
+  "/library/books/steve-jobs/": [
+   "115 words (needs 250)"
+  ],
+  "/library/books/the-4-hour-workweek/": [
+   "163 words (needs 250)"
+  ],
+  "/library/books/the-innovators-dilemma/": [
+   "98 words (needs 250)"
+  ],
+  "/library/books/the-intelligent-investor/": [
+   "119 words (needs 250)"
+  ],
+  "/library/books/the-lean-startup/": [
+   "129 words (needs 250)"
+  ],
+  "/library/books/the-mountain-is-you/": [
+   "162 words (needs 250)"
+  ],
+  "/library/books/the-personal-mba/": [
+   "94 words (needs 250)"
+  ],
+  "/library/books/the-surrender-experiment/": [
+   "130 words (needs 250)"
+  ],
+  "/library/books/think-and-grow-rich/": [
+   "139 words (needs 250)"
+  ],
+  "/library/books/thinking-in-bets/": [
+   "141 words (needs 250)"
+  ],
   "/library/new/2026-12/": [
    "100 words (needs 250)"
   ],
@@ -207,6 +252,16 @@
    "title 82 chars",
    "description 234 chars"
   ],
+  "/library/books/attached/": [
+   "title 93 chars"
+  ],
+  "/library/books/breaking-the-habit-of-being-yourself/": [
+   "title 104 chars",
+   "description 172 chars"
+  ],
+  "/library/books/fooled-by-randomness/": [
+   "title 97 chars"
+  ],
   "/library/books/how-to-think-like-a-roman-emperor/": [
    "title 77 chars"
   ],
@@ -216,14 +271,52 @@
   "/library/books/i-will-teach-you-to-be-rich/": [
    "title 71 chars"
   ],
+  "/library/books/never-split-the-difference/": [
+   "title 92 chars"
+  ],
+  "/library/books/rich-dad-poor-dad/": [
+   "title 91 chars"
+  ],
+  "/library/books/steve-jobs/": [
+   "title 81 chars"
+  ],
+  "/library/books/the-4-hour-workweek/": [
+   "title 86 chars"
+  ],
   "/library/books/the-7-habits-of-highly-effective-people/": [
    "title 83 chars"
   ],
   "/library/books/the-almanack-of-naval-ravikant/": [
    "title 74 chars"
   ],
+  "/library/books/the-innovators-dilemma/": [
+   "title 101 chars",
+   "2 Library links (wants 3)"
+  ],
+  "/library/books/the-intelligent-investor/": [
+   "title 95 chars"
+  ],
+  "/library/books/the-lean-startup/": [
+   "title 81 chars"
+  ],
   "/library/books/the-little-book-of-common-sense-investing/": [
    "title 85 chars"
+  ],
+  "/library/books/the-mountain-is-you/": [
+   "title 88 chars"
+  ],
+  "/library/books/the-personal-mba/": [
+   "title 84 chars",
+   "2 Library links (wants 3)"
+  ],
+  "/library/books/the-surrender-experiment/": [
+   "title 97 chars"
+  ],
+  "/library/books/think-and-grow-rich/": [
+   "title 88 chars"
+  ],
+  "/library/books/thinking-in-bets/": [
+   "title 82 chars"
   ],
   "/library/challenge/": [
    "description 179 chars",
@@ -369,6 +462,13 @@
   ],
   "/library/kindle-india/": [
    "2 Library links (wants 3)"
+  ],
+  "/library/lists/fresh-start-2027/": [
+   "title 71 chars"
+  ],
+  "/library/lists/overthinking/": [
+   "title 83 chars",
+   "description 173 chars"
   ],
   "/library/money/": [
    "title 72 chars"

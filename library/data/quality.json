@@ -1,53 +1,8 @@
 {
  "pages": 338,
- "pass": 310,
- "fail": 28,
+ "pass": 325,
+ "fail": 13,
  "failing": {
-  "/library/books/attached/": [
-   "138 words (needs 250)"
-  ],
-  "/library/books/breaking-the-habit-of-being-yourself/": [
-   "134 words (needs 250)"
-  ],
-  "/library/books/fooled-by-randomness/": [
-   "122 words (needs 250)"
-  ],
-  "/library/books/never-split-the-difference/": [
-   "134 words (needs 250)"
-  ],
-  "/library/books/rich-dad-poor-dad/": [
-   "118 words (needs 250)"
-  ],
-  "/library/books/steve-jobs/": [
-   "115 words (needs 250)"
-  ],
-  "/library/books/the-4-hour-workweek/": [
-   "163 words (needs 250)"
-  ],
-  "/library/books/the-innovators-dilemma/": [
-   "98 words (needs 250)"
-  ],
-  "/library/books/the-intelligent-investor/": [
-   "119 words (needs 250)"
-  ],
-  "/library/books/the-lean-startup/": [
-   "129 words (needs 250)"
-  ],
-  "/library/books/the-mountain-is-you/": [
-   "162 words (needs 250)"
-  ],
-  "/library/books/the-personal-mba/": [
-   "94 words (needs 250)"
-  ],
-  "/library/books/the-surrender-experiment/": [
-   "130 words (needs 250)"
-  ],
-  "/library/books/think-and-grow-rich/": [
-   "139 words (needs 250)"
-  ],
-  "/library/books/thinking-in-bets/": [
-   "141 words (needs 250)"
-  ],
   "/library/new/2026-12/": [
    "100 words (needs 250)"
   ],
@@ -290,8 +245,7 @@
    "title 74 chars"
   ],
   "/library/books/the-innovators-dilemma/": [
-   "title 101 chars",
-   "2 Library links (wants 3)"
+   "title 101 chars"
   ],
   "/library/books/the-intelligent-investor/": [
    "title 95 chars"
@@ -306,8 +260,7 @@
    "title 88 chars"
   ],
   "/library/books/the-personal-mba/": [
-   "title 84 chars",
-   "2 Library links (wants 3)"
+   "title 84 chars"
   ],
   "/library/books/the-surrender-experiment/": [
    "title 97 chars"

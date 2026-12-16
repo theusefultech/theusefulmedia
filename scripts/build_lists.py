@@ -129,8 +129,10 @@ def buy_row(slug, own=True):
     b = BOOKS[slug]; q = e(f'{b["t"]} {b["by"]}')
     page = page_url(slug)
     link = f'<a class="ls-link" href="{page}">{"Which chapters to read" if verdict(slug) else "Book page"}</a>' if (page and own) else ""
-    return (f'<div class="ls-buy"><a class="btn btn-green" href="#" data-buy="{q}">Get the book</a>'
-            f'<a class="btn btn-line" href="#" data-buy="{q}" data-fmt="audio">Audiobook</a>{link}</div>')
+    import urllib.parse
+    amz = "https://www.amazon.com/s?k=" + urllib.parse.quote_plus(f'{b["t"]} {b["by"]}') + "&amp;i=stripbooks&amp;tag=theusefultech-20"  # real link without JS; library.js swaps in Amazon.in for India
+    return (f'<div class="ls-buy"><a class="btn btn-green" href="{amz}" rel="sponsored noopener" target="_blank" data-buy="{q}">Get the book</a>'
+            f'<a class="btn btn-line" href="https://www.amazon.com/hz/audible/mlp?tag=theusefultech-20" rel="sponsored noopener" target="_blank" data-buy="{q}" data-fmt="audio">Audiobook</a>{link}</div>')
 
 def is_2026(slug):
     y = (META.get(slug) or {}).get("year")
@@ -299,7 +301,7 @@ def main():
                 + f'<section class="ls-sec"><h2>Why creators recommend it now</h2>{recs_block(rr, 3)}</section>'
                 + '<section class="ls-sec"><h2>On these lists</h2><nav class="ls-chips">' + "".join(f'<a class="tag green" href="/library/lists/{l["slug"]}/#{s}">{e(l["short"])}</a>' for l in ls) + "</nav>"
                 + '<p class="ls-fine">No chapter verdict yet: Raja has not read this one. Books he has read show which chapters to read, skim or skip.</p></section>'
-                + simh)
+                + simh + signup(f"list-{ls[0]['slug']}", "Email me when this list changes", f"When the {ls[0]['short'].lower()} list changes, The Useful Life links it. Plus 2 book lists a week.", "Email me"))
         # What else the same creators recommend right now (any book they named in the window), most-named first
         names = {r["pslug"] for r in rr}
         others = {}

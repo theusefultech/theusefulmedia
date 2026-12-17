@@ -16,10 +16,12 @@
 
   function run() {
     if (document.querySelector('meta[http-equiv="refresh" i]') || !document.body || document.querySelector(".gift-strip")) return;
-    if (!document.querySelector('link[href^="/assets/gift-strip.css"]')) {
-      var l = document.createElement("link");
-      l.rel = "stylesheet"; l.href = "/assets/gift-strip.css?v=2";
-      document.head.appendChild(l);
+    var cssLink = document.querySelector('link[href^="/assets/gift-strip.css"]');
+    var cssReady = !!(cssLink && cssLink.sheet);
+    if (!cssLink) {
+      cssLink = document.createElement("link");
+      cssLink.rel = "stylesheet"; cssLink.href = "/assets/gift-strip.css?v=2";
+      document.head.appendChild(cssLink);
     }
     var d = new Date(), day = d.getMonth() === 11 ? d.getDate() : 0;
     var long = day >= 26 ? "Last hours of Christmas pricing. <b>Instant Apple gifts, no shipping.</b>"
@@ -29,21 +31,33 @@
     var short = day >= 26 ? "Last hours at $7" : day >= 25 ? "Instant gifts today" : day >= 18 ? "Missed shipping?" : "No-shipping gifts";
     var strip = document.createElement("div");
     strip.className = "gift-strip";
+    strip.style.display = "none";
     strip.setAttribute("role", "region");
     strip.setAttribute("aria-label", "Instant Christmas gifts");
     strip.innerHTML =
       '<div class="gift-strip-in"><div class="gift-strip-row">' +
       '<a class="gift-strip-link" href="/gift/?ref=strip">' +
-      '<svg class="gift-strip-box" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2a3.25 3.25 0 0 1 2.739 5h2.511c.69 0 1.25.56 1.25 1.25v3.5a1.25 1.25 0 0 1-1 1.225v5.775a3.25 3.25 0 0 1-3.066 3.245L16.75 22h-9.5a3.25 3.25 0 0 1-3.245-3.066L4 18.75v-5.775c-.57-.116-1-.62-1-1.225v-3.5C3 7.56 3.56 7 4.25 7h2.511a3.25 3.25 0 0 1 5.24-3.827A3.24 3.24 0 0 1 14.5 2m-3.25 10.999H5.5v5.751a1.75 1.75 0 0 0 1.606 1.744l.144.006h4zm7.25 0h-5.75V20.5h4a1.75 1.75 0 0 0 1.744-1.607l.006-.143zM11.25 8.5H4.5v3l6.75-.001zm8.25 3v-3h-6.75v2.999zm-5-8a1.75 1.75 0 0 0-1.75 1.75v1.749h1.774l.12-.005A1.75 1.75 0 0 0 14.5 3.5m-5 0a1.75 1.75 0 0 0-.144 3.494l.12.005h1.774V5.25l-.006-.144A1.75 1.75 0 0 0 9.5 3.5"/></svg>' +
+      '<svg class="gift-strip-box" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2a3.25 3.25 0 0 1 2.739 5h2.511c.69 0 1.25.56 1.25 1.25v3.5a1.25 1.25 0 0 1-1 1.225v5.775a3.25 3.25 0 0 1-3.066 3.245L16.75 22h-9.5a3.25 3.25 0 0 1-3.245-3.066L4 18.75v-5.775c-.57-.116-1-.62-1-1.225v-3.5C3 7.56 3.56 7 4.25 7h2.511a3.25 3.25 0 0 1 5.24-3.827A3.24 3.24 0 0 1 14.5 2m-3.25 10.999H5.5v5.751a1.75 1.75 0 0 0 1.606 1.744l.144.006h4zm7.25 0h-5.75V20.5h4a1.75 1.75 0 0 0 1.744-1.607l.006-.143zM11.25 8.5H4.5v3l6.75-.001zm8.25 3v-3h-6.75v2.999zm-5-8a1.75 1.75 0 0 0-1.75 1.75v1.749h1.774l.12-.005A1.75 1.75 0 0 0 14.5 3.5m-5 0a1.75 1.75 0 0 0-.144 3.494l.12.005h1.774V5.25l-.006-.144A1.75 1.75 0 0 0 9.5 3.5"/></svg>' +
       '<span class="gift-strip-msg"><span class="gs-long">' + long + '</span><span class="gs-short">' + short + '</span></span>' +
-      '<span class="gift-strip-cta">Skypane $7<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span>' +
+      '<span class="gift-strip-cta">Skypane $7<svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></span>' +
       '</a>' +
-      '<button class="gift-strip-x" type="button" aria-label="Hide gift offer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button>' +
+      '<button class="gift-strip-x" type="button" aria-label="Hide gift offer"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button>' +
       '</div></div>';
     var body = document.body, first = body.firstElementChild;
     var skip = first && first.classList && first.classList.contains("skip") ? first.nextElementSibling : first;
     body.insertBefore(strip, skip || null);
-    requestAnimationFrame(function () { requestAnimationFrame(function () { strip.classList.add("is-on"); }); });
+    var shown = false;
+    function reveal() {
+      if (shown) return;
+      shown = true;
+      strip.style.display = "";
+      requestAnimationFrame(function () { requestAnimationFrame(function () { strip.classList.add("is-on"); }); });
+    }
+    if (cssReady) reveal();
+    else {
+      cssLink.addEventListener("load", reveal, { once: true });
+      setTimeout(function () { if (cssLink.sheet) reveal(); }, 1500);
+    }
     strip.querySelector(".gift-strip-x").addEventListener("click", function () {
       try { localStorage.setItem(KEY, "1"); } catch (e) {}
       strip.classList.remove("is-on");

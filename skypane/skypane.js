@@ -405,3 +405,75 @@ void main(){
   else { visible = true; kick(); }
   d.addEventListener("visibilitychange", kick);
 })();
+
+
+// ---------- v3 interactive feature theatre, 12-worlds rail (drag + buttons + arrow keys), and 34-feature tabs ----------
+(function () {
+  var d = document;
+  var $ = function (s, r) { return (r || d).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
+
+  // Feature Theatre switcher
+  var th = $("[data-theatre]");
+  if (th) {
+    var vid = $("[data-theatre-video]", th), ti = $("[data-theatre-title]", th), de = $("[data-theatre-desc]", th);
+    var tabs = $$("[data-t-src]", th);
+    tabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        tabs.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+        if (vid) {
+          var nextSrc = btn.getAttribute("data-t-src"), nextPoster = btn.getAttribute("data-t-poster");
+          if (nextPoster) vid.poster = nextPoster;
+          if (nextSrc && vid.getAttribute("src") !== nextSrc) { vid.src = nextSrc; vid.load(); }
+          var p = vid.play(); if (p && p.catch) p.catch(function () {});
+        }
+        if (ti) ti.textContent = btn.getAttribute("data-t-title") || "";
+        if (de) de.textContent = btn.getAttribute("data-t-desc") || "";
+      });
+    });
+    if (vid && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var tio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+          else if (!vid.paused) vid.pause();
+        });
+      }, { threshold: 0.2 });
+      tio.observe(vid);
+    }
+  }
+
+  // 12 Worlds horizontal rail: mouse drag, arrow buttons, and keyboard arrows (SB-04)
+  var rail = $("[data-rail]");
+  if (rail) {
+    var prev = $("[data-rail-prev]"), next = $("[data-rail-next]");
+    var step = function (dir) { rail.scrollBy({ left: dir * 340, behavior: "smooth" }); };
+    if (prev) prev.addEventListener("click", function () { step(-1); });
+    if (next) next.addEventListener("click", function () { step(1); });
+    rail.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    });
+    var down = false, startX = 0, startL = 0;
+    rail.addEventListener("mousedown", function (e) { down = true; startX = e.pageX; startL = rail.scrollLeft; });
+    window.addEventListener("mouseup", function () { down = false; });
+    rail.addEventListener("mousemove", function (e) {
+      if (!down) return;
+      e.preventDefault();
+      rail.scrollLeft = startL - (e.pageX - startX);
+    });
+  }
+
+  // 34-feature explorer tabs
+  var exp = $("[data-exp]");
+  if (exp) {
+    var etabs = $$("[data-exp-tab]", exp);
+    var panels = $$("[data-exp-panel]");
+    etabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var key = btn.getAttribute("data-exp-tab");
+        etabs.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+        panels.forEach(function (p) { p.hidden = p.getAttribute("data-exp-panel") !== key; });
+      });
+    });
+  }
+})();

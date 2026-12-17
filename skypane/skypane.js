@@ -507,3 +507,19 @@ void main(){
     });
   }
 })();
+
+
+// ---------- v5 live Time-of-Day switcher for 12 living worlds ----------
+(function () {
+  var bar = document.querySelector("[data-tod-bar]");
+  var grid = document.querySelector(".worlds-grid[data-tod]");
+  if (!bar || !grid) return;
+  var btns = Array.prototype.slice.call(bar.querySelectorAll("[data-tod-set]"));
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var mode = b.getAttribute("data-tod-set");
+      grid.setAttribute("data-tod", mode);
+      btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    });
+  });
+})();

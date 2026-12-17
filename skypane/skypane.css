@@ -130,18 +130,24 @@ section{padding:84px 0}
 .seg button{min-height:42px;padding:0 18px;border:0;border-radius:9px;background:transparent;color:var(--g1);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background-color .2s ease,color .2s ease}
 .seg button[aria-pressed=true]{background:var(--surface);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.1)}
 
-/* 12 living worlds grid */
+/* 12 living worlds grid + live Time-of-Day switcher */
+.tod-bar{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:24px}
+.tod-btn{min-height:40px;padding:0 16px;border:0;border-radius:9px;background:transparent;color:var(--g1);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background-color .2s,color .2s}
+.tod-btn[aria-pressed=true]{background:var(--surface);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.1)}
 .worlds-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .world-card{margin:0}
-.world-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;border:1px solid var(--line);background:#06080d;transition:transform .35s ease}
+.world-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;border:1px solid var(--line);background:#06080d;transition:transform .35s ease,filter .5s ease}
+.worlds-grid[data-tod="morning"] .world-card img{filter:brightness(1.14) saturate(1.06) hue-rotate(-4deg)}
+.worlds-grid[data-tod="golden"] .world-card img{filter:brightness(1.05) sepia(.22) saturate(1.32) contrast(1.04)}
+.worlds-grid[data-tod="dusk"] .world-card img{filter:brightness(.98) saturate(1.08)}
+.worlds-grid[data-tod="night"] .world-card img{filter:brightness(.74) contrast(1.14) saturate(1.1) hue-rotate(8deg)}
 .world-card:hover img{transform:scale(1.015)}
 .world-card figcaption{margin-top:9px;font-size:15px;font-weight:600;color:var(--text)}
 
-/* 4 bold highlight cards (minimal, big type, zero clutter) */
-.highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.hi-card{padding:32px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
-.hi-card h3{margin-bottom:10px;font-size:24px}
-.hi-card p{margin:0;color:var(--g1);font-size:17px;line-height:1.5}
+/* 3-item skeptic-killer proof strip (zero plain SaaS wall) */
+.proof-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
+.proof-item b{display:block;font-size:20px;margin-bottom:6px;letter-spacing:-.02em}
+.proof-item p{margin:0;color:var(--g1);font-size:16px;line-height:1.5}
 
 /* pricing (KoiArt-clean centered 2-column) */
 .price-head{text-align:center;max-width:620px;margin:0 auto 36px}
@@ -205,8 +211,8 @@ section{padding:84px 0}
   .demo-frame{aspect-ratio:4/5;max-height:none}
   .mini-win{left:6%;top:8%;width:74%;font-size:13px}
   .worlds-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .highlights,.cards{grid-template-columns:1fr}
-  .hi-card,.pcard{padding:24px}
+  .proof-strip,.cards{grid-template-columns:1fr}
+  .pcard{padding:24px}
   .phone{display:block}
   .bar{display:flex}
 }

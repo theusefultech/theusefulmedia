@@ -1149,7 +1149,7 @@ BOOKS = [
             ("Ch. 7", "Wait before you answer", "When angry, wait at least 10 minutes before you reply.")],
   "for": "You like Meditations and want practical Stoic tools for stress, worry and anger.",
   "skip": "You want Stoicism in short daily doses. Read The Obstacle Is the Way."},
-  {"slug": "getting-things-done", "t": "Getting Things Done", "by": "David Allen", "year": 2015, "area": "focus", "unit": "Chapter",
+  {"slug": "getting-things-done", "t": "Getting Things Done", "by": "David Allen", "year": 2001, "area": "focus", "unit": "Chapter",
    "verdict": "Read chapters 1, 2, 5, 6, 7, 8 and 12. They hold the whole method: get everything out of your head, decide the next action, sort it into the right lists and review it every week. The rest is setup tips, research and the long road to mastery.",
    "units": [
    (R, "1. A New Practice for a New Reality", "Your head is for having ideas, not holding them. Get every open loop out of it."),

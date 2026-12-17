@@ -3897,8 +3897,8 @@
   }
  },
  "cache_v": 2,
- "candidates": 819,
- "episodes_read": 261,
+ "candidates": 820,
+ "episodes_read": 253,
  "lookups": {
   "100 million leads|": false,
   "100m offers|": false,
@@ -5938,6 +5938,7 @@
   "history of the peloponnesian war|": false,
   "home economics|": false,
   "homefront|": false,
+  "homo criminalis how crime organises the world|": false,
   "homo deus|": false,
   "hooked|": false,
   "hope in action|": false,
@@ -7512,6 +7513,7 @@
   "the creative act|": false,
   "the creative act|rick rubin": false,
   "the creature from jekyll island|": false,
+  "the crooked timber of democracy in israel promise unfulfilled|netanyahu lost who won": false,
   "the crowns silence brooke newman|": false,
   "the crown|": false,
   "the cultural tutor|sheehan quirke": {
@@ -8487,8 +8489,8 @@
   "Your Undivided Attention",
   "ZOE Science & Nutrition"
  ],
- "since": "2026-11-25",
+ "since": "2026-11-26",
  "skipped_shows": [],
  "stopped_early": "",
- "updated": "2026-12-16"
+ "updated": "2026-12-17"
 }

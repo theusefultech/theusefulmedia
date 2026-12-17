@@ -353,10 +353,22 @@
   "title": "Four Thousand Weeks: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
+ "/library/books/getting-things-done/": {
+  "added": "2026-12-17",
+  "desc": "Getting Things Done by David Allen, part by part: read 7 of 15 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Getting Things Done: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
  "/library/books/good-habits-bad-habits/": {
   "added": "2026-12-11",
   "desc": "Good Habits, Bad Habits by Wendy Wood, part by part: read 6 of 16 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
   "title": "Good Habits, Bad Habits: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/good-to-great/": {
+  "added": "2026-12-17",
+  "desc": "Good to Great by Jim Collins, part by part: read 5 of 10 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Good to Great: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/books/grit/": {
@@ -539,6 +551,12 @@
   "title": "The Intelligent Investor by Benjamin Graham: why creators recommend it now",
   "type": "Book breakdown"
  },
+ "/library/books/the-laws-of-human-nature/": {
+  "added": "2026-12-17",
+  "desc": "The Laws of Human Nature by Robert Greene, part by part: read 6 of 18 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The Laws of Human Nature: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
  "/library/books/the-lean-startup/": {
   "added": "2026-12-16",
   "desc": "4 creators recommended The Lean Startup since 18 Aug 2026. What each one said, with the moment in their video, plus where to get the book and audiobook.",
@@ -669,6 +687,12 @@
   "added": "2026-11-12",
   "desc": "Your Money or Your Life by Vicki Robin and Joe Dominguez, part by part: read 4 of 9 steps, skim or skip the rest, and why. Plus the 4 ideas worth using.",
   "title": "Your Money or Your Life: which steps to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/zero-to-one/": {
+  "added": "2026-12-17",
+  "desc": "Zero to One by Peter Thiel with Blake Masters, part by part: read 6 of 16 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Zero to One: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/challenge/": {

@@ -14,44 +14,52 @@
   if (left >= 0) $$("[data-left]").forEach(function (e) { e.textContent = left >= 2 ? " (" + left + " days left)" : left === 1 ? " (1 day left)" : " (last day)"; });
 
   // ---------- clips: Mac-shaped on computers, phone-shaped on phones, with the app's own sound ----------
-  var clips = $$("[data-clip]"), soundOn = false, ratios = new Map();
+  var clips = $$("[data-clip]"), soundTarget = null, ratios = new Map();
   clips.forEach(function (v) {
     var po = v.getAttribute(phone ? "data-phone-poster" : "data-wide-poster");
     if (po) v.poster = po;
   });
-  var sndTpl = $("[data-sound]");
-  if (sndTpl) $$(".scene-media").forEach(function (m) { m.appendChild(sndTpl.cloneNode(true)); });
   function load(v) { if (!v.getAttribute("src")) v.src = v.getAttribute(phone ? "data-phone" : "data-wide"); }
-  function active() {
-    var best = null, br = 0.35;
-    ratios.forEach(function (r, v) { if (r > br) { br = r; best = v; } });
-    return best;
+  function syncSoundButtons() {
+    $$("[data-sound]").forEach(function (b) {
+      var v = b.parentNode.querySelector("[data-clip]");
+      var on = !!(soundTarget && v === soundTarget && !v.muted);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
   }
   function mix() {
-    var a = active();
     clips.forEach(function (v) {
       var r = ratios.get(v) || 0;
-      v.muted = !(soundOn && v === a);
-      if (r >= 0.2 && !calm) { load(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-      else if (!v.paused) v.pause();
+      if (r >= 0.15 && !calm) {
+        load(v);
+        v.muted = !(soundTarget && v === soundTarget);
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      } else {
+        if (soundTarget === v) soundTarget = null;
+        v.muted = true;
+        if (!v.paused) v.pause();
+      }
     });
+    syncSoundButtons();
   }
   if (!calm && "IntersectionObserver" in w) {
     var cio = new IntersectionObserver(function (es) {
       es.forEach(function (e) { ratios.set(e.target, e.isIntersecting ? e.intersectionRatio : 0); if (e.isIntersecting) load(e.target); });
       mix();
-    }, { threshold: [0, 0.2, 0.35, 0.5, 0.65, 0.8, 1], rootMargin: "150px 0px" });
+    }, { threshold: [0, 0.15, 0.35, 0.65, 1], rootMargin: "200px 0px" });
     clips.forEach(function (v) { cio.observe(v); });
   }
   $$("[data-sound]").forEach(function (b) {
     if (calm) { b.hidden = true; return; }
     b.addEventListener("click", function () {
-      soundOn = !soundOn;
-      $$("[data-sound]").forEach(function (x) { x.setAttribute("aria-pressed", soundOn ? "true" : "false"); });
       var v = b.parentNode.querySelector("[data-clip]");
-      if (v) ratios.set(v, Math.max(ratios.get(v) || 0, 0.99));
-      mix();
-      track(soundOn ? "sound_on" : "sound_off");
+      if (!v) return;
+      load(v);
+      soundTarget = (soundTarget === v && !v.muted) ? null : v;
+      clips.forEach(function (other) { other.muted = (other !== soundTarget); });
+      if (soundTarget) { var p = soundTarget.play(); if (p && p.catch) p.catch(function () {}); }
+      syncSoundButtons();
+      track(soundTarget ? "sound_on" : "sound_off");
     });
   });
   d.addEventListener("visibilitychange", function () { if (d.hidden) clips.forEach(function (v) { v.pause(); }); else mix(); });
@@ -474,6 +482,28 @@ void main(){
         etabs.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
         panels.forEach(function (p) { p.hidden = p.getAttribute("data-exp-panel") !== key; });
       });
+    });
+  }
+})();
+
+
+// ---------- v4 theme toggle (Light / Dark) + per-video sound toggle ----------
+(function () {
+  var d = document, root = d.documentElement;
+  var tbtn = d.querySelector("[data-theme-toggle]");
+  if (tbtn) {
+    var getMode = function () {
+      var cur = root.getAttribute("data-theme");
+      if (cur === "light" || cur === "dark") return cur;
+      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    };
+    var syncIcon = function () { tbtn.textContent = getMode() === "dark" ? "☀" : "☾"; };
+    syncIcon();
+    tbtn.addEventListener("click", function () {
+      var next = getMode() === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("skypane-theme", next); } catch (e) {}
+      syncIcon();
     });
   }
 })();

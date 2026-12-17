@@ -6,6 +6,20 @@
     <description>Skypane updates</description>
     <language>en</language>
     <item>
+      <title>Skypane 1.2</title>
+      <pubDate>Thu, 17 Dec 2026 05:26:00 +0000</pubDate>
+      <sparkle:version>28</sparkle:version>
+      <sparkle:shortVersionString>1.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <p>12 painted worlds, snow that settles on your windows and breaks off when you throw one, string lights,
+        a painted Christmas tree, painted characters who live on your desktop, festivals through the year,
+        and friends who can send each other gifts.</p>
+      ]]></description>
+      <enclosure url="https://github.com/theusefultech/theusefulmedia/releases/download/skypane-v1.2-b28/Skypane-1.2.dmg"
+                 type="application/octet-stream" sparkle:edSignature="dxjpbSrmIJe2KEaDsDyA5TOnt3g5kDJuERVLEsLgKtOasQx6yWvu8Yxv6e/pnF5FTuQkSc5XPi80aRgA+p7eDQ==" length="48099562" />
+    </item>
+    <item>
       <title>Skypane 1.1</title>
       <pubDate>Fri, 11 Dec 2026 09:27:44 +0000</pubDate>
       <sparkle:version>8</sparkle:version>

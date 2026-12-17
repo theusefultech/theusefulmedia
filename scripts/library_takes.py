@@ -52,4 +52,8 @@ TAKES = {
  "the-48-laws-of-power": 'Read it to defend yourself, not to scheme. The laws on saying less and planning to the end are worth the whole book.',
  "ikigai": 'A quick, calming read for a Sunday. Light on how-to, but the flow chapter and the 10 rules are worth keeping.',
  "how-to-think-like-a-roman-emperor": 'The most useful book on Stoicism for normal life. The anger chapter alone changes how you reply to a rude email.',
+ "getting-things-done": 'Dated tools, timeless method. The 2 minute rule and the weekly review alone will clear your head.',
+ "zero-to-one": 'Short and sharp. Ask its contrarian question before you start any new project.',
+ "good-to-great": 'Some of its companies faded later, but the hedgehog and flywheel ideas still work for any small business.',
+ "the-laws-of-human-nature": 'Heavier than The 48 Laws of Power and far more useful. Chapter 3 changes how you read people in meetings.',
 }

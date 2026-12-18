@@ -88,6 +88,7 @@ body {
   max-width: 100%;
 }
 img, video { display: block; max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
 a { color: var(--purple); text-decoration: none; }
 a:hover { text-decoration: underline; }
 button { font: inherit; color: inherit; cursor: pointer; }

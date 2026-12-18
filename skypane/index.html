@@ -6,15 +6,10 @@
 (function(){
   var r = document.documentElement;
   r.classList.add("js");
-  // True Auto / Light / Dark theme (defaults to System Auto, never trapped by old v8 key)
   var t = null;
   try { t = localStorage.getItem("skypane-theme-v2"); } catch (e) {}
-  if (t === "light" || t === "dark") {
-    r.setAttribute("data-theme", t);
-  } else {
-    r.removeAttribute("data-theme");
-  }
-  // Smart OS & device detection before first paint (zero layout shift)
+  if (t === "light" || t === "dark") r.setAttribute("data-theme", t);
+  else r.removeAttribute("data-theme");
   var ua = navigator.userAgent || "";
   var plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
   var touch = navigator.maxTouchPoints > 1;
@@ -25,12 +20,12 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Skypane 1.2: Make your Mac feel alive</title>
-<meta name="description" content="Snow that shatters off your windows. Rain you can wipe off the glass. 12 living worlds behind your work at 4% CPU. Pay once, $7 until 25 Dec. macOS 14+.">
+<meta name="description" content="Snow that shatters off your windows. Rain you can wipe clear. 12 living worlds behind your work at 4% CPU. Pay once, $7 until 25 Dec. macOS 14+.">
 <link rel="canonical" href="https://skypane.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skypane by The Useful Media Co">
 <meta property="og:title" content="Skypane 1.2: Make your Mac feel alive">
-<meta property="og:description" content="Snow that shatters off your windows. Rain you can wipe off the glass. 12 living worlds behind your work. $7 once until 25 Dec.">
+<meta property="og:description" content="Snow that shatters off your windows. Rain you can wipe clear. 12 living worlds behind your work. $7 once until 25 Dec.">
 <meta property="og:url" content="https://skypane.app/">
 <meta property="og:image" content="https://theusefulmedia.com/skypane/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -41,9 +36,9 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/skypane/m/v8-snow.jpg" as="image">
-<link rel="stylesheet" href="/skypane/skypane.css?v=49">
+<link rel="stylesheet" href="/skypane/skypane.css?v=52">
 <script src="https://gumroad.com/js/gumroad.js" defer></script>
-<script src="/skypane/skypane.js?v=49" defer></script>
+<script src="/skypane/skypane.js?v=52" defer></script>
 <script src="/tech/tech.js?v=12" defer></script>
 <script src="/apps/hit.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Skypane","softwareVersion":"1.2","operatingSystem":"macOS 14 or later","applicationCategory":"DesktopEnhancementApplication","description":"Snow that shatters off your Mac windows, real rain you can wipe off fogged glass, glowing string lights, Northern Lights, Focus timer frost, New Year fireworks and 12 living worlds.","offers":[{"@type":"Offer","name":"1 Mac","price":"7","priceCurrency":"USD","url":"https://theusefultech.gumroad.com/l/dztpx","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Up to 5 Macs","price":"12","priceCurrency":"USD","url":"https://theusefultech.gumroad.com/l/xfwkmh","availability":"https://schema.org/InStock"}],"author":{"@type":"Organization","name":"The Useful Media Co","url":"https://theusefulmedia.com/"}}</script>
@@ -55,13 +50,12 @@
 <header class="top">
   <div class="top-in">
     <a class="logo" href="/" aria-label="Skypane">
-      <img src="/skypane/m/icon-64.webp" width="30" height="30" alt="">
+      <img src="/skypane/m/icon-64.webp" width="28" height="28" alt="">
       <span>Skypane</span>
     </a>
     <nav class="top-nav" aria-label="Page sections">
-      <a href="#compare">Before &amp; After</a>
-      <a href="#try">Live Demo</a>
-      <a href="#features">In Action</a>
+      <a href="#bento">Features</a>
+      <a href="#try">Live Glass</a>
       <a href="#worlds">12 Worlds</a>
       <a href="#price">Pricing</a>
     </nav>
@@ -76,7 +70,7 @@
 
 <main id="main">
 
-<!-- HERO -->
+<!-- 1. CINEMATIC MACBOOK HERO -->
 <section class="hero wrap" data-hero>
   <div class="hero-head">
     <h1>Make your Mac <span>feel alive.</span></h1>
@@ -84,15 +78,15 @@
 
     <div class="hero-cta hero-cta-mac">
       <a class="btn btn-buy btn-lg" href="https://theusefultech.gumroad.com/l/dztpx?wanted=true" data-buy="hero" data-after="Get Skypane · $9">Get Skypane · $7</a>
-      <a class="btn btn-line btn-lg" href="#try">Try live glass demo</a>
+      <a class="btn btn-ghost btn-lg" href="#try">Try live glass demo</a>
     </div>
 
     <div class="hero-cta hero-cta-phone">
       <a class="btn btn-buy btn-lg" href="#phone-send">Email link to my Mac</a>
-      <a class="btn btn-line btn-lg" href="https://theusefultech.gumroad.com/l/dztpx?wanted=true" data-buy="hero_phone" data-after="Buy now · $9">Buy now · $7</a>
+      <a class="btn btn-ghost btn-lg" href="https://theusefultech.gumroad.com/l/dztpx?wanted=true" data-buy="hero_phone" data-after="Buy now · $9">Buy now · $7</a>
     </div>
 
-    <p class="os-note os-note-other">Built natively for macOS 14+. Buying for a Mac user? <a href="https://theusefultech.gumroad.com/l/dztpx?wanted=true" data-buy="other_gift">Send as a gift</a>.</p>
+    <p class="os-note os-note-other">Built natively for macOS 14+. Buying for a Mac user? <a href="https://theusefultech.gumroad.com/l/dztpx?wanted=true" data-buy="other_gift">Give as a gift</a>.</p>
 
     <div class="trust-row">
       <span class="trust-urgent" data-after="Pay once · No subscription">Christmas price ends 25 Dec<span data-left></span> · then $9</span>
@@ -100,14 +94,15 @@
       <span>Apple Notarized</span>
       <span class="trust-dot" aria-hidden="true">·</span>
       <span>macOS 14+ (M1–M4 &amp; Intel)</span>
-      <span class="trust-dot" aria-hidden="true">·</span>
-      <span>Instant download</span>
     </div>
   </div>
 
-  <div class="stage-shell" data-hero-switcher>
-    <div class="stage-frame">
-      <div class="stage-video-wrap">
+  <!-- Real MacBook Pro Hardware Frame + Ambient Mood Glow -->
+  <div class="mac-stage" data-hero-switcher data-mood="snow">
+    <div class="mac-glow" aria-hidden="true"></div>
+    <div class="mac-lid">
+      <div class="mac-notch" aria-hidden="true"></div>
+      <div class="mac-screen">
         <video class="stage-video" data-hero-video data-clip muted loop playsinline preload="metadata" poster="/skypane/m/v8-snow.jpg"
           data-wide="/skypane/m/v8-snow.mp4" data-phone="/skypane/m/v8-snow.mp4"
           data-wide-poster="/skypane/m/v8-snow.jpg" data-phone-poster="/skypane/m/v8-snow.jpg"
@@ -117,55 +112,135 @@
           <span>Sound</span>
         </button>
       </div>
-      <div class="scene-tabs" role="tablist" aria-label="Switch live Skypane scenes">
-        <button class="scene-tab" type="button" role="tab" aria-selected="true"
-          data-scene-src="/skypane/m/v8-snow.mp4" data-scene-poster="/skypane/m/v8-snow.jpg"
-          data-scene-cap="Snow settles on your real window tops and shatters off when you toss one.">Snow physics</button>
-        <button class="scene-tab" type="button" role="tab" aria-selected="false"
-          data-scene-src="/skypane/m/v8-rain.mp4" data-scene-poster="/skypane/m/v8-rain.jpg"
-          data-scene-cap="Tokyo Alley rain on fogged glass. Drag your cursor to wipe the mist clear.">Tokyo rain</button>
-        <button class="scene-tab" type="button" role="tab" aria-selected="false"
-          data-scene-src="/skypane/m/v8-aurora.mp4" data-scene-poster="/skypane/m/v8-aurora.jpg"
-          data-scene-cap="Live Northern Lights over a painted fjord with a desktop cat and snowy owl.">Northern Lights</button>
-        <button class="scene-tab" type="button" role="tab" aria-selected="false"
-          data-scene-src="/skypane/m/v8-sleigh.mp4" data-scene-poster="/skypane/m/v8-sleigh.jpg"
-          data-scene-cap="Santa's sleigh, twinkling Dock lights, and midnight New Year fireworks built in.">Sleigh &amp; fireworks</button>
-        <button class="scene-tab" type="button" role="tab" aria-selected="false"
-          data-scene-src="/skypane/m/v8-work.mp4" data-scene-poster="/skypane/m/v8-work.jpg"
-          data-scene-cap="Clicks pass straight through to your real apps while Skypane runs at 4% CPU.">Real work</button>
-      </div>
-      <p class="scene-cap" data-scene-caption>Snow settles on your real window tops and shatters off when you toss one.</p>
     </div>
+    <div class="mac-base" aria-hidden="true"><div class="mac-lip"></div></div>
+
+    <div class="dock-bar" role="tablist" aria-label="Switch live Skypane scenes">
+      <button class="dock-tab" type="button" role="tab" aria-selected="true" data-mood-set="snow"
+        data-scene-src="/skypane/m/v8-snow.mp4" data-scene-poster="/skypane/m/v8-snow.jpg"
+        data-scene-cap="Snow settles on your real window tops and shatters off when you toss one.">Snow physics</button>
+      <button class="dock-tab" type="button" role="tab" aria-selected="false" data-mood-set="rain"
+        data-scene-src="/skypane/m/v8-rain.mp4" data-scene-poster="/skypane/m/v8-rain.jpg"
+        data-scene-cap="Tokyo Alley rain on fogged glass. Drag your cursor to wipe the mist clear.">Tokyo rain</button>
+      <button class="dock-tab" type="button" role="tab" aria-selected="false" data-mood-set="aurora"
+        data-scene-src="/skypane/m/v8-aurora.mp4" data-scene-poster="/skypane/m/v8-aurora.jpg"
+        data-scene-cap="Live Northern Lights over a painted fjord with a desktop cat and snowy owl.">Northern Lights</button>
+      <button class="dock-tab" type="button" role="tab" aria-selected="false" data-mood-set="sleigh"
+        data-scene-src="/skypane/m/v8-sleigh.mp4" data-scene-poster="/skypane/m/v8-sleigh.jpg"
+        data-scene-cap="Santa's sleigh, twinkling Dock lights, and midnight New Year fireworks built in.">Sleigh &amp; fireworks</button>
+      <button class="dock-tab" type="button" role="tab" aria-selected="false" data-mood-set="work"
+        data-scene-src="/skypane/m/v8-work.mp4" data-scene-poster="/skypane/m/v8-work.jpg"
+        data-scene-cap="Clicks pass straight through to your real apps while Skypane runs at 4% CPU.">Real work</button>
+    </div>
+    <p class="scene-cap" data-scene-caption>Snow settles on your real window tops and shatters off when you toss one.</p>
   </div>
 </section>
 
-<!-- BEFORE / AFTER SLIDER -->
-<section class="wrap" id="compare">
+<!-- 2. ASYMMETRIC 2026 APPLE BENTO GRID -->
+<section class="wrap" id="bento">
   <div class="sec-head">
-    <h2>Same Mac. <span>Different mood.</span></h2>
-    <p class="sec-sub">Drag the slider to compare a stock macOS desktop against Skypane running live behind the exact same windows.</p>
+    <h2>Built for Christmas today. <span>Every season after.</span></h2>
+    <p class="sec-sub">34 native Swift &amp; Metal features that react to your windows, Dock, notch, and local sky.</p>
   </div>
-  <div class="ba-shell" data-ba>
-    <div class="ba-stage">
-      <img class="ba-img ba-after" src="/skypane/m/v9-after-skypane.webp" width="1280" height="720" alt="Mac desktop with Skypane running snow, lights, and Kyoto Rooftops" loading="lazy">
-      <div class="ba-clip" data-ba-clip>
-        <img class="ba-img ba-before" src="/skypane/m/v9-before-stock.webp" width="1280" height="720" alt="Stock plain dark macOS desktop" loading="lazy">
+
+  <div class="bento">
+    <!-- Row 1: 8-col Before/After + 4-col Menu Bar & 4% CPU -->
+    <article class="btile bt-8 bt-ba" data-ba>
+      <div class="ba-stage">
+        <img class="ba-img ba-after" src="/skypane/m/v9-after-skypane.jpg" width="1280" height="720" alt="Mac desktop with Skypane running snow, lights, and Kyoto Rooftops" loading="lazy">
+        <div class="ba-clip" data-ba-clip>
+          <img class="ba-img ba-before" src="/skypane/m/v9-before-stock.jpg" width="1280" height="720" alt="Plain stock dark macOS desktop" loading="lazy">
+        </div>
+        <span class="ba-side ba-side-l">Stock Mac</span>
+        <span class="ba-side ba-side-r">With Skypane</span>
+        <div class="ba-line" data-ba-line aria-hidden="true"><div class="ba-knob">↔</div></div>
+        <input class="ba-range" type="range" min="8" max="92" value="44" aria-label="Compare stock Mac desktop and Skypane desktop" data-ba-range>
       </div>
-      <span class="ba-label ba-label-l">Stock Mac</span>
-      <span class="ba-label ba-label-r">With Skypane</span>
-      <div class="ba-line" data-ba-line aria-hidden="true">
-        <div class="ba-knob">↔</div>
+      <div class="bt-over bt-over-dark">
+        <h3>Same Mac. Different mood.</h3>
+        <p>Drag across the glass to compare stock macOS against Skypane behind the exact same windows.</p>
       </div>
-      <input class="ba-range" type="range" min="5" max="95" value="44" aria-label="Compare stock Mac desktop and Skypane desktop" data-ba-range>
-    </div>
+    </article>
+
+    <article class="btile bt-4 bt-panel">
+      <div class="bt-top-copy">
+        <span class="bt-stat">4% CPU</span>
+        <h3>Native Swift &amp; Metal.</h3>
+        <p>Measured at 5K on M4. Pauses automatically for games, calls, or battery, controlled from one clean menu bar sill.</p>
+      </div>
+      <div class="bt-panel-crop">
+        <img src="/skypane/m/ui-panel.webp" width="380" height="760" alt="Skypane menu bar control panel" loading="lazy">
+      </div>
+    </article>
+
+    <!-- Row 2: 6-col All 4 Seasons + 6-col Focus Timer -->
+    <article class="btile bt-6 bt-vid">
+      <video data-clip muted loop playsinline preload="none" poster="/skypane/m/v8-seasons.jpg"
+        data-wide="/skypane/m/v8-seasons.mp4" data-phone="/skypane/m/v8-seasons.mp4"
+        data-wide-poster="/skypane/m/v8-seasons.jpg" data-phone-poster="/skypane/m/v8-seasons.jpg"
+        aria-label="Spring sakura, autumn leaves, lighthouse storm, and winter snowfall"></video>
+      <button class="snd" type="button" data-sound aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span>Sound</span></button>
+      <div class="bt-over bt-over-dark">
+        <h3>All 4 seasons &amp; real local sky</h3>
+        <p>Spring sakura, autumn leaves, summer dusk, and winter snow synced to your city's real weather.</p>
+      </div>
+    </article>
+
+    <article class="btile bt-6 bt-vid">
+      <video data-clip muted loop playsinline preload="none" poster="/skypane/m/v8-focus.jpg"
+        data-wide="/skypane/m/v8-focus.mp4" data-phone="/skypane/m/v8-focus.mp4"
+        data-wide-poster="/skypane/m/v8-focus.jpg" data-phone-poster="/skypane/m/v8-focus.jpg"
+        aria-label="Focus Timer frost creeping around Paris Rooftops"></video>
+      <button class="snd" type="button" data-sound aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span>Sound</span></button>
+      <div class="bt-over bt-over-dark">
+        <h3>A Focus Timer that freezes the edges</h3>
+        <p>Start a 15, 25, or 50-minute session. Soft frost creeps inward and melts away when the bell rings.</p>
+      </div>
+    </article>
+
+    <!-- Row 3: 4-col Slingshot & Pets + 4-col Lightning & Sound + 4-col Every Mac Setup -->
+    <article class="btile bt-4 bt-vid">
+      <video data-clip muted loop playsinline preload="none" poster="/skypane/m/v9-slingshot.jpg"
+        data-wide="/skypane/m/v9-slingshot.mp4" data-phone="/skypane/m/v9-slingshot.mp4"
+        data-wide-poster="/skypane/m/v9-slingshot.jpg" data-phone-poster="/skypane/m/v9-slingshot.jpg"
+        aria-label="Snowball slingshot and desktop toys on Alpine Cabin"></video>
+      <button class="snd" type="button" data-sound aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span>Sound</span></button>
+      <div class="bt-over bt-over-dark">
+        <h3>Playable toys &amp; 6 pets</h3>
+        <p>Snowball slingshot, cursor-tracking snowman, cat, owl, penguin, fox, and reindeer.</p>
+      </div>
+    </article>
+
+    <article class="btile bt-4 bt-vid">
+      <video data-clip muted loop playsinline preload="none" poster="/skypane/m/v9-storm.jpg"
+        data-wide="/skypane/m/v9-storm.mp4" data-phone="/skypane/m/v9-storm.mp4"
+        data-wide-poster="/skypane/m/v9-storm.jpg" data-phone-poster="/skypane/m/v9-storm.jpg"
+        aria-label="Coastal Lighthouse lightning storm and rain"></video>
+      <button class="snd" type="button" data-sound aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span>Sound</span></button>
+      <div class="bt-over bt-over-dark">
+        <h3>Real storm &amp; smart audio</h3>
+        <p>Rain, thunder, and fireplace mixer that pauses automatically for Spotify, YouTube, or calls.</p>
+      </div>
+    </article>
+
+    <article class="btile bt-4 bt-specs">
+      <h3>Built for every Mac desk.</h3>
+      <ul class="spec-list">
+        <li><b>MacBook Notch:</b> String lights wrap cleanly around your notch.</li>
+        <li><b>Dual &amp; Ultrawide:</b> Set each monitor to Full, Calm, or Off.</li>
+        <li><b>Click-through:</b> Every effect stays invisible to clicks &amp; drags.</li>
+        <li><b>Your own photo:</b> Layer live weather over any wallpaper.</li>
+        <li><b>Pay once:</b> Zero subscriptions. All 34 features included.</li>
+      </ul>
+    </article>
   </div>
 </section>
 
-<!-- INTERACTIVE RAIN GLASS DEMO -->
-<section class="demo wrap" id="try">
+<!-- 3. INTERACTIVE WEBGL RAIN GLASS DEMO -->
+<section class="wrap" id="try">
   <div class="sec-head">
     <h2>Wipe the glass. <span>Try it right here.</span></h2>
-    <p class="sec-sub">Drag across the rain or move the window. This runs Skypane's real glass shader right in your browser.</p>
+    <p class="sec-sub">Drag across the fogged rain or move the window. This runs Skypane's real glass shader in your browser.</p>
   </div>
   <div class="demo-frame" data-demo>
     <canvas aria-label="Live demo: rain on fogged glass over a lakeside village. Drag to wipe the glass."></canvas>
@@ -184,254 +259,39 @@
   </div>
 </section>
 
-<!-- 4 UNIQUE FEATURE VIDEOS (ZERO DUPLICATES WITH HERO) -->
-<section class="wrap" id="features">
-  <div class="sec-head">
-    <h2>Built for Christmas today. <span>Every season after.</span></h2>
-    <p class="sec-sub">100% uncropped macOS recordings. Tap sound on any clip.</p>
-  </div>
-
-  <div class="feat-grid">
-    <article class="feat-card">
-      <div class="feat-media">
-        <video data-clip muted loop playsinline preload="none" poster="/skypane/m/v8-seasons.jpg"
-          data-wide="/skypane/m/v8-seasons.mp4" data-phone="/skypane/m/v8-seasons.mp4"
-          data-wide-poster="/skypane/m/v8-seasons.jpg" data-phone-poster="/skypane/m/v8-seasons.jpg"
-          aria-label="Spring sakura, autumn leaves, lighthouse storm, and snowy winter market"></video>
-        <button class="snd" type="button" data-sound aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span>Sound</span></button>
-      </div>
-      <div class="feat-copy">
-        <h3>All 4 seasons, matched to your sky</h3>
-        <p>Spring cherry blossoms, autumn leaves, coastal storms, and winter snowfall. Follows your local weather or switches in 1 click.</p>
-      </div>
-    </article>
-
-    <article class="feat-card">
-      <div class="feat-media">
-        <video data-clip muted loop playsinline preload="none" poster="/skypane/m/v8-focus.jpg"
-          data-wide="/skypane/m/v8-focus.mp4" data-phone="/skypane/m/v8-focus.mp4"
-          data-wide-poster="/skypane/m/v8-focus.jpg" data-phone-poster="/skypane/m/v8-focus.jpg"
-          aria-label="Focus Timer edge frost creeping around Paris Rooftops"></video>
-        <button class="snd" type="button" data-sound aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span>Sound</span></button>
-      </div>
-      <div class="feat-copy">
-        <h3>A Focus Timer that freezes the edges</h3>
-        <p>Start a 15, 25, or 50-minute session. Soft frost creeps inward around your screen and melts away when the bell rings.</p>
-      </div>
-    </article>
-
-    <article class="feat-card">
-      <div class="feat-media">
-        <video data-clip muted loop playsinline preload="none" poster="/skypane/m/v9-slingshot.jpg"
-          data-wide="/skypane/m/v9-slingshot.mp4" data-phone="/skypane/m/v9-slingshot.mp4"
-          data-wide-poster="/skypane/m/v9-slingshot.jpg" data-phone-poster="/skypane/m/v9-slingshot.jpg"
-          aria-label="Snowball slingshot, snowman, and glowing lights on Alpine Cabin"></video>
-        <button class="snd" type="button" data-sound aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span>Sound</span></button>
-      </div>
-      <div class="feat-copy">
-        <h3>Playable toys, lights, and desktop pets</h3>
-        <p>Fire snowballs at glowing lanterns, watch your snowman track your cursor, and keep a cat, owl, penguin, or fox on your Dock.</p>
-      </div>
-    </article>
-
-    <article class="feat-card">
-      <div class="feat-media">
-        <video data-clip muted loop playsinline preload="none" poster="/skypane/m/v9-storm.jpg"
-          data-wide="/skypane/m/v9-storm.mp4" data-phone="/skypane/m/v9-storm.mp4"
-          data-wide-poster="/skypane/m/v9-storm.jpg" data-phone-poster="/skypane/m/v9-storm.jpg"
-          aria-label="Coastal Lighthouse lightning storm and rain"></video>
-        <button class="snd" type="button" data-sound aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg><span>Sound</span></button>
-      </div>
-      <div class="feat-copy">
-        <h3>Real thunder, ambient sound &amp; 4% CPU</h3>
-        <p>Native Swift and Metal. Built-in rain, fireplace, and wind mixer pauses automatically whenever Spotify, YouTube, or calls start.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- YOUR MAC SETUP + MENU BAR CONTROL -->
-<section class="wrap" id="setup">
-  <div class="sec-head">
-    <h2>Adapts to your <span>exact Mac setup.</span></h2>
-    <p class="sec-sub">Pick your desk below to see how Skypane behaves on your screens and menu bar.</p>
-  </div>
-  <div class="setup-box" data-setup>
-    <div class="setup-left">
-      <div class="setup-tabs" role="tablist" aria-label="Mac hardware setups">
-        <button class="setup-tab" type="button" role="tab" aria-selected="true" data-setup-tab="notch">MacBook with Notch</button>
-        <button class="setup-tab" type="button" role="tab" aria-selected="false" data-setup-tab="studio">Studio Display / iMac</button>
-        <button class="setup-tab" type="button" role="tab" aria-selected="false" data-setup-tab="dual">Dual &amp; Ultrawide</button>
-      </div>
-      <div class="setup-panel" data-setup-panel="notch">
-        <h3>Notch-aware lights &amp; battery protection</h3>
-        <p>String lights wrap cleanly around your MacBook notch instead of hiding behind it. Drops frame rate automatically on battery or Low Power Mode so you keep full battery life.</p>
-        <ul class="setup-list">
-          <li>Auto-pauses when any app or game goes full screen</li>
-          <li>Clicks pass straight through to every window underneath</li>
-          <li>1-click menu bar pause before screen-sharing calls</li>
-        </ul>
-      </div>
-      <div class="setup-panel" data-setup-panel="studio" hidden>
-        <h3>Razor-sharp at 5K and 6K</h3>
-        <p>Measured at 4% average CPU on an M4 Mac mini driving a 5K display. Painted worlds, rain refraction, and snow physics render natively on Metal with zero fan spin.</p>
-        <ul class="setup-list">
-          <li>Instant 1-click Mood stamps (Xmas Eve, Storm, Kyoto, Focus)</li>
-          <li>Drop in your own wallpaper photo behind any live weather</li>
-          <li>14 interface languages built right into the menu bar panel</li>
-        </ul>
-      </div>
-      <div class="setup-panel" data-setup-panel="dual" hidden>
-        <h3>Full show on your side monitor. Calm on your main.</h3>
-        <p>Set each monitor independently to <b>Full show</b>, <b>Calm</b>, or <b>Off</b>. Keep your idle second display glowing like a live window while your main work screen stays distraction-free.</p>
-        <ul class="setup-list">
-          <li>Per-display rules saved automatically when you plug/unplug</li>
-          <li>Supports ultrawide 21:9, vertical monitors, and triple setups</li>
-          <li>Zero lag when dragging windows across displays</li>
-        </ul>
-      </div>
-    </div>
-    <div class="setup-right">
-      <img src="/skypane/m/ui-panel.webp" width="380" height="760" alt="Skypane menu bar control panel showing live weather drag pane, world postcards, and 1-click moods" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<!-- 12 WORLDS GALLERY -->
+<!-- 4. 12 PAINTED WORLDS HORIZONTAL GALLERY (DRAG + ARROWS + KEYBOARD) -->
 <section class="wrap" id="worlds">
-  <div class="sec-head">
-    <h2>12 painted worlds. <span>Tap any to inspect.</span></h2>
-    <p class="sec-sub">Filter by mood, tap any world full-size, or use your own wallpaper behind Skypane's live weather.</p>
-  </div>
-  <div class="center-row">
-    <div class="tod-bar" role="group" aria-label="Filter worlds" data-wfilter>
-      <button class="tod-btn" type="button" data-wf="all" aria-pressed="true">All 12</button>
-      <button class="tod-btn" type="button" data-wf="winter" aria-pressed="false">Winter &amp; Holiday</button>
-      <button class="tod-btn" type="button" data-wf="city" aria-pressed="false">City &amp; Night</button>
-      <button class="tod-btn" type="button" data-wf="season" aria-pressed="false">Spring, Fall &amp; Coast</button>
+  <div class="worlds-bar">
+    <div class="worlds-head">
+      <h2>12 painted worlds. <span>Tap any to inspect.</span></h2>
+      <p class="sec-sub">Drag sideways, use arrows, or drop in your own wallpaper.</p>
+    </div>
+    <div class="rail-ctrls">
+      <button class="rail-btn" type="button" data-rail-prev aria-label="Previous worlds">‹</button>
+      <button class="rail-btn" type="button" data-rail-next aria-label="Next worlds">›</button>
     </div>
   </div>
-  <div class="worlds-grid" data-world-gallery>
-    <button class="world-card" type="button" data-wcat="winter" data-world-preview="/skypane/m/card-lake-village.webp" data-world-name="Lake Village · Winter snow &amp; sleigh"><img loading="lazy" src="/skypane/m/card-lake-village.webp" alt="Lake Village" width="900" height="506"><span class="w-cap"><b>Lake Village</b><span>Winter · Snow</span></span></button>
-    <button class="world-card" type="button" data-wcat="winter" data-world-preview="/skypane/m/card-alpine-cabin.webp" data-world-name="Alpine Cabin · Cozy snow &amp; lights"><img loading="lazy" src="/skypane/m/card-alpine-cabin.webp" alt="Alpine Cabin" width="900" height="506"><span class="w-cap"><b>Alpine Cabin</b><span>Winter · Cozy</span></span></button>
-    <button class="world-card" type="button" data-wcat="city" data-world-preview="/skypane/m/card-kyoto-rooftops.webp" data-world-name="Kyoto Rooftops · Night lanterns &amp; snow"><img loading="lazy" src="/skypane/m/card-kyoto-rooftops.webp" alt="Kyoto Rooftops" width="900" height="506"><span class="w-cap"><b>Kyoto Rooftops</b><span>All year · Calm</span></span></button>
-    <button class="world-card" type="button" data-wcat="city" data-world-preview="/skypane/m/card-tokyo.webp" data-world-name="Tokyo Alley · Neon rain on glass"><img loading="lazy" src="/skypane/m/card-tokyo.webp" alt="Tokyo Alley" width="900" height="506"><span class="w-cap"><b>Tokyo Alley</b><span>Night · Rain</span></span></button>
-    <button class="world-card" type="button" data-wcat="city" data-world-preview="/skypane/m/card-paris.webp" data-world-name="Paris Rooftops · Focus frost &amp; rain"><img loading="lazy" src="/skypane/m/card-paris.webp" alt="Paris Rooftops" width="900" height="506"><span class="w-cap"><b>Paris Rooftops</b><span>City · Rain</span></span></button>
-    <button class="world-card" type="button" data-wcat="winter" data-world-preview="/skypane/m/card-market.webp" data-world-name="Christmas Market · Snow physics &amp; stalls"><img loading="lazy" src="/skypane/m/card-market.webp" alt="Christmas Market" width="900" height="506"><span class="w-cap"><b>Christmas Market</b><span>Holiday · Snow</span></span></button>
-    <button class="world-card" type="button" data-wcat="winter" data-world-preview="/skypane/m/card-fjord.webp" data-world-name="Northern Fjord · Live Aurora Borealis"><img loading="lazy" src="/skypane/m/card-fjord.webp" alt="Northern Fjord" width="900" height="506"><span class="w-cap"><b>Northern Fjord</b><span>Arctic · Aurora</span></span></button>
-    <button class="world-card" type="button" data-wcat="season" data-world-preview="/skypane/m/card-lighthouse.webp" data-world-name="Coastal Lighthouse · Storm &amp; lightning"><img loading="lazy" src="/skypane/m/card-lighthouse.webp" alt="Coastal Lighthouse" width="900" height="506"><span class="w-cap"><b>Lighthouse</b><span>Coast · Storm</span></span></button>
-    <button class="world-card" type="button" data-wcat="season" data-world-preview="/skypane/m/card-autumn.webp" data-world-name="Autumn Cabin · Drifting golden leaves"><img loading="lazy" src="/skypane/m/card-autumn.webp" alt="Autumn Cabin" width="900" height="506"><span class="w-cap"><b>Autumn Cabin</b><span>Fall · Leaves</span></span></button>
-    <button class="world-card" type="button" data-wcat="season" data-world-preview="/skypane/m/card-spring.webp" data-world-name="Spring Orchard · Floating cherry blossoms"><img loading="lazy" src="/skypane/m/card-spring.webp" alt="Spring Orchard" width="900" height="506"><span class="w-cap"><b>Spring Orchard</b><span>Spring · Sakura</span></span></button>
-    <button class="world-card" type="button" data-wcat="season" data-world-preview="/skypane/m/card-beach.webp" data-world-name="Sunset Lagoon · Warm dusk breeze"><img loading="lazy" src="/skypane/m/card-beach.webp" alt="Sunset Lagoon" width="900" height="506"><span class="w-cap"><b>Sunset Lagoon</b><span>Summer · Warm</span></span></button>
-    <button class="world-card" type="button" data-wcat="city" data-world-preview="/skypane/m/card-desert.webp" data-world-name="Starry Desert · Clear night sky"><img loading="lazy" src="/skypane/m/card-desert.webp" alt="Starry Desert" width="900" height="506"><span class="w-cap"><b>Starry Desert</b><span>Night · Stars</span></span></button>
+  <div class="worlds-rail" data-rail tabindex="0" aria-label="12 painted worlds gallery">
+    <button class="w-slide" type="button" data-world-preview="/skypane/m/card-lake-village.webp" data-world-name="Lake Village · Winter snow &amp; sleigh"><img loading="lazy" src="/skypane/m/card-lake-village.webp" alt="Lake Village" width="900" height="506"><span class="w-meta"><b>Lake Village</b><span>Winter · Snow</span></span></button>
+    <button class="w-slide" type="button" data-world-preview="/skypane/m/card-tokyo.webp" data-world-name="Tokyo Alley · Neon rain on glass"><img loading="lazy" src="/skypane/m/card-tokyo.webp" alt="Tokyo Alley" width="900" height="506"><span class="w-meta"><b>Tokyo Alley</b><span>Night · Rain</span></span></button>
+    <button class="w-slide" type="button" data-world-preview="/skypane/m/card-kyoto-rooftops.webp" data-world-name="Kyoto Rooftops · Night lanterns &amp; snow"><img loading="lazy" src="/skypane/m/card-kyoto-rooftops.webp" alt="Kyoto Rooftops" width="900" height="506"><span class="w-meta"><b>Kyoto Rooftops</b><span>All year · Calm</span></span></button>
+    <button class="w-slide" type="button" data-world-preview="/skypane/m/card-fjord.webp" data-world-name="Northern Fjord · Live Aurora Borealis"><img loading="lazy" src="/skypane/m/card-fjord.webp" alt="Northern Fjord" width="900" height="506"><span class="w-meta"><b>Northern Fjord</b><span>Arctic · Aurora</span></span></button>
+    <button class="w-slide" type="button" data-world-preview="/skypane/m/card-market.webp" data-world-name="Christmas Market · Snow physics &amp; stalls"><img loading="lazy" src="/skypane/m/card-market.webp" alt="Christmas Market" width="900" height="506"><span class="w-meta"><b>Christmas Market</b><span>Holiday · Snow</span></span></button>
+    <button class="w-slide" type="button" data-world-preview="/skypane/m/card-alpine-cabin.webp" data-world-name="Alpine Cabin · Cozy snow &amp; lights"><img loading="lazy" src="/skypane/m/card-alpine-cabin.webp" alt="Alpine Cabin" width="900" height="506"><span class="w-meta"><b>Alpine Cabin</b><span>Winter · Cozy</span></span></button>
+    <button class="w-slide" type="button" data-world-preview="/skypane/m/card-paris.webp" data-world-name="Paris Rooftops · Focus frost &amp; rain"><img loading="lazy" src="/skypane/m/card-paris.webp" alt="Paris Rooftops" width="900" height="506"><span class="w-meta"><b>Paris Rooftops</b><span>City · Rain</span></span></button>
+    <button class="w-slide" type="button" data-world-preview="/skypane/m/card-lighthouse.webp" data-world-name="Coastal Lighthouse · Storm &amp; lightning"><img loading="lazy" src="/skypane/m/card-lighthouse.webp" alt="Coastal Lighthouse" width="900" height="506"><span class="w-meta"><b>Lighthouse</b><span>Coast · Storm</span></span></button>
+    <button class="w-slide" type="button" data-world-preview="/skypane/m/card-spring.webp" data-world-name="Spring Orchard · Floating cherry blossoms"><img loading="lazy" src="/skypane/m/card-spring.webp" alt="Spring Orchard" width="900" height="506"><span class="w-meta"><b>Spring Orchard</b><span>Spring · Sakura</span></span></button>
+    <button class="w-slide" type="button" data-world-preview="/skypane/m/card-autumn.webp" data-world-name="Autumn Cabin · Drifting golden leaves"><img loading="lazy" src="/skypane/m/card-autumn.webp" alt="Autumn Cabin" width="900" height="506"><span class="w-meta"><b>Autumn Cabin</b><span>Fall · Leaves</span></span></button>
+    <button class="w-slide" type="button" data-world-preview="/skypane/m/card-beach.webp" data-world-name="Sunset Lagoon · Warm dusk breeze"><img loading="lazy" src="/skypane/m/card-beach.webp" alt="Sunset Lagoon" width="900" height="506"><span class="w-meta"><b>Sunset Lagoon</b><span>Summer · Warm</span></span></button>
+    <button class="w-slide" type="button" data-world-preview="/skypane/m/card-desert.webp" data-world-name="Starry Desert · Clear night sky"><img loading="lazy" src="/skypane/m/card-desert.webp" alt="Starry Desert" width="900" height="506"><span class="w-meta"><b>Starry Desert</b><span>Night · Stars</span></span></button>
   </div>
 </section>
 
-<!-- ALL 34 FEATURES EXPLORER -->
-<section class="wrap" id="all-features">
-  <div class="sec-head">
-    <h2>Everything inside <span>Skypane 1.2.</span></h2>
-    <p class="sec-sub">34 built-in features included in your one-time purchase. Tap a group to explore.</p>
-  </div>
-  <div class="exp-shell" data-fexp>
-    <div class="center-row">
-      <div class="tod-bar" role="tablist" aria-label="Feature categories">
-        <button class="tod-btn" type="button" role="tab" aria-selected="true" data-fexp-tab="weather">Weather &amp; Physics</button>
-        <button class="tod-btn" type="button" role="tab" aria-selected="false" data-fexp-tab="toys">Characters &amp; Toys</button>
-        <button class="tod-btn" type="button" role="tab" aria-selected="false" data-fexp-tab="work">Focus &amp; Work</button>
-        <button class="tod-btn" type="button" role="tab" aria-selected="false" data-fexp-tab="seasons">Festivals &amp; Year-Round</button>
-      </div>
-    </div>
-    <div class="fexp-grid" data-fexp-panel="weather">
-      <div class="fexp-item"><b>Window-top snow physics</b><span>Snow settles along real app window tops and shatters off when you move or toss a window.</span></div>
-      <div class="fexp-item"><b>Wipeable rain on fogged glass</b><span>Realistic water refraction and condensation you can clear with your cursor or a dragged window.</span></div>
-      <div class="fexp-item"><b>Real local sky sync</b><span>Matches live weather, wind, and sunrise-to-night lighting for your city automatically.</span></div>
-      <div class="fexp-item"><b>Northern Lights &amp; starry skies</b><span>Live Aurora ribbons and subtle night stars on power, auto-paused on battery.</span></div>
-      <div class="fexp-item"><b>Coastal lightning &amp; thunder</b><span>Distant flashes light up the clouds with synced rolling thunder in the ambient mixer.</span></div>
-      <div class="fexp-item"><b>Use your own photo</b><span>Keep your favorite wallpaper while layering Skypane's snow, rain, lights, and pets on top.</span></div>
-      <div class="fexp-item"><b>1-click Mood stamps</b><span>Jump straight to Xmas Eve, Storm, Kyoto Calm, or Focus with world, weather, and audio set.</span></div>
-      <div class="fexp-item"><b>Sky Album</b><span>Automatically collects rare skies and seasonal moments you unlock with the date.</span></div>
-    </div>
-    <div class="fexp-grid" data-fexp-panel="toys" hidden>
-      <div class="fexp-item"><b>6 animated desktop characters</b><span>Cat, robin, penguin, snowy owl, arctic fox, and reindeer that sit along your Dock and react.</span></div>
-      <div class="fexp-item"><b>Snowball slingshot mini-game</b><span>30-second quick break: pull back and launch snowballs at glowing lanterns across your screen.</span></div>
-      <div class="fexp-item"><b>3D cursor-tracking snowman</b><span>A cozy desktop snowman whose eyes follow your mouse as you work.</span></div>
-      <div class="fexp-item"><b>Dock &amp; window string lights</b><span>Warm or multi-color glowing bulbs draped cleanly along your Dock, notch, and window tops.</span></div>
-      <div class="fexp-item"><b>Built-in 10s clip recorder</b><span>Save a crisp 10-second loop of your live desktop straight to Movies to share with friends.</span></div>
-      <div class="fexp-item"><b>Friends snowball &amp; notes</b><span>Send a playful snowball, holiday gift, or quick note to a friend's Mac running Skypane.</span></div>
-    </div>
-    <div class="fexp-grid" data-fexp-panel="work" hidden>
-      <div class="fexp-item"><b>Edge-frost Focus Timer</b><span>15, 25, or 50-minute deep work sessions where frost creeps inward and melts when you finish.</span></div>
-      <div class="fexp-item"><b>4% average CPU on Apple Silicon</b><span>Native Swift and Metal engine tested at 5K on M4 with zero fan noise.</span></div>
-      <div class="fexp-item"><b>Smart audio ducking</b><span>Rain, wind, and crackling fireplace pause automatically the moment Spotify, YouTube, or calls play.</span></div>
-      <div class="fexp-item"><b>Click-through guarantee</b><span>Every effect stays 100% transparent to clicks, drags, and keyboard shortcuts.</span></div>
-      <div class="fexp-item"><b>Full-screen &amp; game auto-pause</b><span>Steps aside automatically whenever you enter full-screen video, games, or presentations.</span></div>
-      <div class="fexp-item"><b>Per-monitor Full / Calm / Off</b><span>Run full weather on a side monitor while keeping your primary work screen calm.</span></div>
-      <div class="fexp-item"><b>Custom ambient sound mixer</b><span>Blend rain on glass, distant thunder, wind, and warm fireplace to your exact volume.</span></div>
-      <div class="fexp-item"><b>14 languages &amp; interactive tour</b><span>Guided first-run tour and clean menu bar windowsill controls in 14 languages.</span></div>
-    </div>
-    <div class="fexp-grid" data-fexp-panel="seasons" hidden>
-      <div class="fexp-item"><b>24-day Advent calendar</b><span>Unlock a new festive surprise door every day leading up to Christmas Eve.</span></div>
-      <div class="fexp-item"><b>Santa's sleigh flyby</b><span>Animated sleigh sweeps cleanly across your snowy sky during December nights.</span></div>
-      <div class="fexp-item"><b>Midnight New Year fireworks</b><span>Live countdown and celebratory sky bursts on December 31 right behind your apps.</span></div>
-      <div class="fexp-item"><b>Spring cherry blossoms</b><span>Drifting sakura petals and bright morning skies across Spring Orchard and Kyoto.</span></div>
-      <div class="fexp-item"><b>Autumn golden leaves</b><span>Warm afternoon light and tumbling amber leaves across your window edges.</span></div>
-      <div class="fexp-item"><b>Summer dusk &amp; starry desert</b><span>Warm lagoon breezes and clear desert starfields for calm late-night sessions.</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- WHY SKYPANE COMPARISON -->
-<section class="wrap" id="why">
-  <div class="sec-head">
-    <h2>Why Mac users switch <span>to Skypane.</span></h2>
-    <p class="sec-sub">No recurring fees, no bloated browser wrappers, and no static video loops.</p>
-  </div>
-  <div class="cmp-wrap">
-    <table class="cmp-table">
-      <thead>
-        <tr>
-          <th scope="col">What you get</th>
-          <th scope="col" class="cmp-hi">Skypane 1.2</th>
-          <th scope="col">Subscription apps</th>
-          <th scope="col">Static wallpapers</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Price</td>
-          <td class="cmp-hi"><b>$7 once forever</b></td>
-          <td>$3–$5 / month</td>
-          <td>Free</td>
-        </tr>
-        <tr>
-          <td>Reacts to your real Mac windows &amp; cursor</td>
-          <td class="cmp-hi"><b>Yes (snow, rain wipe)</b></td>
-          <td>No (flat video loop)</td>
-          <td>No</td>
-        </tr>
-        <tr>
-          <td>Built natively in Swift &amp; Metal (4% CPU)</td>
-          <td class="cmp-hi"><b>Yes, Apple Notarized</b></td>
-          <td>Heavy Electron / Web</td>
-          <td>Yes</td>
-        </tr>
-        <tr>
-          <td>All 4 seasons + Focus Timer + Sound Mixer</td>
-          <td class="cmp-hi"><b>All 34 features included</b></td>
-          <td>Locked behind tiers</td>
-          <td>No</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<!-- PRICING -->
+<!-- 5. PRICING (CENTERED, ZERO CLUTTER) -->
 <section class="price wrap" id="price">
   <div class="sec-head">
     <h2>Pay once. <span>Keep it forever.</span></h2>
-    <p class="sec-sub">All 12 worlds, all 34 features, and every future 1.x update. Instant download with Apple Pay.</p>
+    <p class="sec-sub">All 12 worlds, all 34 features, and every 1.x update. Instant download with Apple Pay.</p>
   </div>
   <div class="cards">
     <div class="pcard">
@@ -444,7 +304,7 @@
         <li>All 34 features &amp; year-round seasons</li>
         <li>Free 1.x updates included</li>
       </ul>
-      <a class="btn btn-line" href="https://theusefultech.gumroad.com/l/dztpx?wanted=true" data-buy="card1" data-after="Buy for 1 Mac · $9">Buy for 1 Mac · $7</a>
+      <a class="btn btn-ghost" href="https://theusefultech.gumroad.com/l/dztpx?wanted=true" data-buy="card1" data-after="Buy for 1 Mac · $9">Buy for 1 Mac · $7</a>
     </div>
     <div class="pcard best">
       <div class="pcard-top">
@@ -464,7 +324,7 @@
   <p class="mac-wall-link"><button class="link-btn" type="button" data-open-wall-modal>Want 6 free matching iPhone wallpapers from Skypane's worlds?</button></p>
 </section>
 
-<!-- PHONE-ONLY CARD (HIDDEN AUTOMATICALLY ON MAC & DESKTOP) -->
+<!-- 6. PHONE-ONLY CARD (100% HIDDEN ON MAC & DESKTOP) -->
 <section class="phone wrap" id="phone-send" aria-label="On your phone">
   <div class="phone-box">
     <h3>On your phone right now?</h3>
@@ -476,8 +336,8 @@
       <button class="btn btn-buy" type="submit"><span class="btn-label">Email me the link</span></button>
     </form><div class="ts-slot"></div><div class="signup-msg" aria-live="polite"></div></div>
     <div class="phone-row">
-      <button class="btn btn-line btn-sm" type="button" data-copy="https://skypane.app/">Copy link</button>
-      <a class="btn btn-line btn-sm" href="https://theusefultech.gumroad.com/l/dztpx?wanted=true" data-buy="gift">Give as a gift</a>
+      <button class="btn btn-ghost btn-sm" type="button" data-copy="https://skypane.app/">Copy link</button>
+      <a class="btn btn-ghost btn-sm" href="https://theusefultech.gumroad.com/l/dztpx?wanted=true" data-buy="gift">Give as a gift</a>
     </div>
     <div class="walls">
       <p><b>6 free iPhone wallpapers</b> from Skypane's worlds.</p>
@@ -485,13 +345,13 @@
         <label class="vh" for="sp-email">Email address</label>
         <input id="sp-email" type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@email.com" required>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn btn-line btn-sm" type="submit"><span class="btn-label">Send them</span></button>
+        <button class="btn btn-ghost btn-sm" type="submit"><span class="btn-label">Send them</span></button>
       </form><div class="ts-slot"></div><div class="signup-msg" aria-live="polite"></div></div>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
+<!-- 7. MINIMAL FAQ -->
 <section class="faq wrap" id="faq">
   <div class="faq-wrap">
     <h2>Questions.</h2>
@@ -508,11 +368,11 @@
 
 <!-- STICKY MOBILE BAR (PHONE ONLY) -->
 <div class="bar" data-bar aria-hidden="true">
-  <a class="btn btn-line btn-sm" href="#phone-send" tabindex="-1">Email to Mac</a>
+  <a class="btn btn-ghost btn-sm" href="#phone-send" tabindex="-1">Email to Mac</a>
   <a class="btn btn-buy btn-sm" href="https://theusefultech.gumroad.com/l/dztpx?wanted=true" tabindex="-1" data-buy="bar" data-after="Buy · $9">Buy · $7</a>
 </div>
 
-<!-- WALLPAPERS MODAL (EMAIL CAPTURE + DOWNLOAD) -->
+<!-- WALLPAPERS EMAIL MODAL (FOR MAC USERS) -->
 <div class="gift" data-wall-modal hidden>
   <div class="gift-p" role="dialog" aria-modal="true" aria-labelledby="wall-m-h">
     <button class="gift-x" type="button" data-wall-close aria-label="Close">×</button>
@@ -527,6 +387,7 @@
   </div>
 </div>
 
+<!-- WALLPAPERS DOWNLOAD MODAL -->
 <div class="gift" data-gift hidden>
   <div class="gift-p" role="dialog" aria-modal="true" aria-labelledby="gift-h">
     <button class="gift-x" type="button" data-gift-close aria-label="Close">×</button>

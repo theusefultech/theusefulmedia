@@ -1,4 +1,4 @@
-/* Skypane 1.2 v9: true Auto/Dark/Light theme, OS detection, Before/After slider, WebGL rain glass, setup tabs, 34-feature explorer, 12-world filter + lightbox. */
+/* Skypane 1.2 v10: MacBook Pro stage + mood glow, Auto/Dark/Light theme, OS detection, Bento Before/After, horizontal world rail, WebGL rain glass. */
 (function () {
   var d = document, w = window, root = d.documentElement;
   var $ = function (s, r) { return (r || d).querySelector(s); };
@@ -18,7 +18,7 @@
     });
   }
 
-  // ---------- True 3-state Auto / Dark / Light theme toggle + live OS listener ----------
+  // ---------- True 3-state Auto / Dark / Light theme + live OS change listener ----------
   var tbtn = $("[data-theme-toggle]");
   var tlbl = $("[data-theme-label]");
   var mql = w.matchMedia("(prefers-color-scheme: dark)");
@@ -29,12 +29,8 @@
     } catch (e) { return "auto"; }
   }
   function applyTheme(mode) {
-    if (mode === "light" || mode === "dark") {
-      root.setAttribute("data-theme", mode);
-    } else {
-      root.removeAttribute("data-theme");
-      mode = "auto";
-    }
+    if (mode === "light" || mode === "dark") root.setAttribute("data-theme", mode);
+    else { root.removeAttribute("data-theme"); mode = "auto"; }
     try {
       if (mode === "auto") localStorage.removeItem("skypane-theme-v2");
       else localStorage.setItem("skypane-theme-v2", mode);
@@ -52,10 +48,21 @@
       track("theme_" + next);
     });
     if (mql.addEventListener) {
-      mql.addEventListener("change", function () {
-        if (readSavedTheme() === "auto") applyTheme("auto");
-      });
+      mql.addEventListener("change", function () { if (readSavedTheme() === "auto") applyTheme("auto"); });
     }
+  }
+
+  // ---------- Subtle Apple scroll reveals ----------
+  var revs = $$(".reveal");
+  if (!calm && "IntersectionObserver" in w && revs.length) {
+    var rio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+    revs.forEach(function (el) { rio.observe(el); });
+  } else {
+    revs.forEach(function (el) { el.classList.add("in"); });
   }
 
   // ---------- Videos: lazy load + single active sound channel ----------
@@ -64,9 +71,7 @@
     var po = v.getAttribute(phone ? "data-phone-poster" : "data-wide-poster");
     if (po) v.poster = po;
   });
-  function loadClip(v) {
-    if (!v.getAttribute("src")) v.src = v.getAttribute(phone ? "data-phone" : "data-wide");
-  }
+  function loadClip(v) { if (!v.getAttribute("src")) v.src = v.getAttribute(phone ? "data-phone" : "data-wide"); }
   function syncSoundButtons() {
     $$("[data-sound]").forEach(function (b) {
       var v = b.parentNode.querySelector("[data-clip]");
@@ -117,7 +122,7 @@
     else mixClips();
   });
 
-  // ---------- Hero 5-scene switcher ----------
+  // ---------- MacBook Pro Hero 5-scene switcher + ambient mood glow ----------
   var sw = $("[data-hero-switcher]");
   if (sw) {
     var hvid = $("[data-hero-video]", sw);
@@ -128,6 +133,8 @@
         var src = btn.getAttribute("data-scene-src");
         var poster = btn.getAttribute("data-scene-poster");
         var text = btn.getAttribute("data-scene-cap") || "";
+        var mood = btn.getAttribute("data-mood-set") || "snow";
+        sw.setAttribute("data-mood", mood);
         htabs.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
         if (hcap) hcap.textContent = text;
         if (hvid && src) {
@@ -139,7 +146,7 @@
           hvid.muted = wasMuted;
           var p = hvid.play(); if (p && p.catch) p.catch(function () {});
         }
-        track("scene_" + btn.textContent.toLowerCase().replace(/[^a-z0-9]+/g, "_"));
+        track("scene_" + mood);
       });
     });
   }
@@ -151,7 +158,7 @@
     var clip = $("[data-ba-clip]", ba);
     var line = $("[data-ba-line]", ba);
     var updateBA = function () {
-      var v = Math.max(5, Math.min(95, Number(range.value) || 44));
+      var v = Math.max(8, Math.min(92, Number(range.value) || 44));
       clip.style.clipPath = "inset(0 " + (100 - v) + "% 0 0)";
       line.style.left = v + "%";
     };
@@ -162,72 +169,48 @@
     }
   }
 
-  // ---------- Mac setup tabs ----------
-  var setup = $("[data-setup]");
-  if (setup) {
-    var stabs = $$("[data-setup-tab]", setup);
-    var spanels = $$("[data-setup-panel]", setup);
-    stabs.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var key = btn.getAttribute("data-setup-tab");
-        stabs.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
-        spanels.forEach(function (p) { p.hidden = p.getAttribute("data-setup-panel") !== key; });
-        track("setup_" + key);
-      });
+  // ---------- 12 Worlds Horizontal Rail (mouse drag + buttons + arrow keys, SB-04) + Lightbox ----------
+  var rail = $("[data-rail]");
+  if (rail) {
+    var prevBtn = $("[data-rail-prev]"), nextBtn = $("[data-rail-next]");
+    var step = function (dir) { rail.scrollBy({ left: dir * 340, behavior: "smooth" }); };
+    if (prevBtn) prevBtn.addEventListener("click", function () { step(-1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { step(1); });
+    rail.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
     });
-  }
-
-  // ---------- 12 Worlds category filter + preview lightbox ----------
-  var wfBar = $("[data-wfilter]");
-  var wCards = $$("[data-world-preview]");
-  if (wfBar && wCards.length) {
-    var wfBtns = $$("[data-wf]", wfBar);
-    wfBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var cat = btn.getAttribute("data-wf");
-        wfBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
-        wCards.forEach(function (c) {
-          c.hidden = (cat !== "all" && c.getAttribute("data-wcat") !== cat);
+    var down = false, dragged = false, startX = 0, startL = 0;
+    rail.addEventListener("mousedown", function (e) { down = true; dragged = false; startX = e.pageX; startL = rail.scrollLeft; });
+    w.addEventListener("mouseup", function () { down = false; });
+    rail.addEventListener("mousemove", function (e) {
+      if (!down) return;
+      if (Math.abs(e.pageX - startX) > 6) dragged = true;
+      e.preventDefault();
+      rail.scrollLeft = startL - (e.pageX - startX);
+    });
+    var box = $("[data-world-box]");
+    if (box) {
+      var bimg = $("[data-world-img]", box);
+      var btitle = $("[data-world-title]", box);
+      var bclose = $("[data-world-close]", box);
+      var closeBox = function () { box.hidden = true; };
+      $$("[data-world-preview]", rail).forEach(function (card) {
+        card.addEventListener("click", function () {
+          if (dragged) return;
+          if (bimg) { bimg.src = card.getAttribute("data-world-preview"); bimg.alt = card.getAttribute("data-world-name") || ""; }
+          if (btitle) btitle.textContent = card.getAttribute("data-world-name") || "";
+          box.hidden = false;
         });
       });
-    });
-  }
-  var box = $("[data-world-box]");
-  if (box) {
-    var bimg = $("[data-world-img]", box);
-    var btitle = $("[data-world-title]", box);
-    var bclose = $("[data-world-close]", box);
-    var closeBox = function () { box.hidden = true; };
-    wCards.forEach(function (card) {
-      card.addEventListener("click", function () {
-        if (bimg) { bimg.src = card.getAttribute("data-world-preview"); bimg.alt = card.getAttribute("data-world-name") || ""; }
-        if (btitle) btitle.textContent = card.getAttribute("data-world-name") || "";
-        box.hidden = false;
-      });
-    });
-    if (bclose) bclose.addEventListener("click", closeBox);
-    box.addEventListener("click", function (e) { if (e.target === box) closeBox(); });
-    d.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) closeBox(); });
+      if (bclose) bclose.addEventListener("click", closeBox);
+      box.addEventListener("click", function (e) { if (e.target === box) closeBox(); });
+      d.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) closeBox(); });
+    }
   }
 
-  // ---------- 34-feature explorer tabs ----------
-  var fexp = $("[data-fexp]");
-  if (fexp) {
-    var ftabs = $$("[data-fexp-tab]", fexp);
-    var fpanels = $$("[data-fexp-panel]", fexp);
-    ftabs.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var key = btn.getAttribute("data-fexp-tab");
-        ftabs.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
-        fpanels.forEach(function (p) { p.hidden = p.getAttribute("data-fexp-panel") !== key; });
-      });
-    });
-  }
-
-  // ---------- Buy clicks + sticky mobile bar + copy link + wallpapers modals ----------
-  $$("[data-buy]").forEach(function (a) {
-    a.addEventListener("click", function () { track("buy_" + a.getAttribute("data-buy")); });
-  });
+  // ---------- Buy clicks, sticky mobile bar, copy link, wallpapers modals ----------
+  $$("[data-buy]").forEach(function (a) { a.addEventListener("click", function () { track("buy_" + a.getAttribute("data-buy")); }); });
 
   var bar = $("[data-bar]"), hero = $("[data-hero]"), price = $("#price");
   if (bar && hero && "IntersectionObserver" in w) {
@@ -274,7 +257,7 @@
     }
     track("signup_wallpapers");
     if (m) {
-      m.innerHTML = "<button class=\"btn btn-line btn-sm\" type=\"button\">Open the wallpapers</button>";
+      m.innerHTML = "<button class=\"btn btn-ghost btn-sm\" type=\"button\">Open the wallpapers</button>";
       var b = $("button", m);
       if (b) b.addEventListener("click", openGift);
     }

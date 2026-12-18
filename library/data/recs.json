@@ -1,6 +1,69 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "people": [
+  {
+   "slug": "josh-dubin",
+   "name": "Josh Dubin",
+   "channels": [
+    "The Joe Rogan Experience"
+   ],
+   "books": [
+    {
+     "title": "Picking Cotton",
+     "author": "",
+     "note": "calls it a fascinating read on confabulation and suggestive eyewitness IDs",
+     "video": "pod-d9c71666c580",
+     "url": "https://feeds.megaphone.fm/GLT1412515089",
+     "ts": 6376,
+     "date": "2026-12-18"
+    },
+    {
+     "title": "Princes and Thieves",
+     "author": "",
+     "note": "disputes false allegations in the book about Jared Kushner and filed lawsuit",
+     "video": "pod-d9c71666c580",
+     "url": "https://feeds.megaphone.fm/GLT1412515089",
+     "ts": 3582,
+     "date": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "slug": "dominic-sandbrook",
+   "name": "Dominic Sandbrook",
+   "channels": [
+    "The Rest Is History"
+   ],
+   "books": [
+    {
+     "title": "Total Defense",
+     "author": "",
+     "note": "Andrew Preston's new book, New Yorker book of the year",
+     "video": "pod-9e2716819cc6",
+     "url": "https://feeds.megaphone.fm/GLT4787413333",
+     "ts": 351,
+     "date": "2026-12-18"
+    },
+    {
+     "title": "Will",
+     "author": "",
+     "note": "Autobiography by G. Gordon Liddy, titled after Nietzsche's concept of will.",
+     "video": "pod-80e536003567",
+     "url": "https://feeds.megaphone.fm/GLT4787413333",
+     "ts": 4096,
+     "date": "2026-12-18"
+    },
+    {
+     "title": "Watergate",
+     "author": "",
+     "note": "Describes Fred Emery's book on the Watergate scandal as brilliant.",
+     "video": "pod-181300d22ecc",
+     "url": "https://feeds.megaphone.fm/GLT4787413333",
+     "ts": 4463,
+     "date": "2026-12-18"
+    }
+   ]
+  },
   {
    "slug": "justali",
    "name": "JustAli",
@@ -8102,6 +8165,41 @@
  ],
  "ranking": [
   {
+   "title": "Picking Cotton",
+   "author": "",
+   "people": [
+    "josh-dubin"
+   ]
+  },
+  {
+   "title": "Princes and Thieves",
+   "author": "",
+   "people": [
+    "josh-dubin"
+   ]
+  },
+  {
+   "title": "Total Defense",
+   "author": "",
+   "people": [
+    "dominic-sandbrook"
+   ]
+  },
+  {
+   "title": "Will",
+   "author": "",
+   "people": [
+    "dominic-sandbrook"
+   ]
+  },
+  {
+   "title": "Watergate",
+   "author": "",
+   "people": [
+    "dominic-sandbrook"
+   ]
+  },
+  {
    "title": "Twilight series",
    "author": "",
    "people": [
@@ -13017,6 +13115,77 @@
   }
  ],
  "episodes": [
+  {
+   "id": "pod-d9c71666c580",
+   "channel": "The Joe Rogan Experience",
+   "title": "#2595 - Jessica Jackson & Josh Dubin",
+   "date": "2026-12-18",
+   "url": "https://feeds.megaphone.fm/GLT1412515089",
+   "books": [
+    {
+     "title": "Princes and Thieves",
+     "author": "",
+     "note": "disputes false allegations in the book about Jared Kushner and filed lawsuit",
+     "person": "Josh Dubin",
+     "ts": 3582
+    },
+    {
+     "title": "Picking Cotton",
+     "author": "",
+     "note": "calls it a fascinating read on confabulation and suggestive eyewitness IDs",
+     "person": "Josh Dubin",
+     "ts": 6376
+    }
+   ]
+  },
+  {
+   "id": "pod-9e2716819cc6",
+   "channel": "The Rest Is History",
+   "title": "The Vietnam War: How America Walked Into Disaster (Part 1)",
+   "date": "2026-12-18",
+   "url": "https://feeds.megaphone.fm/GLT4787413333",
+   "books": [
+    {
+     "title": "Total Defense",
+     "author": "",
+     "note": "Andrew Preston's new book, New Yorker book of the year",
+     "person": "Dominic Sandbrook",
+     "ts": 351
+    }
+   ]
+  },
+  {
+   "id": "pod-80e536003567",
+   "channel": "The Rest Is History",
+   "title": "729. Watergate: The Rise of Richard Nixon (Part 1)",
+   "date": "2026-12-18",
+   "url": "https://feeds.megaphone.fm/GLT4787413333",
+   "books": [
+    {
+     "title": "Will",
+     "author": "",
+     "note": "Autobiography by G. Gordon Liddy, titled after Nietzsche's concept of will.",
+     "person": "Dominic Sandbrook",
+     "ts": 4096
+    }
+   ]
+  },
+  {
+   "id": "pod-181300d22ecc",
+   "channel": "The Rest Is History",
+   "title": "730. Watergate: The Most Disastrous Burglary In History (Part 2)",
+   "date": "2026-12-18",
+   "url": "https://feeds.megaphone.fm/GLT4787413333",
+   "books": [
+    {
+     "title": "Watergate",
+     "author": "",
+     "note": "Describes Fred Emery's book on the Watergate scandal as brilliant.",
+     "person": "Dominic Sandbrook",
+     "ts": 4463
+    }
+   ]
+  },
   {
    "id": "Rpx5y0G9pdo",
    "channel": "JustAli",

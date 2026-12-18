@@ -1,6 +1,6 @@
 {
- "pages": 346,
- "pass": 334,
+ "pages": 348,
+ "pass": 336,
  "fail": 12,
  "failing": {
   "/library/new/2026-12/": [
@@ -307,6 +307,10 @@
   ],
   "/library/episodes/my-first-million/": [
    "title 86 chars"
+  ],
+  "/library/episodes/the-rest-is-history/": [
+   "title 89 chars",
+   "description 175 chars"
   ],
   "/library/episodes/tim-ferriss/": [
    "title 81 chars",
@@ -652,6 +656,9 @@
   ],
   "/library/people/dia-jin/": [
    "1 Library links (wants 3)"
+  ],
+  "/library/people/dominic-sandbrook/": [
+   "0 Library links (wants 3)"
   ],
   "/library/people/eckhart-tolle/": [
    "0 Library links (wants 3)"

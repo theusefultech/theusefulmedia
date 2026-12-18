@@ -3618,6 +3618,18 @@
      "show_apple": "https://podcasts.apple.com/us/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644?uo=4",
      "url": "https://podcasts.apple.com/us/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644?uo=4",
      "via": "notes"
+    },
+    {
+     "context": "anford, including helping launch several renowned programs at Stanford. She is currently the Executive Director of Knight-Hennessy Scholars at Stanford and the author of «What I Wish I Knew About Luck».    In this episode, she explains:  ■  Fortune vs. Luck:  While fortune is the uncontrollable hand you’re dealt, luck i",
+     "date": "2026-12-07",
+     "episode": "How to Make Your Own Luck: Stanford's Tina Seelig on Love, Work and Life",
+     "guest": "",
+     "is_author": false,
+     "key": "The Diary Of A CEO with Steven Bartlett|2026-12-07|How to Make Your Own Luck: Stanford's Tina Seelig on Love, Work and Life",
+     "show": "The Diary Of A CEO with Steven Bartlett",
+     "show_apple": "https://podcasts.apple.com/us/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644?uo=4",
+     "url": "https://podcasts.apple.com/us/podcast/the-diary-of-a-ceo-with-steven-bartlett/id1291423644?uo=4",
+     "via": "notes"
     }
    ],
    "ol_cover": 0,
@@ -3897,8 +3909,8 @@
   }
  },
  "cache_v": 2,
- "candidates": 820,
- "episodes_read": 253,
+ "candidates": 823,
+ "episodes_read": 258,
  "lookups": {
   "100 million leads|": false,
   "100m offers|": false,
@@ -4428,6 +4440,7 @@
   "courage is calling|ryan holiday": false,
   "creative humans|dave evans": false,
   "creativity|": false,
+  "credit karma|sam altmans coach": false,
   "crime and punishment|": false,
   "crisis is not what mamdani says it is criminalizing political dissent is the beginning of|weekly recap": false,
   "crooked plow|": false,
@@ -7499,6 +7512,7 @@
   "the case for american power|": false,
   "the castle adventures in a world of unraveling men|": false,
   "the chimp paradox|": false,
+  "the cocreation how earth made life and life made earth|": false,
   "the coddling of the american mind|": false,
   "the comfort crisis|get uncomfortable": false,
   "the communication mastery edition|leslie john": false,
@@ -7597,6 +7611,7 @@
   "the emperor of all maladies|siddhartha mukherjee md phd": false,
   "the emposium|": false,
   "the enchiridion the handbook|": false,
+  "the end of race politics|": false,
   "the escape artist|": false,
   "the eureka machine|": false,
   "the everyday hero manifesto|robin sharma": false,
@@ -7764,6 +7779,7 @@
   "the leader|where service meets stoicism": false,
   "the lean startup and krista tippett|": false,
   "the lean startup|": false,
+  "the let them theory sawyer robbins to|": false,
   "the let them theory|": false,
   "the let them theory|body image expert": false,
   "the let them theory|body language expert": false,
@@ -8214,6 +8230,34 @@
   "what could possibly go right|": false,
   "what happened to liberal democracy|": false,
   "what i know for sure|": false,
+  "what i wish i knew about luck|": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/36/2d/0d/362d0d50-903a-6a1a-d673-2762fb9c56fe/9780063471351.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/what-i-wish-i-knew-about-luck/id6749574104",
+   "authors": [
+    "Tina Seelig"
+   ],
+   "categories": [
+    "Self-Improvement",
+    "Health, Mind & Body",
+    "Business & Personal Finance",
+    "Small Business & Entrepreneurship",
+    "Management & Leadership",
+    "Psychology",
+    "Careers"
+   ],
+   "gb_link": "",
+   "isbn13": "",
+   "ol_cover": 0,
+   "ol_key": "/works/OL46890430W",
+   "pages": 240,
+   "published": "2026-04-21",
+   "publisher": "Harper One imprint of HarperCollins",
+   "subtitle": "",
+   "title": "What I Wish I Knew About Luck",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "what i wish i knew about luck|neuroscientist who studies luck": false,
   "what i wish i knew about luck|tina seelig": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/36/2d/0d/362d0d50-903a-6a1a-d673-2762fb9c56fe/9780063471351.jpg/600x600bb.jpg",
@@ -8446,7 +8490,7 @@
   "zen mind beginners mind|": false,
   "ziprecruiter    learn|feedback friday": false
  },
- "lookups_this_run": 2,
+ "lookups_this_run": 5,
  "shows": [
   "Armchair Expert with Dax Shepard",
   "Conversations with Tyler",
@@ -8489,8 +8533,8 @@
   "Your Undivided Attention",
   "ZOE Science & Nutrition"
  ],
- "since": "2026-11-26",
+ "since": "2026-11-27",
  "skipped_shows": [],
  "stopped_early": "",
- "updated": "2026-12-17"
+ "updated": "2026-12-18"
 }

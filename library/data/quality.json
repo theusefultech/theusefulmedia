@@ -1,34 +1,34 @@
 {
  "pages": 342,
- "pass": 329,
- "fail": 13,
+ "pass": 330,
+ "fail": 12,
  "failing": {
   "/library/new/2026-12/": [
    "100 words (needs 250)"
   ],
   "/library/new/flourish/": [
-   "200 words (needs 250)"
+   "205 words (needs 250)"
   ],
   "/library/new/how-to-not-know/": [
-   "218 words (needs 250)"
+   "223 words (needs 250)"
   ],
   "/library/new/junglekeeper/": [
-   "244 words (needs 250)"
+   "248 words (needs 250)"
   ],
   "/library/new/organ-speak/": [
-   "206 words (needs 250)"
+   "210 words (needs 250)"
   ],
   "/library/new/steve-jobs-in-exile/": [
-   "227 words (needs 250)"
+   "232 words (needs 250)"
   ],
   "/library/new/the-5-types-of-wealth/": [
-   "208 words (needs 250)"
+   "213 words (needs 250)"
   ],
   "/library/new/the-age-of-diagnosis/": [
-   "207 words (needs 250)"
+   "211 words (needs 250)"
   ],
   "/library/new/the-mattering-instinct/": [
-   "225 words (needs 250)"
+   "230 words (needs 250)"
   ],
   "/library/new/the-savage-landscape/": [
    "220 words (needs 250)"
@@ -38,9 +38,6 @@
   ],
   "/library/new/you-re-not-dead-yet/": [
    "208 words (needs 250)"
-  ],
-  "/library/new/you-ve-been-pooping-all-wrong/": [
-   "248 words (needs 250)"
   ]
  },
  "warnings": {
@@ -876,7 +873,8 @@
    "1 Library links (wants 3)"
   ],
   "/library/this-week/": [
-   "title 96 chars"
+   "title 96 chars",
+   "2 Library links (wants 3)"
   ],
   "/library/wrapped/": [
    "title 79 chars",

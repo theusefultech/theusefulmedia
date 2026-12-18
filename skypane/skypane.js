@@ -523,3 +523,51 @@ void main(){
     });
   });
 })();
+
+
+// ---------- v8 Hero 5-scene switcher + 12-World preview lightbox ----------
+(function () {
+  var sw = document.querySelector("[data-hero-switcher]");
+  if (sw) {
+    var vid = sw.querySelector("[data-hero-video]");
+    var cap = sw.querySelector("[data-scene-caption]");
+    var tabs = Array.prototype.slice.call(sw.querySelectorAll("[data-scene-src]"));
+    tabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var src = btn.getAttribute("data-scene-src");
+        var poster = btn.getAttribute("data-scene-poster");
+        var text = btn.getAttribute("data-scene-cap") || "";
+        tabs.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+        if (cap) cap.textContent = text;
+        if (vid && src) {
+          var wasMuted = vid.muted;
+          vid.setAttribute("data-wide", src);
+          vid.setAttribute("data-phone", src);
+          if (poster) vid.poster = poster;
+          vid.src = src;
+          vid.muted = wasMuted;
+          var p = vid.play();
+          if (p && p.catch) p.catch(function () {});
+        }
+      });
+    });
+  }
+
+  var box = document.querySelector("[data-world-box]");
+  if (box) {
+    var bimg = box.querySelector("[data-world-img]");
+    var btitle = box.querySelector("[data-world-title]");
+    var bclose = box.querySelector("[data-world-close]");
+    var closeBox = function () { box.hidden = true; };
+    document.querySelectorAll("[data-world-preview]").forEach(function (card) {
+      card.addEventListener("click", function () {
+        if (bimg) { bimg.src = card.getAttribute("data-world-preview"); bimg.alt = card.getAttribute("data-world-name") || ""; }
+        if (btitle) btitle.textContent = card.getAttribute("data-world-name") || "";
+        box.hidden = false;
+      });
+    });
+    if (bclose) bclose.addEventListener("click", closeBox);
+    box.addEventListener("click", function (e) { if (e.target === box) closeBox(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) closeBox(); });
+  }
+})();

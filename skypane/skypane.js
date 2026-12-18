@@ -1,25 +1,72 @@
-/* Skypane 1.1 page v2: Mac and phone clips with sound, countdown, live rain demo with a drawn-rain compare, sticky bar, copy link, wallpapers. */
+/* Skypane 1.2 v9: true Auto/Dark/Light theme, OS detection, Before/After slider, WebGL rain glass, setup tabs, 34-feature explorer, 12-world filter + lightbox. */
 (function () {
-  var d = document, w = window;
+  var d = document, w = window, root = d.documentElement;
   var $ = function (s, r) { return (r || d).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
-  var phone = w.matchMedia("(max-width: 760px)").matches;
+  var phone = root.getAttribute("data-os") === "phone" || w.matchMedia("(max-width: 760px)").matches;
   var calm = w.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Christmas price ends with the Gumroad codes XMAS7 and XMAS12: 25 Dec 23:59 Pacific (26 Dec 07:59 UTC).
-  if (Date.now() >= Date.UTC(2026, 11, 26, 7, 59)) $$("[data-after]").forEach(function (e) { e.innerHTML = e.getAttribute("data-after"); });
   function track(name) { try { if (w.zaraz && w.zaraz.track) w.zaraz.track(name); } catch (e) {} }
 
-  // ---------- countdown to the end of the Christmas price ----------
+  // ---------- Christmas price countdown (ends 25 Dec 23:59 Pacific = 26 Dec 07:59 UTC) ----------
+  if (Date.now() >= Date.UTC(2026, 11, 26, 7, 59)) {
+    $$("[data-after]").forEach(function (e) { e.innerHTML = e.getAttribute("data-after"); });
+  }
   var left = Math.floor((Date.UTC(2026, 11, 26, 7, 59) - Date.now()) / 864e5);
-  if (left >= 0) $$("[data-left]").forEach(function (e) { e.textContent = left >= 2 ? " (" + left + " days left)" : left === 1 ? " (1 day left)" : " (last day)"; });
+  if (left >= 0) {
+    $$("[data-left]").forEach(function (e) {
+      e.textContent = left >= 2 ? " (" + left + " days left)" : left === 1 ? " (1 day left)" : " (last day)";
+    });
+  }
 
-  // ---------- clips: Mac-shaped on computers, phone-shaped on phones, with the app's own sound ----------
+  // ---------- True 3-state Auto / Dark / Light theme toggle + live OS listener ----------
+  var tbtn = $("[data-theme-toggle]");
+  var tlbl = $("[data-theme-label]");
+  var mql = w.matchMedia("(prefers-color-scheme: dark)");
+  function readSavedTheme() {
+    try {
+      var v = localStorage.getItem("skypane-theme-v2");
+      return (v === "light" || v === "dark") ? v : "auto";
+    } catch (e) { return "auto"; }
+  }
+  function applyTheme(mode) {
+    if (mode === "light" || mode === "dark") {
+      root.setAttribute("data-theme", mode);
+    } else {
+      root.removeAttribute("data-theme");
+      mode = "auto";
+    }
+    try {
+      if (mode === "auto") localStorage.removeItem("skypane-theme-v2");
+      else localStorage.setItem("skypane-theme-v2", mode);
+    } catch (e) {}
+    var label = mode === "auto" ? "Auto" : (mode === "dark" ? "Dark" : "Light");
+    if (tlbl) tlbl.textContent = label;
+    if (tbtn) tbtn.setAttribute("aria-label", "Theme mode: " + label);
+  }
+  if (tbtn) {
+    applyTheme(readSavedTheme());
+    tbtn.addEventListener("click", function () {
+      var cur = readSavedTheme();
+      var next = cur === "auto" ? (mql.matches ? "light" : "dark") : (cur === "dark" ? "light" : "auto");
+      applyTheme(next);
+      track("theme_" + next);
+    });
+    if (mql.addEventListener) {
+      mql.addEventListener("change", function () {
+        if (readSavedTheme() === "auto") applyTheme("auto");
+      });
+    }
+  }
+
+  // ---------- Videos: lazy load + single active sound channel ----------
   var clips = $$("[data-clip]"), soundTarget = null, ratios = new Map();
   clips.forEach(function (v) {
     var po = v.getAttribute(phone ? "data-phone-poster" : "data-wide-poster");
     if (po) v.poster = po;
   });
-  function load(v) { if (!v.getAttribute("src")) v.src = v.getAttribute(phone ? "data-phone" : "data-wide"); }
+  function loadClip(v) {
+    if (!v.getAttribute("src")) v.src = v.getAttribute(phone ? "data-phone" : "data-wide");
+  }
   function syncSoundButtons() {
     $$("[data-sound]").forEach(function (b) {
       var v = b.parentNode.querySelector("[data-clip]");
@@ -27,11 +74,11 @@
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
   }
-  function mix() {
+  function mixClips() {
     clips.forEach(function (v) {
       var r = ratios.get(v) || 0;
       if (r >= 0.15 && !calm) {
-        load(v);
+        loadClip(v);
         v.muted = !(soundTarget && v === soundTarget);
         var p = v.play(); if (p && p.catch) p.catch(function () {});
       } else {
@@ -44,8 +91,11 @@
   }
   if (!calm && "IntersectionObserver" in w) {
     var cio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { ratios.set(e.target, e.isIntersecting ? e.intersectionRatio : 0); if (e.isIntersecting) load(e.target); });
-      mix();
+      es.forEach(function (e) {
+        ratios.set(e.target, e.isIntersecting ? e.intersectionRatio : 0);
+        if (e.isIntersecting) loadClip(e.target);
+      });
+      mixClips();
     }, { threshold: [0, 0.15, 0.35, 0.65, 1], rootMargin: "200px 0px" });
     clips.forEach(function (v) { cio.observe(v); });
   }
@@ -54,7 +104,7 @@
     b.addEventListener("click", function () {
       var v = b.parentNode.querySelector("[data-clip]");
       if (!v) return;
-      load(v);
+      loadClip(v);
       soundTarget = (soundTarget === v && !v.muted) ? null : v;
       clips.forEach(function (other) { other.muted = (other !== soundTarget); });
       if (soundTarget) { var p = soundTarget.play(); if (p && p.catch) p.catch(function () {}); }
@@ -62,25 +112,137 @@
       track(soundTarget ? "sound_on" : "sound_off");
     });
   });
-  d.addEventListener("visibilitychange", function () { if (d.hidden) clips.forEach(function (v) { v.pause(); }); else mix(); });
+  d.addEventListener("visibilitychange", function () {
+    if (d.hidden) clips.forEach(function (v) { v.pause(); });
+    else mixClips();
+  });
 
-  // ---------- buy clicks ----------
-  $$("[data-buy]").forEach(function (a) { a.addEventListener("click", function () { track("buy_" + a.getAttribute("data-buy")); }); });
+  // ---------- Hero 5-scene switcher ----------
+  var sw = $("[data-hero-switcher]");
+  if (sw) {
+    var hvid = $("[data-hero-video]", sw);
+    var hcap = $("[data-scene-caption]", sw);
+    var htabs = $$("[data-scene-src]", sw);
+    htabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var src = btn.getAttribute("data-scene-src");
+        var poster = btn.getAttribute("data-scene-poster");
+        var text = btn.getAttribute("data-scene-cap") || "";
+        htabs.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+        if (hcap) hcap.textContent = text;
+        if (hvid && src) {
+          var wasMuted = hvid.muted;
+          hvid.setAttribute("data-wide", src);
+          hvid.setAttribute("data-phone", src);
+          if (poster) hvid.poster = poster;
+          hvid.src = src;
+          hvid.muted = wasMuted;
+          var p = hvid.play(); if (p && p.catch) p.catch(function () {});
+        }
+        track("scene_" + btn.textContent.toLowerCase().replace(/[^a-z0-9]+/g, "_"));
+      });
+    });
+  }
 
-  // ---------- sticky bar on phones: after the hero, hidden at the price ----------
+  // ---------- Before / After interactive slider ----------
+  var ba = $("[data-ba]");
+  if (ba) {
+    var range = $("[data-ba-range]", ba);
+    var clip = $("[data-ba-clip]", ba);
+    var line = $("[data-ba-line]", ba);
+    var updateBA = function () {
+      var v = Math.max(5, Math.min(95, Number(range.value) || 44));
+      clip.style.clipPath = "inset(0 " + (100 - v) + "% 0 0)";
+      line.style.left = v + "%";
+    };
+    if (range && clip && line) {
+      updateBA();
+      range.addEventListener("input", updateBA);
+      range.addEventListener("change", function () { track("ba_drag"); });
+    }
+  }
+
+  // ---------- Mac setup tabs ----------
+  var setup = $("[data-setup]");
+  if (setup) {
+    var stabs = $$("[data-setup-tab]", setup);
+    var spanels = $$("[data-setup-panel]", setup);
+    stabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var key = btn.getAttribute("data-setup-tab");
+        stabs.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+        spanels.forEach(function (p) { p.hidden = p.getAttribute("data-setup-panel") !== key; });
+        track("setup_" + key);
+      });
+    });
+  }
+
+  // ---------- 12 Worlds category filter + preview lightbox ----------
+  var wfBar = $("[data-wfilter]");
+  var wCards = $$("[data-world-preview]");
+  if (wfBar && wCards.length) {
+    var wfBtns = $$("[data-wf]", wfBar);
+    wfBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var cat = btn.getAttribute("data-wf");
+        wfBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+        wCards.forEach(function (c) {
+          c.hidden = (cat !== "all" && c.getAttribute("data-wcat") !== cat);
+        });
+      });
+    });
+  }
+  var box = $("[data-world-box]");
+  if (box) {
+    var bimg = $("[data-world-img]", box);
+    var btitle = $("[data-world-title]", box);
+    var bclose = $("[data-world-close]", box);
+    var closeBox = function () { box.hidden = true; };
+    wCards.forEach(function (card) {
+      card.addEventListener("click", function () {
+        if (bimg) { bimg.src = card.getAttribute("data-world-preview"); bimg.alt = card.getAttribute("data-world-name") || ""; }
+        if (btitle) btitle.textContent = card.getAttribute("data-world-name") || "";
+        box.hidden = false;
+      });
+    });
+    if (bclose) bclose.addEventListener("click", closeBox);
+    box.addEventListener("click", function (e) { if (e.target === box) closeBox(); });
+    d.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) closeBox(); });
+  }
+
+  // ---------- 34-feature explorer tabs ----------
+  var fexp = $("[data-fexp]");
+  if (fexp) {
+    var ftabs = $$("[data-fexp-tab]", fexp);
+    var fpanels = $$("[data-fexp-panel]", fexp);
+    ftabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var key = btn.getAttribute("data-fexp-tab");
+        ftabs.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+        fpanels.forEach(function (p) { p.hidden = p.getAttribute("data-fexp-panel") !== key; });
+      });
+    });
+  }
+
+  // ---------- Buy clicks + sticky mobile bar + copy link + wallpapers modals ----------
+  $$("[data-buy]").forEach(function (a) {
+    a.addEventListener("click", function () { track("buy_" + a.getAttribute("data-buy")); });
+  });
+
   var bar = $("[data-bar]"), hero = $("[data-hero]"), price = $("#price");
   if (bar && hero && "IntersectionObserver" in w) {
     var st = { hero: true, price: false };
     var bio = new IntersectionObserver(function (es) {
       es.forEach(function (e) { st[e.target === hero ? "hero" : "price"] = e.isIntersecting; });
       var on = !st.hero && !st.price;
-      bar.classList.toggle("on", on); bar.setAttribute("aria-hidden", on ? "false" : "true");
-      var a = $("a", bar); if (a) a.tabIndex = on ? 0 : -1;
+      bar.classList.toggle("on", on);
+      bar.setAttribute("aria-hidden", on ? "false" : "true");
+      $$("a", bar).forEach(function (a) { a.tabIndex = on ? 0 : -1; });
     });
-    bio.observe(hero); if (price) bio.observe(price);
+    bio.observe(hero);
+    if (price) bio.observe(price);
   }
 
-  // ---------- copy link ----------
   $$("[data-copy]").forEach(function (b) {
     b.addEventListener("click", function () {
       var url = b.getAttribute("data-copy"), label = b.textContent;
@@ -88,17 +250,34 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () {});
     });
   });
-  $$("[data-act=email]").forEach(function (a) { a.addEventListener("click", function () { track("email_self"); }); });
 
-  // ---------- wallpapers after the email form ----------
+  var wallModal = $("[data-wall-modal]");
   var gift = $("[data-gift]"), opener = null;
-  function openGift() { if (!gift) return; opener = d.activeElement; gift.hidden = false; track("wallpapers"); var x = $("[data-gift-close]", gift); if (x) x.focus(); }
+  function openWallModal() { if (wallModal) { opener = d.activeElement; wallModal.hidden = false; } }
+  function closeWallModal() { if (wallModal) { wallModal.hidden = true; if (opener && opener.focus) opener.focus(); } }
+  $$("[data-open-wall-modal]").forEach(function (b) { b.addEventListener("click", openWallModal); });
+  if (wallModal) {
+    wallModal.addEventListener("click", function (e) { if (e.target === wallModal || e.target.closest("[data-wall-close]")) closeWallModal(); });
+    d.addEventListener("keydown", function (e) { if (e.key === "Escape" && !wallModal.hidden) closeWallModal(); });
+  }
+
+  function openGift() { if (!gift) return; if (wallModal) wallModal.hidden = true; opener = d.activeElement; gift.hidden = false; track("wallpapers"); var x = $("[data-gift-close]", gift); if (x) x.focus(); }
   function closeGift() { if (!gift) return; gift.hidden = true; if (opener && opener.focus) opener.focus(); }
   d.addEventListener("signup:done", function (e) {
     var f = e.target, m = f.parentNode.querySelector(".signup-msg");
-    if (f.getAttribute("data-list") === "skypane") { track("email_link"); var l = f.querySelector(".btn-label"); if (l) l.textContent = "Sent"; if (m) m.textContent = "Sent. Open the email on your Mac."; return; }
+    if (f.getAttribute("data-list") === "skypane") {
+      track("email_link");
+      var l = f.querySelector(".btn-label");
+      if (l) l.textContent = "Sent";
+      if (m) m.textContent = "Sent. Open the email on your Mac.";
+      return;
+    }
     track("signup_wallpapers");
-    if (m) { m.innerHTML = "<button class=\"btn btn-line btn-sm\" type=\"button\">Open the wallpapers</button>"; var b = $("button", m); if (b) b.addEventListener("click", openGift); }
+    if (m) {
+      m.innerHTML = "<button class=\"btn btn-line btn-sm\" type=\"button\">Open the wallpapers</button>";
+      var b = $("button", m);
+      if (b) b.addEventListener("click", openGift);
+    }
     openGift();
   });
   if (gift) {
@@ -106,15 +285,20 @@
     d.addEventListener("keydown", function (e) { if (e.key === "Escape" && !gift.hidden) closeGift(); });
   }
 
-  // ---------- live demo: rain on fogged glass, wiped by a drag or by moving the window ----------
+  // ---------- Live WebGL 2 rain-on-glass demo ----------
   var frame = $("[data-demo]");
   if (!frame) return;
   var canvas = $("canvas", frame), win = $("[data-demo-win]", frame), wbar = $("[data-demo-bar]", frame), hint = $("[data-demo-hint]", frame);
   var gl = !calm && canvas.getContext("webgl2", { antialias: false, premultipliedAlpha: false });
-  if (!gl) { $$(".seg").forEach(function (s) { s.hidden = true; }); var still = $("[data-demo-still]", frame); if (still) still.hidden = false; if (hint) { hint.textContent = "Live demo needs WebGL 2. Here is a frame from the app."; hint.style.pointerEvents = "auto"; } return; }
+  if (!gl) {
+    $$(".seg").forEach(function (s) { s.hidden = true; });
+    var still = $("[data-demo-still]", frame);
+    if (still) still.hidden = false;
+    if (hint) { hint.textContent = "Live demo needs WebGL 2. Here is a frame from the app."; hint.style.pointerEvents = "auto"; }
+    return;
+  }
 
   var VS = "#version 300 es\nvoid main(){ vec2 p = vec2(float((gl_VertexID<<1)&2), float(gl_VertexID&2)); gl_Position = vec4(p*2.0-1.0, 0.0, 1.0); }";
-  // Rain shader: copied from Skypane look test 4, the source the app's Look.metal was ported from.
   var FOG = `#version 300 es
 precision highp float;
 uniform sampler2D uPrev; uniform vec2 uFogRes; uniform vec2 uCss; uniform float uDt;
@@ -168,7 +352,6 @@ float sdRR(vec2 p, vec4 r, float rad){
   vec2 c = r.xy + r.zw*0.5; vec2 q = abs(p-c) - r.zw*0.5 + rad;
   return length(max(q,0.0)) + min(max(q.x,q.y),0.0) - rad;
 }
-
 vec4 lensS(vec2 p, vec2 c, float R, float topS){
   vec2 v = (p-c)/R;
   v.y *= v.y < 0.0 ? topS : 1.12;
@@ -178,7 +361,6 @@ vec4 lensS(vec2 p, vec2 c, float R, float topS){
   return vec4(v, m, R);
 }
 vec4 lens(vec2 p, vec2 c, float R){ return lensS(p, c, R, 0.78); }
-
 vec3 dropShade(vec2 p, vec2 v, float R){
   float d = length(v);
   vec3 refr = plateBlur(p - v*R*3.0, 1.1)*1.45 + vec3(0.025,0.03,0.04);
@@ -189,7 +371,6 @@ vec3 dropShade(vec2 p, vec2 v, float R){
   refr += spec*(0.5 + 0.3*clamp(R/14.0,0.0,1.0)) + spec2*0.12 + caus*(plateBlur(p, 3.5)*1.8 + 0.05);
   return refr;
 }
-
 vec4 moving(vec2 p, float t, float sc, float seed, out float trail){
   trail = 0.0;
   vec2 cell = vec2(92.0, 270.0)*sc;
@@ -225,7 +406,6 @@ vec4 moving(vec2 p, float t, float sc, float seed, out float trail){
   }
   return L;
 }
-
 vec4 stat(vec2 p, float t, float cs, float r0, float r1, float seed){
   vec2 id = floor(p/cs);
   float h = h21(id + seed);
@@ -237,7 +417,6 @@ vec4 stat(vec2 p, float t, float cs, float r0, float r1, float seed){
   vec4 L = lens(p, c, R); L.z *= fade;
   return L;
 }
-
 float rainLine(vec2 p, float t, float cw, float slant, float spdBase, float lenBase, float gap, float keep, float seed){
   vec2 q = vec2(p.x + p.y*slant, p.y);
   float col = floor(q.x/cw);
@@ -251,7 +430,6 @@ float rainLine(vec2 p, float t, float cw, float slant, float spdBase, float lenB
   float lx = abs(fract(q.x/cw) - (0.3 + 0.4*h))*cw;
   return a*(1.0 - smoothstep(0.25, 0.85, lx));
 }
-
 vec3 rainGlass(vec2 p, vec3 env){
   float t = uTime;
   vec4 best = vec4(0.0); float trail = 0.0, tr;
@@ -276,8 +454,6 @@ vec3 rainGlass(vec2 p, vec3 env){
   col += (vec3(0.55,0.60,0.78)*(0.25 + 0.55*sky))*uFlash*0.6*(1.0 - smoothstep(0.35, 0.85, lum));
   return col;
 }
-
-
 void main(){
   cssRes = uRes/uDpr;
   vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y)/uDpr;
@@ -297,8 +473,7 @@ void main(){
   scene *= 0.8 + 0.2*(1.0 - smoothstep(0.35, 1.15, length((uv - 0.5)*vec2(1.0, 1.15))));
   scene += (h21(gl_FragCoord.xy + fract(uTime*7.13)*400.0) - 0.5)*0.018;
   o = vec4(scene, 1.0);
-}
-`;
+}`;
 
   function prog(fs) {
     var mk = function (type, s) { var sh = gl.createShader(type); gl.shaderSource(sh, s); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh)); return sh; };
@@ -348,7 +523,6 @@ void main(){
   resize();
   if ("ResizeObserver" in w) new ResizeObserver(function () { var r = frame.getBoundingClientRect(); if (Math.abs(r.width - cw) > 1 || Math.abs(r.height - ch) > 1) resize(); }).observe(frame);
 
-  // window position (frame-local points) and drag
   var wr = { x: 0, y: 0, w: 1, h: 1 };
   function readWin() { var f = frame.getBoundingClientRect(), r = win.getBoundingClientRect(); wr = { x: r.left - f.left, y: r.top - f.top, w: r.width, h: r.height }; }
   readWin();
@@ -412,162 +586,4 @@ void main(){
   if ("IntersectionObserver" in w) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) track("demo_seen"); kick(); }, { threshold: 0.15 }).observe(frame);
   else { visible = true; kick(); }
   d.addEventListener("visibilitychange", kick);
-})();
-
-
-// ---------- v3 interactive feature theatre, 12-worlds rail (drag + buttons + arrow keys), and 34-feature tabs ----------
-(function () {
-  var d = document;
-  var $ = function (s, r) { return (r || d).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
-
-  // Feature Theatre switcher
-  var th = $("[data-theatre]");
-  if (th) {
-    var vid = $("[data-theatre-video]", th), ti = $("[data-theatre-title]", th), de = $("[data-theatre-desc]", th);
-    var tabs = $$("[data-t-src]", th);
-    tabs.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        tabs.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
-        if (vid) {
-          var nextSrc = btn.getAttribute("data-t-src"), nextPoster = btn.getAttribute("data-t-poster");
-          if (nextPoster) vid.poster = nextPoster;
-          if (nextSrc && vid.getAttribute("src") !== nextSrc) { vid.src = nextSrc; vid.load(); }
-          var p = vid.play(); if (p && p.catch) p.catch(function () {});
-        }
-        if (ti) ti.textContent = btn.getAttribute("data-t-title") || "";
-        if (de) de.textContent = btn.getAttribute("data-t-desc") || "";
-      });
-    });
-    if (vid && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      var tio = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
-          else if (!vid.paused) vid.pause();
-        });
-      }, { threshold: 0.2 });
-      tio.observe(vid);
-    }
-  }
-
-  // 12 Worlds horizontal rail: mouse drag, arrow buttons, and keyboard arrows (SB-04)
-  var rail = $("[data-rail]");
-  if (rail) {
-    var prev = $("[data-rail-prev]"), next = $("[data-rail-next]");
-    var step = function (dir) { rail.scrollBy({ left: dir * 340, behavior: "smooth" }); };
-    if (prev) prev.addEventListener("click", function () { step(-1); });
-    if (next) next.addEventListener("click", function () { step(1); });
-    rail.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
-      else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
-    });
-    var down = false, startX = 0, startL = 0;
-    rail.addEventListener("mousedown", function (e) { down = true; startX = e.pageX; startL = rail.scrollLeft; });
-    window.addEventListener("mouseup", function () { down = false; });
-    rail.addEventListener("mousemove", function (e) {
-      if (!down) return;
-      e.preventDefault();
-      rail.scrollLeft = startL - (e.pageX - startX);
-    });
-  }
-
-  // 34-feature explorer tabs
-  var exp = $("[data-exp]");
-  if (exp) {
-    var etabs = $$("[data-exp-tab]", exp);
-    var panels = $$("[data-exp-panel]");
-    etabs.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var key = btn.getAttribute("data-exp-tab");
-        etabs.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
-        panels.forEach(function (p) { p.hidden = p.getAttribute("data-exp-panel") !== key; });
-      });
-    });
-  }
-})();
-
-
-// ---------- v4 theme toggle (Light / Dark) + per-video sound toggle ----------
-(function () {
-  var d = document, root = d.documentElement;
-  var tbtn = d.querySelector("[data-theme-toggle]");
-  if (tbtn) {
-    var getMode = function () {
-      var cur = root.getAttribute("data-theme");
-      if (cur === "light" || cur === "dark") return cur;
-      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    };
-    var syncIcon = function () { tbtn.textContent = getMode() === "dark" ? "☀" : "☾"; };
-    syncIcon();
-    tbtn.addEventListener("click", function () {
-      var next = getMode() === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("skypane-theme", next); } catch (e) {}
-      syncIcon();
-    });
-  }
-})();
-
-
-// ---------- v5 live Time-of-Day switcher for 12 living worlds ----------
-(function () {
-  var bar = document.querySelector("[data-tod-bar]");
-  var grid = document.querySelector(".worlds-grid[data-tod]");
-  if (!bar || !grid) return;
-  var btns = Array.prototype.slice.call(bar.querySelectorAll("[data-tod-set]"));
-  btns.forEach(function (b) {
-    b.addEventListener("click", function () {
-      var mode = b.getAttribute("data-tod-set");
-      grid.setAttribute("data-tod", mode);
-      btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    });
-  });
-})();
-
-
-// ---------- v8 Hero 5-scene switcher + 12-World preview lightbox ----------
-(function () {
-  var sw = document.querySelector("[data-hero-switcher]");
-  if (sw) {
-    var vid = sw.querySelector("[data-hero-video]");
-    var cap = sw.querySelector("[data-scene-caption]");
-    var tabs = Array.prototype.slice.call(sw.querySelectorAll("[data-scene-src]"));
-    tabs.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var src = btn.getAttribute("data-scene-src");
-        var poster = btn.getAttribute("data-scene-poster");
-        var text = btn.getAttribute("data-scene-cap") || "";
-        tabs.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
-        if (cap) cap.textContent = text;
-        if (vid && src) {
-          var wasMuted = vid.muted;
-          vid.setAttribute("data-wide", src);
-          vid.setAttribute("data-phone", src);
-          if (poster) vid.poster = poster;
-          vid.src = src;
-          vid.muted = wasMuted;
-          var p = vid.play();
-          if (p && p.catch) p.catch(function () {});
-        }
-      });
-    });
-  }
-
-  var box = document.querySelector("[data-world-box]");
-  if (box) {
-    var bimg = box.querySelector("[data-world-img]");
-    var btitle = box.querySelector("[data-world-title]");
-    var bclose = box.querySelector("[data-world-close]");
-    var closeBox = function () { box.hidden = true; };
-    document.querySelectorAll("[data-world-preview]").forEach(function (card) {
-      card.addEventListener("click", function () {
-        if (bimg) { bimg.src = card.getAttribute("data-world-preview"); bimg.alt = card.getAttribute("data-world-name") || ""; }
-        if (btitle) btitle.textContent = card.getAttribute("data-world-name") || "";
-        box.hidden = false;
-      });
-    });
-    if (bclose) bclose.addEventListener("click", closeBox);
-    box.addEventListener("click", function (e) { if (e.target === box) closeBox(); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) closeBox(); });
-  }
 })();

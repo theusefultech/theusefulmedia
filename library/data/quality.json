@@ -1,6 +1,6 @@
 {
- "pages": 342,
- "pass": 330,
+ "pages": 346,
+ "pass": 334,
  "fail": 12,
  "failing": {
   "/library/new/2026-12/": [
@@ -240,6 +240,10 @@
   ],
   "/library/books/the-almanack-of-naval-ravikant/": [
    "title 74 chars"
+  ],
+  "/library/books/the-bogleheads-guide-to-investing/": [
+   "title 78 chars",
+   "description 187 chars"
   ],
   "/library/books/the-innovators-dilemma/": [
    "title 101 chars"

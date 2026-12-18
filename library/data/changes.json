@@ -377,6 +377,12 @@
   "title": "Grit: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
+ "/library/books/how-to-do-nothing/": {
+  "added": "2026-12-18",
+  "desc": "How to Do Nothing by Jenny Odell, part by part: read 3 of 7 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "How to Do Nothing: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
  "/library/books/how-to-think-like-a-roman-emperor/": {
   "added": "2026-12-16",
   "desc": "How to Think Like a Roman Emperor by Donald Robertson, part by part: read 5 of 9 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
@@ -455,6 +461,12 @@
   "title": "Never Split the Difference by Chris Voss: why creators recommend it now",
   "type": "Book breakdown"
  },
+ "/library/books/nudge/": {
+  "added": "2026-12-18",
+  "desc": "Nudge by Richard Thaler and Cass Sunstein, part by part: read 6 of 19 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Nudge: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
  "/library/books/outlive/": {
   "added": "2026-12-15",
   "desc": "Outlive by Peter Attia, part by part: read 7 of 17 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
@@ -465,6 +477,12 @@
   "added": "2026-12-15",
   "desc": "Quiet by Susan Cain, part by part: read 5 of 13 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
   "title": "Quiet: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/range/": {
+  "added": "2026-12-18",
+  "desc": "Range by David Epstein, part by part: read 6 of 14 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Range: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/books/rest/": {
@@ -525,6 +543,12 @@
   "added": "2026-12-15",
   "desc": "The Almanack of Naval Ravikant by Eric Jorgenson, part by part: read 3 of 6 sections, skim or skip the rest, and why. Plus the 4 ideas worth using.",
   "title": "The Almanack of Naval Ravikant: which sections to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/the-bogleheads-guide-to-investing/": {
+  "added": "2026-12-18",
+  "desc": "The Bogleheads' Guide to Investing by Taylor Larimore, Mel Lindauer and Michael LeBoeuf, part by part: read 9 of 23 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The Bogleheads' Guide to Investing: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/books/the-courage-to-be-disliked/": {

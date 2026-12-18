@@ -56,4 +56,8 @@ TAKES = {
  "zero-to-one": 'Short and sharp. Ask its contrarian question before you start any new project.',
  "good-to-great": 'Some of its companies faded later, but the hedgehog and flywheel ideas still work for any small business.',
  "the-laws-of-human-nature": 'Heavier than The 48 Laws of Power and far more useful. Chapter 3 changes how you read people in meetings.',
+ "nudge": 'Chapter 5 alone changed how I set up my own systems. Make the good choice the default and you barely need willpower.',
+ "the-bogleheads-guide-to-investing": 'The tax chapters are US only, but the core plan works anywhere. Cheap index funds and patience win.',
+ "how-to-do-nothing": "Not a productivity book, and that's the point. It made me look up from my phone on walks.",
+ "range": 'The best answer I know to feeling behind. Every path I tried before going full-time shows up in my work now.',
 }

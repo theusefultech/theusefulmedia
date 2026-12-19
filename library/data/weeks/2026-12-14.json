@@ -1,8 +1,56 @@
 {
- "start": "2026-12-12",
- "end": "2026-12-18",
- "updated": "2026-12-18",
+ "start": "2026-12-13",
+ "end": "2026-12-19",
+ "updated": "2026-12-19",
  "new": [
+  {
+   "title": "Princes and Thieves",
+   "author": "Matthew Cole",
+   "new": true,
+   "slug": "princes-and-thieves",
+   "published": "2026-10-25",
+   "who": [
+    {
+     "name": "Josh Dubin",
+     "kind": "creator",
+     "date": "2026-12-18",
+     "url": "https://feeds.megaphone.fm/GLT1412515089",
+     "note": "disputes false allegations in the book about Jared Kushner and filed lawsuit"
+    },
+    {
+     "name": "The Joe Rogan Experience",
+     "kind": "podcast",
+     "date": "2026-12-18",
+     "url": "https://feeds.megaphone.fm/GLT1412515089",
+     "episode": ""
+    }
+   ],
+   "n": 2
+  },
+  {
+   "title": "Total Defense",
+   "author": "Andrew Preston",
+   "new": true,
+   "slug": "total-defense",
+   "published": "2025-05-06",
+   "who": [
+    {
+     "name": "Dominic Sandbrook",
+     "kind": "creator",
+     "date": "2026-12-18",
+     "url": "https://feeds.megaphone.fm/GLT4787413333",
+     "note": "Andrew Preston's new book, New Yorker book of the year"
+    },
+    {
+     "name": "The Rest Is History",
+     "kind": "podcast",
+     "date": "2026-12-18",
+     "url": "https://feeds.megaphone.fm/GLT4787413333",
+     "episode": ""
+    }
+   ],
+   "n": 2
+  },
   {
    "title": "Simply Ina",
    "author": "Ina Garten",
@@ -21,10 +69,62 @@
    "n": 1
   }
  ],
- "still": [],
+ "still": [
+  {
+   "title": "Picking Cotton",
+   "author": "",
+   "new": false,
+   "slug": null,
+   "published": "",
+   "who": [
+    {
+     "name": "Josh Dubin",
+     "kind": "creator",
+     "date": "2026-12-18",
+     "url": "https://feeds.megaphone.fm/GLT1412515089",
+     "note": "calls it a fascinating read on confabulation and suggestive eyewitness IDs"
+    }
+   ],
+   "n": 1
+  },
+  {
+   "title": "Watergate",
+   "author": "",
+   "new": false,
+   "slug": null,
+   "published": "",
+   "who": [
+    {
+     "name": "Dominic Sandbrook",
+     "kind": "creator",
+     "date": "2026-12-18",
+     "url": "https://feeds.megaphone.fm/GLT4787413333",
+     "note": "Describes Fred Emery's book on the Watergate scandal as brilliant."
+    }
+   ],
+   "n": 1
+  },
+  {
+   "title": "Will",
+   "author": "",
+   "new": false,
+   "slug": null,
+   "published": "",
+   "who": [
+    {
+     "name": "Dominic Sandbrook",
+     "kind": "creator",
+     "date": "2026-12-18",
+     "url": "https://feeds.megaphone.fm/GLT4787413333",
+     "note": "Autobiography by G. Gordon Liddy, titled after Nietzsche's concept of will."
+    }
+   ],
+   "n": 1
+  }
+ ],
  "totals": {
-  "books": 1,
-  "new": 1,
-  "mentions": 1
+  "books": 6,
+  "new": 3,
+  "mentions": 8
  }
 }

@@ -2050,6 +2050,49 @@
    "year_gb": "",
    "year_ol": "2026"
   },
+  "princes-and-thieves": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/ae/5e/77/ae5e7756-c101-f754-746a-1ada29160fd1/9781668095348.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/princes-and-thieves/id6759483299",
+   "authors": [
+    "Matthew Cole"
+   ],
+   "categories": [
+    "Political Science",
+    "Politics & Current Events",
+    "World Affairs",
+    "Business & Personal Finance",
+    "Economics"
+   ],
+   "first_seen": "2026-12-18",
+   "gb_link": "",
+   "isbn13": "9781668095324",
+   "mentions": [
+    {
+     "context": "disputes false allegations in the book about Jared Kushner and filed lawsuit",
+     "creator": "Josh Dubin",
+     "date": "2026-12-18",
+     "episode": "",
+     "guest": "",
+     "is_author": false,
+     "key": "Josh Dubin|2026-12-18|pod-d9c71666c580",
+     "show": "The Joe Rogan Experience",
+     "ts": 3582,
+     "url": "https://feeds.megaphone.fm/GLT1412515089",
+     "via": "transcript"
+    }
+   ],
+   "ol_cover": 15284027,
+   "ol_key": "/works/OL46550309W",
+   "pages": 320,
+   "published": "2026-10-25",
+   "publisher": "Atria/One Signal Publishers",
+   "slug": "princes-and-thieves",
+   "subtitle": "Jared Kushner and Mohamed bin Zayed's Secret Plot to Remake the Middle East",
+   "title": "Princes and Thieves",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "protocols": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/b7/c4/b3/b7c4b39e-caff-31c9-9f46-c023fe908927/9781668032152.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/protocols/id6503704496",
@@ -3576,6 +3619,53 @@
    "year_gb": "",
    "year_ol": "2025"
   },
+  "total-defense": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/30/b2/28/30b2287a-deaa-e510-25b4-633d29adc044/9780674300491.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/total-defense/id6738803081",
+   "authors": [
+    "Andrew Preston"
+   ],
+   "categories": [
+    "U.S. History",
+    "History",
+    "Politics & Current Events",
+    "Foreign Policy & International Relations",
+    "Political Science",
+    "Military History",
+    "Public Administration",
+    "History of the Americas",
+    "Military & Warfare"
+   ],
+   "first_seen": "2026-12-18",
+   "gb_link": "",
+   "isbn13": "0674737385",
+   "mentions": [
+    {
+     "context": "Andrew Preston's new book, New Yorker book of the year",
+     "creator": "Dominic Sandbrook",
+     "date": "2026-12-18",
+     "episode": "",
+     "guest": "Andrew Preston",
+     "is_author": false,
+     "key": "Dominic Sandbrook|2026-12-18|pod-9e2716819cc6",
+     "show": "The Rest Is History",
+     "ts": 351,
+     "url": "https://feeds.megaphone.fm/GLT4787413333",
+     "via": "transcript"
+    }
+   ],
+   "ol_cover": 0,
+   "ol_key": "/works/OL42400776W",
+   "pages": 336,
+   "published": "2025-05-06",
+   "publisher": "Harvard University Press",
+   "slug": "total-defense",
+   "subtitle": "",
+   "title": "Total Defense",
+   "year_apple": "2025",
+   "year_gb": "",
+   "year_ol": "2025"
+  },
   "what-i-wish-i-knew-about-luck": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/36/2d/0d/362d0d50-903a-6a1a-d673-2762fb9c56fe/9780063471351.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/what-i-wish-i-knew-about-luck/id6749574104",
@@ -3909,8 +3999,8 @@
   }
  },
  "cache_v": 2,
- "candidates": 823,
- "episodes_read": 258,
+ "candidates": 827,
+ "episodes_read": 259,
  "lookups": {
   "100 million leads|": false,
   "100m offers|": false,
@@ -4440,6 +4530,7 @@
   "courage is calling|ryan holiday": false,
   "creative humans|dave evans": false,
   "creativity|": false,
+  "credit karma|joe hudson": false,
   "credit karma|sam altmans coach": false,
   "crime and punishment|": false,
   "crisis is not what mamdani says it is criminalizing political dissent is the beginning of|weekly recap": false,
@@ -6780,6 +6871,7 @@
   "philosophy as a way of life|": false,
   "phoenix revival|": false,
   "photography and the black arts movement 19551985|natalie crawford": false,
+  "picking cotton|": false,
   "pig flip|": false,
   "pipeline|k healthygamer": false,
   "piranesi|": false,
@@ -6874,6 +6966,32 @@
   "positive obsession|": false,
   "possessions how we think about our stuff and ourselves as we own less and use more|": false,
   "pride and prejudice|": false,
+  "princes and thieves|": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/ae/5e/77/ae5e7756-c101-f754-746a-1ada29160fd1/9781668095348.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/princes-and-thieves/id6759483299",
+   "authors": [
+    "Matthew Cole"
+   ],
+   "categories": [
+    "Political Science",
+    "Politics & Current Events",
+    "World Affairs",
+    "Business & Personal Finance",
+    "Economics"
+   ],
+   "gb_link": "",
+   "isbn13": "9781668095324",
+   "ol_cover": 15284027,
+   "ol_key": "/works/OL46550309W",
+   "pages": 320,
+   "published": "2026-10-25",
+   "publisher": "Atria/One Signal Publishers",
+   "subtitle": "Jared Kushner and Mohamed bin Zayed's Secret Plot to Remake the Middle East",
+   "title": "Princes and Thieves",
+   "year_apple": "2026",
+   "year_gb": "",
+   "year_ol": "2026"
+  },
   "principles|ray dalio": false,
   "prisoners of geography|": false,
   "prisoners of reason game theory and the neoliberal economy|": false,
@@ -7525,6 +7643,7 @@
   "the creative act a way of being|": false,
   "the creative act a way of being|rick rubin": false,
   "the creative act|": false,
+  "the creative act|most replayed moment": false,
   "the creative act|rick rubin": false,
   "the creature from jekyll island|": false,
   "the crooked timber of democracy in israel promise unfulfilled|netanyahu lost who won": false,
@@ -8056,6 +8175,7 @@
   "the secret|": false,
   "the selfled success edition|emma grede": false,
   "the selftrust edition|ryan leak": false,
+  "the sensualist|": false,
   "the seven habits of highly effective people|": false,
   "the seven husbands of evelyn hugo|": false,
   "the seven principles for making marriage work|": false,
@@ -8183,6 +8303,36 @@
   "tonight the music seems so loud and to|": false,
   "too big to fail|": false,
   "tools for releasing pain and remembering with love|david kessler": false,
+  "total defense|andrew preston": {
+   "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/30/b2/28/30b2287a-deaa-e510-25b4-633d29adc044/9780674300491.jpg/600x600bb.jpg",
+   "apple_url": "https://books.apple.com/us/book/total-defense/id6738803081",
+   "authors": [
+    "Andrew Preston"
+   ],
+   "categories": [
+    "U.S. History",
+    "History",
+    "Politics & Current Events",
+    "Foreign Policy & International Relations",
+    "Political Science",
+    "Military History",
+    "Public Administration",
+    "History of the Americas",
+    "Military & Warfare"
+   ],
+   "gb_link": "",
+   "isbn13": "0674737385",
+   "ol_cover": 0,
+   "ol_key": "/works/OL42400776W",
+   "pages": 336,
+   "published": "2025-05-06",
+   "publisher": "Harvard University Press",
+   "subtitle": "",
+   "title": "Total Defense",
+   "year_apple": "2025",
+   "year_gb": "",
+   "year_ol": "2025"
+  },
   "total immersion|": false,
   "traction|": false,
   "translating myself and others|": false,
@@ -8193,6 +8343,7 @@
   "unbroken|": false,
   "understanding ai|": false,
   "unlearn your pain|": false,
+  "unplugged|andy galpin": false,
   "unreasonable hospitality and the|": false,
   "unreasonable hospitality the field guide|": false,
   "unreasonable hospitality the remarkable power of giving people more than they expect|empathy is not weakness": false,
@@ -8219,6 +8370,7 @@
   "war and peace|": false,
   "warner bros|": false,
   "warner|": false,
+  "watergate|describes fred emery": false,
   "way of the superior man|": false,
   "wayfair    start|test prep": false,
   "wayne dyer|": false,
@@ -8490,7 +8642,7 @@
   "zen mind beginners mind|": false,
   "ziprecruiter    learn|feedback friday": false
  },
- "lookups_this_run": 5,
+ "lookups_this_run": 8,
  "shows": [
   "Armchair Expert with Dax Shepard",
   "Conversations with Tyler",
@@ -8533,8 +8685,8 @@
   "Your Undivided Attention",
   "ZOE Science & Nutrition"
  ],
- "since": "2026-11-27",
+ "since": "2026-11-28",
  "skipped_shows": [],
  "stopped_early": "",
- "updated": "2026-12-18"
+ "updated": "2026-12-19"
 }

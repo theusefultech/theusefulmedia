@@ -697,7 +697,7 @@
    "0 Library links (wants 3)"
   ],
   "/library/people/jillz-guerin/": [
-   "0 Library links (wants 3)"
+   "1 Library links (wants 3)"
   ],
   "/library/people/joe-rohde/": [
    "0 Library links (wants 3)"
@@ -715,7 +715,7 @@
    "0 Library links (wants 3)"
   ],
   "/library/people/kritika/": [
-   "0 Library links (wants 3)"
+   "1 Library links (wants 3)"
   ],
   "/library/people/lea-crumpton/": [
    "0 Library links (wants 3)"
@@ -772,7 +772,7 @@
    "0 Library links (wants 3)"
   ],
   "/library/people/sarah-freshly/": [
-   "0 Library links (wants 3)"
+   "1 Library links (wants 3)"
   ],
   "/library/people/sarah-gelman/": [
    "0 Library links (wants 3)"
@@ -886,6 +886,9 @@
   "/library/this-week/": [
    "title 96 chars",
    "2 Library links (wants 3)"
+  ],
+  "/library/today/": [
+   "description 187 chars"
   ],
   "/library/wrapped/": [
    "title 79 chars",

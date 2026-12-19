@@ -377,6 +377,12 @@
   "title": "Grit: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
+ "/library/books/hooked/": {
+  "added": "2026-12-19",
+  "desc": "Hooked by Nir Eyal, part by part: read 5 of 8 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Hooked: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
  "/library/books/how-to-do-nothing/": {
   "added": "2026-12-18",
   "desc": "How to Do Nothing by Jenny Odell, part by part: read 3 of 7 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
@@ -503,10 +509,22 @@
   "title": "Same as Ever: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
+ "/library/books/sapiens/": {
+  "added": "2026-12-19",
+  "desc": "Sapiens by Yuval Noah Harari, part by part: read 6 of 21 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Sapiens: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
  "/library/books/slow-productivity/": {
   "added": "2026-12-10",
   "desc": "Slow Productivity by Cal Newport, part by part: read 3 of 7 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
   "title": "Slow Productivity: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/start-with-why/": {
+  "added": "2026-12-19",
+  "desc": "Start with Why by Simon Sinek, part by part: read 5 of 15 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Start with Why: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/books/steve-jobs/": {
@@ -627,6 +645,12 @@
   "added": "2026-11-12",
   "desc": "The Power of Habit by Charles Duhigg, part by part: read 6 of 11 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
   "title": "The Power of Habit: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/the-power-of-now/": {
+  "added": "2026-12-19",
+  "desc": "The Power of Now by Eckhart Tolle, part by part: read 4 of 11 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The Power of Now: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/books/the-psychology-of-money/": {

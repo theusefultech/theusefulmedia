@@ -275,6 +275,12 @@
   "title": "Books: what to read, skim or skip",
   "type": "Library"
  },
+ "/library/books/a-random-walk-down-wall-street/": {
+  "added": "2026-12-20",
+  "desc": "A Random Walk Down Wall Street by Burton Malkiel, part by part: read 6 of 15 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "A Random Walk Down Wall Street: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
  "/library/books/atomic-habits/": {
   "added": "2026-11-12",
   "desc": "Atomic Habits has 20 chapters and 320 pages. Read 6 of 20 chapters, skim or skip the rest, and how to read it in less time.",
@@ -309,6 +315,12 @@
   "added": "2026-12-10",
   "desc": "Can't Hurt Me by David Goggins, part by part: read 5 of 11 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
   "title": "Can't Hurt Me: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/confessions-of-an-advertising-man/": {
+  "added": "2026-12-20",
+  "desc": "Confessions of an Advertising Man by David Ogilvy, part by part: read 4 of 11 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Confessions of an Advertising Man: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/books/deep-work/": {
@@ -479,6 +491,12 @@
   "title": "Outlive: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
+ "/library/books/peak/": {
+  "added": "2026-12-20",
+  "desc": "Peak by Anders Ericsson and Robert Pool, part by part: read 5 of 10 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Peak: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
  "/library/books/quiet/": {
   "added": "2026-12-15",
   "desc": "Quiet by Susan Cain, part by part: read 5 of 13 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
@@ -621,6 +639,12 @@
   "added": "2026-12-16",
   "desc": "3 creators recommended The Mountain Is You since 21 Aug 2026. What each one said, with the moment in their video, plus where to get the book and audiobook.",
   "title": "The Mountain Is You by Brianna Wiest: why creators recommend it now",
+  "type": "Book breakdown"
+ },
+ "/library/books/the-now-habit/": {
+  "added": "2026-12-20",
+  "desc": "The Now Habit by Neil Fiore, part by part: read 4 of 9 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The Now Habit: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/books/the-obstacle-is-the-way/": {

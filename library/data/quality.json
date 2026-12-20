@@ -1,6 +1,6 @@
 {
- "pages": 352,
- "pass": 340,
+ "pages": 356,
+ "pass": 344,
  "fail": 12,
  "failing": {
   "/library/new/2026-12/": [
@@ -204,12 +204,18 @@
    "title 82 chars",
    "description 234 chars"
   ],
+  "/library/books/a-random-walk-down-wall-street/": [
+   "title 74 chars"
+  ],
   "/library/books/attached/": [
    "title 93 chars"
   ],
   "/library/books/breaking-the-habit-of-being-yourself/": [
    "title 104 chars",
    "description 172 chars"
+  ],
+  "/library/books/confessions-of-an-advertising-man/": [
+   "title 77 chars"
   ],
   "/library/books/fooled-by-randomness/": [
    "title 97 chars"

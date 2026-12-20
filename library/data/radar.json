@@ -4000,7 +4000,7 @@
  },
  "cache_v": 2,
  "candidates": 827,
- "episodes_read": 259,
+ "episodes_read": 264,
  "lookups": {
   "100 million leads|": false,
   "100m offers|": false,
@@ -5945,6 +5945,7 @@
   "guest|tom bilyeu deep dive": false,
   "guest|tom bilyeu reacts": false,
   "guest|tom bilyeu show": false,
+  "guest|tom holland": false,
   "guest|tommy wood": false,
   "guest|tony robbins": false,
   "guest|tony wysscoray": false,
@@ -7834,6 +7835,7 @@
   "the invisible life of addie larue|": false,
   "the invisible list one passion a year every year|": false,
   "the jesus discoveries|": false,
+  "the jesus discoveries|jeremiah johnston": false,
   "the jesus discoveries|no1 christianity expert": false,
   "the joy of money|": false,
   "the kite runner|": false,
@@ -8642,7 +8644,7 @@
   "zen mind beginners mind|": false,
   "ziprecruiter    learn|feedback friday": false
  },
- "lookups_this_run": 8,
+ "lookups_this_run": 1,
  "shows": [
   "Armchair Expert with Dax Shepard",
   "Conversations with Tyler",
@@ -8685,8 +8687,8 @@
   "Your Undivided Attention",
   "ZOE Science & Nutrition"
  ],
- "since": "2026-11-28",
+ "since": "2026-11-29",
  "skipped_shows": [],
  "stopped_early": "",
- "updated": "2026-12-19"
+ "updated": "2026-12-20"
 }

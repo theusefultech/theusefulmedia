@@ -64,4 +64,8 @@ TAKES = {
  "sapiens": "Big, fast and fun. Chapter 2 on shared stories is the idea you'll keep thinking about.",
  "hooked": "Read it as a builder and as a user. You'll start to spot the slot machine in every feed.",
  "the-power-of-now": 'Hard to read straight through, but chapter 1 is a real tool for a worry loop.',
+ "confessions-of-an-advertising-man": 'Short and still sharp 60 years on. Chapter 6 is the best headline advice in the Library.',
+ "peak": "The book behind the 10,000-hour idea, and it says the hours alone don't count. Chapter 6 is the practical one.",
+ "the-now-habit": 'The unschedule in chapter 6 is the one trick worth taking. It works because it starts with rest.',
+ "a-random-walk-down-wall-street": 'Long, but the bubble chapters are a fun read. Skip to chapter 15 if you only want the plan.',
 }

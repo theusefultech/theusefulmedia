@@ -62,12 +62,22 @@ jobs:
           import re, sys, urllib.request
           urls = [u for u in re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml").read()) if "/library/" in u]
           bad = []
+          import time
+          def fetch(u):
+              # GitHub Pages sometimes answers a single 5xx while it serves a fresh deploy.
+              # Retry those twice before calling the page broken, so a blip never emails the owner.
+              for attempt in range(3):
+                  try:
+                      r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "useful-library-qa"}), timeout=30)
+                      return None if r.status == 200 else f"{u} {r.status}"
+                  except urllib.error.HTTPError as e:
+                      if e.code < 500 or attempt == 2: return f"{u} {e}"
+                  except Exception as e:
+                      if attempt == 2: return f"{u} {e}"
+                  time.sleep(20)
           for u in urls:
-              try:
-                  r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "useful-library-qa"}), timeout=30)
-                  if r.status != 200: bad.append(f"{u} {r.status}")
-              except Exception as e:
-                  bad.append(f"{u} {e}")
+              err = fetch(u)
+              if err: bad.append(err)
           print(f"{len(urls)} URLs checked, {len(bad)} bad")
           for b in bad: print("BAD", b)
           sys.exit(1 if bad else 0)

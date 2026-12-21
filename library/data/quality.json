@@ -1,6 +1,6 @@
 {
- "pages": 356,
- "pass": 344,
+ "pages": 360,
+ "pass": 348,
  "fail": 12,
  "failing": {
   "/library/new/2026-12/": [
@@ -234,6 +234,9 @@
   ],
   "/library/books/rich-dad-poor-dad/": [
    "title 91 chars"
+  ],
+  "/library/books/so-good-they-cant-ignore-you/": [
+   "title 73 chars"
   ],
   "/library/books/steve-jobs/": [
    "title 81 chars"

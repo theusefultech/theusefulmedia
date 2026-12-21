@@ -68,4 +68,8 @@ TAKES = {
  "peak": "The book behind the 10,000-hour idea, and it says the hours alone don't count. Chapter 6 is the practical one.",
  "the-now-habit": 'The unschedule in chapter 6 is the one trick worth taking. It works because it starts with rest.',
  "a-random-walk-down-wall-street": 'Long, but the bubble chapters are a fun read. Skip to chapter 15 if you only want the plan.',
+ "building-a-second-brain": 'Chapter 5 is the one to try. PARA takes 10 minutes to set up in any notes app.',
+ "eat-that-frog": 'A 1 hour read with 1 big idea. Do the frog first, and the rest of the book is a bonus.',
+ "the-compound-effect": 'Short and motivating. Read it when you need a push, then Atomic Habits for the how.',
+ "so-good-they-cant-ignore-you": "The best antidote to 'follow your passion'. Chapter 5 on career capital is the keeper.",
 }

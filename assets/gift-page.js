@@ -28,9 +28,9 @@
     },
     planner: {
       title: "2027 Craft Life Planner",
-      price: "$39",
+      price: "$19",
       url: "https://theusefultech.gumroad.com/l/2027-life-planner?wanted=true",
-      hintLine: "A complete 2027 life and habit system built natively for Craft ($39 before Jan 1).",
+      hintLine: "A complete 2027 life and habit system built natively for Craft ($19 until Jan 31).",
       redeem: "Open your Gumroad gift email and tap the Craft link to duplicate it into your space."
     },
     everything: {

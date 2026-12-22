@@ -1,6 +1,42 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "people": [
+  {
+   "slug": "dominic-sandbrook",
+   "name": "Dominic Sandbrook",
+   "channels": [
+    "The Rest Is History"
+   ],
+   "books": [
+    {
+     "title": "Watergate",
+     "author": "",
+     "note": "Considers it the best single-volume survey of the Watergate scandal",
+     "video": "pod-06af80e68592",
+     "url": "https://feeds.megaphone.fm/GLT4787413333",
+     "ts": 750,
+     "date": "2026-12-22"
+    },
+    {
+     "title": "Total Defense",
+     "author": "",
+     "note": "Andrew Preston's new book, New Yorker book of the year",
+     "video": "pod-9e2716819cc6",
+     "url": "https://feeds.megaphone.fm/GLT4787413333",
+     "ts": 351,
+     "date": "2026-12-18"
+    },
+    {
+     "title": "Will",
+     "author": "",
+     "note": "Autobiography by G. Gordon Liddy, titled after Nietzsche's concept of will.",
+     "video": "pod-80e536003567",
+     "url": "https://feeds.megaphone.fm/GLT4787413333",
+     "ts": 4096,
+     "date": "2026-12-18"
+    }
+   ]
+  },
   {
    "slug": "josh-dubin",
    "name": "Josh Dubin",
@@ -24,42 +60,6 @@
      "video": "pod-d9c71666c580",
      "url": "https://feeds.megaphone.fm/GLT1412515089",
      "ts": 3582,
-     "date": "2026-12-18"
-    }
-   ]
-  },
-  {
-   "slug": "dominic-sandbrook",
-   "name": "Dominic Sandbrook",
-   "channels": [
-    "The Rest Is History"
-   ],
-   "books": [
-    {
-     "title": "Total Defense",
-     "author": "",
-     "note": "Andrew Preston's new book, New Yorker book of the year",
-     "video": "pod-9e2716819cc6",
-     "url": "https://feeds.megaphone.fm/GLT4787413333",
-     "ts": 351,
-     "date": "2026-12-18"
-    },
-    {
-     "title": "Will",
-     "author": "",
-     "note": "Autobiography by G. Gordon Liddy, titled after Nietzsche's concept of will.",
-     "video": "pod-80e536003567",
-     "url": "https://feeds.megaphone.fm/GLT4787413333",
-     "ts": 4096,
-     "date": "2026-12-18"
-    },
-    {
-     "title": "Watergate",
-     "author": "",
-     "note": "Describes Fred Emery's book on the Watergate scandal as brilliant.",
-     "video": "pod-181300d22ecc",
-     "url": "https://feeds.megaphone.fm/GLT4787413333",
-     "ts": 4463,
      "date": "2026-12-18"
     }
    ]
@@ -8165,6 +8165,13 @@
  ],
  "ranking": [
   {
+   "title": "Watergate",
+   "author": "",
+   "people": [
+    "dominic-sandbrook"
+   ]
+  },
+  {
    "title": "Picking Cotton",
    "author": "",
    "people": [
@@ -8187,13 +8194,6 @@
   },
   {
    "title": "Will",
-   "author": "",
-   "people": [
-    "dominic-sandbrook"
-   ]
-  },
-  {
-   "title": "Watergate",
    "author": "",
    "people": [
     "dominic-sandbrook"
@@ -13115,6 +13115,22 @@
   }
  ],
  "episodes": [
+  {
+   "id": "pod-06af80e68592",
+   "channel": "The Rest Is History",
+   "title": "731. Watergate: The Cover-Up Unravels (Part 3)",
+   "date": "2026-12-22",
+   "url": "https://feeds.megaphone.fm/GLT4787413333",
+   "books": [
+    {
+     "title": "Watergate",
+     "author": "",
+     "note": "Considers it the best single-volume survey of the Watergate scandal",
+     "person": "Dominic Sandbrook",
+     "ts": 750
+    }
+   ]
+  },
   {
    "id": "pod-d9c71666c580",
    "channel": "The Joe Rogan Experience",

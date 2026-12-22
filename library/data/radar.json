@@ -3999,7 +3999,7 @@
   }
  },
  "cache_v": 2,
- "candidates": 828,
+ "candidates": 826,
  "episodes_read": 263,
  "lookups": {
   "100 million leads|": false,
@@ -4724,6 +4724,7 @@
   "elemental|": false,
   "elements of power|nicolas niarchos": false,
   "elena knows|": false,
+  "elizabeths|purely elizabeth": false,
   "embargo|": false,
   "embracing destiny of glory|joseph moore": false,
   "emotional agility|": false,
@@ -5693,8 +5694,10 @@
   "guest|oliver burkeman": false,
   "guest|online gambling": false,
   "guest|oprah winfrey": false,
+  "guest|oz pearlman": false,
   "guest|parenting expert emily oster": false,
   "guest|passive income expert": false,
+  "guest|passive income experts": false,
   "guest|paul conti": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/a2/e5/96/a2e596b2-e8ca-42e2-769b-b38af07388bc/9781538776063.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/whats-going-right/id6751794304",
@@ -7562,6 +7565,7 @@
   "the ark before noah|irving finkel": false,
   "the art cure|": false,
   "the art of allowing|esther hicks": false,
+  "the art of enough is|jonny thomson": false,
   "the art of gathering|": false,
   "the art of not overthinking|": false,
   "the art of organizing thoughts|": false,
@@ -8689,8 +8693,8 @@
   "Your Undivided Attention",
   "ZOE Science & Nutrition"
  ],
- "since": "2026-11-30",
+ "since": "2026-12-01",
  "skipped_shows": [],
  "stopped_early": "",
- "updated": "2026-12-21"
+ "updated": "2026-12-22"
 }

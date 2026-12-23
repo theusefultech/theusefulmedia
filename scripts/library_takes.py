@@ -72,4 +72,8 @@ TAKES = {
  "eat-that-frog": 'A 1 hour read with 1 big idea. Do the frog first, and the rest of the book is a bonus.',
  "the-compound-effect": 'Short and motivating. Read it when you need a push, then Atomic Habits for the how.',
  "so-good-they-cant-ignore-you": "The best antidote to 'follow your passion'. Chapter 5 on career capital is the keeper.",
+ "misbehaving": 'Funnier than most economics books. The sunk cost and mental bucket chapters are the ones to keep.',
+ "antifragile": 'Dense and opinionated. The barbell idea in chapter 11 is the one worth remembering.',
+ "steal-like-an-artist": 'A 1 hour read for anyone starting a side project. Chapter 6 is the keeper.',
+ "the-miracle-morning": 'Worth it for chapter 6 alone. Keep the practices that fit your morning and drop the rest.',
 }

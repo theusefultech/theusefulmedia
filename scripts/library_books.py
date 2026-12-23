@@ -1729,7 +1729,7 @@ BOOKS = [
             ("Ch. 6", "Share your work", "Post 1 piece of work in progress online this week."),
             ("Ch. 10", "Add a limit", "Give your next project a tight deadline or a short word count.")],
   "for": "You want to make creative work but feel stuck, unoriginal or not ready to start.",
-  "skip": "You want a long, deep book. This reads in about an hour and works best as a push."},
+  "skip": "You want a long, deep book. This one is short and works best as a push."},
   {"slug": "the-miracle-morning", "t": "The Miracle Morning", "by": "Hal Elrod", "year": 2012, "area": "habits", "unit": "Chapter",
    "verdict": "Read chapters 5, 6, 7 and 9. They hold the method: a 5-step plan to beat the snooze button, the 6 Life SAVERS (silence, affirmations, visualization, exercise, reading and scribing), a 6-minute version for busy days and how to make it stick in 30 days. The rest is the author's story and the pitch.",
    "units": [

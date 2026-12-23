@@ -3999,8 +3999,8 @@
   }
  },
  "cache_v": 2,
- "candidates": 826,
- "episodes_read": 263,
+ "candidates": 822,
+ "episodes_read": 249,
  "lookups": {
   "100 million leads|": false,
   "100m offers|": false,
@@ -5241,6 +5241,7 @@
   "guest|giulia enders": false,
   "guest|glen jeffery": false,
   "guest|graham stephan": false,
+  "guest|hanna notte": false,
   "guest|harvard professor": false,
   "guest|harvard psychiatrist": false,
   "guest|heico vs transdigm": false,
@@ -5967,11 +5968,13 @@
   "guest|weekly recap": false,
   "guest|weve always done this": false,
   "guest|whats going right": false,
+  "guest|who elected silicon valley": false,
   "guest|william li": false,
   "guest|willpower expert": false,
   "guest|winston weinberg": false,
   "guest|world leading psychologist": false,
   "guest|ww3 debate": false,
+  "guest|year in review": false,
   "guest|you cant stop here": false,
   "guest|yung pueblo": false,
   "guns germs and steel|": false,
@@ -8202,6 +8205,7 @@
   "the source|": false,
   "the southern book clubs guide to slaying vampires|": false,
   "the sovereign individual|": false,
+  "the sovereignty of good|": false,
   "the spiritual child|lisa miller": false,
   "the status game|": false,
   "the stimulated mind|": false,
@@ -8378,6 +8382,7 @@
   "war and peace|": false,
   "warner bros|": false,
   "warner|": false,
+  "watergate|": false,
   "watergate|describes fred emery": false,
   "way of the superior man|": false,
   "wayfair    start|test prep": false,
@@ -8693,8 +8698,13 @@
   "Your Undivided Attention",
   "ZOE Science & Nutrition"
  ],
- "since": "2026-12-01",
- "skipped_shows": [],
+ "since": "2026-12-02",
+ "skipped_shows": [
+  {
+   "show": "The Prof G Pod with Scott Galloway",
+   "why": "not well-formed (invalid token): line 36302, column 25"
+  }
+ ],
  "stopped_early": "",
- "updated": "2026-12-22"
+ "updated": "2026-12-23"
 }

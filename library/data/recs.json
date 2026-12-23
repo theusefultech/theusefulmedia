@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "people": [
   {
    "slug": "dominic-sandbrook",
@@ -8,6 +8,15 @@
     "The Rest Is History"
    ],
    "books": [
+    {
+     "title": "Richard Nixon: The Life",
+     "author": "",
+     "note": "praises John A. Farrell's biography of Nixon as excellent",
+     "video": "pod-f514381582de",
+     "url": "https://feeds.megaphone.fm/GLT4787413333",
+     "ts": 5337,
+     "date": "2026-12-24"
+    },
     {
      "title": "Watergate",
      "author": "",
@@ -8165,6 +8174,13 @@
  ],
  "ranking": [
   {
+   "title": "Richard Nixon: The Life",
+   "author": "",
+   "people": [
+    "dominic-sandbrook"
+   ]
+  },
+  {
    "title": "Watergate",
    "author": "",
    "people": [
@@ -13115,6 +13131,22 @@
   }
  ],
  "episodes": [
+  {
+   "id": "pod-f514381582de",
+   "channel": "The Rest Is History",
+   "title": "732. Watergate: Nixon\u2019s Downfall (Part 4)",
+   "date": "2026-12-24",
+   "url": "https://feeds.megaphone.fm/GLT4787413333",
+   "books": [
+    {
+     "title": "Richard Nixon: The Life",
+     "author": "",
+     "note": "praises John A. Farrell's biography of Nixon as excellent",
+     "person": "Dominic Sandbrook",
+     "ts": 5337
+    }
+   ]
+  },
   {
    "id": "pod-06af80e68592",
    "channel": "The Rest Is History",

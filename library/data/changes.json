@@ -557,6 +557,12 @@
   "title": "Sapiens: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
+ "/library/books/show-your-work/": {
+  "added": "2026-12-24",
+  "desc": "Show Your Work! by Austin Kleon, part by part: read 5 of 10 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Show Your Work!: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
  "/library/books/slow-productivity/": {
   "added": "2026-12-10",
   "desc": "Slow Productivity by Cal Newport, part by part: read 3 of 7 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
@@ -615,6 +621,12 @@
   "added": "2026-12-15",
   "desc": "The Almanack of Naval Ravikant by Eric Jorgenson, part by part: read 3 of 6 sections, skim or skip the rest, and why. Plus the 4 ideas worth using.",
   "title": "The Almanack of Naval Ravikant: which sections to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/the-black-swan/": {
+  "added": "2026-12-24",
+  "desc": "The Black Swan by Nassim Nicholas Taleb, part by part: read 7 of 22 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The Black Swan: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/books/the-bogleheads-guide-to-investing/": {
@@ -755,6 +767,12 @@
   "title": "The Total Money Makeover: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
+ "/library/books/the-undoing-project/": {
+  "added": "2026-12-24",
+  "desc": "The Undoing Project by Michael Lewis, part by part: read 5 of 13 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The Undoing Project: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
  "/library/books/the-untethered-soul/": {
   "added": "2026-12-12",
   "desc": "The Untethered Soul by Michael A. Singer, part by part: read 6 of 20 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
@@ -795,6 +813,12 @@
   "added": "2026-11-12",
   "desc": "Tiny Habits by BJ Fogg, part by part: read 4 of 10 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
   "title": "Tiny Habits: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/ultralearning/": {
+  "added": "2026-12-24",
+  "desc": "Ultralearning by Scott H. Young, part by part: read 6 of 15 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Ultralearning: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/books/why-we-sleep/": {

@@ -3999,8 +3999,8 @@
   }
  },
  "cache_v": 2,
- "candidates": 822,
- "episodes_read": 249,
+ "candidates": 819,
+ "episodes_read": 247,
  "lookups": {
   "100 million leads|": false,
   "100m offers|": false,
@@ -5937,6 +5937,7 @@
   "guest|stop overthinking": false,
   "guest|stop wasting your time": false,
   "guest|suzanne venker": false,
+  "guest|tara swart": false,
   "guest|terry real": false,
   "guest|test your impressions": false,
   "guest|thais aliabadi": false,
@@ -7123,6 +7124,7 @@
   "rich dad poor dad|": false,
   "rich dads cashflow quadrant|": false,
   "richard dawkins books|": false,
+  "richard nixon the life|": false,
   "richer wiser happier|": false,
   "ricochet guns greed and the american way of violence|": false,
   "rising strong|": false,
@@ -7241,6 +7243,7 @@
   "shopify|andy galpin": false,
   "show dont tell|": false,
   "signals the inside story of our hormones|": false,
+  "signs|tara swart": false,
   "silk roads|": false,
   "simply ina|ina garten": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/4f/d8/4f/4fd84fa8-b433-d567-5366-b53b624212ba/9780593234181.d.jpg/600x600bb.jpg",
@@ -8698,7 +8701,7 @@
   "Your Undivided Attention",
   "ZOE Science & Nutrition"
  ],
- "since": "2026-12-02",
+ "since": "2026-12-03",
  "skipped_shows": [
   {
    "show": "The Prof G Pod with Scott Galloway",
@@ -8706,5 +8709,5 @@
   }
  ],
  "stopped_early": "",
- "updated": "2026-12-23"
+ "updated": "2026-12-24"
 }

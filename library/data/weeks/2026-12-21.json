@@ -1,7 +1,7 @@
 {
- "start": "2026-12-17",
- "end": "2026-12-23",
- "updated": "2026-12-23",
+ "start": "2026-12-18",
+ "end": "2026-12-24",
+ "updated": "2026-12-24",
  "new": [
   {
    "title": "Princes and Thieves",
@@ -71,6 +71,23 @@
    "n": 1
   },
   {
+   "title": "Richard Nixon: The Life",
+   "author": "",
+   "new": false,
+   "slug": null,
+   "published": "",
+   "who": [
+    {
+     "name": "Dominic Sandbrook",
+     "kind": "creator",
+     "date": "2026-12-24",
+     "url": "https://feeds.megaphone.fm/GLT4787413333",
+     "note": "praises John A. Farrell's biography of Nixon as excellent"
+    }
+   ],
+   "n": 1
+  },
+  {
    "title": "Watergate",
    "author": "",
    "new": false,
@@ -106,8 +123,8 @@
   }
  ],
  "totals": {
-  "books": 5,
+  "books": 6,
   "new": 2,
-  "mentions": 7
+  "mentions": 8
  }
 }

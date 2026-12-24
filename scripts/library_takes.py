@@ -76,4 +76,8 @@ TAKES = {
  "antifragile": 'Dense and opinionated. The barbell idea in chapter 11 is the one worth remembering.',
  "steal-like-an-artist": 'A quick read for anyone starting a side project. Chapter 6 is the keeper.',
  "the-miracle-morning": 'Worth it for chapter 6 alone. Keep the practices that fit your morning and drop the rest.',
+ "the-black-swan": 'Long and combative, but chapters 4 and 6 change how you read any forecast.',
+ "the-undoing-project": 'Read it for the friendship as much as the science. Chapter 10 on losses is the keeper.',
+ "show-your-work": 'Chapter 3 is the one to try. Posting 1 small thing a day is easier than it sounds.',
+ "ultralearning": 'The most practical learning book here. Chapter 8 on testing yourself is the keeper.',
 }

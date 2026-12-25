@@ -214,7 +214,7 @@ def read_apps(facts, status):
             if isinstance(facts.get("focus"), dict) and "bio" in facts["focus"]:
                 n_plus = f"{(n // 10) * 10}+"
                 facts["focus"]["bio"] = re.sub(
-                    r"\b\d{3}\+ hand-picked Mac and iPhone apps",
+                    r"\b\d{3}\+? hand-picked Mac and iPhone apps",
                     f"{n_plus} hand-picked Mac and iPhone apps",
                     facts["focus"]["bio"],
                 )

@@ -16,7 +16,7 @@
   var CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   // ---------- start page ----------
-  if (page === "start") {
+  if (page === "start" && $("#joinForm")) {
     var ICON = { cal: "#cal", mail: "#mail", gear: "#gear", print: "#print" };
     var L = {
       android: [["cal", "30 days in Google Calendar", "Today's action at your time, plus the short blocks each week asks for"], ["mail", "1 email a day at 8 AM, or the time you pick", "Today's action and a link to check in"], ["gear", "Digital Wellbeing in weeks 3 and 4", "Focus mode and 1 app timer, step by step with screenshots"]],

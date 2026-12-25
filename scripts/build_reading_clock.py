@@ -106,7 +106,7 @@ main = f'''<main id="main" class="wrap" data-rc>
 
 <section class="rc-next" aria-label="Next steps">
 <div class="dark" data-rc-ch><p class="mono">Make the books count</p><h2 style="font-size:30px;color:var(--bg)" data-rc-ch-title>The Useful Reading Challenge 2027</h2><p style="color:#CFD8D2;font-size:16px" data-rc-ch-text>Your plan says how many books you can read. The challenge picks 12 that fix a real problem, tells you which chapters to read, skim or skip, and gives you a tracker and readers doing the same month. $29 until 31 Dec, then $39.</p><a class="btn btn-green" href="/library/challenge/?utm_source=reading-speed-test" data-rc-ch-cta>See the challenge</a></div>
-<div class="card"><p class="mono">Find the minutes</p><h2 style="font-size:30px">Kept: take back your phone time</h2><p style="color:var(--soft);font-size:16px">A free 30-day test of 1 idea from Indistractable, set up on your own phone and calendar and measured by your screen time on day 1 and day 30. Starts Mon 4 Jan 2027.</p><a class="btn btn-line" href="/kept/?utm_source=reading-speed-test">Join Kept free</a></div>
+<div class="card"><p class="mono">Find the minutes</p><h2 style="font-size:30px">Cut your phone time in 30 days</h2><p style="color:var(--soft);font-size:16px">A free 30-day plan built on Indistractable: 1 habit a week, measured by your screen time on day 1 and day 30.</p><a class="btn btn-line" href="/kept/?utm_source=reading-speed-test">See the plan</a></div>
 </section>
 
 <section class="card" aria-labelledby="rc-faq"><h2 id="rc-faq" style="font-size:32px">Questions</h2>

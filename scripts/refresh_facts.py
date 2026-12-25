@@ -357,6 +357,9 @@ def main():
             s = re.sub(r"\b\d{1,2},\d{3}\+? Useful Tech readers", f"{facts['newsletterSubs']} Useful Tech readers", s)
         if facts.get("appsListed"):
             s = re.sub(r"\b\d{3},?\d{0,3} hand-picked apps", f"{facts['appsListed']} hand-picked apps", s)
+            # 25 Dec 2026: the My apps page line was typed by hand and failed the numbers check 3 days running
+            _n10 = int(facts["appsListed"].replace(",", "")) // 10 * 10
+            s = re.sub(r"\b\d{3}\+? hand-picked Mac and iPhone apps", f"{_n10}+ hand-picked Mac and iPhone apps", s)
         # rounded follower counts
         s = re.sub(r"\b\d{2},000(?=\+?\s+(?:Apple users|readers|followers|Mac users|people|Apple Watch|MacBook|iPhone))", rounded, s)
         s = re.sub(r"\b\d{2},000\+ followers", rounded + "+ followers", s)

@@ -50,6 +50,8 @@
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { say(copied); }, function () { say(t); });
     else say(t);
   }
+  // "Make your Mac say it" opens the Caught steps.
+  f.querySelector("[data-how]").addEventListener("click", function () { var d = document.getElementById("caught"); if (d) d.open = true; ev("how"); });
   f.querySelector("[data-share]").addEventListener("click", function () {
     var l = clean(inp.value) || "Put it down.";
     share({ text: "My Mac says \u201c" + l + "\u201d when I pick up my iPhone. What should yours say?", url: "https://theusefulmedia.com/unreach/?s=share&say=" + encodeURIComponent(l) }, "Link copied", "share");

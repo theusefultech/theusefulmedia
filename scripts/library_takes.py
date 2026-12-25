@@ -80,4 +80,8 @@ TAKES = {
  "the-undoing-project": 'Read it for the friendship as much as the science. Chapter 10 on losses is the keeper.',
  "show-your-work": 'Chapter 3 is the one to try. Posting 1 small thing a day is easier than it sounds.',
  "ultralearning": 'The most practical learning book here. Chapter 8 on testing yourself is the keeper.',
+ "made-to-stick": 'The best short guide to explaining anything. Chapter 1 on finding the core is worth rereading.',
+ "switch": 'The rider and elephant picture is the one to keep. Chapter 6 makes any change feel doable.',
+ "the-mom-test": 'The most useful short book for anyone starting a business. Chapter 1 alone changes how you ask questions.',
+ "building-a-storybrand": 'Run your own homepage through chapters 4 to 8 while you read. It shows the gaps fast.',
 }

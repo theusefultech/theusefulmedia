@@ -80,4 +80,8 @@ SUMMARIES = {
  "the-undoing-project": ('Michael Lewis tells the story of Daniel Kahneman and Amos Tversky, the 2 Israeli psychologists who showed how human judgment goes wrong. Their friendship produced the ideas behind behavioral economics, from rules of thumb to loss aversion.', 362),
  "show-your-work": ("Austin Kleon's follow-up to Steal Like an Artist gives 10 short rules for getting your work seen. Share your process every day, teach what you know, build a small audience and keep going without turning into spam.", 224),
  "ultralearning": ('Scott Young learned the MIT computer science course on his own in about a year. He breaks down the 9 principles behind fast self-learning, from mapping a subject and practicing directly to testing yourself and getting quick feedback.', 304),
+ "made-to-stick": ('Chip and Dan Heath show why some ideas stick while others fade. Their 6 traits, simple, unexpected, concrete, credible, emotional and stories, turn any message into one people remember and repeat.', 291),
+ "switch": ('Chip and Dan Heath explain why change is hard and how to make it easier. Direct the logical rider, motivate the emotional elephant and shape the path, with real cases from homes, schools and companies.', 305),
+ "the-mom-test": ('Rob Fitzpatrick shows how to talk to customers so you learn the truth about your idea, even when everyone wants to be nice. Ask about their lives and past behavior, not your idea, and push every chat toward a real commitment.', 136),
+ "building-a-storybrand": ("Donald Miller shows how to clarify a brand's message with a 7-part story framework. Make the customer the hero, position your business as the guide and give a simple plan with a clear call to action.", 240),
 }

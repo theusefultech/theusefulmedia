@@ -4000,7 +4000,7 @@
  },
  "cache_v": 2,
  "candidates": 819,
- "episodes_read": 247,
+ "episodes_read": 259,
  "lookups": {
   "100 million leads|": false,
   "100m offers|": false,
@@ -5693,6 +5693,7 @@
   "guest|nir eyal": false,
   "guest|no1 christianity expert": false,
   "guest|oliver burkeman": false,
+  "guest|olivia fox cabane": false,
   "guest|online gambling": false,
   "guest|oprah winfrey": false,
   "guest|oz pearlman": false,
@@ -6306,6 +6307,7 @@
   },
   "if not winter fragments of sappho|": false,
   "if this be magic the unlikely art of shakespeare in translation|": false,
+  "if this be magic the unlikely art of shakespeare in translation|can shakespeare survive translation": false,
   "if this is a man  the truce|": false,
   "if we tolerate this how the british establishment made the far right respectable|": false,
   "if youre in my office its already too late a divorce lawyers guide to staying|james sexton": false,
@@ -8658,7 +8660,7 @@
   "zen mind beginners mind|": false,
   "ziprecruiter    learn|feedback friday": false
  },
- "lookups_this_run": 2,
+ "lookups_this_run": 1,
  "shows": [
   "Armchair Expert with Dax Shepard",
   "Conversations with Tyler",
@@ -8701,13 +8703,8 @@
   "Your Undivided Attention",
   "ZOE Science & Nutrition"
  ],
- "since": "2026-12-03",
- "skipped_shows": [
-  {
-   "show": "The Prof G Pod with Scott Galloway",
-   "why": "not well-formed (invalid token): line 36302, column 25"
-  }
- ],
+ "since": "2026-12-04",
+ "skipped_shows": [],
  "stopped_early": "",
- "updated": "2026-12-24"
+ "updated": "2026-12-25"
 }

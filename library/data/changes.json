@@ -2191,14 +2191,14 @@
  },
  "/library/this-week/": {
   "added": "2026-12-10",
-  "desc": "New nonfiction books podcasts and creators named in the last 30 days, ranked by how many of them named each one. Updated every day. Week of 18 Dec 2026.",
+  "desc": "New nonfiction books podcasts and creators named in the last 30 days, ranked by how many of them named each one. Updated every day. Week of 19 Dec 2026.",
   "title": "New nonfiction books this week: what podcasts and creators are recommending",
   "type": "Library"
  },
  "/library/today/": {
   "added": "2026-12-10",
-  "desc": "Today's idea: Memento mori is Latin for \"remember that you will die\": a Stoic habit of keeping death in mind so you spend today on what matters. 3 steps to try it today.",
-  "title": "Idea of the Day: Memento mori",
+  "desc": "Today's idea: An implementation intention is a plan that names when and where you'll act: I will [behavior] at [time] in [location]. 3 steps to try it today.",
+  "title": "Idea of the Day: Implementation intentions",
   "type": "Idea of the Day"
  },
  "/library/wrapped/": {

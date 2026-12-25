@@ -3,12 +3,32 @@
   "use strict";
   var STORE = "https://apps.apple.com/app/unreach/id6840123049?mt=12";
   var f = document.querySelector("[data-say]");
-  if (!f) return;
-  var inp = f.querySelector("input"), out = f.querySelector("[data-out]"), panel = document.querySelector("[data-panel]");
   var toast = document.querySelector(".toast"), tt;
   function ev(k) { try { if (window.tumEv) window.tumEv("unreach", k); } catch (e) {} }
   function say(t) { if (!toast) return; toast.textContent = t; toast.classList.add("is-on", "show"); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove("is-on", "show"); }, 2200); }
   function clean(s) { return String(s || "").replace(/https?:\S+|www\.\S+/gi, "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 80); }
+
+  function share(d, copied, k) {
+    ev(k);
+    if (navigator.share) { navigator.share(d).catch(function () {}); return; }
+    var t = d.url;
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { say(copied); }, function () { say(t); });
+    else say(t);
+  }
+
+  // Unreach is a Mac app. On a phone or tablet the first button sends it to the Mac.
+  var phone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (/Mac/.test(navigator.platform || "") && navigator.maxTouchPoints > 1);
+  if (phone) {
+    var s = document.querySelector("[data-send]"), a = document.querySelector("[data-store]"), n = document.querySelector("[data-note]");
+    s.hidden = false; a.classList.add("btn--ghost"); a.firstChild.nodeValue = "See it on the App Store";
+    a.parentNode.insertBefore(s, a);
+    n.firstChild.nodeValue = "Unreach runs on your Mac. AirDrop or message yourself the link. ";
+    s.addEventListener("click", function () { share({ title: "Unreach for Mac", url: STORE }, "Link copied. Open it on your Mac", "send"); });
+  }
+
+  // From here on: the main page only.
+  if (!f) return;
+  var inp = f.querySelector("input"), out = f.querySelector("[data-out]"), panel = document.querySelector("[data-panel]");
 
   // A friend's link opens with their line in the box: /unreach/?say=...
   try { var q = clean(new URLSearchParams(location.search).get("say")); if (q) inp.value = q; } catch (e) {}
@@ -43,13 +63,6 @@
     b.addEventListener("click", function () { inp.value = b.getAttribute("data-line"); talk(inp.value); ev("say-line"); });
   });
 
-  function share(d, copied, k) {
-    ev(k);
-    if (navigator.share) { navigator.share(d).catch(function () {}); return; }
-    var t = d.url;
-    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { say(copied); }, function () { say(t); });
-    else say(t);
-  }
   // "Make your Mac say it" opens the Caught steps.
   f.querySelector("[data-how]").addEventListener("click", function () { var d = document.getElementById("caught"); if (d) d.open = true; ev("how"); });
   f.querySelector("[data-share]").addEventListener("click", function () {
@@ -57,13 +70,4 @@
     share({ text: "My Mac says \u201c" + l + "\u201d when I pick up my iPhone. What should yours say?", url: "https://theusefulmedia.com/unreach/?s=share&say=" + encodeURIComponent(l) }, "Link copied", "share");
   });
 
-  // Unreach is a Mac app. On a phone or tablet the first button sends it to the Mac.
-  var phone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (/Mac/.test(navigator.platform || "") && navigator.maxTouchPoints > 1);
-  if (phone) {
-    var s = document.querySelector("[data-send]"), a = document.querySelector("[data-store]"), n = document.querySelector("[data-note]");
-    s.hidden = false; a.classList.add("btn--ghost"); a.firstChild.nodeValue = "See it on the App Store";
-    a.parentNode.insertBefore(s, a);
-    n.textContent = "Unreach runs on your Mac. AirDrop or message yourself the link.";
-    s.addEventListener("click", function () { share({ title: "Unreach for Mac", url: STORE }, "Link copied. Open it on your Mac", "send"); });
-  }
 })();

@@ -84,4 +84,8 @@ TAKES = {
  "switch": 'The rider and elephant picture is the one to keep. Chapter 6 makes any change feel doable.',
  "the-mom-test": 'The most useful short book for anyone starting a business. Chapter 1 alone changes how you ask questions.',
  "building-a-storybrand": 'Run your own homepage through chapters 4 to 8 while you read. It shows the gaps fast.',
+ "decisive": 'The 10/10/10 rule alone is worth the read. Chapter 2 changes how you frame choices.',
+ "thinking-in-systems": 'Dense but worth it. Chapter 6 on leverage points is the one to come back to.',
+ "the-hard-thing-about-hard-things": 'The most honest book on running a company. Chapter 4 on the Struggle hits hardest.',
+ "when": 'Light and useful. Chapter 1 is enough to rethink how you plan your day.',
 }

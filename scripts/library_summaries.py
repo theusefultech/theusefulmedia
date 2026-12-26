@@ -84,4 +84,8 @@ SUMMARIES = {
  "switch": ('Chip and Dan Heath explain why change is hard and how to make it easier. Direct the logical rider, motivate the emotional elephant and shape the path, with real cases from homes, schools and companies.', 305),
  "the-mom-test": ('Rob Fitzpatrick shows how to talk to customers so you learn the truth about your idea, even when everyone wants to be nice. Ask about their lives and past behavior, not your idea, and push every chat toward a real commitment.', 136),
  "building-a-storybrand": ("Donald Miller shows how to clarify a brand's message with a 7-part story framework. Make the customer the hero, position your business as the guide and give a simple plan with a clear call to action.", 240),
+ "decisive": ('Chip and Dan Heath show why our decisions go wrong and give a 4-step process to fix them. Widen your options, reality-test your assumptions, attain distance before deciding and prepare to be wrong.', 336),
+ "thinking-in-systems": ('Donella Meadows explains how systems work, from a bathtub to an economy. Learn stocks, flows and feedback loops, why systems surprise us, the traps they fall into and the leverage points where change works.', 240),
+ "the-hard-thing-about-hard-things": ('Ben Horowitz shares the hard lessons of building and running a startup, from near collapse at Loudcloud to selling Opsware. Honest advice on layoffs, hiring, politics and leading through the Struggle.', 304),
+ "when": ('Daniel Pink uses research to show that timing shapes how well we do. Learn your daily peak and trough, how to use breaks, beginnings, midpoints and endings, and how groups keep time together.', 272),
 }

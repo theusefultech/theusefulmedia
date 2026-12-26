@@ -34,6 +34,7 @@
 .ur-cta .btn[hidden]{display:none}
 .ur-cta p{margin:0;font-size:1rem;color:var(--graphite)}
 .ur-cta p a{color:var(--text)}
+.ur-cta p.ur-deal{flex-basis:100%;color:var(--text)}
 .ur-sec{padding-block:clamp(30px,4vw,52px)}
 .ur-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:start}
 .ur-sec h2{margin:0 0 14px;font-size:clamp(1.6rem,2.8vw,2.25rem);line-height:1.12;letter-spacing:-.025em;font-weight:700;text-wrap:balance}

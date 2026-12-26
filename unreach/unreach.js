@@ -1,7 +1,7 @@
 /* Unreach page (L-929): type a line, hear it, send it. Speech is the browser's own voice, nothing is uploaded. */
 (function () {
   "use strict";
-  var STORE = "https://apps.apple.com/app/unreach/id6840123049?mt=12";
+  var STORE = "https://apps.apple.com/app/unreach/id6840123049?pt=129515335&ct=send&mt=12";
   var f = document.querySelector("[data-say]");
   var toast = document.querySelector(".toast"), tt;
   function ev(k) { try { if (window.tumEv) window.tumEv("unreach", k); } catch (e) {} }
@@ -15,6 +15,12 @@
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { say(copied); }, function () { say(t); });
     else say(t);
   }
+
+  // Which channel sent this visit: /unreach/?utm_source=reel makes the App Store count it as "reel".
+  try {
+    var src = (new URLSearchParams(location.search).get("utm_source") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 20);
+    if (src) { STORE = STORE.replace("ct=send", "ct=" + src); document.querySelectorAll("[data-store]").forEach(function (x) { x.href = x.href.replace(/ct=[^&]+/, "ct=" + src); }); }
+  } catch (e) {}
 
   // Unreach is a Mac app. On a phone or tablet the first button sends it to the Mac.
   var phone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (/Mac/.test(navigator.platform || "") && navigator.maxTouchPoints > 1);

@@ -1,6 +1,6 @@
 /* Gift strip (L-171, Raja 15 Dec 2026): 1 thin bar at the top of every page on theusefulmedia.com, The Useful Apps included.
    Loaded by /apps/hit.js, which every page carries. Shows 15 Dec 00:00 IST to 26 Dec 07:59 UTC (end of 25 Dec US Pacific,
-   the Skypane $7 Christmas price cutoff), then does nothing. Hidden on /gift/, Usefuls nominee pages and redirect stubs.
+   the Skypane $7 Christmas price cutoff), then does nothing. Hidden on /gift/, /unreach/ (L-929, its own sales page), Usefuls nominee pages and redirect stubs.
    Icon: Fluent UI System Icons gift-24-regular (MIT). No number counting (SB-05).
    After that (Raja, 22 Dec 2026: sell the 2027 planner everywhere) the same bar shows the 2027 Life Planner until
    18 Jan 18:30 UTC, the day before The Unlock opens. It has its own hide key. */
@@ -13,7 +13,7 @@
   var PLAN_END = Date.UTC(2027, 0, 18, 18, 30), planner = now >= END;
   if (now < START || now >= PLAN_END) return;
   var p = location.pathname;
-  if (/^\/gift(\/|$)/.test(p) || /^\/apps\/usefuls\/\d{4}\//.test(p)) return;
+  if (/^\/(gift|unreach)(\/|$)/.test(p) || /^\/apps\/usefuls\/\d{4}\//.test(p)) return;
   if (planner && /^\/(products|links|skypane|privacy|terms)(\/|$)/.test(p)) return;
   var KEY = planner ? "tumc-plannerstrip-2027" : "tumc-giftstrip-2026";
   try { if (localStorage.getItem(KEY)) return; } catch (e) {}

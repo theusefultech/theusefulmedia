@@ -1,6 +1,6 @@
 {
- "pages": 372,
- "pass": 360,
+ "pages": 376,
+ "pass": 364,
  "fail": 12,
  "failing": {
   "/library/new/2026-12/": [
@@ -253,6 +253,9 @@
   "/library/books/the-bogleheads-guide-to-investing/": [
    "title 78 chars",
    "description 187 chars"
+  ],
+  "/library/books/the-hard-thing-about-hard-things/": [
+   "title 76 chars"
   ],
   "/library/books/the-innovators-dilemma/": [
    "title 101 chars"

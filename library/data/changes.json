@@ -341,6 +341,12 @@
   "title": "Confessions of an Advertising Man: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
+ "/library/books/decisive/": {
+  "added": "2026-12-26",
+  "desc": "Decisive by Chip Heath and Dan Heath, part by part: read 7 of 13 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Decisive: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
  "/library/books/deep-work/": {
   "added": "2026-11-12",
   "desc": "Deep Work by Cal Newport, part by part: read 3 of 9 parts, skim or skip the rest, and why. Plus the 4 ideas worth using.",
@@ -671,6 +677,12 @@
   "title": "The Craving Mind: which parts to read (and which to skip)",
   "type": "Book breakdown"
  },
+ "/library/books/the-hard-thing-about-hard-things/": {
+  "added": "2026-12-26",
+  "desc": "The Hard Thing About Hard Things by Ben Horowitz, part by part: read 5 of 9 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "The Hard Thing About Hard Things: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
  "/library/books/the-innovators-dilemma/": {
   "added": "2026-12-16",
   "desc": "2 creators recommended The Innovator's Dilemma since 27 Aug 2026. What each one said, with the moment in their video, plus where to get the book and audiobook.",
@@ -833,6 +845,12 @@
   "title": "Thinking in Bets by Annie Duke: why creators recommend it now",
   "type": "Book breakdown"
  },
+ "/library/books/thinking-in-systems/": {
+  "added": "2026-12-26",
+  "desc": "Thinking in Systems by Donella H. Meadows, part by part: read 5 of 8 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "Thinking in Systems: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
  "/library/books/tiny-habits/": {
   "added": "2026-11-12",
   "desc": "Tiny Habits by BJ Fogg, part by part: read 4 of 10 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
@@ -843,6 +861,12 @@
   "added": "2026-12-24",
   "desc": "Ultralearning by Scott H. Young, part by part: read 6 of 15 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
   "title": "Ultralearning: which chapters to read (and which to skip)",
+  "type": "Book breakdown"
+ },
+ "/library/books/when/": {
+  "added": "2026-12-26",
+  "desc": "When by Daniel H. Pink, part by part: read 4 of 8 chapters, skim or skip the rest, and why. Plus the 4 ideas worth using.",
+  "title": "When: which chapters to read (and which to skip)",
   "type": "Book breakdown"
  },
  "/library/books/why-we-sleep/": {

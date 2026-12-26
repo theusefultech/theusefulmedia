@@ -3999,8 +3999,8 @@
   }
  },
  "cache_v": 2,
- "candidates": 819,
- "episodes_read": 259,
+ "candidates": 818,
+ "episodes_read": 256,
  "lookups": {
   "100 million leads|": false,
   "100m offers|": false,
@@ -4744,6 +4744,7 @@
   "evenings and weekends|": false,
   "every body yoga let go of fear get on the mat love your body|": false,
   "everybody loves our dollars|": false,
+  "everything is figureoutable and|marie forleo": false,
   "everything you want is on the other side of hard rideout a|": false,
   "excellent advice for living|": false,
   "executrix|cheryl strayed": false,
@@ -5101,6 +5102,7 @@
   "guest|cal newport": false,
   "guest|carole hooven phd": false,
   "guest|cheryl strayed": false,
+  "guest|child psychologist": false,
   "guest|china decode": false,
   "guest|chris bailey": false,
   "guest|cia whistleblower": false,
@@ -8703,8 +8705,8 @@
   "Your Undivided Attention",
   "ZOE Science & Nutrition"
  ],
- "since": "2026-12-04",
+ "since": "2026-12-05",
  "skipped_shows": [],
  "stopped_early": "",
- "updated": "2026-12-25"
+ "updated": "2026-12-26"
 }

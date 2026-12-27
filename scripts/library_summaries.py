@@ -88,4 +88,8 @@ SUMMARIES = {
  "thinking-in-systems": ('Donella Meadows explains how systems work, from a bathtub to an economy. Learn stocks, flows and feedback loops, why systems surprise us, the traps they fall into and the leverage points where change works.', 240),
  "the-hard-thing-about-hard-things": ('Ben Horowitz shares the hard lessons of building and running a startup, from near collapse at Loudcloud to selling Opsware. Honest advice on layoffs, hiring, politics and leading through the Struggle.', 304),
  "when": ('Daniel Pink uses research to show that timing shapes how well we do. Learn your daily peak and trough, how to use breaks, beginnings, midpoints and endings, and how groups keep time together.', 272),
+ "extreme-ownership": ('Former Navy SEAL officers Jocko Willink and Leif Babin turn lessons from combat in Ramadi into 12 leadership principles for business and life. Each chapter pairs a battlefield story with a business case.', 320),
+ "outliers": ('Malcolm Gladwell looks at why some people succeed far beyond others. Birth dates, cultural habits, timing and 10,000 hours of practice matter as much as talent.', 309),
+ "daring-greatly": ('Brené Brown draws on her research to show that vulnerability is the root of courage, connection and creativity. She explains shame, the armor we use to hide and how to dare greatly at work, at home and as a parent.', 320),
+ "the-four-agreements": ("Don Miguel Ruiz draws on Toltec wisdom to show how beliefs we learned as kids cause needless suffering. He offers 4 agreements to replace them: be impeccable with your word, don't take anything personally, don't make assumptions and always do your best.", 163),
 }

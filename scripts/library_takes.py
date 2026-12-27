@@ -88,4 +88,8 @@ TAKES = {
  "thinking-in-systems": 'Dense but worth it. Chapter 6 on leverage points is the one to come back to.',
  "the-hard-thing-about-hard-things": 'The most honest book on running a company. Chapter 4 on the Struggle hits hardest.',
  "when": 'Light and useful. Chapter 1 is enough to rethink how you plan your day.',
+ "extreme-ownership": 'Chapter 1 alone is worth it. Owning every result changes how you work.',
+ "outliers": 'A fun read that changes how you see success. Chapter 2 is the one to remember.',
+ "daring-greatly": "Chapter 4 on the armor we wear is the most useful part. It names habits you'll recognize at once.",
+ "the-four-agreements": 'The second agreement is the one to keep. It takes the sting out of most bad days.',
 }

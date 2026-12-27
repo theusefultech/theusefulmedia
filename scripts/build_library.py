@@ -675,6 +675,23 @@ def write_forwards(issues):
             os.remove(p)
 
 
+# 27 Dec 2026 (L-966): Cowork Mastery is off sale. Old issues that plugged it show the Claude Automations Starter Pack instead,
+# so no page links to a product nobody can buy (gumroad_check.py alerts on those). Text after the button stays.
+AUTOMATIONS_PLUG = ('<p><strong>10 jobs to hand to Claude</strong></p><p>The <strong>Claude Automations Starter Pack</strong> has 10 everyday jobs to paste in, '
+                    'from the inbox brief to receipts. It is $29.</p><p class="btn-row"><a class="is-btn" href="https://theusefultech.gumroad.com/l/claude-automations" '
+                    'target="_blank" rel="noopener">Get the Starter Pack</a></p>')
+
+
+def swap_retired(content):
+    def one(m):
+        head, inner = m.group(1), m.group(2)
+        if "gumroad.com/l/cowork-mastery-guide" not in inner:
+            return m.group(0)
+        tail = re.split(r'<p class="btn-row"><a[^>]*cowork-mastery-guide.*?</p>', inner, maxsplit=1, flags=re.S)
+        return head + AUTOMATIONS_PLUG + (tail[1] if len(tail) > 1 else "") + "</aside>"
+    return re.sub(r'(<aside class="callout[^"]*">)(.*?)</aside>', one, content, flags=re.S)
+
+
 def main():
     try:
         sm = fetch(f"{BASE}/sitemap.xml")
@@ -700,6 +717,7 @@ def main():
             continue
         for a, b in REWRITES.items():
             content = content.replace(a, b)
+        content = swap_retired(content)
         issues.append(meta)
         contents[meta["slug"]] = content
         time.sleep(0.4)

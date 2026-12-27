@@ -3999,7 +3999,7 @@
   }
  },
  "cache_v": 2,
- "candidates": 818,
+ "candidates": 820,
  "episodes_read": 256,
  "lookups": {
   "100 million leads|": false,
@@ -4276,6 +4276,7 @@
   "azadi mera brand|": false,
   "back after this|": false,
   "back mechanic|": false,
+  "bad blood|": false,
   "bad boy for life the rise and fall of sean combs|": false,
   "bad boy for life|best of": false,
   "bad company private equity and the death of the american dream|": false,
@@ -5066,6 +5067,7 @@
   "guest|astrologist chani nicholas": false,
   "guest|banned books": false,
   "guest|becky kennedy": false,
+  "guest|ben meer": false,
   "guest|benn jordan": false,
   "guest|best of": false,
   "guest|better in person": false,
@@ -8705,8 +8707,8 @@
   "Your Undivided Attention",
   "ZOE Science & Nutrition"
  ],
- "since": "2026-12-05",
+ "since": "2026-12-06",
  "skipped_shows": [],
  "stopped_early": "",
- "updated": "2026-12-26"
+ "updated": "2026-12-27"
 }

@@ -104,7 +104,6 @@ RULES = [  # first match wins; matched against the lower-cased caption
     (("power user fix",), ("https://theusefultech.gumroad.com/l/iphone-power-user-fix", "Power User Fix Book")),
     (("mac setup guide",),("https://theusefultech.gumroad.com/l/mac-setup-guide", "Mac Setup Guide")),
     (("claude app playbook",), ("https://theusefultech.gumroad.com/l/claude-app-playbook", "Claude App Playbook")),
-    (("cowork mastery",), ("https://theusefultech.gumroad.com/l/cowork-mastery-guide", "Cowork Mastery")),
     (("app library",), (FREE + "the-useful-tech-app-library", "Free App Library")),
     (("daily ten", "siri ai prompts", "siri prompts", "10 siri"), (FREE + "siri-ai-daily-ten-prompts", "Free Siri prompts")),
     (("settings checklist",), (FREE + "the-ios-27-settings-checklist", "Free checklist")),

@@ -236,7 +236,7 @@ def read_apps(facts, status):
 
 def read_local_counts(facts, status):
     # 15 Dec 2026 (Raja A, L-202 item A): "guides" is the number of single guides and templates, the same
-    # list the $149 Everything Bundle sells (29 on Gumroad, checked 15 Dec 2026). Bundles, apps and tools
+    # list the $149 Everything Bundle sells (39 on Gumroad, checked 27 Dec 2026). Bundles, apps and tools
     # (Useful Studio, Creator Pulse, the Cowork audit) never count. Card count was 37 because it added bundles.
     # Change it here by hand when a guide joins or leaves the bundle: facts["guides"] / facts["guidesSource"].
     facts.setdefault("guidesSource", "Everything Bundle on Gumroad (theusefultech.gumroad.com/l/bdezhud)")

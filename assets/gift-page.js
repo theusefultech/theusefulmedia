@@ -37,8 +37,8 @@
       title: "The Useful Tech Everything Bundle",
       price: "$149",
       url: "https://theusefultech.gumroad.com/l/bdezhud?wanted=true",
-      hintLine: "All 29 Mac, iPhone, Craft, and Claude playbooks in 1 instant download.",
-      redeem: "Open your Gumroad gift email to access all 29 guides and templates right away."
+      hintLine: "All 39 Mac, iPhone, Craft, and Claude playbooks in 1 instant download.",
+      redeem: "Open your Gumroad gift email to access all 39 guides and templates right away."
     },
     setapp: {
       title: "Setapp Gift Card (250+ Mac & iOS Apps)",

@@ -6,7 +6,7 @@
       name: "The Useful Tech Everything Bundle",
       price: "$149 one-time",
       url: "https://theusefulmedia.com/products/",
-      category: "AI workflow training & Mac productivity library (29 guides)",
+      category: "AI workflow training & Mac productivity library (39 guides)",
       outcome: "covers Claude Code, Claude Cowork automations, Mac power-user workflows, and prompt systems I can apply immediately in daily work"
     },
     "useful-studio": {
@@ -28,21 +28,21 @@
       price: "$149 per year",
       url: "https://theusefulmedia.com/team/",
       category: "Team AI training & rollout license (5 people)",
-      outcome: "gives our team of up to 5 a 5-day rollout plan, 4 Claude playbooks, and shared workflow templates so everyone ships automations by Friday"
+      outcome: "gives our team of up to 5 a 5-day rollout plan, 3 Claude playbooks, 10 ready automations, and shared workflow templates so everyone ships automations by Friday"
     },
     "team-15": {
       name: "Claude at Work: Team Kit (up to 15 seats)",
       price: "$349 per year",
       url: "https://theusefulmedia.com/team/",
       category: "Team AI training & rollout license (15 people)",
-      outcome: "equips up to 15 people with a 5-day Claude rollout plan, 4 playbooks, and shared workflow templates (~$23 per person a year)"
+      outcome: "equips up to 15 people with a 5-day Claude rollout plan, 3 playbooks, 10 ready automations, and shared workflow templates (~$23 per person a year)"
     },
     "team-50": {
       name: "Claude at Work: Team Kit (up to 50 seats)",
       price: "$799 per year",
       url: "https://theusefulmedia.com/team/",
       category: "Company-wide AI training & rollout license (50 people)",
-      outcome: "equips up to 50 people with a 5-day Claude rollout plan, 4 playbooks, and shared workflow templates (~$16 per person a year)"
+      outcome: "equips up to 50 people with a 5-day Claude rollout plan, 3 playbooks, 10 ready automations, and shared workflow templates (~$16 per person a year)"
     },
     "claude-code-playbook": {
       name: "The Claude Code Playbook for Non-Developers",

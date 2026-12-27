@@ -21,7 +21,7 @@ SHOP = {
     "mac-setup-guide": ("The Mac Setup Guide", "Go from unboxing to a Mac set up exactly how you want it in one weekend.", "mac-setup-guide", "$39"),
     "iphone-power-user-fix": ("The iPhone Power User Fix Book", "45 fixes for the annoying things stock iOS apps do, organised by app.", "iphone-power-user-fix", "$19"),
     "apple-bundle": ("The Ultimate Apple Productivity Bundle", "4 of the most popular Apple guides, together in one bundle.", "apple-bundle", "$49"),
-    "cowork-mastery-guide": ("Cowork Mastery", "Set up Claude Cowork on your Mac so it does the work instead of waiting for prompts.", "cowork-mastery-guide", "$59"),
+    "claude-automations": ("Claude Automations Starter Pack", "10 everyday jobs to paste into Claude, from your morning inbox brief to receipts in a sheet.", "claude-automations", "$29"),
     "exmyz": ("The Daily Shift Wallpaper System", "36 iPhone wallpapers that change on their own with the time of day.", "exmyz", "$7.99"),
 }
 TAGS = {"iphone": "iPhone", "mac": "Mac", "ipad": "iPad", "watch": "Apple Watch", "siri": "Siri AI", "ai": "AI", "notes": "Notes",

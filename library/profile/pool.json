@@ -1,30 +1,29 @@
 {
- "week": "2026-12-07",
+ "week": "2026-12-28",
  "target": 100,
  "note": "Weekly pool for the Useful Life For your reading card. types: life_area. wants: reading_goal or pace. paces: hard filter.",
  "items": [
   {
-   "id": "l2026-12-07-01",
+   "id": "l2026-12-28-01",
    "types": [
     "habits"
    ],
    "wants": [
     "apply",
-    "steady"
+    "fast"
    ],
    "paces": [
-    "steady",
     "fast"
    ],
    "tags": [
     "Habits",
     "Your next read"
    ],
-   "title": "Your next read: Tiny Habits by BJ Fogg",
-   "text": "Fits a reader whose big habit goals fade by week 2: Fogg starts with a behavior so small it takes 30 seconds and ties it to something you already do. Read it at a steady pace and pick 1 tiny habit after the first 3 chapters."
+   "title": "Your next read: Atomic Habits by James Clear",
+   "text": "Fits a reader who wants a clear system to start now: Clear builds it on 4 laws of behavior change. A fast reader can finish a part a day and set up 1 habit with each law."
   },
   {
-   "id": "l2026-12-07-02",
+   "id": "l2026-12-28-02",
    "types": [
     "habits"
    ],
@@ -40,32 +39,13 @@
     "Habits",
     "Your next read"
    ],
-   "title": "Your next read: The Power of Habit by Charles Duhigg",
-   "text": "Fits a reader who wants to understand why habits stick before changing any: it breaks every habit into a cue, a routine and a reward. Read 1 chapter a sitting and write down the cue of 1 habit of yours after each."
+   "title": "Your next read: Good Habits, Bad Habits by Wendy Wood",
+   "text": "Fits a reader who keeps blaming willpower: Wood shows how context and repetition shape what you do without thinking. Read 1 chapter a week and change 1 cue in your room or routine after each."
   },
   {
-   "id": "l2026-12-07-03",
+   "id": "l2026-12-28-03",
    "types": [
-    "focus"
-   ],
-   "wants": [
-    "apply",
-    "fast"
-   ],
-   "paces": [
-    "fast"
-   ],
-   "tags": [
-    "Focus",
-    "Your next read"
-   ],
-   "title": "Your next read: Deep Work by Cal Newport",
-   "text": "Fits a reader who needs long unbroken stretches to do hard work: Newport lays out 4 rules for building them. A fast reader can finish Part 1 in a weekend, then use Part 2 to book a daily deep work block."
-  },
-  {
-   "id": "l2026-12-07-04",
-   "types": [
-    "focus"
+    "habits"
    ],
    "wants": [
     "choose",
@@ -75,117 +55,39 @@
     "steady"
    ],
    "tags": [
-    "Focus",
+    "Habits",
     "Your next read"
    ],
-   "title": "Your next read: Digital Minimalism by Cal Newport",
-   "text": "Fits a reader who wants to cut back on screens without quitting everything: it starts with a 30 day declutter, then adds back only what earns its place. Read the first 2 chapters, start the declutter, and finish the book over the 30 days."
+   "title": "Your next read: Better Than Before by Gretchen Rubin",
+   "text": "Fits a reader who has tried habit systems that did not suit them: Rubin helps you find which approach matches your own temperament. Read at a steady pace and test 1 strategy a week."
   },
   {
-   "id": "l2026-12-07-05",
+   "id": "l2026-12-28-04",
    "types": [
     "focus"
    ],
    "wants": [
-    "more",
-    "slow"
+    "apply",
+    "steady"
    ],
    "paces": [
-    "slow",
-    "steady"
+    "steady",
+    "fast"
    ],
    "tags": [
     "Focus",
     "Your next read"
    ],
-   "title": "Your next read: Four Thousand Weeks by Oliver Burkeman",
-   "text": "Fits a reader who feels behind however much they get done: Burkeman argues that you cannot do it all and shows how to choose with that in mind. Read it slowly, 1 chapter every few days, and leave time to think between them."
+   "title": "Your next read: Indistractable by Nir Eyal",
+   "text": "Fits a reader who knows what to work on but keeps getting pulled off it: Eyal covers how to manage internal triggers and block outside ones. Read 1 section a day and pick 1 trigger to track that week."
   },
   {
-   "id": "l2026-12-07-06",
+   "id": "l2026-12-28-05",
    "types": [
-    "money"
-   ],
-   "wants": [
-    "more",
-    "steady"
-   ],
-   "paces": [
-    "steady",
-    "fast"
-   ],
-   "tags": [
-    "Money",
-    "Your next read"
-   ],
-   "title": "Your next read: The Psychology of Money by Morgan Housel",
-   "text": "Fits a reader who knows the basics but wants to understand why people make bad money choices: it covers 19 short stories on behavior over math. Read 1 story a day and finish in under 3 weeks."
-  },
-  {
-   "id": "l2026-12-07-07",
-   "types": [
-    "money"
-   ],
-   "wants": [
-    "apply",
-    "fast"
-   ],
-   "paces": [
-    "fast"
-   ],
-   "tags": [
-    "Money",
-    "Your next read"
-   ],
-   "title": "Your next read: I Will Teach You to Be Rich by Ramit Sethi",
-   "text": "Fits a reader who wants a plan to follow now: it sets out a 6 week program for accounts, saving and investing. Read a week's chapter, then set up the matching account before you read on."
-  },
-  {
-   "id": "l2026-12-07-08",
-   "types": [
-    "money"
+    "focus"
    ],
    "wants": [
     "choose",
-    "steady"
-   ],
-   "paces": [
-    "steady"
-   ],
-   "tags": [
-    "Money",
-    "Your next read"
-   ],
-   "title": "Your next read: The Simple Path to Wealth by JL Collins",
-   "text": "Fits a reader overwhelmed by investing options: Collins argues for low cost index funds and explains why in plain language. Read it at a steady pace and note the 1 fund choice he describes in the later chapters."
-  },
-  {
-   "id": "l2026-12-07-09",
-   "types": [
-    "mindset"
-   ],
-   "wants": [
-    "more",
-    "steady"
-   ],
-   "paces": [
-    "steady",
-    "fast"
-   ],
-   "tags": [
-    "Mindset",
-    "Your next read"
-   ],
-   "title": "Your next read: Mindset by Carol Dweck",
-   "text": "Fits a reader who gives up when something gets hard: Dweck separates a fixed mindset from a growth mindset and shows what each does to effort. Spot which mindset you use in the first 2 chapters, then read on at your own speed."
-  },
-  {
-   "id": "l2026-12-07-10",
-   "types": [
-    "mindset"
-   ],
-   "wants": [
-    "finish",
     "fast"
    ],
    "paces": [
@@ -193,11 +95,109 @@
     "steady"
    ],
    "tags": [
+    "Focus",
+    "Your next read"
+   ],
+   "title": "Your next read: Make Time by Jake Knapp and John Zeratsky",
+   "text": "Fits a reader with a full calendar who wants room for what matters: it offers short tactics you pick from rather than a plan to follow. Skim the whole book in a weekend, then try 1 tactic a day."
+  },
+  {
+   "id": "l2026-12-28-06",
+   "types": [
+    "money"
+   ],
+   "wants": [
+    "choose",
+    "steady"
+   ],
+   "paces": [
+    "steady"
+   ],
+   "tags": [
+    "Money",
+    "Your next read"
+   ],
+   "title": "Your next read: Your Money or Your Life by Vicki Robin and Joe Dominguez",
+   "text": "Fits a reader who wants to know what their spending really costs in time: it sets out a 9 step program built around that idea. Read 1 step a week and do the exercise before moving on."
+  },
+  {
+   "id": "l2026-12-28-07",
+   "types": [
+    "money"
+   ],
+   "wants": [
+    "more",
+    "slow"
+   ],
+   "paces": [
+    "slow",
+    "steady"
+   ],
+   "tags": [
+    "Money",
+    "Your next read"
+   ],
+   "title": "Your next read: The Millionaire Next Door by Thomas Stanley and William Danko",
+   "text": "Fits a reader who thinks building wealth takes a high income: the authors studied wealthy Americans and found many spent well below their means. Read it slowly and compare each chapter with your own spending."
+  },
+  {
+   "id": "l2026-12-28-08",
+   "types": [
+    "money"
+   ],
+   "wants": [
+    "apply",
+    "fast"
+   ],
+   "paces": [
+    "fast"
+   ],
+   "tags": [
+    "Money",
+    "Your next read"
+   ],
+   "title": "Your next read: The Bogleheads' Guide to Investing by Taylor Larimore, Mel Lindauer and Michael LeBoeuf",
+   "text": "Fits a reader ready to start investing who wants a plain, low cost approach. A fast reader can read the first chapters in a weekend and write down their own plan before going on."
+  },
+  {
+   "id": "l2026-12-28-09",
+   "types": [
+    "mindset"
+   ],
+   "wants": [
+    "finish",
+    "steady"
+   ],
+   "paces": [
+    "steady",
+    "fast"
+   ],
+   "tags": [
     "Mindset",
     "Your next read"
    ],
-   "title": "Your next read: Man's Search for Meaning by Viktor Frankl",
-   "text": "Fits a reader looking for a short book on why we keep going: Frankl writes about his years in Nazi camps and the psychology he built from them. It is about 160 pages, so read it in 2 or 3 evenings and let the second half sink in."
+   "title": "Your next read: Grit by Angela Duckworth",
+   "text": "Fits a reader who starts strong but fades: Duckworth looks at how passion and perseverance predict long term results. Read it at a steady pace and name 1 goal you want to stick with before you start."
+  },
+  {
+   "id": "l2026-12-28-10",
+   "types": [
+    "mindset"
+   ],
+   "wants": [
+    "more",
+    "slow"
+   ],
+   "paces": [
+    "slow",
+    "steady"
+   ],
+   "tags": [
+    "Mindset",
+    "Your next read"
+   ],
+   "title": "Your next read: The Obstacle Is the Way by Ryan Holiday",
+   "text": "Fits a reader facing a setback right now: Holiday uses Stoic ideas to show how to treat a problem as the path forward. Read 1 short chapter a sitting and apply it to 1 live problem."
   }
  ]
 }

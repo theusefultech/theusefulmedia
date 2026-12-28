@@ -93,7 +93,7 @@ TAKES = {
  "daring-greatly": "Chapter 4 on the armor we wear is the most useful part. It names habits you'll recognize at once.",
  "the-four-agreements": 'The second agreement is the one to keep. It takes the sting out of most bad days.',
  "the-tipping-point": 'Chapter 2 on connectors, mavens and salesmen is the part that sticks. It changes how you think about word of mouth.',
- "blink": 'A quick, fun read. Chapter 3 on hidden bias is the one to remember.',
+ "blink": 'A fun read. Chapter 3 on hidden bias is the one to remember.',
  "radical-candor": 'Caring and challenging at the same time is the idea to keep. Chapter 2 makes asking for feedback feel easy.',
  "the-happiness-hypothesis": 'Chapter 1 explains why willpower so often fails. Chapter 10 is the most hopeful part.',
 }

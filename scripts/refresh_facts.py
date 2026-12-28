@@ -39,6 +39,7 @@ APPS_SITEMAP_URL = "https://theusefulmedia.com/apps/sitemap.xml"
 
 PAGES = [
     "index.html",
+    "our-apps/index.html",
     "about/index.html",
     "work-with-me/index.html",
     "ai-visibility/index.html",

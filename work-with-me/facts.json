@@ -16,6 +16,26 @@
   "guides": "39",
   "apps": [
     {
+      "name": "Unreach",
+      "status": "live",
+      "since": "2026-12-21",
+      "platform": "Mac",
+      "price": "Free for 3 focus sessions a day, $9.99 once until 31 January 2027, then $19.99",
+      "line": "Counts every time you pick up your iPhone while you work, and can say a line you wrote when it happens.",
+      "page": "/unreach/",
+      "store": "https://apps.apple.com/app/unreach/id6840123049"
+    },
+    {
+      "name": "Skypane",
+      "status": "live",
+      "since": "2026-12",
+      "platform": "Mac",
+      "price": "$9 for 1 Mac or $15 for 5 Macs, once",
+      "line": "Rain, snow and lightning on your Mac's glass, behind your windows, following your real weather.",
+      "page": "/skypane/",
+      "store": "https://skypane.app/"
+    },
+    {
       "name": "Wristkeeper",
       "status": "live",
       "since": "2026-11-13",

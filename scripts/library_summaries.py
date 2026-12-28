@@ -92,4 +92,8 @@ SUMMARIES = {
  "outliers": ('Malcolm Gladwell looks at why some people succeed far beyond others. Birth dates, cultural habits, timing and 10,000 hours of practice matter as much as talent.', 309),
  "daring-greatly": ('Brené Brown draws on her research to show that vulnerability is the root of courage, connection and creativity. She explains shame, the armor we use to hide and how to dare greatly at work, at home and as a parent.', 320),
  "the-four-agreements": ("Don Miguel Ruiz draws on Toltec wisdom to show how beliefs we learned as kids cause needless suffering. He offers 4 agreements to replace them: be impeccable with your word, don't take anything personally, don't make assumptions and always do your best.", 163),
+ "the-tipping-point": ('Malcolm Gladwell explains how ideas, products and behaviors spread like epidemics. A few connected people, a sticky message and the right setting can tip a trend from small to everywhere.', 301),
+ "blink": ('Malcolm Gladwell explores the snap judgments we make in the first 2 seconds. Sometimes they beat careful analysis, and sometimes bias and stress make them go badly wrong.', 296),
+ "radical-candor": ('Kim Scott, a former manager at Google and Apple, shows how to be a good boss by caring personally and challenging directly. She gives a simple model for feedback and practical tools for building a team.', 272),
+ "the-happiness-hypothesis": ('Jonathan Haidt tests 10 great ideas from ancient wisdom against modern psychology. He shows what really makes us happy, from taming the emotional elephant within to finding connection and meaning.', 297),
 }

@@ -1,0 +1,29 @@
+[
+ {
+  "id": "giveaway",
+  "until": "2027-01-01T10:00:00+05:30",
+  "title": "Win 1 of 40 licenses for paid Mac and iPhone apps.",
+  "line": "Free to enter. Draw on 1 January.",
+  "cta": "Enter the giveaway",
+  "url": "https://theusefulmedia.com/apps/giveaway/",
+  "image": "/links/giveaway-thumb.webp"
+ },
+ {
+  "id": "tinystack",
+  "until": "2027-01-31T23:59:00+05:30",
+  "title": "Trade brain rot for a brain stack.",
+  "line": "Tinystack, my new iPhone app. Free to start.",
+  "cta": "Build a stack",
+  "url": "https://theusefulmedia.com/stack/",
+  "image": "/links/tinystack-thumb.webp"
+ },
+ {
+  "id": "planner27",
+  "until": "2027-01-31T23:59:00+05:30",
+  "title": "Set your 2027 goals once and get reminded all year.",
+  "line": "2027 Life Planner for Craft. $19 until 31 Jan.",
+  "cta": "See the planner",
+  "url": "https://theusefultech.gumroad.com/l/2027-life-planner",
+  "image": "/links/planner-2027-thumb.webp"
+ }
+]

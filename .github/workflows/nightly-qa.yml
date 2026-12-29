@@ -22,6 +22,10 @@ jobs:
         if: always()
         env: { UPLOAD_KEY: "${{ secrets.UPLOAD_KEY }}" }
         run: python3 dod_check.py ${{ inputs.dod_only && '--no-alert' || '' }}
+      - name: Link in bio has every new Instagram post (29 Dec 2026, L-974, after it froze for 8 weeks)
+        if: ${{ always() && !inputs.dod_only }}
+        env: { UPLOAD_KEY: "${{ secrets.UPLOAD_KEY }}" }
+        run: python3 links_check.py
       - uses: actions/setup-node@v4
         if: ${{ !inputs.dod_only }}
         with: { node-version: 22 }

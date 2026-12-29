@@ -16,6 +16,18 @@
   "guides": "39",
   "apps": [
     {
+      "name": "Tinystack",
+      "status": "live",
+      "since": "2026-12-29",
+      "platform": "iPhone",
+      "price": "Free to start, Pro $29.99 a year or $4.99 a month, founding lifetime price $49.99 until 10 January 2027",
+      "line": "Plans your free time with real things you enjoy, and keeps your phone out of reach while you do them.",
+      "page": "/stack/",
+      "store": "https://apps.apple.com/app/tinystack-offline-planner/id6837247878",
+      "icon": "/stack/icon.svg",
+      "short": "Fills your free time with things you enjoy, phone away."
+    },
+    {
       "name": "Unreach",
       "status": "live",
       "since": "2026-12-21",
@@ -23,7 +35,9 @@
       "price": "Free for 3 focus sessions a day, $9.99 once until 31 January 2027, then $19.99",
       "line": "Counts every time you pick up your iPhone while you work, and can say a line you wrote when it happens.",
       "page": "/unreach/",
-      "store": "https://apps.apple.com/app/unreach/id6840123049"
+      "store": "https://apps.apple.com/app/unreach/id6840123049",
+      "icon": "/unreach/m/icon.webp",
+      "short": "Catches you picking up your iPhone while you work."
     },
     {
       "name": "Skypane",
@@ -33,7 +47,9 @@
       "price": "$9 for 1 Mac or $15 for 5 Macs, once",
       "line": "Rain, snow and lightning on your Mac's glass, behind your windows, following your real weather.",
       "page": "/skypane/",
-      "store": "https://skypane.app/"
+      "store": "https://skypane.app/",
+      "icon": "/skypane/m/icon-64.webp",
+      "short": "Your real weather, behind your Mac windows."
     },
     {
       "name": "Wristkeeper",
@@ -43,7 +59,9 @@
       "price": "Free for 3 watches, Pro from $3.99 a month",
       "line": "Picks which of your watches to wear each morning and shows what each one costs per wear.",
       "page": "/wristkeeper/",
-      "store": "https://apps.apple.com/app/wristkeeper-watch-collection/id6819904928"
+      "store": "https://apps.apple.com/app/wristkeeper-watch-collection/id6819904928",
+      "icon": "/wristkeeper/assets/icon-180.webp",
+      "short": "Picks which of your watches to wear today."
     },
     {
       "name": "Textlore",
@@ -53,7 +71,9 @@
       "price": "14-day free trial, then $29 once",
       "line": "Search, browse and export your whole Messages history on your Mac. Nothing leaves your Mac.",
       "page": "https://textlore.app/",
-      "store": "https://textlore.app/"
+      "store": "https://textlore.app/",
+      "icon": "/our-apps/img/textlore-icon.webp",
+      "short": "Search every text you have ever sent on your Mac."
     }
   ],
   "brands": {

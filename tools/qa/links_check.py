@@ -2,7 +2,8 @@
 """Nightly: does the live link in bio page have every Instagram post? (29 Dec 2026, L-974)
 
 The page froze from 2 Nov to 29 Dec 2026 and nothing noticed. This compares the posting program's public feed with the
-live page's own list. A post that has been out for 6 hours and is still missing files 1 alert. No alert on days with
+live page's own list. A post that has been out for 26 hours and is still missing files 1 alert (GitHub runs the hourly job only
+every 4 to 8 hours, so anything shorter would be a false alarm). No alert on days with
 no posts, so a planned pause never raises one. Free: no Claude usage. --no-alert prints only.
 """
 import json, os, re, sys, time, urllib.request
@@ -21,7 +22,7 @@ def missing(feed, have, now):
     for it in re.findall(r"<item>(.*?)</item>", feed, re.S):
         pid = re.search(r"<guid[^>]*>(.*?)</guid>", it).group(1)
         at = parsedate_to_datetime(re.search(r"<pubDate>(.*?)</pubDate>", it).group(1)).timestamp()
-        if pid not in have and now - at > 6 * 3600:
+        if pid not in have and now - at > 26 * 3600:
             out.append(pid)
     return out
 

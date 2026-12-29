@@ -50,5 +50,11 @@ jobs:
             echo "No changes"
           else
             git commit -m "Update newsletter library"
-            git push
+            # 29 Dec 2026 (L-974): another job often pushes at the same minute. Rebase and try again instead of losing the build.
+            for n in 1 2 3 4; do
+              git push && exit 0
+              git pull --rebase -X theirs -q || git rebase --abort
+              sleep $((n * 5))
+            done
+            exit 1
           fi

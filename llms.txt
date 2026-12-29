@@ -2,7 +2,7 @@
 
 > The Useful Media Co is a one-person Apple media company in Chennai, India, run by Raja. It publishes The Useful Tech (the #1 Apple blog on Medium, 78,000+ followers, 3.42M views, 1,775 Useful Tech readers), runs The Useful Apps (a curated directory of 690+ Mac and iPhone apps with daily price tracking, comparisons and sponsorships), publishes The Useful Life (books), and builds Apple apps and guides.
 
-Last updated: 2026-12-25
+Last updated: 2026-12-29
 
 ## The Useful Apps & Sponsorships
 
@@ -39,6 +39,11 @@ Last updated: 2026-12-25
 - [Watch rotation](https://theusefulmedia.com/wristkeeper/watch-rotation/): How to wear every watch you own: 3 rotation rules, a wear log, and Wristkeeper picking from your box each morning.
 - [Watch cost per wear](https://theusefulmedia.com/wristkeeper/cost-per-wear/): Watch cost per wear is what you paid divided by the days you wore it, worked out by hand, in a spreadsheet, or with Wristkeeper.
 - [Watch insurance list](https://theusefulmedia.com/wristkeeper/watch-insurance-list/): What to record for each watch in an insurance list (reference, serial, price paid, value, 4 photos), where to keep it, and Wristkeeper's PDF and CSV export.
+- [Which watch should I sell?](https://theusefulmedia.com/wristkeeper/which-watch-to-sell/): 4 checks for picking the watch to sell: 90 days unworn, highest cost per wear, would you buy it again, and what sold listings say it brings in.
+- [Watch wear tracker](https://theusefulmedia.com/wristkeeper/watch-wear-tracker/): What to log each day and what 30 days of wears tells you.
+- [Watch collection value](https://theusefulmedia.com/wristkeeper/watch-collection-value/): 3 ways to value a watch, what moves the number, and how often to update it.
+- [How often to service a watch](https://theusefulmedia.com/wristkeeper/watch-service-interval/): The intervals brands give, 5 signs it needs a service, and a service log.
+- [Watch collection spreadsheet](https://theusefulmedia.com/wristkeeper/watch-collection-spreadsheet/): A free CSV template with columns for price, wears and service dates.
 
 ## The Useful Library
 

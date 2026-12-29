@@ -465,6 +465,20 @@
   "tags": [
    "iphone",
    "travel"
+  ],
+  "faq": [
+   [
+    "What should I set up on my iPhone before I fly?",
+    "The first page is a 10-minute checklist for the night before: documents scanned into Files, Medical ID filled in, the eSIM installed, tickets in Wallet, maps saved offline, currencies set in Calculator, a Travel Focus, and entertainment downloaded."
+   ],
+   [
+    "Which tricks work without a signal?",
+    "Saved maps, pages in your Reading List, documents in Files and downloaded translation languages. On an iPhone 14 or newer you can also send messages and reach Emergency SOS by satellite, where Apple offers it."
+   ],
+   [
+    "Do I need to install any apps?",
+    "No. Almost every trick uses something built into the iPhone. Google Maps is named once as another way to save maps offline."
+   ]
   ]
  },
  {
@@ -488,6 +502,20 @@
   "thumb": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/product_variant_asset/asset/455e136e-b040-4159-afe6-1171c76dd33f/beehiiv-cover-fix-list.png",
   "tags": [
    "iphone"
+  ],
+  "faq": [
+   [
+    "How do I stop the Preview app opening every PDF from Files?",
+    "Press and hold a PDF in Files, tap Open With, scroll to the bottom and pick Preview with Quick Look. Do it once for PDF, once for JPG and once for PNG. Deleting the Preview app does the same job for every file type."
+   ],
+   [
+    "Why does the Files app say a file doesn't exist when it does?",
+    "Search inside a folder can miss it. Go back to the Browse screen and search from Recents or On My iPhone. There are also 2 Downloads folders, 1 on the iPhone and 1 in iCloud Drive, and search doesn't cover both at once."
+   ],
+   [
+    "Do I have to buy an app to fix Files?",
+    "Not for the 5 fixes, which use settings already on your iPhone or free tools such as LocalSend. The last page has a table of which app to get if 1 problem still annoys you."
+   ]
   ]
  },
  {

@@ -956,14 +956,14 @@
       var lbl = $(".btn-label", form); if (lbl) lbl.textContent = "You're in";
       if (email) $("input[type=email]", form).value = email;
       msg.className = "signup-msg is-ok";
-      msg.textContent = existing === "returning" ? "You're on the list. See you on launch day." : existing ? "You're already on the list. See you on launch day." : "You're on the list. 1 email on launch day with the founding price. Your first Useful Life email is on its way.";
+      msg.textContent = existing === "returning" ? "You're on the list. 1 email when the Mac app lands." : existing ? "You're already on the list. 1 email when the Mac app lands." : "You're on the list. 1 email when the Mac app lands. Your first Useful Life email is on its way.";
     });
   }
   document.addEventListener("signup:done", function (e) {
     if (!(e.detail && e.detail.existing)) confetti();
     state.joined = true; save();
     markJoined(e.detail && e.detail.email, e.detail && e.detail.existing);
-    toast("You're on the Tinystack waitlist");
+    toast("You're on the Mac list");
   });
 
 

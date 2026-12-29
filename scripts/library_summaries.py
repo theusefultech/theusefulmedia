@@ -96,4 +96,8 @@ SUMMARIES = {
  "blink": ('Malcolm Gladwell explores the snap judgments we make in the first 2 seconds. Sometimes they beat careful analysis, and sometimes bias and stress make them go badly wrong.', 296),
  "radical-candor": ('Kim Scott, a former manager at Google and Apple, shows how to be a good boss by caring personally and challenging directly. She gives a simple model for feedback and practical tools for building a team.', 272),
  "the-happiness-hypothesis": ('Jonathan Haidt tests 10 great ideas from ancient wisdom against modern psychology. He shows what really makes us happy, from taming the emotional elephant within to finding connection and meaning.', 297),
+ "drive": ('Daniel Pink shows that rewards and punishment work for simple tasks but fail for creative ones. Real motivation comes from autonomy, mastery and purpose.', 272),
+ "contagious": ('Jonah Berger explains why some products, ideas and videos catch on. His 6 principles, called STEPPS, show how to make anything more likely to be shared.', 256),
+ "the-paradox-of-choice": ('Barry Schwartz shows how too many choices make us less happy. He explains why chasing the best leads to regret and gives simple steps to choose with less stress.', 265),
+ "smarter-faster-better": ('Charles Duhigg looks at the science of productivity through 8 ideas, from motivation and teams to focus, goals and decisions. Real stories from Google, Disney and the FBI show how they work.', 380),
 }

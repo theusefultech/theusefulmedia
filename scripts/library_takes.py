@@ -96,4 +96,8 @@ TAKES = {
  "blink": 'A fun read. Chapter 3 on hidden bias is the one to remember.',
  "radical-candor": 'Caring and challenging at the same time is the idea to keep. Chapter 2 makes asking for feedback feel easy.',
  "the-happiness-hypothesis": 'Chapter 1 explains why willpower so often fails. Chapter 10 is the most hopeful part.',
+ "drive": 'Autonomy, mastery and purpose is the idea to keep. Chapter 2 is the most surprising part.',
+ "contagious": 'The most practical book on word of mouth. Chapter 2 on triggers is the one to use first.',
+ "the-paradox-of-choice": 'Chapter 4 on maximizers and satisficers is the part to keep. It makes good enough feel like a win.',
+ "smarter-faster-better": 'Chapter 2 on psychological safety is the most useful part. It changes how you run any meeting.',
 }

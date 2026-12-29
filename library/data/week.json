@@ -1,7 +1,7 @@
 {
- "start": "2026-12-22",
- "end": "2026-12-28",
- "updated": "2026-12-28",
+ "start": "2026-12-23",
+ "end": "2026-12-29",
+ "updated": "2026-12-29",
  "new": [],
  "still": [
   {
@@ -20,28 +20,11 @@
     }
    ],
    "n": 1
-  },
-  {
-   "title": "Watergate",
-   "author": "",
-   "new": false,
-   "slug": null,
-   "published": "",
-   "who": [
-    {
-     "name": "Dominic Sandbrook",
-     "kind": "creator",
-     "date": "2026-12-22",
-     "url": "https://feeds.megaphone.fm/GLT4787413333",
-     "note": "Considers it the best single-volume survey of the Watergate scandal"
-    }
-   ],
-   "n": 1
   }
  ],
  "totals": {
-  "books": 2,
+  "books": 1,
   "new": 0,
-  "mentions": 2
+  "mentions": 1
  }
 }

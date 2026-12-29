@@ -3999,8 +3999,8 @@
   }
  },
  "cache_v": 2,
- "candidates": 820,
- "episodes_read": 252,
+ "candidates": 814,
+ "episodes_read": 245,
  "lookups": {
   "100 million leads|": false,
   "100m offers|": false,
@@ -6069,6 +6069,7 @@
   "how to be a good creature|": false,
   "how to be a stoic|": false,
   "how to be idle|": false,
+  "how to be magnetic the science of charisma attraction and human connection|francesca tighinean": false,
   "how to be okay when nothing is okay|": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication211/v4/72/5d/09/725d098a-2d3d-967a-d9ab-b82c028911b5/9780593833223.d.jpg/600x600bb.jpg",
    "apple_url": "https://books.apple.com/us/book/how-to-be-okay-when-nothing-is-okay/id6747997985",
@@ -7082,6 +7083,7 @@
   "radical confidence|": false,
   "radical surrender letting go in a world addicted to control|": false,
   "radical surrender letting go in a world addicted to control|anna lembke": false,
+  "radical surrender letting go in a world addicted to control|dopamine detox": false,
   "radical surrender|": false,
   "raising conscious daughters|shefali": {
    "apple_art": "https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/4d/dc/e6/4ddce625-539b-f78b-bed9-1bcb8e4b9b38/9780063499577.jpg/600x600bb.jpg",
@@ -8664,7 +8666,7 @@
   "zen mind beginners mind|": false,
   "ziprecruiter    learn|feedback friday": false
  },
- "lookups_this_run": 0,
+ "lookups_this_run": 2,
  "shows": [
   "Armchair Expert with Dax Shepard",
   "Conversations with Tyler",
@@ -8707,8 +8709,8 @@
   "Your Undivided Attention",
   "ZOE Science & Nutrition"
  ],
- "since": "2026-12-07",
+ "since": "2026-12-08",
  "skipped_shows": [],
  "stopped_early": "",
- "updated": "2026-12-28"
+ "updated": "2026-12-29"
 }

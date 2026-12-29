@@ -165,7 +165,7 @@ stations = [
      frame('phone', '/stats/img/newsletter-issue.webp', 'A sponsored app feature in The Useful Tech newsletter', 600, 1191,
            f'<div class="race" aria-label="Open rate {E(F["openRate"])} against a {E(BM["v"])} average"><span><b>Us</b><i style="--w:{pct(F["openRate"])}%"></i><em>{E(F["openRate"])}</em></span><span><b>Avg</b><i class="o" style="--w:{pct(BM["v"])}%"></i><em>{E(BM["v"])}</em></span><small>Open rate vs Beehiiv\u2019s 2025 average</small></div>')),
     ('apps', 'The Useful Apps directory', cu(int(str(app_clicks).replace(',', '')), str(app_clicks)),
-     f"clicks sent straight to app stores and developer sites from {site_visitors} visitors ({n(disc_pv)} page views). Every booking includes a Featured launch and permanent listing next to {apps_listed} Apple apps.",
+     f"clicks sent straight to app stores and developer sites from {site_visitors} visitors ({n(disc_pv)} page views). The #1 spot and the dedicated review include a Featured launch and permanent listing next to {apps_listed} Apple apps.",
      frame('phone', '/stats/img/useful-apps-listing.webp', 'An app listing on The Useful Apps', 600, 1191,
            f'<span class="tick t2" aria-hidden="true">{ic("link")}<b>{E(str(app_clicks))}</b> clicks out</span>')),
     ('google', 'Google, ChatGPT and evergreen search', cu(A['over10k'], n(A['over10k'])),
@@ -232,7 +232,7 @@ GT = [
     ('nl', 'Newsletter feature', '+$50', '/stats/img/newsletter-issue.webp', 'Apps by Mo, in the Black Friday issue',
      f'Your app in the newsletter, opened by {F["openRate"]} of readers. Included with the #1 spot and the review.', 'https://newsletter.theusefultech.com/', None, 'top'),
     ('apps', 'The Useful Apps launch', 'Included', '/stats/img/useful-apps-listing.webp', 'CleanMyMac on The Useful Apps',
-     f'A Featured launch and permanent page next to {apps_listed} other Apple apps. Included with every spot from $200.', '/apps/app/cleanmymac/', None, 'spot'),
+     f'A Featured launch and permanent page next to {apps_listed} other Apple apps. Included with the #1 spot and the dedicated review.', '/apps/app/cleanmymac/', None, 'top'),
 ]
 gtabs = ''.join(
     f'<button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" data-i="{i}">'
@@ -289,7 +289,7 @@ desc = (
 canon = "https://theusefulmedia.com/stats/"
 faq = [
     ("How many people see a sponsored post on The Useful Tech?",
-     f"Medium shows each post about {n(per_r)} times in feeds and search (the 12-month average), emails it to {n(subs)} readers, and the newsletter reaches {nl} Useful Tech readers with a {F['openRate']} open rate. Every spot from $200 also includes a Featured launch and permanent listing on The Useful Apps."),
+     f"Medium shows each post about {n(per_r)} times in feeds and search (the 12-month average), emails it to {n(subs)} readers, and the newsletter reaches {nl} Useful Tech readers with a {F['openRate']} open rate. The #1 spot ($400) and the dedicated review ($500) also include a Featured launch and permanent listing on The Useful Apps."),
     ("Can non-Medium subscribers read the article?",
      "By default, posts stay member-only so Medium recommends them to paying readers. If you want anyone outside Medium to read it without a paywall, tick the free Friend Link box when booking and I will make it free for everyone."),
     ("Do I have to create my Useful Apps listing or use 1 link?",
@@ -319,7 +319,7 @@ ld = [
     {"@context": "https://schema.org", "@type": "OfferCatalog", "name": "Sponsored spots and Brand Partner Retainers on The Useful Tech", "itemListElement": [
         {"@type": "Offer", "name": nm, "price": pr, "priceCurrency": "USD", "availability": "https://schema.org/InStock"} for nm, pr in [
             ("Featured spot in a roundup", "200"),
-            ("Indie Featured Launch (The Useful Apps)", "249"),
+            ("Featured launch (The Useful Apps)", "50"),
             ("#1 spot in a roundup", "400"),
             ("Indie Full Launch & Review (The Useful Apps)", "449"),
             ("Dedicated review", "500"),
@@ -1005,6 +1005,7 @@ JS = r"""
   var last = '';
   function sync() {
     dd(sPlace, NICE[chosen] + (chosen === 'spot' && nl ? ' + newsletter' : ''), '');
+    document.getElementById('s-inc').textContent = chosen === 'spot' ? 'Your own section and link' : 'Featured launch on The Useful Apps';
     dd(sApp, app.value.trim(), 'Add your app');
     dd(sDay, day, 'Pick a day');
     var stp = document.getElementById('s-stamp');
@@ -1444,7 +1445,7 @@ page = f"""<!doctype html>
     <div class="bk">
       <div>
         <div class="opts" role="group" aria-label="Placement">
-          <button type="button" class="opt" data-k="spot" aria-pressed="false"><span class="mini" aria-hidden="true"><i></i><i class="y"></i><i></i></span><b>$200</b><span class="on">Featured spot in a roundup</span><small>Your own section with real screenshots and your link, plus a Featured launch and permanent listing on The Useful Apps.</small></button>
+          <button type="button" class="opt" data-k="spot" aria-pressed="false"><span class="mini" aria-hidden="true"><i></i><i class="y"></i><i></i></span><b>$200</b><span class="on">Featured spot in a roundup</span><small>Your own section with real screenshots and your link. The post stays up for good.</small></button>
           <button type="button" class="opt" data-k="top" aria-pressed="true"><span class="mini" aria-hidden="true"><i class="y"></i><i></i><i></i></span><b>$400</b><span class="on">#1 spot in a roundup</span><small>The first app readers meet, a newsletter feature, plus a Featured launch and permanent listing on The Useful Apps.</small></button>
           <button type="button" class="opt" data-k="review" aria-pressed="false"><span class="mini" aria-hidden="true"><i class="y w"></i><i class="y"></i></span><b>$500</b><span class="on">Dedicated review</span><small>A whole post built around your app, a newsletter feature, plus a Featured launch and permanent listing on The Useful Apps.</small></button>
         </div>
@@ -1465,7 +1466,7 @@ page = f"""<!doctype html>
           <p class="tkt-h"><img src="/logo.svg" alt="" width="22" height="22">The Useful Tech <span>Sponsor pass</span></p>
           <dl>
             <dt>Placement</dt><dd id="s-place">#1 spot in a roundup</dd>
-            <dt>Included</dt><dd>Featured launch on The Useful Apps</dd>
+            <dt>Included</dt><dd id="s-inc">Featured launch on The Useful Apps</dd>
             <dt>App</dt><dd id="s-app" class="ph">Add your app</dd>
             <dt>Go-live</dt><dd id="s-day" class="ph">Pick a day</dd>
           </dl>

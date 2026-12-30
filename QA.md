@@ -13,6 +13,7 @@ A page change is done only when all of these pass. No exceptions for "small" fix
 9. CSS: a single grid column is `minmax(0, 1fr)`, never `1fr` (a long word or a wide child stretches `1fr` past the screen). Flex items in a sideways scroll row get `flex: none` so they never squash their own text.
 
 Tools, all free:
+- Before anything on theusefulmedia.com goes live: the site lock (CLAUDE.md, SITE LOCK). Held pages: https://theusefulmedia.com/publish-status.json
 - Before every deploy of The Useful Apps: scripts/layout_check.py --dir dist --widths 375,393,430,1280 (theusefultech/useful-apps, runs in the Cloudflare build). Flags sideways scroll, spill out of cards, text hidden under other elements, squeezed labels and JS errors.
 - Every morning: the same check on every live page (scripts/cf_checks.sh, 3 parts).
 - Every night: tools/qa in theusefultech/theusefulmedia renders both sites at 375, 393, 430, 1440 and dark, and emails only problems that are new since the night before.

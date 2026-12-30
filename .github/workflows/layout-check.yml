@@ -4,10 +4,9 @@
 # On a failure it files 1 alert email (Watchdog /api/alert) and GitHub marks the run red. Same script as The Useful Apps
 # (theusefultech/useful-apps scripts/layout_check.py); keep the 2 copies the same.
 name: Layout check
+# 30 Dec 2026 (L-977 2b): no longer runs on a push. publish.yml checks each changed page BEFORE it goes live and holds a bad one.
+# Start this one by hand to check every page at once.
 on:
-  push:
-    branches: [main]
-    paths: ["**.html", "**.css", "**.js", "scripts/layout_check.py", "scripts/menu_check.py", ".github/workflows/layout-check.yml"]
   workflow_dispatch:
 concurrency: { group: layout-check, cancel-in-progress: true }
 permissions: { contents: write }

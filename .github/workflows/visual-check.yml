@@ -1,10 +1,8 @@
 # 19 Nov 2026 (Raja, "Fix"): every page needs a visual (rule of 17 Nov 2026). Free, rules only, no Claude usage.
 # Fails (and GitHub emails the owner) when a page that isn't in plans/visual-backlog.txt has no visual.
 name: Visual rule check
+# 30 Dec 2026 (L-977 2b): no longer runs on a push. publish.yml runs the same 3 checks BEFORE a page goes live.
 on:
-  push:
-    branches: [main]
-    paths: ["**.html", "**.txt", "plans/visual-backlog.txt", "scripts/visual_check.py", "scripts/price_check.py", "scripts/numbers_check.py", "work-with-me/facts.json"]
   workflow_dispatch:
 jobs:
   check:

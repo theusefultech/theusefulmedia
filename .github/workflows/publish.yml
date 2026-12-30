@@ -1,0 +1,81 @@
+# Site lock (30 Dec 2026, L-977 part 2b, Raja "A" 19:49 IST: no proof, no delivery). Free, rules only, no Claude usage.
+# GitHub Pages serves the branch `live`. Only this workflow writes to it. Every push to main is checked first
+# (scripts/publish_gate.py). A page that fails keeps its live version, the rest goes live. What waits, and why:
+# https://theusefulmedia.com/publish-status.json. Never push to `live` by hand.
+name: Publish
+on:
+  push:
+    branches: [main]
+  workflow_run:   # these jobs push with the robot token, which starts no push event
+    workflows: ["Build newsletter library", "SEO pass and IndexNow", "Refresh site numbers", "Sync sponsors", "Library book tour radar", "Library bookshelves", "Library Idea of the Day", "Library awards winners", "Library badge images and GIFs", "Publish Books that defined 2026", "Nightly site check"]
+    types: [completed]
+  schedule:
+    - cron: "8,28,48 * * * *"   # safety net: anything the events missed
+  workflow_dispatch:
+    inputs:
+      force: { description: "Publish anyway, on Raja's words only: page paths, e.g. /stats/,/links/", default: "" }
+permissions: { contents: write }
+concurrency: { group: publish, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { UPLOAD_KEY: "${{ secrets.UPLOAD_KEY }}", FORCE: "${{ inputs.force }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, path: main, fetch-depth: 1 }
+      - uses: actions/checkout@v4
+        with: { ref: live, path: live, fetch-depth: 1 }
+      - name: Anything new?
+        id: new
+        run: |
+          SHA=$(git -C main rev-parse HEAD); echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "before=$(git -C live rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          HAVE=$(python3 -c "import json;d=json.load(open('live/publish-status.json'));print(d.get('main',''), 'late' if any(not h.get('told') for h in d.get('held',[])) else '')")
+          if [ "$HAVE" = "$SHA " ] && [ -z "$FORCE" ]; then echo "Nothing new"; echo "go=no" >> "$GITHUB_OUTPUT"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.new.outputs.go == 'yes'
+        with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        if: steps.new.outputs.go == 'yes'
+        with: { path: ~/.cache/ms-playwright, key: playwright-1.49.1-chromium }
+      - if: steps.new.outputs.go == 'yes'
+        run: pip install -q playwright==1.49.1 && python -m playwright install --with-deps chromium
+      - name: The gate's own test, when the gate changed
+        if: steps.new.outputs.go == 'yes'
+        run: |
+          for f in scripts/publish_gate.py scripts/page_proof.py scripts/layout_check.py scripts/visual_check.py scripts/numbers_check.py scripts/price_check.py scripts/menu_check.py tests/publish_gate_cases.py; do
+            cmp -s main/$f live/$f || { echo "$f changed"; python3 main/tests/publish_gate_cases.py; exit $?; }
+          done
+      - name: Check every change
+        if: steps.new.outputs.go == 'yes'
+        run: |
+          python3 main/scripts/publish_gate.py --main main --live live --out out --force "$FORCE" --sha "${{ steps.new.outputs.sha }}"
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          r = json.load(open("gate-result.json"))
+          print(f"**{len(r['published'])} files live, {len(r['held'])} held**\n")
+          for h in r["held"]: print(f"- {h['page'] or h['path']}: {'; '.join(h['why'])}")
+          PY
+      - name: Publish
+        if: steps.new.outputs.go == 'yes'
+        run: |
+          rsync -a --delete --exclude .git out/ live/
+          cd live
+          git config user.name "useful-publish-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Publish ${{ steps.new.outputs.sha }}" && git push -q origin HEAD:live
+      - name: Wait until it is live, then tell the search engines
+        if: steps.new.outputs.go == 'yes'
+        run: |
+          for i in $(seq 1 30); do
+            curl -sf "https://theusefulmedia.com/publish-status.json?t=$RANDOM$i" | grep -q "${{ steps.new.outputs.sha }}" && { echo "live"; break; }; sleep 12
+          done
+          cd live && git fetch -q --depth=1 origin ${{ steps.new.outputs.before }} && python3 ../main/scripts/indexnow.py "${{ steps.new.outputs.before }}..HEAD" || true
+      - name: The gate itself failed, the site stays as it was
+        if: failure()
+        run: |
+          cd main && python3 - <<'PY'
+          import os, sys, time; sys.path.insert(0, "scripts"); import publish_gate as g
+          g.alert("site-lock-broken:" + time.strftime("%Y-%m-%d"), "The publish check for theusefulmedia.com stopped with an error. The site is up and unchanged, but new changes wait.",
+                  "Paste this to any Claude chat: Fix the Publish workflow in theusefultech/theusefulmedia, run " + os.environ["GITHUB_RUN_ID"] + ".")
+          PY

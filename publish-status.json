@@ -1,7 +1,7 @@
 {
  "about": "Pages waiting for a fix before they go live. Written by scripts/publish_gate.py.",
- "main": "ffc17f7f401131b775e856114517d162012e618b",
- "at": "2026-12-30T14:55:08Z",
+ "main": "ef0e3606d9fc30c433a7dd5d15fbabc39c06d270",
+ "at": "2026-12-30T14:57:56Z",
  "held": [
   {
    "path": "lock-test/index.html",

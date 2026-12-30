@@ -52,7 +52,7 @@
 .dod-sheet-link { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 16px; background: var(--card); color: var(--text); text-decoration: none; transition: transform 200ms ease; }
 .dod-sheet-link:hover { transform: translateY(-2px); }
 .dod-sheet-link img { flex: none; width: 40px; height: 40px; border-radius: 10px; margin-right: -24px; border: 2px solid var(--card); background: #fff; }
-.dod-sheet-link img:nth-of-type(3) { margin-right: 4px; }
+.dod-sheet-link img:last-of-type { margin-right: 4px; }
 .dod-sheet-link > span { min-width: 0; }
 .dod-sheet-link b { display: block; font-size: var(--s-body); }
 .dod-sheet-link span span { display: block; font-size: var(--s-small); line-height: 1.45; color: var(--graphite); }

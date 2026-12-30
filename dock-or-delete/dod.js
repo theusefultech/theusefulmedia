@@ -42,14 +42,4 @@
       if (r.top > window.innerHeight) { el.classList.add("pre"); io.observe(el); }
     });
   }
-
-  // Sign-up: tech.js handles the request; this shows the Dock or Delete message.
-  document.addEventListener("signup:done", function (e) {
-    var form = e.target;
-    if (!form || form.getAttribute("data-list") !== "dockside") return;
-    var msg = form.parentNode.querySelector(".signup-msg");
-    if (!msg) return;
-    msg.className = "signup-msg is-ok";
-    msg.textContent = e.detail && e.detail.existing ? "You're already on the list. See you Monday." : "You're in. Dock or Delete arrives every Monday, starting 14 Dec.";
-  });
 })();

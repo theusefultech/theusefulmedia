@@ -24,6 +24,9 @@
 
   // Unreach is a Mac app. On a phone or tablet the first button sends it to the Mac.
   var phone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (/Mac/.test(navigator.platform || "") && navigator.maxTouchPoints > 1);
+  // The ready-made Shortcuts are for the Mac, so phones only see the steps.
+  if (phone) document.documentElement.classList.add("ur-phone");
+  document.querySelectorAll("[data-add]").forEach(function (x) { x.addEventListener("click", function () { ev("add-" + x.getAttribute("data-add")); }); });
   if (phone) {
     var s = document.querySelector("[data-send]"), a = document.querySelector("[data-store]"), n = document.querySelector("[data-note]");
     s.hidden = false; a.classList.add("btn--ghost"); a.firstChild.nodeValue = "See it on the App Store";

@@ -111,3 +111,10 @@ details[open]>summary svg{transform:rotate(180deg)}
 .ur-vs td:nth-child(2){color:var(--text);font-weight:700}
 .ur-vs td:last-child{color:var(--graphite);font-weight:400}
 @media (min-width:761px){.ur-more2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}}
+.ur-add{margin:6px 0 0;padding:0 14px;font-size:1.0625rem;line-height:1.6}
+.ur-add p{margin:0 0 10px}
+.ur-btns{display:flex;flex-wrap:wrap;gap:10px}
+.ur-btns .btn{min-height:44px;font-size:1.0625rem;font-weight:700}
+.ur-add .ur-or{margin:14px 0 0;color:var(--graphite)}
+.ur-ph,.ur-phone .ur-add,.ur-phone .ur-mac{display:none}
+.ur-phone .ur-ph{display:inline}

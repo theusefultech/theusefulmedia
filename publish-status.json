@@ -1,6 +1,16 @@
 {
  "about": "Pages waiting for a fix before they go live. Written by scripts/publish_gate.py.",
- "main": "0dfb657db77319d4b8e654f0d386f73f07f0678a",
- "at": "2026-12-30T14:44:53Z",
- "held": []
+ "main": "ffc17f7f401131b775e856114517d162012e618b",
+ "at": "2026-12-30T14:55:08Z",
+ "held": [
+  {
+   "path": "lock-test/index.html",
+   "page": "/lock-test/",
+   "since": "2026-12-30T14:55:08Z",
+   "why": [
+    "layout, 390 px: page scrolls sideways, p.wide \"This box is wider than a phone on purpos\""
+   ],
+   "told": false
+  }
+ ]
 }

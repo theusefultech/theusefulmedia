@@ -2311,14 +2311,14 @@
  },
  "/library/this-week/": {
   "added": "2026-12-10",
-  "desc": "New nonfiction books podcasts and creators named in the last 30 days, ranked by how many of them named each one. Updated every day. Week of 23 Dec 2026.",
+  "desc": "New nonfiction books podcasts and creators named in the last 30 days, ranked by how many of them named each one. Updated every day. Week of 24 Dec 2026.",
   "title": "New nonfiction books this week: what podcasts and creators are recommending",
   "type": "Library"
  },
  "/library/today/": {
   "added": "2026-12-10",
-  "desc": "Today's idea: Moral licensing is when doing something good makes you feel you've earned the right to do something bad. 3 steps to try it today.",
-  "title": "Idea of the Day: Moral licensing",
+  "desc": "Today's idea: Embrace boredom is Cal Newport's rule for training focus: take breaks from focus, not breaks from distraction. 3 steps to try it today.",
+  "title": "Idea of the Day: Embrace boredom",
   "type": "Idea of the Day"
  },
  "/library/wrapped/": {

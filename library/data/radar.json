@@ -3999,8 +3999,8 @@
   }
  },
  "cache_v": 2,
- "candidates": 814,
- "episodes_read": 245,
+ "candidates": 817,
+ "episodes_read": 247,
  "lookups": {
   "100 million leads|": false,
   "100m offers|": false,
@@ -4735,6 +4735,7 @@
   "endurance|": false,
   "energy and civilization a history|": false,
   "energy|antiaging expert": false,
+  "enlightenments great radical|": false,
   "enough your health your weight and what its like to be free|ania jastreboff": false,
   "eric hobsbawm tetralogy|": false,
   "essentialism|": false,
@@ -5598,6 +5599,7 @@
    "year_gb": "",
    "year_ol": "2025"
   },
+  "guest|matthew campbell": false,
   "guest|matthew hussey": false,
   "guest|matthew mcconaughey": false,
   "guest|max butterfield": false,
@@ -7849,6 +7851,7 @@
   "the intelligent investor|": false,
   "the interestings|": false,
   "the invention of good and evil|": false,
+  "the invention of nature and magnificent rebels|": false,
   "the invention of nature|": false,
   "the invincible brain  and the|": false,
   "the invisible life of addie larue|": false,
@@ -8247,6 +8250,7 @@
   "the top five regrets of the dying|gabor mate": false,
   "the traitors circle a|": false,
   "the traveller the revolutionary life of george forster and his search for humanity|": false,
+  "the traveller the revolutionary life of george forster and|": false,
   "the triumph of seeds|thor hanson": false,
   "the tunnel|": false,
   "the two saddest kitchens|": false,
@@ -8666,7 +8670,7 @@
   "zen mind beginners mind|": false,
   "ziprecruiter    learn|feedback friday": false
  },
- "lookups_this_run": 2,
+ "lookups_this_run": 3,
  "shows": [
   "Armchair Expert with Dax Shepard",
   "Conversations with Tyler",
@@ -8709,8 +8713,13 @@
   "Your Undivided Attention",
   "ZOE Science & Nutrition"
  ],
- "since": "2026-12-08",
- "skipped_shows": [],
+ "since": "2026-12-09",
+ "skipped_shows": [
+  {
+   "show": "The Tim Ferriss Show",
+   "why": "unclosed CDATA section: line 14448, column 10304"
+  }
+ ],
  "stopped_early": "",
- "updated": "2026-12-29"
+ "updated": "2026-12-30"
 }

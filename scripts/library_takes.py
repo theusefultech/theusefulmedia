@@ -100,4 +100,5 @@ TAKES = {
  "contagious": 'The most practical book on word of mouth. Chapter 2 on triggers is the one to use first.',
  "the-paradox-of-choice": 'Chapter 4 on maximizers and satisficers is the part to keep. It makes good enough feel like a win.',
  "smarter-faster-better": 'Chapter 2 on psychological safety is the most useful part. It changes how you run any meeting.',
+ "flow": 'Chapter 4 on matching the challenge to your skill is the idea to keep. It explains why some days fly by.',
 }

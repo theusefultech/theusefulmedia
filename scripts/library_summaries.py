@@ -100,4 +100,5 @@ SUMMARIES = {
  "contagious": ('Jonah Berger explains why some products, ideas and videos catch on. His 6 principles, called STEPPS, show how to make anything more likely to be shared.', 256),
  "the-paradox-of-choice": ('Barry Schwartz shows how too many choices make us less happy. He explains why chasing the best leads to regret and gives simple steps to choose with less stress.', 265),
  "smarter-faster-better": ('Charles Duhigg looks at the science of productivity through 8 ideas, from motivation and teams to focus, goals and decisions. Real stories from Google, Disney and the FBI show how they work.', 380),
+ "flow": ('Mihaly Csikszentmihalyi shows that we are happiest when we are fully absorbed in a hard but doable task. He explains what creates that state, called flow, and how to find more of it at work, at home and in hard times.', 303),
 }

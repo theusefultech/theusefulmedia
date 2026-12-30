@@ -754,7 +754,7 @@ for P in PROBLEMS:
     for i,f in enumerate(P["fixes"]):
         IDEAS.append({"t":f["idea"],"src":f["book"],"area":P["area"],"d":f["try"],"url":f"/library/problems/{P['slug']}/#fix-{i+1}"})
 def book_card(b):
-    img=f'<img src="{b["cover"]}" alt="" width="64" height="97" loading="lazy">' if b["cover"] else '<span class="nocov">'+html.escape(b["t"][:3].upper())+'</span>'
+    img=f'<img src="{b["cover"]}" alt="{html.escape(b["t"])} cover" width="64" height="97" loading="lazy">' if b["cover"] else '<span class="nocov">'+html.escape(b["t"][:3].upper())+'</span>'
     return f'<a class="card lift bcard" href="{b["url"]}">{img}<span><span class="mono">{html.escape(b["by"])}</span><b class="serif">{html.escape(b["t"])}</b><small>{html.escape(b["note"])}</small></span></a>'
 def idea_card(it):
     return f'<a class="card lift icard" href="{it["url"]}"><span class="mono">{html.escape(it["src"])}</span><h3>{html.escape(it["t"])}</h3><p>{html.escape(it["d"])}</p>{"<span class=\"tag green\">FULL PAGE</span>" if it.get("page") else ""}</a>'

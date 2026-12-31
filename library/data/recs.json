@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "people": [
+  {
+   "slug": "cozygirlsuz",
+   "name": "@cozygirlsuz",
+   "channels": [
+    "@cozygirlsuz"
+   ],
+   "books": [
+    {
+     "title": "English Standard Version Bible",
+     "author": "",
+     "note": "recommends for beginner Bible study with journaling margins",
+     "video": "cyOB6sYxcv4",
+     "url": null,
+     "ts": 351,
+     "date": "2027-01-01"
+    }
+   ]
+  },
   {
    "slug": "dominic-sandbrook",
    "name": "Dominic Sandbrook",
@@ -8174,6 +8192,13 @@
  ],
  "ranking": [
   {
+   "title": "English Standard Version Bible",
+   "author": "",
+   "people": [
+    "cozygirlsuz"
+   ]
+  },
+  {
    "title": "Richard Nixon: The Life",
    "author": "",
    "people": [
@@ -13131,6 +13156,22 @@
   }
  ],
  "episodes": [
+  {
+   "id": "cyOB6sYxcv4",
+   "channel": "@cozygirlsuz",
+   "title": "how I bible study as a beginner \ud83d\udc8c",
+   "date": "2027-01-01",
+   "url": null,
+   "books": [
+    {
+     "title": "English Standard Version Bible",
+     "author": "",
+     "note": "recommends for beginner Bible study with journaling margins",
+     "person": "@cozygirlsuz",
+     "ts": 351
+    }
+   ]
+  },
   {
    "id": "pod-f514381582de",
    "channel": "The Rest Is History",

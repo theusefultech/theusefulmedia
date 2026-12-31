@@ -212,7 +212,7 @@
   ],
   "/library/books/breaking-the-habit-of-being-yourself/": [
    "title 104 chars",
-   "description 172 chars"
+   "description 171 chars"
   ],
   "/library/books/confessions-of-an-advertising-man/": [
    "title 77 chars"
@@ -437,7 +437,7 @@
   ],
   "/library/lists/overthinking/": [
    "title 83 chars",
-   "description 173 chars"
+   "description 172 chars"
   ],
   "/library/money/": [
    "title 72 chars"
@@ -698,9 +698,6 @@
   "/library/people/jared-henderson/": [
    "1 Library links (wants 3)"
   ],
-  "/library/people/jay-shetty/": [
-   "2 Library links (wants 3)"
-  ],
   "/library/people/jeffrey-reads-history/": [
    "0 Library links (wants 3)"
   ],
@@ -897,6 +894,9 @@
   "/library/this-week/": [
    "title 96 chars",
    "2 Library links (wants 3)"
+  ],
+  "/library/today/": [
+   "description 177 chars"
   ],
   "/library/wrapped/": [
    "title 79 chars",

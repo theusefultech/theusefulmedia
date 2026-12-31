@@ -1,4 +1,16 @@
 [
+"box | /apps/developers/ | sign-up box missing",
+"box | /apps/developers/app-name-checker/ | sign-up box missing",
+"box | /apps/developers/app-pricing/ | sign-up box missing",
 "box | /apps/developers/book/ | sign-up box missing",
+"box | /apps/developers/claim/ | sign-up box missing",
+"box | /apps/developers/launch-planner/ | sign-up box missing",
+"box | /apps/developers/lemon-squeezy-alternatives/ | sign-up box missing",
+"box | /apps/developers/listing-check/ | sign-up box missing",
+"box | /apps/developers/rejections/ | sign-up box missing",
+"box | /apps/developers/review-radar/ | sign-up box missing",
+"box | /apps/developers/where-to-submit/ | sign-up box missing",
+"box | /apps/developers/why-people-quit/ | sign-up box missing",
+"box | /apps/submit/ | sign-up box missing",
 "price | 512 Pixels | listed $400 not found on https://512pixels.net/sponsorship/"
 ]

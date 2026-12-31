@@ -3224,6 +3224,18 @@
      "show_apple": "https://podcasts.apple.com/us/podcast/intelligence-squared/id708371900?uo=4",
      "url": "https://shows.acast.com/intelligence-squared/episodes/have-we-forgotten-how-to-feel-truly-alive-with-robert-greene",
      "via": "notes"
+    },
+    {
+     "context": " his longtime mentor, Robert Greene. We've put together some of our favorite moments from their conversations over the years.    Pick up a copy of Robert's NEW book:  The Law of the Sublime    |   https://www.thepaintedporch.com/products/the-law-of-the-sublime?_pos=13&_sid=e0d7a8c03&_ss=r      Watch this epi",
+     "date": "2026-12-30",
+     "episode": "10 Years of Wisdom With Robert Greene and Ryan Holiday",
+     "guest": "",
+     "is_author": false,
+     "key": "The Daily Stoic|2026-12-30|10 Years of Wisdom With Robert Greene and Ryan Holiday",
+     "show": "The Daily Stoic",
+     "show_apple": "https://podcasts.apple.com/us/podcast/the-daily-stoic/id1430315931?uo=4",
+     "url": "https://shows.acast.com/the-daily-stoic/episodes/10-years-of-wisdom-with-robert-greene-and-ryan-holiday",
+     "via": "notes"
     }
    ],
    "ol_cover": 0,
@@ -3999,8 +4011,8 @@
   }
  },
  "cache_v": 2,
- "candidates": 817,
- "episodes_read": 247,
+ "candidates": 814,
+ "episodes_read": 244,
  "lookups": {
   "100 million leads|": false,
   "100m offers|": false,
@@ -8670,7 +8682,7 @@
   "zen mind beginners mind|": false,
   "ziprecruiter    learn|feedback friday": false
  },
- "lookups_this_run": 3,
+ "lookups_this_run": 0,
  "shows": [
   "Armchair Expert with Dax Shepard",
   "Conversations with Tyler",
@@ -8713,13 +8725,8 @@
   "Your Undivided Attention",
   "ZOE Science & Nutrition"
  ],
- "since": "2026-12-09",
- "skipped_shows": [
-  {
-   "show": "The Tim Ferriss Show",
-   "why": "unclosed CDATA section: line 14448, column 10304"
-  }
- ],
+ "since": "2026-12-10",
+ "skipped_shows": [],
  "stopped_early": "",
- "updated": "2026-12-30"
+ "updated": "2026-12-31"
 }

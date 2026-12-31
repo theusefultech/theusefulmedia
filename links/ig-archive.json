@@ -1,5 +1,13 @@
 [
  {
+  "code": "tech-loginitems-c81e4a",
+  "id": "tech-loginitems-c81e4a",
+  "title": "Your Mac opens too many apps",
+  "caption": "Your Mac is opening a year of apps every morning \ud83d\udcbb\n\n1. Open System Settings, General, Login Items & Extensions.\n2. Under Open at Login, pick an app and press the minus button. The app stays on your Mac, it just stops opening by itself.\n3. Then look at App Background Activity below it. Switch off what you don't know or need, 1 at a time.\n4. Leave the ones you rely on, like backup or security apps.\n5. Restart once and see what still opens.\n\nHow many apps were on your list?...",
+  "reel": true,
+  "taken": 1798727462
+ },
+ {
   "code": "tech-skypanemidnight-6d05b8",
   "id": "tech-skypanemidnight-6d05b8",
   "title": "Your Mac can count down to midnight tonight",

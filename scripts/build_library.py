@@ -751,6 +751,7 @@ def main():
     # 24 Nov 2026 (visual check): app cards, number and topic tiles, shorter paragraphs on every issue page
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import issue_visuals; issue_visuals.run()
+    import setapp_trial; setapp_trial.run()  # 31 Dec 2026: Setapp only has the 7-day trial from 1 Jan 2027
 
 
 if __name__ == "__main__":

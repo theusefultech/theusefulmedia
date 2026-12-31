@@ -1,30 +1,30 @@
 {
- "start": "2026-12-24",
- "end": "2026-12-30",
- "updated": "2026-12-30",
- "new": [],
- "still": [
+ "start": "2026-12-25",
+ "end": "2026-12-31",
+ "updated": "2026-12-31",
+ "new": [
   {
-   "title": "Richard Nixon: The Life",
-   "author": "",
-   "new": false,
-   "slug": null,
-   "published": "",
+   "title": "The Law of the Sublime",
+   "author": "Robert Greene",
+   "new": true,
+   "slug": "the-law-of-the-sublime",
+   "published": "2026-11-10",
    "who": [
     {
-     "name": "Dominic Sandbrook",
-     "kind": "creator",
-     "date": "2026-12-24",
-     "url": "https://feeds.megaphone.fm/GLT4787413333",
-     "note": "praises John A. Farrell's biography of Nixon as excellent"
+     "name": "The Daily Stoic",
+     "kind": "podcast",
+     "date": "2026-12-30",
+     "url": "https://shows.acast.com/the-daily-stoic/episodes/10-years-of-wisdom-with-robert-greene-and-ryan-holiday",
+     "episode": "10 Years of Wisdom With Robert Greene and Ryan Holiday"
     }
    ],
    "n": 1
   }
  ],
+ "still": [],
  "totals": {
   "books": 1,
-  "new": 0,
+  "new": 1,
   "mentions": 1
  }
 }

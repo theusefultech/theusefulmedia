@@ -1,6 +1,16 @@
 {
  "about": "Pages waiting for a fix before they go live. Written by scripts/publish_gate.py.",
- "main": "54562af39d568d2333b0fd2173d3440c9d543008",
- "at": "2026-12-31T23:51:48Z",
- "held": []
+ "main": "ed7d7f31ad02633a51b799a227c38c4f113a1596",
+ "at": "2026-12-31T23:54:49Z",
+ "held": [
+  {
+   "path": "library/awards/2026/index.html",
+   "page": "/library/awards/2026/",
+   "since": "2026-12-31T23:54:49Z",
+   "why": [
+    "layout, 390 px: sticks out of its card, p.aw-wk \"Readers' pick, 100% of 1 votes\""
+   ],
+   "told": false
+  }
+ ]
 }

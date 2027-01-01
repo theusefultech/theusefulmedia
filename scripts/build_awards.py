@@ -161,3 +161,4 @@ for f in _glob.glob(os.path.join(L, "books", "*", "index.html")):
     if t != t0: open(f, "w").write(t)
 
 import library_leads; library_leads.run()  # parity row 16: lessons signup on every page type
+import google_hold; google_hold.apply()  # L-978: rebuilt pages keep the Google hold tag

@@ -112,3 +112,4 @@ open(hub, "w").write(s)
 print("ideas ok:", len(IDEAS), "pages; today:", TODAY, t["slug"])
 
 import library_leads; library_leads.run()  # parity row 16: lessons signup on every page type
+import google_hold; google_hold.apply()  # L-978: rebuilt pages keep the Google hold tag

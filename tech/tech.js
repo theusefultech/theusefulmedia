@@ -287,18 +287,18 @@ var FALLBACK_URL = "https://newsletter.theusefultech.com/subscribe";
     });
   }
 
-  // SparkLoop picks after a new signup (assets/upscribe.js). Always resolves; never blocks the signup.
+  // Newsletter picks after a new signup (assets/upscribe.js). Always resolves; never blocks the signup.
   function upscribe(list, email, existing) {
     return new Promise(function (resolve) {
       if (existing) return resolve(false);
-      // 10 Dec 2026 (L-100): SparkLoop picks only exist for Tech and Life. Dock or Delete (list "dockside") gets none.
+      // 10 Dec 2026 (L-100): newsletter picks only exist for Tech. Dock or Delete (list "dockside") gets none.
       if (list !== "tech" && list !== "life") return resolve(false);
       function go() { window.TUMUpscribe.run(list, email, existing).then(resolve, function () { resolve(false); }); }
       if (window.TUMUpscribe) return go();
       var late = false;
       var t = setTimeout(function () { late = true; resolve(false); }, 4000); // only covers loading upscribe.js itself
       var sc = document.createElement("script");
-      sc.src = "/assets/upscribe.js?v=1";
+      sc.src = "/assets/upscribe.js?v=2";
       sc.onload = function () { clearTimeout(t); if (!late && window.TUMUpscribe) go(); else resolve(false); };
       sc.onerror = function () { clearTimeout(t); resolve(false); };
       document.head.appendChild(sc);

@@ -16,4 +16,5 @@ database_name = "useful-apps"
 database_id = "2d537ca2-0fc2-4c23-ad31-e36e24df8e9a"
 
 [triggers]
-crons = ["30 12 1 * *", "30 13 1 * *"]
+# empty on purpose: this removes the old monthly Discord timer
+crons = []

@@ -58,7 +58,7 @@ def library():
 
 def deal():
     txt = get(SITE + "/apps/llms.txt")
-    sec = re.search(r"## (?:Black Friday|App deals|Deals)[^\n]*\n(.*?)(?:\n## |\Z)", txt, re.S)
+    sec = re.search(r"(?:^|\n)## [^\n]*(?:Black Friday|deals)[^\n]*\n(.*?)(?:\n## |\Z)", txt, re.S | re.I)  # 1 Jan 2027: heading became "Live Mac and iPhone app deals", so the card froze on an old deal
     if not sec:
         raise ValueError("no deals section")
     live, soon = [], []

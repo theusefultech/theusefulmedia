@@ -330,7 +330,7 @@ HEAD = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{canonical}">
+<link rel="canonical" href="{original}">
 <meta property="og:type" content="{ogtype}">
 <meta property="og:site_name" content="The Useful Tech">
 <meta property="og:title" content="{title}">
@@ -436,7 +436,7 @@ def card(issue, featured=False):
 def build_archive(issues):
     count = len(issues)
     head = HEAD.format(title=f"{count} Apple and AI fixes you can use today | The Useful Tech past issues", desc=f"Every issue of The Useful Tech in one library: {count} hidden iPhone, Mac and AI features, with a new one every Monday, Wednesday and Friday.",
-                       canonical=f"{SITE}/tech/library/", ogtype="website", image=f"{SITE}/tech/og.png", extra_head="", bodyclass="library")
+                       canonical=f"{SITE}/tech/library/", original=f"{SITE}/tech/library/", ogtype="website", image=f"{SITE}/tech/og.png", extra_head="", bodyclass="library")
     featured = card(issues[0], True) if issues else ""
     cards = "\n".join(card(i) for i in issues[1:])
     counts = {k: sum(1 for i in issues if i["format"]["key"] == k) for k in ("find", "dive", "five")}
@@ -614,6 +614,7 @@ def build_issue(issue, content, prev_i, next_i):
         ld["headline"] = ovr["h1"]
         extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>'
     head = HEAD.format(title=esc(ovr.get("title") or page_title(issue['title'])), desc=esc(desc), canonical=f"{SITE}/tech/library/{issue['slug']}/",
+                       original=esc(issue["url"]),  # 1 Jan 2027 (L-978, Raja "A" 15:34 IST): tell Google the newsletter page is the original
                        ogtype="article", image=esc(img), extra_head=extra, bodyclass="issue")
     # 19 Nov 2026 (visual rule): issues without a Beehiiv thumbnail show their made cover (scripts/make_issue_covers.py)
     hero_img = f'<figure class="is-hero-img">{thumb(issue)}</figure>' if issue["image"] else (f'<figure class="is-hero-img"><img src="/tech/library/{esc(issue["slug"])}/og.jpg" alt="{esc(issue["title"])}" width="1200" height="630" fetchpriority="high"></figure>' if os.path.exists(os.path.join(OUT, issue["slug"], "og.jpg")) else "")

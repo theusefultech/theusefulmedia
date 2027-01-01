@@ -121,3 +121,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    if "--check" not in sys.argv:
+        import google_hold; google_hold.apply()  # L-978: rebuilt pages keep the Google hold tag

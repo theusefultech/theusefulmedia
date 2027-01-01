@@ -96,3 +96,5 @@ def main(args):
 
 if __name__ == "__main__":
     main(sys.argv[1:])
+    if not sys.argv[1:]:
+        import google_hold; google_hold.apply()  # L-978: rebuilt pages keep the Google hold tag

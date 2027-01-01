@@ -1,10 +1,13 @@
 {
- "pages": 389,
- "pass": 377,
- "fail": 12,
+ "pages": 390,
+ "pass": 373,
+ "fail": 17,
  "failing": {
   "/library/new/2026-12/": [
    "100 words (needs 250)"
+  ],
+  "/library/new/2027-01/": [
+   "76 words (needs 250)"
   ],
   "/library/new/flourish/": [
    "205 words (needs 250)"
@@ -12,11 +15,17 @@
   "/library/new/how-to-not-know/": [
    "223 words (needs 250)"
   ],
+  "/library/new/joyful-anyway/": [
+   "249 words (needs 250)"
+  ],
   "/library/new/junglekeeper/": [
-   "248 words (needs 250)"
+   "220 words (needs 250)"
   ],
   "/library/new/organ-speak/": [
    "210 words (needs 250)"
+  ],
+  "/library/new/runnin-down-a-dream/": [
+   "226 words (needs 250)"
   ],
   "/library/new/steve-jobs-in-exile/": [
    "232 words (needs 250)"
@@ -27,17 +36,23 @@
   "/library/new/the-age-of-diagnosis/": [
    "211 words (needs 250)"
   ],
+  "/library/new/the-infinity-machine/": [
+   "223 words (needs 250)"
+  ],
   "/library/new/the-mattering-instinct/": [
-   "230 words (needs 250)"
+   "201 words (needs 250)"
   ],
   "/library/new/the-savage-landscape/": [
-   "220 words (needs 250)"
+   "190 words (needs 250)"
   ],
   "/library/new/the-science-of-scaling/": [
    "220 words (needs 250)"
   ],
   "/library/new/you-re-not-dead-yet/": [
    "208 words (needs 250)"
+  ],
+  "/library/new/you-ve-been-pooping-all-wrong/": [
+   "220 words (needs 250)"
   ]
  },
  "warnings": {
@@ -448,6 +463,10 @@
   "/library/new/2026-12/": [
    "title 94 chars",
    "2 Library links (wants 3)"
+  ],
+  "/library/new/2027-01/": [
+   "title 93 chars",
+   "0 Library links (wants 3)"
   ],
   "/library/new/a-little-more-social/": [
    "title 84 chars",

@@ -4011,8 +4011,8 @@
   }
  },
  "cache_v": 2,
- "candidates": 814,
- "episodes_read": 244,
+ "candidates": 816,
+ "episodes_read": 237,
  "lookups": {
   "100 million leads|": false,
   "100m offers|": false,
@@ -4747,6 +4747,7 @@
   "endurance|": false,
   "energy and civilization a history|": false,
   "energy|antiaging expert": false,
+  "english standard version bible|": false,
   "enlightenments great radical|": false,
   "enough your health your weight and what its like to be free|ania jastreboff": false,
   "eric hobsbawm tetralogy|": false,
@@ -8006,6 +8007,7 @@
   "the millionaire fastlane|": false,
   "the missing billionaires a guide to making better financial decisions|": false,
   "the mist|": false,
+  "the molecular diet|": false,
   "the monster of florence|": false,
   "the moral sense|": false,
   "the mountain is you|": false,
@@ -8682,7 +8684,7 @@
   "zen mind beginners mind|": false,
   "ziprecruiter    learn|feedback friday": false
  },
- "lookups_this_run": 0,
+ "lookups_this_run": 2,
  "shows": [
   "Armchair Expert with Dax Shepard",
   "Conversations with Tyler",
@@ -8725,8 +8727,8 @@
   "Your Undivided Attention",
   "ZOE Science & Nutrition"
  ],
- "since": "2026-12-10",
+ "since": "2026-12-11",
  "skipped_shows": [],
  "stopped_early": "",
- "updated": "2026-12-31"
+ "updated": "2027-01-01"
 }

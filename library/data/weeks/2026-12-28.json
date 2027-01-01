@@ -1,7 +1,7 @@
 {
- "start": "2026-12-25",
- "end": "2026-12-31",
- "updated": "2026-12-31",
+ "start": "2026-12-26",
+ "end": "2027-01-01",
+ "updated": "2027-01-01",
  "new": [
   {
    "title": "The Law of the Sublime",
@@ -23,8 +23,8 @@
  ],
  "still": [],
  "totals": {
-  "books": 1,
+  "books": 2,
   "new": 1,
-  "mentions": 1
+  "mentions": 2
  }
 }

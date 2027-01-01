@@ -109,7 +109,7 @@
   ],
   "/library/awards/2026/": [
    "title 75 chars",
-   "description 213 chars"
+   "description 201 chars"
   ],
   "/library/best/": [
    "title 94 chars",
@@ -894,9 +894,6 @@
   "/library/this-week/": [
    "title 96 chars",
    "2 Library links (wants 3)"
-  ],
-  "/library/today/": [
-   "description 177 chars"
   ],
   "/library/wrapped/": [
    "title 79 chars",

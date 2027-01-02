@@ -4012,7 +4012,7 @@
  },
  "cache_v": 2,
  "candidates": 816,
- "episodes_read": 237,
+ "episodes_read": 233,
  "lookups": {
   "100 million leads|": false,
   "100m offers|": false,
@@ -8254,6 +8254,7 @@
   "the teachings of don juan|": false,
   "the telephone a new history|": false,
   "the theory of everything|": false,
+  "the thinking machine|": false,
   "the thinking machine|nvidia explained": false,
   "the third chimpanzee|": false,
   "the thirteen and a half lives of captain blue bear|": false,
@@ -8684,7 +8685,7 @@
   "zen mind beginners mind|": false,
   "ziprecruiter    learn|feedback friday": false
  },
- "lookups_this_run": 2,
+ "lookups_this_run": 1,
  "shows": [
   "Armchair Expert with Dax Shepard",
   "Conversations with Tyler",
@@ -8727,8 +8728,8 @@
   "Your Undivided Attention",
   "ZOE Science & Nutrition"
  ],
- "since": "2026-12-11",
+ "since": "2026-12-12",
  "skipped_shows": [],
  "stopped_early": "",
- "updated": "2027-01-01"
+ "updated": "2027-01-02"
 }

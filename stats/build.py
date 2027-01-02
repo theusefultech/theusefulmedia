@@ -59,15 +59,14 @@ apps_listed = F.get('appsListed', '663')
 sponsors_total = F.get('sponsorsTotal', F.get('sponsors', '54'))
 site_visitors = F.get('siteVisitors', '4,486')
 app_clicks = F.get('appClicks', str(P['apps']['clicks']))
-DISC = P.get('discovery', {})
-disc_google = int(DISC.get('google', 737))
-disc_ai = int(DISC.get('chatgpt', 255)) + int(DISC.get('perplexity', 11))
-disc_chatgpt = int(DISC.get('chatgpt', 255))
-disc_perp = int(DISC.get('perplexity', 11))
-disc_mjtsai = int(DISC.get('mjtsai', 102))
-disc_pv = int(DISC.get('pageviews', 7487))
-disc_start = int(DISC.get('dailyStart', 46))
-disc_peak = int(DISC.get('dailyPeak', 436))
+DISC = P['discovery']
+disc_google = int(DISC['google'])
+disc_ai = int(DISC['chatgpt']) + int(DISC['perplexity'])
+disc_chatgpt = int(DISC['chatgpt'])
+disc_perp = int(DISC['perplexity'])
+disc_other = int(DISC['otherSearch'])
+disc_pv = int(DISC['pageviews'])
+disc_span = f"{DISC['from']} to {DISC['to']}"  # 2 Jan 2027: dated, so an old reading can never look current
 BM = P['benchmarkOpen']
 BOOK = '#book'
 
@@ -165,7 +164,7 @@ stations = [
      frame('phone', '/stats/img/newsletter-issue.webp', 'A sponsored app feature in The Useful Tech newsletter', 600, 1191,
            f'<div class="race" aria-label="Open rate {E(F["openRate"])} against a {E(BM["v"])} average"><span><b>Us</b><i style="--w:{pct(F["openRate"])}%"></i><em>{E(F["openRate"])}</em></span><span><b>Avg</b><i class="o" style="--w:{pct(BM["v"])}%"></i><em>{E(BM["v"])}</em></span><small>Open rate vs Beehiiv\u2019s 2025 average</small></div>')),
     ('apps', 'The Useful Apps directory', cu(int(str(app_clicks).replace(',', '')), str(app_clicks)),
-     f"clicks sent straight to app stores and developer sites from {site_visitors} visitors ({n(disc_pv)} page views). The #1 spot and the dedicated review include a Featured launch and permanent listing next to {apps_listed} Apple apps.",
+     f"clicks sent straight to app stores and developer sites from {site_visitors} visitors in the last 30 days. The #1 spot and the dedicated review include a Featured launch and permanent listing next to {apps_listed} Apple apps.",
      frame('phone', '/stats/img/useful-apps-listing.webp', 'An app listing on The Useful Apps', 600, 1191,
            f'<span class="tick t2" aria-hidden="true">{ic("link")}<b>{E(str(app_clicks))}</b> clicks out</span>')),
     ('google', 'Google, ChatGPT and evergreen search', cu(A['over10k'], n(A['over10k'])),
@@ -179,7 +178,7 @@ track = ''.join(
 )
 
 # AI Search & Discovery proof bars (Apple Screen Time style proportion bars, not a generic card stack)
-disc_max = max(disc_google, disc_ai, disc_mjtsai, 1)
+disc_max = max(disc_google, disc_ai, disc_other, 1)
 disc_rows = ''.join(
     f'<li><span class="ds-lbl"><b>{E(lbl)}</b><small>{E(sub)}</small></span>'
     f'<b class="ds-val">{n(val)}</b>'
@@ -187,7 +186,7 @@ disc_rows = ''.join(
     for lbl, sub, val in [
         ('Google Search', 'Apple buyers searching for apps and alternatives', disc_google),
         ('ChatGPT and Perplexity', f'{n(disc_chatgpt)} from ChatGPT plus {n(disc_perp)} from Perplexity', disc_ai),
-        ('Michael Tsai (mjtsai.com)', 'Mac developers and power users clicking through', disc_mjtsai),
+        ('DuckDuckGo, Bing and Brave', 'Other search engines', disc_other),
     ]
 )
 
@@ -1345,10 +1344,10 @@ page = f"""<!doctype html>
   <div class="disc" data-visual>
     <div>
       <h3>Where buyers keep finding your app months later</h3>
-      <p>Your listing on <a class="tlink" href="/apps/">The Useful Apps</a> stays live for Google and AI search answers. Daily traffic grew from {disc_start} to {disc_peak} visitors a day over the last 28 days ({n(disc_pv)} page views).</p>
+      <p>Your listing on <a class="tlink" href="/apps/">The Useful Apps</a> stays live for Google and AI search answers. The site had {n(disc_pv)} page views from {disc_span}.</p>
       <a class="tlink" href="/apps/">Browse The Useful Apps ({E(apps_listed)} Apple apps)</a>
     </div>
-    <ul class="disc-list" aria-label="28-day search and AI referral visitors">{disc_rows}</ul>
+    <ul class="disc-list" aria-label="Visits from search and AI, {disc_span}">{disc_rows}</ul>
   </div>
 </section>
 

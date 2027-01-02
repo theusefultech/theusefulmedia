@@ -19,7 +19,7 @@ SHOP = {
     "iPhone-setup-guide": ("The Ultimate iPhone Setup Guide", "The settings, apps and hidden features most iPhone owners never find.", "iphone-setup-guide", "$29"),
     "siri-prompts": ("100 Siri AI Prompts", "The Siri prompts you will use again and again, sorted by what you're doing.", "siri-prompts", "$19"),
     "mac-setup-guide": ("The Mac Setup Guide", "Go from unboxing to a Mac set up exactly how you want it in one weekend.", "mac-setup-guide", "$39"),
-    "iphone-power-user-fix": ("The iPhone Power User Fix Book", "45 fixes for the annoying things stock iOS apps do, organised by app.", "iphone-power-user-fix", "$19"),
+    "apple-kit": ("The Useful Apple Kit 2027", "Set up your iPhone in 1 evening and your Mac in 1 hour, with 25 ready-made Shortcuts.", "apple-kit", "$29"),
     "apple-bundle": ("The Ultimate Apple Productivity Bundle", "4 of the most popular Apple guides, together in one bundle.", "apple-bundle", "$49"),
     "claude-automations": ("Claude Automations Starter Pack", "10 everyday jobs to paste into Claude, from your morning inbox brief to receipts in a sheet.", "claude-automations", "$29"),
     "exmyz": ("The Daily Shift Wallpaper System", "36 iPhone wallpapers that change on their own with the time of day.", "exmyz", "$7.99"),

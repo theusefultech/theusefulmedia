@@ -112,7 +112,7 @@ RULES = [  # first match wins; matched against the lower-cased post id, title an
     (("the useful apps",), (SITE + "/apps/", "The Useful Apps")),
     (("100 siri ai prompts",), (GUM + "siri-prompts", "100 Siri Prompts")),
     (("iphone setup guide",), (GUM + "iPhone-setup-guide", "iPhone Setup Guide")),
-    (("power user fix",), (GUM + "iphone-power-user-fix", "iPhone Fix Book")),
+    (("power user fix",), (GUM + "apple-kit", "Useful Apple Kit")),
     (("mac setup guide",), (GUM + "mac-setup-guide", "Mac Setup Guide")),
     (("claude app playbook",), (GUM + "claude-app-playbook", "Claude Playbook")),
     (("app library",), (SITE + "/free/the-useful-tech-app-library/", "Free app library")),
@@ -138,7 +138,7 @@ FREE_LABELS = {
     "mirror": "Mirroring keys", "mac": "New Mac settings",
 }
 KIT = (GUM + "apple-kit", "Useful Apple Kit")
-KIT_REPLACES = ("iphone-power-user-fix", "mac-setup-guide")  # L-214: the kit takes over from both
+KIT_REPLACES = ("iphone-power-user-fix",)  # 2 Jan 2027: only the Fix Book is off sale, the Mac guide stays at $39 with the kit inside
 
 
 def fetch_bytes(url):

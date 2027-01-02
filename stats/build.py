@@ -252,8 +252,8 @@ gal_json = json.dumps([
 pfx = [
     ('eye', 'Count my followers yourself', 'Tap to see it',
      f'<img src="/stats/img/medium-profile.webp" alt="The Useful Tech profile on Medium showing 78K followers" width="606" height="300" loading="lazy"><a href="https://medium.com/@theusefultech" target="_blank" rel="noopener">Open my Medium profile</a>'),
-    ('cal', 'Read from Medium every morning', 'Tap to see the last reading',
-     f'<span class="cal-p" aria-hidden="true"><i>{upd.strftime("%b")}</i><b>{upd.day}</b></span><p>A script reads my Medium stats dashboard each morning and rebuilds this page automatically.</p>'),
+    ('cal', 'Read straight from my Medium stats', 'Tap to see the last reading',
+     f'<span class="cal-p" aria-hidden="true"><i>{upd.strftime("%b")}</i><b>{upd.day}</b></span><p>The Medium numbers on this page come from my own stats page there. The last reading was on {upd_txt}.</p>'),
     ('link', 'Your own UTM links count every click', 'Tap for an example',
      '<code class="url">yourapp.com/?utm_source=<mark>theusefultech</mark></code><p>Send separate tracked links for Medium, the newsletter and The Useful Apps. Every click shows in your own analytics.</p>'),
     ('quote', 'Sponsors put it in writing', 'Tap to read 1',
@@ -282,7 +282,7 @@ devs = (
 title = "Sponsor The Useful Tech: reach, results and booking"
 desc = (
     f"Put your Mac or iPhone app in front of {n(A['followers'])} Medium followers. "
-    f"Each post is shown about {n(per_r)} times, emailed to {n(subs)} readers and featured to {nl} Useful Tech readers. "
+    f"A post is shown about {n(per_r)} times on average, emailed to {n(subs)} readers and featured to {nl} Useful Tech readers. "
     f"Book a spot from $200."
 )
 canon = "https://theusefulmedia.com/stats/"
@@ -608,7 +608,7 @@ CSS = """
 .fl-f svg { width: 44px; height: 44px; padding: 10px; border-radius: 13px; background: var(--soft); fill: none; stroke: var(--purple-strong); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .fl-f b { font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.15; letter-spacing: -0.015em; }
 .fl-f small { color: var(--purple-strong); font-weight: 700; }
-.fl-f small::after { content: " \21bb"; }
+.fl-f small::after { content: " \\21bb"; }
 @media (max-width: 699px) { .fl-f { grid-template-columns: 44px minmax(0, 1fr); align-content: center; column-gap: .9rem; } .fl-f svg { grid-row: span 2; } }
 @media (min-width: 700px) { .pfc { min-height: 215px; } }
 .pfx.in li:first-child .fl-f { animation: peek 1s var(--ease) .4s; }
@@ -1280,7 +1280,7 @@ page = f"""<!doctype html>
   <div class="hero-g">
     <div>
       <h1 id="h1">Put your app in front of <span class="hl">{n(A['followers'])}</span> Apple fans.</h1>
-      <p class="lead">Every post on The Useful Tech is shown about {n(per_r)} times on Medium, lands in {n(subs)} inboxes and goes out in my newsletters. {E(sponsors_total)} apps have booked a spot. Pick yours below and pay in 1 step.</p>
+      <p class="lead">Medium shows a post from The Useful Tech about {n(per_r)} times on average. It lands in {n(subs)} inboxes and goes out in my newsletters. {E(sponsors_total)} apps have booked a spot. Pick yours below and pay in 1 step.</p>
       <div class="hero-cta">
         <a class="btn" href="{BOOK}">Book a spot, from $200 {ARROW}</a>
         <a class="tlink" href="#gallery">See real sponsored posts</a>

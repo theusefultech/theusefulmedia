@@ -29,6 +29,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 scripts/refresh_facts.py
+      - run: python3 scripts/booking_dates.py  # 2 Jan 2027: the booking page's own text carries today's dates
       - run: python3 stats/build.py --auto  # 4 Dec 2026: rebuild /stats/ with the fresh facts (live only once stats/APPROVED exists, else the preview)
       - run: python3 scripts/home_fresh.py || true
       - run: python3 scripts/numbers_check.py --dir .  # 15 Dec 2026 (L-202 item A): fails the daily run (GitHub emails Raja) if any page number differs from facts.json
@@ -44,3 +45,13 @@ jobs:
             git pull --rebase
             git push
           fi
+      - name: Medium stats not older than 3 days
+        # 2 Jan 2027 (Raja: "ensure stats page is updated daily"): the Money inputs task reads Medium each morning. This fails, and the Watchdog sees it, when that stops.
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, sys
+          u = dt.datetime.fromisoformat(json.load(open("stats/data.json"))["updated"].replace("Z", "+00:00"))
+          age = (dt.datetime.now(dt.timezone.utc) - u).total_seconds() / 86400
+          print(f"Medium numbers are {age:.1f} days old")
+          sys.exit(1 if age > 3 else 0)
+          PY

@@ -75,15 +75,14 @@
   "app": "Mac AI chat app"
  },
  "discovery": {
-  "asOf": "8 December 2026",
-  "window": "last 28 days",
-  "pageviews": 7487,
-  "google": 737,
-  "chatgpt": 255,
-  "perplexity": 11,
-  "mjtsai": 102,
-  "dailyStart": 46,
-  "dailyPeak": 436
+  "from": "5 December 2026",
+  "to": "1 January 2027",
+  "google": 999,
+  "chatgpt": 328,
+  "perplexity": 46,
+  "otherSearch": 128,
+  "pageviews": 9213,
+  "source": "D1 human_views, paths under /apps/, read 2 Jan 2027"
  },
  "gallery": [
   {

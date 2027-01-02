@@ -7,6 +7,7 @@ and rebuilds stats/index.html. Medium has no public stats API; views and reads a
 
     python3 stats/collect.py --cookie-file ~/.config/useful-stats/medium-cookie.txt
     python3 stats/collect.py --from-json raw.json      # rebuild from a saved raw answer (tests)
+    python3 stats/collect.py --from-compact day.json   # the list stats/page_read.js returns (how it runs since 2 Jan 2027)
 
 Cookie file: the Cookie header for medium.com from a browser signed in as @theusefultech
 (at least sid and uid). Exit codes: 0 ok, 2 signed out or blocked, 3 numbers look wrong.
@@ -133,6 +134,40 @@ def shape(raw):
     }
 
 
+def nums_of(d):
+    import re
+    flat = json.dumps([d[k] for k in ('followers', 'email', 'posts', 'views', 'reads', 'claps', 'comments', 'impressions', 'over10k', 'over50k', 'posts12m', 'avg12m', 'last30', 'since21', 'months', 'top')], separators=(',', ':'))
+    return re.findall(r'-?\d+(?![\w-]*")', flat)
+
+
+def from_compact(d, old):
+    """1 day's reading from stats/page_read.js, merged into the saved file (covers and titles of old posts stay)."""
+    c, ns = 0, nums_of(d)
+    for x in ns: c = (c * 31 + abs(int(x))) % 1000000007
+    if c != d['check'] or len(ns) != d['count']:
+        print('NOT SAVED: the numbers do not match their check sum, copy the line again', file=sys.stderr); sys.exit(3)
+    a = dict(old['account'])
+    a.update({'followers': d['followers'], 'emailSubscribers': d['email'] or a['emailSubscribers'], 'posts': d['posts'], 'views': d['views'], 'reads': d['reads'], 'claps': d['claps'],
+              'comments': d['comments'], 'over10k': d['over10k'], 'over50k': d['over50k'], 'impressions': d['impressions'], 'posts12m': d['posts12m'],
+              'avgImpressions12m': d['avg12m'], 'postsSince2021': d['since21'], 'recentPresentations': d['last30']})
+    new = dict(old, updated=d['at'], account=a)
+    new['months'] = [dict(zip(('month', 'presentations', 'views', 'reads', 'followers', 'subscribers'), m)) for m in d['months']]
+    hits = {h['id']: dict(h) for h in old['hits']}
+    for i, v, img, day, title in d.get('near', []): hits.setdefault(i, {'id': i, 'img': img, 'views': v})['views'] = v
+    tops = {t['id']: dict(t) for t in old['top']}
+    for i, v, *_ in d['top']:
+        if i in hits: hits[i]['views'] = v
+    new['hits'] = sorted(hits.values(), key=lambda h: -h['views'])
+    info = {n[0]: n for n in d.get('near', [])}
+    top = []
+    for i, v, rd, cl, co in d['top']:
+        t = tops.get(i) or {'id': i, 'title': info[i][4] if i in info else '', 'date': info[i][3] if i in info else '', 'img': hits.get(i, {}).get('img', ''), 'url': 'https://medium.com/p/' + i}
+        t.update(views=v, reads=rd, claps=cl, comments=co)
+        if t['title']: top.append(t)
+    new['top'] = top
+    return new
+
+
 def sane(new, old):
     a = new['account']
     if a['followers'] < 50000 or a['posts'] < 400 or a['views'] < 3_000_000:
@@ -147,19 +182,30 @@ def main():
     ap.add_argument('--cookie-file', default=os.path.expanduser('~/.config/useful-stats/medium-cookie.txt'))
     ap.add_argument('--from-json')
     ap.add_argument('--save-raw')
+    ap.add_argument('--from-compact')
+    ap.add_argument('--no-build', action='store_true')
     a = ap.parse_args()
     old = json.load(open(OUT)) if os.path.exists(OUT) else None
+    if a.from_compact:
+        txt = open(a.from_compact).read().strip()
+        if txt.startswith('['): txt = ''.join(json.loads(txt))
+        if not txt.startswith('{'): print('SIGNED_OUT_OR_BLOCKED:', txt[:200], file=sys.stderr); sys.exit(2)
+        return save(from_compact(json.loads(txt), old), old, a)
     try:
         raw = json.load(open(a.from_json)) if a.from_json else fetch_raw(open(a.cookie_file).read().strip())
     except (PermissionError, FileNotFoundError) as e:
         print('SIGNED_OUT_OR_BLOCKED:', e, file=sys.stderr); sys.exit(2)
     if a.save_raw: json.dump(raw, open(a.save_raw, 'w'))
-    new = shape(raw)
+    save(shape(raw), old, a)
+
+
+
+def save(new, old, a):
     bad = sane(new, old)
     if bad:
         print('NOT SAVED:', bad, file=sys.stderr); sys.exit(3)
     json.dump(new, open(OUT, 'w'), ensure_ascii=False, indent=1)
-    subprocess.run([sys.executable, os.path.join(ROOT, 'stats', 'build.py'), '--auto'], check=True)
+    if not a.no_build: subprocess.run([sys.executable, os.path.join(ROOT, 'stats', 'build.py'), '--auto'], check=True)
     print('ok', new['account'])
 
 

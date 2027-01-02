@@ -1,63 +1,55 @@
 {
- "updated": "2026-12-07T10:35:00Z",
+ "updated": "2027-01-02T06:49:07Z",
  "source": "Medium stats for @theusefultech, read with the account owner's sign-in",
  "account": {
-  "followers": 78821,
-  "posts": 497,
-  "views": 3423155,
-  "reads": 1721025,
-  "claps": 188862,
-  "comments": 3000,
-  "over10k": 103,
+  "followers": 78998,
+  "posts": 520,
+  "views": 3456467,
+  "reads": 1740709,
+  "claps": 192124,
+  "comments": 3069,
+  "over10k": 104,
   "over50k": 8,
   "first": "2019-09-24",
-  "recentPresentations": 9851,
-  "emailSubscribers": 7927,
-  "impressions": 7877060,
-  "posts12m": 170,
-  "avgImpressions12m": 26966,
-  "postsSince2021": 473
+  "recentPresentations": 10806,
+  "emailSubscribers": 7954,
+  "impressions": 8208062,
+  "posts12m": 181,
+  "avgImpressions12m": 23294,
+  "postsSince2021": 498
  },
  "months": [
-  {
-   "month": "2025-12",
-   "presentations": 333136,
-   "views": 65386,
-   "reads": 35231,
-   "followers": 2326,
-   "subscribers": 1565
-  },
   {
    "month": "2026-01",
    "presentations": 681114,
    "views": 103289,
    "reads": 55985,
-   "followers": 1039,
-   "subscribers": 689
+   "followers": 1083,
+   "subscribers": 708
   },
   {
    "month": "2026-02",
    "presentations": 1335306,
    "views": 101131,
    "reads": 58677,
-   "followers": 2394,
-   "subscribers": 1614
+   "followers": 2493,
+   "subscribers": 1657
   },
   {
    "month": "2026-03",
    "presentations": 712208,
    "views": 91812,
    "reads": 47747,
-   "followers": 2378,
-   "subscribers": 1630
+   "followers": 2380,
+   "subscribers": 1607
   },
   {
    "month": "2026-04",
    "presentations": 227956,
    "views": 39462,
    "reads": 14704,
-   "followers": 32,
-   "subscribers": 33
+   "followers": 35,
+   "subscribers": 38
   },
   {
    "month": "2026-05",
@@ -72,23 +64,23 @@
    "presentations": 212769,
    "views": 35493,
    "reads": 9670,
-   "followers": 22,
-   "subscribers": 16
+   "followers": 25,
+   "subscribers": 15
   },
   {
    "month": "2026-07",
    "presentations": 182931,
    "views": 20740,
    "reads": 7775,
-   "followers": 4,
-   "subscribers": 23
+   "followers": 5,
+   "subscribers": 24
   },
   {
    "month": "2026-08",
    "presentations": 103762,
    "views": 18071,
    "reads": 6374,
-   "followers": 6,
+   "followers": 5,
    "subscribers": 17
   },
   {
@@ -96,24 +88,32 @@
    "presentations": 147443,
    "views": 16928,
    "reads": 6195,
-   "followers": 12,
-   "subscribers": 23
+   "followers": 13,
+   "subscribers": 22
   },
   {
    "month": "2026-10",
    "presentations": 183693,
    "views": 12222,
    "reads": 3924,
-   "followers": -20,
-   "subscribers": -27
+   "followers": -19,
+   "subscribers": -26
   },
   {
    "month": "2026-11",
    "presentations": 323403,
    "views": 29551,
    "reads": 14955,
-   "followers": 58,
+   "followers": 60,
    "subscribers": 39
+  },
+  {
+   "month": "2026-12",
+   "presentations": 361404,
+   "views": 43231,
+   "reads": 24997,
+   "followers": 232,
+   "subscribers": 163
   }
  ],
  "categories": {
@@ -164,8 +164,8 @@
   {
    "id": "e62d8ed32616",
    "title": "8 Apps to Use Instead of Doomscrolling on Your iPhone",
-   "views": 156256,
-   "reads": 62887,
+   "views": 156456,
+   "reads": 62900,
    "claps": 5698,
    "comments": 204,
    "date": "2025-04-25",
@@ -175,8 +175,8 @@
   {
    "id": "816bf6dde603",
    "title": "10 less known macOS apps you will legitimately want to use every day",
-   "views": 69891,
-   "reads": 32328,
+   "views": 69903,
+   "reads": 32329,
    "claps": 2735,
    "comments": 21,
    "date": "2021-09-27",
@@ -186,7 +186,7 @@
   {
    "id": "19cdf5ecf3a9",
    "title": "12 mind blowing things you didn’t know you could do with your iPhone",
-   "views": 69852,
+   "views": 69861,
    "reads": 28924,
    "claps": 2042,
    "comments": 6,
@@ -197,7 +197,7 @@
   {
    "id": "515dd5a43948",
    "title": "12 macOS Apps So Good, You Will Wonder How They Are Free",
-   "views": 64146,
+   "views": 64151,
    "reads": 36934,
    "claps": 2044,
    "comments": 22,
@@ -208,8 +208,8 @@
   {
    "id": "fec955b1510c",
    "title": "9 New Must-Have macOS Productivity Apps For Daily Usage",
-   "views": 63855,
-   "reads": 34757,
+   "views": 63873,
+   "reads": 34758,
    "claps": 3310,
    "comments": 33,
    "date": "2023-06-29",
@@ -219,8 +219,8 @@
   {
    "id": "aa03d0ef0dc6",
    "title": "How to install themes on your iPhone in iOS 14",
-   "views": 57722,
-   "reads": 13372,
+   "views": 57724,
+   "reads": 13373,
    "claps": 15,
    "comments": 0,
    "date": "2020-09-25",
@@ -230,8 +230,8 @@
   {
    "id": "8cb98caefbf4",
    "title": "14 Premium macOS apps you won't regret paying for",
-   "views": 54483,
-   "reads": 22491,
+   "views": 54490,
+   "reads": 22492,
    "claps": 1693,
    "comments": 15,
    "date": "2021-10-29",
@@ -241,7 +241,7 @@
   {
    "id": "b6902a0c955b",
    "title": "11 Absolutely Useful macOS Utility Apps You Never Knew Existed",
-   "views": 54217,
+   "views": 54219,
    "reads": 24209,
    "claps": 1711,
    "comments": 10,
@@ -252,9 +252,9 @@
   {
    "id": "93fc920005cb",
    "title": "7 Things 99% of Users Don’t Know Their iPhone Could Do",
-   "views": 48429,
-   "reads": 27938,
-   "claps": 4757,
+   "views": 48467,
+   "reads": 27940,
+   "claps": 4707,
    "comments": 96,
    "date": "2026-01-09",
    "img": "1*ccKpt0fPZQU328ixtWGTBA.png",
@@ -263,7 +263,7 @@
   {
    "id": "bd1c42439351",
    "title": "Change These 12 macOS Settings Right Now For a Superior Experience",
-   "views": 46152,
+   "views": 46159,
    "reads": 28821,
    "claps": 2039,
    "comments": 23,
@@ -274,8 +274,8 @@
   {
    "id": "261c2cf2a1e5",
    "title": "The Best iPad Apps Nobody Talks About (But I Use Every Day)",
-   "views": 43138,
-   "reads": 17085,
+   "views": 43302,
+   "reads": 17118,
    "claps": 714,
    "comments": 17,
    "date": "2025-04-22",
@@ -285,8 +285,8 @@
   {
    "id": "d4c99ffa772e",
    "title": "You Are Using Apple Notes Completely Wrong",
-   "views": 42234,
-   "reads": 22756,
+   "views": 42246,
+   "reads": 22757,
    "claps": 2012,
    "comments": 35,
    "date": "2023-08-29",
@@ -298,62 +298,62 @@
   {
    "id": "e62d8ed32616",
    "img": "1*r2qtLnKqngoDNvCrqvEddw.png",
-   "views": 156256
+   "views": 156456
   },
   {
    "id": "816bf6dde603",
    "img": "1*HXzEa52T4diCMHVWKpfdWg.jpeg",
-   "views": 69891
+   "views": 69903
   },
   {
    "id": "19cdf5ecf3a9",
    "img": "1*OZi5v2D16r3OTunhhxPmIg.png",
-   "views": 69852
+   "views": 69861
   },
   {
    "id": "515dd5a43948",
    "img": "1*3NWKCnWtRwuLGnHf40kuOQ.png",
-   "views": 64146
+   "views": 64151
   },
   {
    "id": "fec955b1510c",
    "img": "1*PPGGOO3NBu8SwWKl5_zGjw.png",
-   "views": 63855
+   "views": 63873
   },
   {
    "id": "aa03d0ef0dc6",
    "img": "1*aQook1mhlRV0b9KxuuQSkw.png",
-   "views": 57722
+   "views": 57724
   },
   {
    "id": "8cb98caefbf4",
    "img": "1*i5iShn8UKTJnQrbsMybVFw.jpeg",
-   "views": 54483
+   "views": 54490
   },
   {
    "id": "b6902a0c955b",
    "img": "0*Ra_RmY1IjKtHc4xM.jpg",
-   "views": 54217
+   "views": 54219
   },
   {
    "id": "93fc920005cb",
    "img": "1*ccKpt0fPZQU328ixtWGTBA.png",
-   "views": 48429
+   "views": 48467
   },
   {
    "id": "bd1c42439351",
    "img": "1*gQ2cRPI93E9a6bftKPd6iQ.png",
-   "views": 46152
+   "views": 46159
   },
   {
    "id": "261c2cf2a1e5",
    "img": "1*jzu22apsfSCSyRZWnqhLAQ.png",
-   "views": 43138
+   "views": 43302
   },
   {
    "id": "d4c99ffa772e",
    "img": "1*3_D0vtaUzTcH_IWUM6-eNg.png",
-   "views": 42234
+   "views": 42246
   },
   {
    "id": "dfdb1507573f",
@@ -793,22 +793,27 @@
   {
    "id": "1580044c7672",
    "img": "1*x-fIafgtm0kmxgtw4Wm-Uw.jpeg",
-   "views": 10233
+   "views": 10236
   },
   {
    "id": "593d9aacd1b0",
    "img": "1*rQBk50gqJupxL8bxrngilQ.png",
-   "views": 10160
+   "views": 10175
   },
   {
    "id": "a3cf2b9f9a2",
    "img": "1*YHnHAb18dYYql1Hu_da4_g.png",
-   "views": 10100
+   "views": 10101
   },
   {
    "id": "288863727fa6",
    "img": "0*FIM8pYl-NkPkI7WY",
-   "views": 10058
+   "views": 10060
+  },
+  {
+   "id": "e29299d1b616",
+   "img": "1*oSzErhhi2w8L1PXWrXWijA.png",
+   "views": 10000
   }
  ]
 }

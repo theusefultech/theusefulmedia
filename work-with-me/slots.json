@@ -3,6 +3,8 @@
   "note": "Days with a sponsored post already committed. Past dates drop off daily (scripts/refresh_facts.py). Names stay private.",
   "booked": [
     "2027-01-02",
-    "2027-01-06"
+    "2027-01-06",
+    "2027-01-07",
+    "2027-01-12"
   ]
 }

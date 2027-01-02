@@ -1,7 +1,7 @@
 {
  "about": "Pages waiting for a fix before they go live. Written by scripts/publish_gate.py.",
- "main": "b4273aa0fa0cbf134e34315266c1db71a481e486",
- "at": "2027-01-02T00:42:57Z",
+ "main": "b0cae54ba23dd06dd9f6c9fd15f45a37aef2662c",
+ "at": "2027-01-02T02:24:52Z",
  "held": [
   {
    "path": "library/awards/2026/index.html",

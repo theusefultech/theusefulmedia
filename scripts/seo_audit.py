@@ -56,7 +56,7 @@ def audit(url):
     return r
 
 SITEMAPS = ["https://theusefulmedia.com/sitemap.xml", "https://theusefulmedia.com/apps/sitemap.xml", "https://textlore.app/sitemap.xml"]
-GUMROAD = ["https://theusefultech.gumroad.com/l/" + x for x in ("claude-app-playbook", "iphone-power-user-fix", "mac-setup-guide", "siri-prompts", "useful-studio", "useful-studio-pro", "first-sponsor-kit", "textlore")]
+GUMROAD = ["https://theusefultech.gumroad.com/l/" + x for x in ("claude-app-playbook", "apple-kit", "mac-setup-guide", "siri-prompts", "useful-studio", "useful-studio-pro", "first-sponsor-kit", "textlore")]
 urls = [u for sm in SITEMAPS for u in re.findall(r"<loc>([^<]+)</loc>", requests.get(sm, timeout=25).text)] + GUMROAD
 with cf.ThreadPoolExecutor(12) as ex:
     rows = list(ex.map(audit, urls))

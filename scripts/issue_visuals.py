@@ -167,8 +167,28 @@ ICONS = {  # drawn 40x40 icons for callout tiles
 KINDS = [("\U0001F4A1", "tip"), ("\u26a0", "warn"), ("\u270f", "fix")]
 
 
-def callouts(body, soup):
+# Products taken off sale: their plug in an old issue becomes the plug of what replaced them (2 Jan 2027).
+KIT_PLUG = ('<aside class="callout iv-plug"><a class="iv-cov" href="https://theusefultech.gumroad.com/l/apple-kit" tabindex="-1" aria-hidden="true">'
+            '<img src="/assets/products/apple-kit.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></a>'
+            '<p><strong>Set up your iPhone in 1 evening</strong></p><p><strong>The Useful Apple Kit 2027</strong> walks you through your iPhone and your Mac, '
+            'with 25 ready-made Shortcuts, 3 Focus presets and 6 wallpapers. It\'s a 43-page PDF plus a zip of files, and every 27.x update is free.</p>'
+            '<p class="btn-row"><a class="is-btn" href="https://theusefultech.gumroad.com/l/apple-kit" rel="noopener" target="_blank">Get the Apple Kit for $29</a></p></aside>')
+RETIRED = {"iphone-power-user-fix": KIT_PLUG, "smthfo": KIT_PLUG}
+
+
+def retired_plugs(body):
     n = 0
+    for q in body.find_all(["blockquote", "aside"]):
+        slugs = {m.group(1).lower() for a in q.find_all("a", href=True) for m in [re.search(r"gumroad\.com/l/([\w-]+)", a["href"])] if m}
+        hit = slugs & set(RETIRED)
+        if hit:
+            q.replace_with(BeautifulSoup(RETIRED[hit.pop()], "html.parser").aside)
+            n += 1
+    return n
+
+
+def callouts(body, soup):
+    n = retired_plugs(body)
     for q in body.find_all(["blockquote", "aside"]):
         if q.find(class_=["iv-cov", "iv-ico"]):
             continue

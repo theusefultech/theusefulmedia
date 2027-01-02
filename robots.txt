@@ -1,33 +1,43 @@
 # AI search and assistant crawlers are welcome on the whole site.
 User-agent: GPTBot
 Allow: /
+Disallow: /apps/go/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /apps/go/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /apps/go/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /apps/go/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /apps/go/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /apps/go/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /apps/go/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /apps/go/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /apps/go/
 
 User-agent: *
 Allow: /
+Disallow: /apps/go/
 Disallow: /cr/
 
 Sitemap: https://theusefulmedia.com/sitemap.xml
